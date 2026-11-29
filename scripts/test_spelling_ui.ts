@@ -265,7 +265,15 @@ async function main(): Promise<void> {
       current.definition_zh != null && body.includes(current.definition_zh),
       current.definition_zh ?? '(无)',
     )
-    check('展示首字母与长度提示', body.includes('个字母'))
+    // 长度提示改由进度条的下划线数量表达（不再显示「N 个字母」文字）。
+    // 用真实词长断言，避免硬编码，也避免依赖任何展示文案。
+    const progressEl = view.q('[data-testid="letter-progress"]')
+    const underlineCount = (progressEl?.textContent ?? '').split('_').length - 1
+    check(
+      '进度条下划线数量 = 真实词长',
+      underlineCount === current.word.length,
+      `词=${current.word} 长度=${current.word.length} 下划线=${underlineCount}`,
+    )
   }
 
   /* ================================================================ */
