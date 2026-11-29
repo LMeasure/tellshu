@@ -77,7 +77,7 @@ export O4A_DSN_APP='... user=shutree_app password=...'
   2. `app.object_outbox`：1 行（`outbox_id` 合成 UUID）。
   3. `r2_evidence_record`：6 行，共享同一 `evidence_snapshot_id=S`，`channel=C1..C6`，`collector_org_unit='ORG_COLL'`，`payload_sha256` 一致。
   4. `r2_evidence_consumption`：1 行（`evidence_snapshot_id=S`, `state='created'`）。
-- 每个测试用例在独立 `evidence_snapshot_id` 上运行，互不污染；用例前由 `fixture_admin` 在**业务事务之外** TRUNCATE/重建保证可重复（见 04 `fixture_reset`）。
+- 每个测试用例在独立 `evidence_snapshot_id` 上运行，互不污染；用例前由 `fixture_admin` 在**业务事务之外**调用 `shutree_sec.truncate_rehearsal_fixture()` 再重建（见 04 `fixture_reset`）。该函数属主是 `shutree_fn_owner`，以 SECURITY DEFINER 执行 `TRUNCATE ... RESTART IDENTITY`。身份序列 `rehearsal_barrier_events_id_seq` 的属主是 fn_owner；PostgreSQL 18 对 `RESTART IDENTITY` 做序列属主检查，表级 TRUNCATE 授权和对序列的 GRANT 都不会让 fixture_admin 直接执行该语句成功。
 - `fixture_admin` 不参与任何业务事务；`verifier/collector/app` 无 TRUNCATE/DELETE/UPDATE 权限（T12A~T12F 负向覆盖）。
 - 槽位 `consumption(created)` 由 fixture 预置；业务角色不得自行 INSERT/UPDATE 槽位（第十轮起，收集者仅 INSERT record）。
 

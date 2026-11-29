@@ -14,6 +14,7 @@ O-4A 第十轮 · 本地静态验证（不启动 PG、不执行 SQL、不连 R2�
   7. 测试套件角色 DSN 分离（fixture_admin/collector/verifier/monitor/app）。
 
 注意：py_compile 只证明语法，本脚本是结构断言；二者都不是 PG 实测通过。
+新增的清理函数 / 授权断言同样只是文本结构，不是隔离 PG 上的真库证据。
 """
 from __future__ import annotations
 
@@ -66,6 +67,7 @@ def check_init() -> None:
     ck(code_nodollar.count("(") == code_nodollar.count(")"), "括号配平")
     ck(sql.count("$fn$") == 2, "$fn$ dollar-quote 成对")
     ck(sql.count("$do$") == 2, "$do$ dollar-quote 成对")
+    ck(sql.count("$fx$") == 2, "$fx$ dollar-quote 成对")
 
     # 3. 闸门 + fail-fast + 事务
     ck("O4A_AUTHORIZED" in sql, "授权闸门 O4A_AUTHORIZED 存在")
@@ -114,6 +116,59 @@ def check_init() -> None:
     # 6. 屏障四状态
     for st in ("listener_ready", "participant_arrived", "barrier_released", "participant_completed"):
         ck(st in sql, f"屏障状态枚举 {st} 存在")
+
+    # 7. RESTART IDENTITY 必须由序列属主执行。文本上锁住：DEFINER 函数、属主、
+    #    只给 fixture_admin EXECUTE；不把序列 GRANT / 属主转给业务角色。
+    #    通过也不等于真库已跑过。
+    start = sql.find("CREATE FUNCTION shutree_sec.truncate_rehearsal_fixture()")
+    end = sql.find("$fx$;", start if start != -1 else 0)
+    fx = sql[start:end] if start != -1 and end != -1 else ""
+    ck(start != -1 and end != -1, "清理函数 truncate_rehearsal_fixture 存在")
+    ck("SECURITY DEFINER" in fx, "清理函数 = SECURITY DEFINER")
+    ck("SET search_path = pg_catalog, pg_temp" in fx, "清理函数 search_path 锁定")
+    ck("RESTART IDENTITY" in fx and "shutree_sec.rehearsal_barrier_events" in fx,
+       "清理函数对 rehearsal_barrier_events 执行 RESTART IDENTITY")
+    ck("ALTER FUNCTION shutree_sec.truncate_rehearsal_fixture() OWNER TO shutree_fn_owner" in sql,
+       "清理函数 owner=fn_owner（身份序列属主）")
+    ck("REVOKE ALL ON FUNCTION shutree_sec.truncate_rehearsal_fixture() FROM PUBLIC" in sql,
+       "清理函数 REVOKE PUBLIC EXECUTE")
+    exec_grants = re.findall(
+        r"GRANT\s+EXECUTE\s+ON\s+FUNCTION\s+shutree_sec\.truncate_rehearsal_fixture\(\)\s+TO\s+([^;]+);",
+        sql,
+        flags=re.I,
+    )
+    ck(exec_grants == ["shutree_fixture_admin"],
+       f"清理函数 EXECUTE 仅授予 shutree_fixture_admin（实际 {exec_grants}）")
+    ck("GRANT USAGE ON SCHEMA shutree_sec, app TO shutree_fn_owner;" in code,
+       "fn_owner 具有 shutree_sec 与 app 的 USAGE（DEFINER 解析对象所需）")
+    ck(re.search(
+        r"GRANT SELECT ON shutree_sec\.rehearsal_barriers,\s*"
+        r"shutree_sec\.rehearsal_barrier_events\s+TO\s+"
+        r"shutree_monitor,\s*shutree_fixture_admin\s*;",
+        code) is not None,
+       "fixture_admin 与 monitor 可读两张屏障表（套件采证）")
+    # 负向扫描用去注释文本，避免说明文字里的 GRANT/ON SEQUENCE 被当成授权语句。
+    ck(not re.search(r"\bON\s+(ALL\s+)?SEQUENCES?\b", code, re.I),
+       "初始化脚本不 GRANT 序列权限（GRANT 不能代替序列属主）")
+    ck("OWNER TO shutree_fixture_admin" not in code
+       and "OWNER TO shutree_evidence_collector" not in code
+       and "OWNER TO shutree_evidence_verifier" not in code
+       and "OWNER TO shutree_monitor" not in code
+       and "OWNER TO shutree_app" not in code,
+       "序列/对象属主不转给 fixture_admin 或业务角色")
+    business = (
+        "shutree_evidence_collector",
+        "shutree_evidence_verifier",
+        "shutree_monitor",
+        "shutree_app",
+    )
+    for grant in re.findall(r"GRANT\b[^;]*;", code, flags=re.I | re.S):
+        if re.search(r"\bTRUNCATE\b", grant, re.I):
+            for role in business:
+                ck(role not in grant, f"业务角色无 TRUNCATE 授权：{role}")
+        if re.search(r"\b(UPDATE|DELETE)\b", grant, re.I) and "r2_evidence_" in grant:
+            for role in business:
+                ck(role not in grant, f"业务角色无证据表 UPDATE/DELETE：{role} @ {grant.strip()[:80]}")
 
 
 def _check_suite_calls(py: str) -> None:
@@ -192,6 +247,32 @@ def check_suite() -> None:
 
     for role in ("fixture_admin", "collector", "verifier", "monitor", "app"):
         ck(role in py, f"角色 DSN 分离：{role}")
+
+    reset = re.search(r"def fixture_reset\b.*?(?=\ndef )", py, re.S)
+    reset_body = reset.group(0) if reset else ""
+    executed = re.findall(r"\.execute\(\s*(['\"])(.*?)\1", reset_body, re.S)
+    executed_sql = [sql for _, sql in executed]
+    ck(any("shutree_sec.truncate_rehearsal_fixture()" in sql for sql in executed_sql),
+       "fixture_reset 调用属主清理函数")
+    ck(executed_sql and all(
+        "RESTART IDENTITY" not in sql and re.search(r"\bTRUNCATE\b", sql, re.I) is None
+        for sql in executed_sql
+    ), "fixture_reset 不以登录角色直接 TRUNCATE ... RESTART IDENTITY")
+    ck(re.search(
+        r"def b_t12_truncate\(ctx\):.*?TRUNCATE shutree_sec\.r2_evidence_consumption"
+        r".*?expect_sqlstate=\"42501\"",
+        py, re.S) is not None,
+       "T12D 仍由 collector 直接 TRUNCATE 且期望 42501")
+    ck(re.search(
+        r"def b_t12_delete\(ctx, role\):.*?DELETE FROM shutree_sec\.r2_evidence_consumption"
+        r".*?expect_sqlstate=\"42501\"",
+        py, re.S) is not None,
+       "T12C 仍直接 DELETE consumption 且期望 42501")
+    ck(re.search(
+        r"def b_t12_update\(ctx, role\):.*?UPDATE shutree_sec\.r2_evidence_consumption"
+        r".*?expect_sqlstate=\"42501\"",
+        py, re.S) is not None,
+       "T12/T12A 仍直接 UPDATE consumption 且期望 42501")
 
     # 状态协议与失败处理
     for st in ("listener_ready", "participant_arrived", "barrier_released", "participant_completed"):

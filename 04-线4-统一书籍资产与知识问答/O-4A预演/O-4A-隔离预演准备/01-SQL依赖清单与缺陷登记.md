@@ -11,7 +11,7 @@
 | 项 | 结论 |
 |---|---|
 | SQL-A~E 能否组成可执行测试闭环 | ✅ 能。最小闭包 = `app.object_outbox`（基线）+ `evidence_signing_key`(OBJ-02) + `r2_evidence_record`(OBJ-03) + `r2_evidence_verification`(OBJ-04) + `r2_evidence_consumption`(OBJ-05) + `TRG-01`。 |
-| 是否发现 SQL 设计缺陷 | ⚠ 第九轮：1 项 P2 + 2 项 P3（已修）；**第十轮新增 D5(P0)/D6(P1)/D7(P1) 三项执行阻断，均已修正**（见 §6）。当前无未解决 P0/P1。 |
+| 是否发现 SQL 设计缺陷 | ⚠ 第九轮：1 项 P2 + 2 项 P3（已修）；**第十轮新增 D5(P0)/D6(P1)/D7(P1)**；真库首跑新增 **D8(P0)**（见 §6）。D8 已在初始化脚本与套件中修正。官方 22 项真库重跑仍待授权后的隔离 PG18 执行，静态验证不是该证据。 |
 | 是否可带着已知缺陷进入预演 | 否。全部已知缺陷已修正；D5 的 DEFINER 行为与 D6 的语法修复须在授权后真机验证 `[待PG]`。 |
 | 正式迁移链是否被修改 | 否。仅编辑 `.sql.draft` 设计文本，未触碰 `server/sql/*`、产品代码、前提卡、V1.2.30。 |
 
@@ -146,6 +146,12 @@ sp_evidence_verify()             -- verifier 角色
 ### D7（P1，可执行性阻断 → 第十轮已修正）初始化 SQL 大量被注释
 - **现象**：第九轮 `03-init-cleanup.sql` 全部 DDL 以 `--` 前缀注释，Runbook 要求「去注释后执行」，违背「真正可执行」要求，且人工去注释易漏。
 - **修正**：第十轮重写脚本——所有 SQL 为可执行语句，说明外移，三闸门 + ON_ERROR_STOP + 单事务 + 幂等重置；清理脚本独立为 `03-cleanup.sql`。静态验证确认「零注释掉的可执行语句」。
+
+### D8（P0，fixture 清理阻断 → 脚本已修正，真库重跑未做）`RESTART IDENTITY` 要求序列属主
+- **现象**：隔离 PG 18.7 上 `fixture_admin` 执行 `TRUNCATE ... shutree_sec.rehearsal_barrier_events ... RESTART IDENTITY` 立即失败：`insufficient_privilege` / `must be owner of sequence rehearsal_barrier_events_id_seq`。套件在 T01 的 `fixture_reset()` 抛出，退出码 1，不写 evidence。
+- **原因**：`rehearsal_barrier_events.id` 为 `GENERATED ALWAYS AS IDENTITY`。`ALTER TABLE ... OWNER TO shutree_fn_owner` 把身份序列属主一并改为 fn_owner。PostgreSQL 18 `ExecuteTruncateGuts` 对 `RESTART IDENTITY` 做 `object_ownercheck`（与 `ALTER SEQUENCE` 相同）。段 F 只给了 fixture_admin 表级 `TRUNCATE`。序列上没有可授予的「属主」权限；`GRANT` ON SEQUENCE 只改 ACL，不能通过这个检查。
+- **修正**：不把序列属主转给登录角色，不向 collector/verifier/app/monitor 授予 `TRUNCATE`/`DELETE`/`UPDATE` 或序列权限。新增 `shutree_sec.truncate_rehearsal_fixture()`：`SECURITY DEFINER`、`search_path` 锁定、`OWNER=shutree_fn_owner`、`REVOKE` PUBLIC、`EXECUTE` 只给 fixture_admin。套件 `fixture_reset` 改为调用该函数。另给 fn_owner 补 `USAGE`（无 `CREATE`）于 `shutree_sec` 与 `app`：schema 属主不是 fn_owner，DEFINER 函数解析这两处对象需要它，TRG-01 走同一条路径。同一轮核对里，fixture_admin 对两张屏障表只有 DML、没有 SELECT，而套件在场景结束后用该角色读取事件与 completed；补 `SELECT` 给 fixture_admin（monitor 原有 SELECT 保留）。T12/T12A~F 的直接 DML/DDL 负向语句不改。
+- **证据边界**：`11-静态验证.py` 只锁文本结构。它变绿不是 22 项真库通过，也不能把缺失证据记成 PASS。
 
 ---
 

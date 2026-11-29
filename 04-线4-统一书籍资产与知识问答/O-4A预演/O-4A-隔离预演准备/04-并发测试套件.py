@@ -30,6 +30,9 @@ O-4A 第十轮 · 确定性并发测试套件（SQL-A~E / TRG-01 六通道推进
 
 【角色隔离】5 套 DSN：fixture_admin / collector / verifier / monitor / app。
   fixture_admin 只在业务事务之外准备/清理/采证；verifier 无 consumption UPDATE 权限。
+  fixture_reset 不直接发 TRUNCATE ... RESTART IDENTITY：身份序列属主是
+  shutree_fn_owner，该语句要求当前用户是序列属主。清理走
+  shutree_sec.truncate_rehearsal_fixture()（SECURITY DEFINER，只授予 fixture_admin）。
 
 【证据与判定】每会话记 backend_pid/txid/SQLSTATE/outcome；summary 识别
   NO_RUN / TIMEOUT / ABORT / PARTIAL / FAIL / PASS；缺证据绝不默认 PASS。
@@ -336,11 +339,9 @@ class ScenarioCtx:
 
 
 def fixture_reset(admin_conn, ctx: ScenarioCtx):
+    """业务事务之外的清理。RESTART IDENTITY 由序列属主 fn_owner 在 DEFINER 函数内执行。"""
     with admin_conn.cursor() as cur:
-        cur.execute(
-            "TRUNCATE shutree_sec.r2_evidence_record, shutree_sec.r2_evidence_verification, "
-            "shutree_sec.r2_evidence_consumption, shutree_sec.rehearsal_barriers, "
-            "shutree_sec.rehearsal_barrier_events, app.object_outbox RESTART IDENTITY CASCADE")
+        cur.execute("SELECT shutree_sec.truncate_rehearsal_fixture()")
         cur.execute(
             "INSERT INTO shutree_sec.evidence_signing_key"
             "(key_id,subject_id,subject_type,public_key,org_unit,valid_from) "
