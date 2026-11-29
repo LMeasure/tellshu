@@ -15,6 +15,9 @@
 --   * TRG-01 采用 SECURITY DEFINER + search_path 锁定 + OWNER=fn_owner（第十轮 P0 修复），
 --     使 verifier 无 consumption UPDATE 权限也能由触发器合法推进状态，同时 T12 负向
 --     测试可证明「普通业务角色直改 consumption 被拒」。
+--   * fixture 清理的 TRUNCATE ... RESTART IDENTITY 同样由 fn_owner 的 SECURITY DEFINER
+--     函数执行。PG18 对该选项做序列属主检查（与 ALTER SEQUENCE 相同），表级 TRUNCATE
+--     授权和对序列的 GRANT 都不能代替属主；序列属主不转给任何登录角色。
 --
 -- 【调用方式（授权后，编排器执行；密码走 -v，绝不写进仓库/聊天）】
 --   psql -v O4A_AUTHORIZED=1 \
@@ -133,6 +136,11 @@ GRANT USAGE ON SCHEMA shutree_sec TO shutree_fixture_admin, shutree_evidence_col
     shutree_evidence_verifier, shutree_monitor, shutree_app;
 GRANT USAGE ON SCHEMA app TO shutree_fixture_admin, shutree_evidence_collector,
     shutree_evidence_verifier, shutree_monitor, shutree_app;
+-- fn_owner 无登录，但是表/序列属主，也是 SECURITY DEFINER 的执行主体。
+-- schema 属主是执行本脚本的超级用户；非属主即使拥有表，解析 shutree_sec.* / app.*
+-- 仍要 schema USAGE。缺这一条时 TRG-01 与下面的清理函数都会在入口被拒绝。
+-- 只授 USAGE，不授 CREATE。
+GRANT USAGE ON SCHEMA shutree_sec, app TO shutree_fn_owner;
 -- monitor 只读系统视图：pg_monitor 内置角色授予（可看 pg_stat_activity/pg_locks 全列）
 GRANT pg_monitor TO shutree_monitor;
 
@@ -346,6 +354,39 @@ CREATE TABLE shutree_sec.rehearsal_barrier_events (
 ALTER TABLE shutree_sec.rehearsal_barrier_events OWNER TO shutree_fn_owner;
 
 -- -----------------------------------------------------------------------------
+-- 段 E2：fixture 清理入口（业务事务之外，仅 fixture_admin 可执行）
+--   rehearsal_barrier_events.id 是 GENERATED ALWAYS AS IDENTITY。
+--   建表后把表属主改为 shutree_fn_owner 时，身份序列
+--   rehearsal_barrier_events_id_seq 的属主一并改为 fn_owner。
+--   PostgreSQL 18 ExecuteTruncateGuts 在 RESTART IDENTITY 时对每条拥有序列做
+--   object_ownercheck（注释写明必须与 ALTER SEQUENCE 相同）。失败码是
+--   insufficient_privilege：「must be owner of sequence ...」。
+--   fixture_admin 已有表级 TRUNCATE，但不是序列属主；GRANT USAGE/SELECT/UPDATE
+--   ON SEQUENCE 改变的是 ACL，通不过属主检查。
+--   不把序列属主转给 fixture_admin（那会让登录角色可以 ALTER SEQUENCE），
+--   也不向 collector/verifier/app/monitor 授予 TRUNCATE 或序列权限。
+--   只把这一条固定 TRUNCATE 放进属主的 SECURITY DEFINER 函数。
+-- -----------------------------------------------------------------------------
+CREATE FUNCTION shutree_sec.truncate_rehearsal_fixture()
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, pg_temp
+AS $fx$
+BEGIN
+  TRUNCATE TABLE
+    shutree_sec.r2_evidence_record,
+    shutree_sec.r2_evidence_verification,
+    shutree_sec.r2_evidence_consumption,
+    shutree_sec.rehearsal_barriers,
+    shutree_sec.rehearsal_barrier_events,
+    app.object_outbox
+    RESTART IDENTITY CASCADE;
+END;
+$fx$;
+ALTER FUNCTION shutree_sec.truncate_rehearsal_fixture() OWNER TO shutree_fn_owner;
+
+-- -----------------------------------------------------------------------------
 -- 段 F：最小权限授权矩阵（逐项对照见 07-网络与权限隔离.md §2）
 --   默认最小：先 REVOKE ALL FROM PUBLIC，再逐角色精确 GRANT。
 --   证据表 append-only：任何业务角色均无 UPDATE/DELETE/TRUNCATE。
@@ -354,6 +395,7 @@ ALTER TABLE shutree_sec.rehearsal_barrier_events OWNER TO shutree_fn_owner;
 REVOKE ALL ON ALL TABLES IN SCHEMA shutree_sec FROM PUBLIC;
 REVOKE ALL ON ALL TABLES IN SCHEMA app FROM PUBLIC;
 REVOKE ALL ON FUNCTION shutree_sec.trg_evidence_verification_fn() FROM PUBLIC;
+REVOKE ALL ON FUNCTION shutree_sec.truncate_rehearsal_fixture() FROM PUBLIC;
 
 -- 只读：app / monitor / 全部闭环角色
 GRANT SELECT ON app.object_outbox,
@@ -379,8 +421,15 @@ GRANT SELECT, INSERT, UPDATE ON shutree_sec.rehearsal_barriers
     TO shutree_evidence_verifier, shutree_evidence_collector;
 GRANT INSERT ON shutree_sec.rehearsal_barrier_events
     TO shutree_evidence_verifier, shutree_evidence_collector;
+-- 套件在场景结束后用 fixture_admin 读取屏障表（事件序、completed 计数）。
+-- 表级 DML 授权不含 SELECT。monitor 只读诊断同样需要 SELECT。
 GRANT SELECT ON shutree_sec.rehearsal_barriers, shutree_sec.rehearsal_barrier_events
-    TO shutree_monitor;
+    TO shutree_monitor, shutree_fixture_admin;
+
+-- 清理函数默认 PUBLIC 可执行，上面已收回。EXECUTE 只给 fixture_admin。
+-- 业务角色没有这条入口，T12/T12D 的直接 TRUNCATE 仍然是 42501。
+GRANT EXECUTE ON FUNCTION shutree_sec.truncate_rehearsal_fixture()
+    TO shutree_fixture_admin;
 
 COMMIT;
 \echo 'O-4A: init committed. Next: run 04-并发测试套件.py with per-role DSNs (see 02-Runbook §3.4).'
