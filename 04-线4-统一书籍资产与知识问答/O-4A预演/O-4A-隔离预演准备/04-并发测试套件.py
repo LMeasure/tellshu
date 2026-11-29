@@ -34,6 +34,10 @@ O-4A 第十轮 · 确定性并发测试套件（SQL-A~E / TRG-01 六通道推进
   shutree_fn_owner，该语句要求当前用户是序列属主。清理走
   shutree_sec.truncate_rehearsal_fixture()（SECURITY DEFINER，只授予 fixture_admin）。
 
+【夹具内容键】同一 sid 的六行共享绑定（A7）。payload_sha256 按 (sid, channel)
+  取不同合成值。I-4 的 UNIQUE 不含 channel：相同绑定 + 相同 hash 的第二通道是
+  23505，不是第二条合法通道。复核默认使用该通道自己的 hash（I5）。
+
 【证据与判定】每会话记 backend_pid/txid/SQLSTATE/outcome；summary 识别
   NO_RUN / TIMEOUT / ABORT / PARTIAL / FAIL / PASS；缺证据绝不默认 PASS。
 
@@ -332,6 +336,8 @@ class ScenarioCtx:
     sid: uuid.UUID
     outbox_id: uuid.UUID
     key_id: str
+    # 不是各通道记录的 hash。成功路径用 channel_payload_sha。本字段只留给
+    # 需要一个「与任何通道摘要都不同」的合成值的语句（当前是 T15 的 C7 插入）。
     payload_sha: str = "sha256:deadbeef"
     # T16「不同 sid 并发独立」用第二个独立 sid；其余场景忽略此字段。
     # 默认在构造时生成随机值，保证与 sid 不同且各 run 唯一。
@@ -359,10 +365,23 @@ def fixture_consumption(admin_conn, ctx: ScenarioCtx, state: str = "created", si
     admin_conn.commit()
 
 
+def channel_payload_sha(ctx: ScenarioCtx, channel: str, sid=None) -> str:
+    """I-4 内容键不含 channel。同一绑定下每个 (sid, channel) 必须是一份不同内容。
+
+    合成摘要，不是真实 SHA-256，也不对应任何 R2 对象。同一 (sid, channel) 稳定；
+    换 sid 或换 channel 就换摘要。复核必须使用这一摘要，不能退回 ctx.payload_sha。
+    """
+    target = sid if sid is not None else ctx.sid
+    return f"sha256:o4a-{target.hex}-{channel}"
+
+
 def fixture_records(admin_conn, ctx: ScenarioCtx, channels=CHANNELS, sid=None):
-    target_sid = str(sid if sid is not None else ctx.sid)
+    """同一快照的各 channel 共享绑定（'req',1,1,w1,env,bkt,ck），不共享 hash。"""
+    target = sid if sid is not None else ctx.sid
+    target_sid = str(target)
     with admin_conn.cursor() as cur:
         for ch in channels:
+            digest = channel_payload_sha(ctx, ch, target)
             cur.execute(
                 "INSERT INTO shutree_sec.r2_evidence_record("
                 "evidence_snapshot_id,channel,op_type,bound_outbox_id,bound_request_id,bound_attempt_no,"
@@ -371,8 +390,8 @@ def fixture_records(admin_conn, ctx: ScenarioCtx, channels=CHANNELS, sid=None):
                 "collector_key_id,collector_signature,payload,payload_sha256,signature,signature_key_id) "
                 "VALUES (%s,%s,'op',%s,'req',1,1,'w1','env','bkt','ck','v1',now(),'COLL','role',%s,"
                 "'k1','sig',%s,%s,'sig',%s)",
-                (target_sid, ch, str(ctx.outbox_id), COLLECTOR_ORG, b"\x00payload",
-                 ctx.payload_sha, ctx.key_id))
+                (target_sid, ch, str(ctx.outbox_id), COLLECTOR_ORG,
+                 f"payload-{target_sid}-{ch}".encode(), digest, ctx.key_id))
     admin_conn.commit()
 
 
@@ -449,8 +468,16 @@ def _verify(ctx, ch, verifier="V1", result="confirmed", vorg=VERIFIER_ORG, sha=N
            "verifier_org_unit,review_method,verification_result,verified_payload_sha256) "
            f"VALUES ({_rec_sub()},%(verifier)s,'role','k1','sig',%(vorg)s,'method',%(result)s,%(sha)s)")
     # sid 覆盖仅用于 T16 的第二个独立 sid；默认 ctx.sid，其余场景零影响。
-    return sql, {"sid": str(sid if sid is not None else ctx.sid), "ch": ch, "verifier": verifier,
-                 "vorg": vorg, "result": result, "sha": sha or ctx.payload_sha}
+    # sha 显式传入时（T08 错 hash）保持原值；默认等于该通道记录上的合成摘要。
+    target_sid = sid if sid is not None else ctx.sid
+    return sql, {
+        "sid": str(target_sid),
+        "ch": ch,
+        "verifier": verifier,
+        "vorg": vorg,
+        "result": result,
+        "sha": channel_payload_sha(ctx, ch, target_sid) if sha is None else sha,
+    }
 
 
 def b_serial(ctx):
@@ -506,9 +533,12 @@ def b_unconfirmed(ctx):
 
 
 def b_double_slot(ctx):
+    # 第十轮起 collector 没有 consumption 的 INSERT（槽位由 fixture 预置，T12 负向保持 42501）。
+    # 本场景的覆盖标注是「槽位 PK，fixture 边界」，所以两笔插入用 fixture_admin。
+    # 第一笔 COMMIT，第二笔同 sid 撞主键，仍期望 23505。
     sql = "INSERT INTO shutree_sec.r2_evidence_consumption(evidence_snapshot_id,state) VALUES (%s,'created')"
-    return [SessionPlan("collector", [sql], [[str(ctx.sid)]], label="slot A"),
-            SessionPlan("collector", [sql], [[str(ctx.sid)]], expect_sqlstate="23505", label="slot B dup")]
+    return [SessionPlan("fixture_admin", [sql], [[str(ctx.sid)]], label="slot A"),
+            SessionPlan("fixture_admin", [sql], [[str(ctx.sid)]], expect_sqlstate="23505", label="slot B dup")]
 
 
 def b_contend(ctx):
@@ -545,7 +575,8 @@ def b_t12_app(ctx):
                "evidence_record_id,verifier_id,verifier_role,verifier_key_id,verifier_signature,"
                "verifier_org_unit,review_method,verification_result,verified_payload_sha256) "
                f"VALUES ({_rec_sub()},'V1','role','k1','sig',%(vorg)s,'method','confirmed',%(sha)s)")
-    p = {"sid": str(ctx.sid), "ch": "C1", "vorg": VERIFIER_ORG, "sha": ctx.payload_sha}
+    p = {"sid": str(ctx.sid), "ch": "C1", "vorg": VERIFIER_ORG,
+         "sha": channel_payload_sha(ctx, "C1")}
     return [SessionPlan("app", [sql_ins], [p], expect_sqlstate="42501", label="app direct INSERT")]
 
 
@@ -560,7 +591,8 @@ def b_dup_verify(ctx):
            "evidence_record_id,verifier_id,verifier_role,verifier_key_id,verifier_signature,"
            "verifier_org_unit,review_method,verification_result,verified_payload_sha256) "
            f"VALUES ({_rec_sub()},'V1','role','k1','sig',%(vorg)s,'method','confirmed',%(sha)s)")
-    p = {"sid": str(ctx.sid), "ch": "C1", "vorg": VERIFIER_ORG, "sha": ctx.payload_sha}
+    p = {"sid": str(ctx.sid), "ch": "C1", "vorg": VERIFIER_ORG,
+         "sha": channel_payload_sha(ctx, "C1")}
     # 第一条成功 COMMIT；第二条同 (evidence_record_id, verifier_id) 触发 UNIQUE 23505
     return [SessionPlan("verifier", [sql], [dict(p)], label="dup verification #1"),
             SessionPlan("verifier", [sql], [dict(p)], expect_sqlstate="23505", label="dup verification #2")]
@@ -622,7 +654,7 @@ SCENARIOS: List[ScenarioDef] = [
         "verified_sha≠payload_sha → RAISE", "无", "触发器内 RAISE", "P0001", "ROLLBACK", "created",
         "I5,I7", "异常未导致整事务回滚", "SQL-A/B 闸门", "RAISE 整事务回滚", "N/A", b_bad_hash),
     ScenarioDef("T09", "两个事务同时创建槽位（PK 互斥）", "1 sid（无 consumption）", 2,
-        "两 collector 同时 INSERT consumption", "无（自然竞争）", "第二者唯一冲突", "23505", "一 COMMIT 一 ROLLBACK", "created",
+        "两 fixture_admin INSERT consumption（collector 无此 INSERT）", "无（自然竞争）", "第二者唯一冲突", "23505", "一 COMMIT 一 ROLLBACK", "created",
         "I1", "产生两行", "槽位 PK（非 SQL-A~E，属 fixture 边界）", "唯一约束即时强制", "N/A", b_double_slot),
     ScenarioDef("T10", "并发修改消费状态（LO-1 串行化）", "1 sid + C1,C2", 2,
         "两 verifier 并发复核 C1/C2", "all_arrived", "槽位行 FOR UPDATE 单边等待", "", "全部 COMMIT", "verified",
@@ -1036,7 +1068,25 @@ def run_scenario(dsns, sc: ScenarioDef, run_dir: str, run_id: str):
             "I6": bool(inv_a.get("I6")) and bool(inv_b.get("I6")),
         }
     else:
-        ev.invariants = check_invariants(rconn, ctx)
+        full = check_invariants(rconn, ctx)
+        if sc.test_id == "T15":
+            # 05：T15 的 I2 是「C7 被 CHECK 拒绝、不得因此 consumable」，不是 count=6。
+            # 夹具不预置 record，count=6 会把一次正确的 23514 记成 FAIL。
+            with rconn.cursor() as cur:
+                cur.execute(
+                    "SELECT count(*) FROM shutree_sec.r2_evidence_record "
+                    "WHERE evidence_snapshot_id=%s "
+                    "AND channel NOT IN ('C1','C2','C3','C4','C5','C6')",
+                    (str(ctx.sid),))
+                illegal = cur.fetchone()[0]
+            full["I2"] = (illegal == 0 and ev.final_snapshot.get("state") != "consumable")
+        # 只对场景声明的不变量判 FAIL。T12 只有 1 个 channel，全七项里的 I2=count==6
+        # 会恒为 false（T16 注释已说明这条）。未声明的键仍可在库里算，但不进裁决。
+        declared = [p.strip() for p in sc.invariant.split(",") if p.strip()]
+        ev.invariants = {k: bool(full[k]) for k in declared if k in full}
+        for k in declared:
+            if k not in full:
+                ev.missing_fields.append(f"invariant:{k}")
     rconn.close()
 
     ev.ended_at = datetime.now(timezone.utc).isoformat()

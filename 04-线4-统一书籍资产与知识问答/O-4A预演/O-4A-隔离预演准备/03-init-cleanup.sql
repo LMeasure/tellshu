@@ -200,6 +200,9 @@ CREATE TABLE shutree_sec.r2_evidence_record (
     signature_key_id      text NOT NULL REFERENCES shutree_sec.evidence_signing_key(key_id),
     created_at            timestamptz NOT NULL DEFAULT now(),
     CHECK ((channel IN ('C1','C2','C3','C4','C5','C6')) IS TRUE),
+    -- I2：同 sid 下 channel 不重复。下一把键是 I-4（相同绑定 + 相同 payload_sha256
+    -- 拒绝重传），故意不含 channel。六行共享绑定，必须各用各的 hash；不要为了
+    -- 塞进六份相同内容而加 channel 或删掉这把键。
     UNIQUE (evidence_snapshot_id, channel, op_type),
     UNIQUE (bound_request_id, bound_attempt_no, bound_lease_epoch, op_type,
             bound_environment, bound_bucket, bound_canonical_key, payload_sha256)

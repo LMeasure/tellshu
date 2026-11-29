@@ -49,6 +49,20 @@ def strip_sql_comments(sql: str) -> str:
     )
 
 
+def _table_uniques(sql_code: str, table: str) -> list[list[str]]:
+    """取一张 CREATE TABLE 里的 UNIQUE 列清单（已去注释）。顺序与脚本一致。"""
+    m = re.search(
+        rf"CREATE TABLE\s+{re.escape(table)}\s*\((.*?)\n\);",
+        sql_code,
+        flags=re.I | re.S,
+    )
+    body = m.group(1) if m else ""
+    found: list[list[str]] = []
+    for cols in re.findall(r"UNIQUE\s*\(([^)]*)\)", body, flags=re.I):
+        found.append([c.strip().lower() for c in cols.split(",") if c.strip()])
+    return found
+
+
 def check_init() -> None:
     sql = read(INIT)
     code = strip_sql_comments(sql)
@@ -170,6 +184,19 @@ def check_init() -> None:
             for role in business:
                 ck(role not in grant, f"业务角色无证据表 UPDATE/DELETE：{role} @ {grant.strip()[:80]}")
 
+    # D9：I-4 内容键保持原 8 列，不含 channel。静态锁只证明文本没被改掉，
+    # 不是隔离 PG 上六通道已经插进去。
+    uniques = _table_uniques(code, "shutree_sec.r2_evidence_record")
+    i2 = ["evidence_snapshot_id", "channel", "op_type"]
+    i4 = [
+        "bound_request_id", "bound_attempt_no", "bound_lease_epoch", "op_type",
+        "bound_environment", "bound_bucket", "bound_canonical_key", "payload_sha256",
+    ]
+    ck(uniques == [i2, i4],
+       f"record 恰好两把 UNIQUE：I2=(sid,channel,op_type)，I-4 内容键 8 列且不含 channel（实际 {uniques}）")
+    ck(all("channel" not in cols or cols == i2 for cols in uniques),
+       "内容唯一键没有 channel 列")
+
 
 def _check_suite_calls(py: str) -> None:
     """用语法树核对调用形态。子串 notifies( / timeout= 挡不住「对生成器再调用」。"""
@@ -230,6 +257,128 @@ def _check_t16(py: str) -> None:
     ck('"I1":' in py and '"I6":' in py and "sid_override=ctx.sid_b" in py,
        "T16 不变量按声明覆盖 I1/I6 并对双 sid 校验")
 
+
+def _fn(tree: ast.AST, name: str) -> ast.FunctionDef | None:
+    for node in tree.body if isinstance(tree, ast.Module) else []:
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            return node
+    return None
+
+
+def _check_fixture_hashes(py: str) -> None:
+    """D9：六通道共享绑定，但不共享 payload_sha256。文本锁，不是真库证据。"""
+    tree = ast.parse(py)
+    sha_fn = _fn(tree, "channel_payload_sha")
+    rec_fn = _fn(tree, "fixture_records")
+    ver_fn = _fn(tree, "_verify")
+    ck(sha_fn is not None and rec_fn is not None and ver_fn is not None,
+       "channel_payload_sha、fixture_records、_verify 都存在")
+    if sha_fn is None or rec_fn is None or ver_fn is None:
+        return
+
+    digest_ok = False
+    for node in ast.walk(sha_fn):
+        if not isinstance(node, ast.JoinedStr):
+            continue
+        bits: list[str] = []
+        for part in node.values:
+            if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                bits.append(part.value)
+            elif isinstance(part, ast.FormattedValue) and isinstance(part.value, ast.Attribute):
+                bits.append(part.value.attr)
+            elif isinstance(part, ast.FormattedValue) and isinstance(part.value, ast.Name):
+                bits.append(part.value.id)
+        digest_ok = bits == ["sha256:o4a-", "hex", "-", "channel"]
+        if digest_ok:
+            break
+    ck(digest_ok, "channel_payload_sha 返回 sha256:o4a-{sid.hex}-{channel}")
+
+    called_in_loop = False
+    uses_shared_payload = False
+
+    class _RecVisitor(ast.NodeVisitor):
+        def __init__(self) -> None:
+            self.in_for = False
+
+        def visit_For(self, node: ast.For) -> None:
+            prev = self.in_for
+            self.in_for = True
+            self.generic_visit(node)
+            self.in_for = prev
+
+        def visit_Call(self, node: ast.Call) -> None:
+            nonlocal called_in_loop
+            if (
+                self.in_for
+                and isinstance(node.func, ast.Name)
+                and node.func.id == "channel_payload_sha"
+            ):
+                called_in_loop = True
+            self.generic_visit(node)
+
+        def visit_Attribute(self, node: ast.Attribute) -> None:
+            nonlocal uses_shared_payload
+            if node.attr == "payload_sha":
+                uses_shared_payload = True
+            self.generic_visit(node)
+
+    _RecVisitor().visit(rec_fn)
+    ck(called_in_loop, "fixture_records 在 channel 循环内调用 channel_payload_sha")
+    ck(not uses_shared_payload, "fixture_records 不再把六个 channel 写成同一个 ctx.payload_sha")
+
+    rec_src = ast.get_source_segment(py, rec_fn) or ""
+    ck("'req'" in rec_src and "'bkt'" in rec_src and "'ck'" in rec_src,
+       "同一 sid 的六行仍共享绑定字面量 req/bkt/ck")
+    ck("sha256:deadbeef" not in rec_src, "fixture_records 不再写入共用的 sha256:deadbeef")
+
+    ver_calls = any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "channel_payload_sha"
+        for node in ast.walk(ver_fn)
+    )
+    ck(ver_calls, "_verify 的默认摘要来自 channel_payload_sha")
+
+    bad = _fn(tree, "b_bad_hash")
+    bad_src = ast.get_source_segment(py, bad) if bad is not None else ""
+    ck("sha256:WRONG" in bad_src and 'expect_sqlstate="P0001"' in bad_src,
+       "T08 仍提交 sha256:WRONG 并期望 P0001")
+
+    dup = _fn(tree, "b_dup_verify")
+    dup_src = ast.get_source_segment(py, dup) if dup is not None else ""
+    ck("channel_payload_sha" in dup_src and "ctx.payload_sha" not in dup_src,
+       "T14 使用该通道摘要，而不是共用的 ctx.payload_sha")
+
+    slot = _fn(tree, "b_double_slot")
+    slot_roles: list[str] = []
+    if slot is not None:
+        for node in ast.walk(slot):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+                and node.func.id == "SessionPlan"
+                and node.args
+                and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)
+            ):
+                slot_roles.append(node.args[0].value)
+    slot_src = ast.get_source_segment(py, slot) if slot is not None else ""
+    ck(slot_roles == ["fixture_admin", "fixture_admin"] and 'expect_sqlstate="23505"' in slot_src,
+       "T09 两笔槽位插入都由 fixture_admin 执行且第二笔仍期望 23505")
+    ck("sc.invariant.split" in py, "除 T16 双 sid 特判外，裁决只使用场景声明的不变量")
+    ck("channel NOT IN ('C1','C2','C3','C4','C5','C6')" in py,
+       "T15 的 I2 检查非法 channel 没有落库，而不是强求 count=6")
+
+    # 合成规则本身：同一 sid 六通道互异，不同 sid 的 C1 也互异，且都不是 deadbeef。
+    def _synth(sid_hex: str, channel: str) -> str:
+        return f"sha256:o4a-{sid_hex}-{channel}"
+
+    one_sid = [_synth("aa", ch) for ch in ("C1", "C2", "C3", "C4", "C5", "C6")]
+    ck(len(set(one_sid)) == 6, "同一 sid 的六个合成摘要互异")
+    ck(_synth("aa", "C1") != _synth("bb", "C1"), "不同 sid 的 C1 合成摘要互异")
+    ck("sha256:deadbeef" not in one_sid, "合成摘要不是原先六个通道共用的 sha256:deadbeef")
+
+
 def check_suite() -> None:
     py = read(SUITE)
     # 语法检查（tokenize 不做执行）
@@ -273,6 +422,7 @@ def check_suite() -> None:
         r".*?expect_sqlstate=\"42501\"",
         py, re.S) is not None,
        "T12/T12A 仍直接 UPDATE consumption 且期望 42501")
+    _check_fixture_hashes(py)
 
     # 状态协议与失败处理
     for st in ("listener_ready", "participant_arrived", "barrier_released", "participant_completed"):
