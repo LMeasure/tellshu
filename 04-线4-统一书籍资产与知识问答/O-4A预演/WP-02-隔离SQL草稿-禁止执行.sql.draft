@@ -73,6 +73,9 @@ CREATE TABLE shutree_sec.r2_evidence_record (
     signature_key_id      text NOT NULL REFERENCES shutree_sec.evidence_signing_key(key_id),
     created_at            timestamptz NOT NULL DEFAULT now(),
     CHECK ((channel IN ('C1','C2','C3','C4','C5','C6')) IS TRUE),
+    -- D9：第二把 UNIQUE 是 I-4「相同证据内容重复上传拒绝」，故意不含 channel。
+    -- 六通道共享 sid、共享从同一 object_outbox 覆写的绑定；payload_sha256 必须互异。
+    -- 把 channel 加进这把键会让同一内容换通道标签后重新落库，本设计不这么做。
     UNIQUE (evidence_snapshot_id, channel, op_type),
     UNIQUE (bound_request_id, bound_attempt_no, bound_lease_epoch, op_type,
             bound_environment, bound_bucket, bound_canonical_key, payload_sha256)

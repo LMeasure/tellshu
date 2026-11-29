@@ -11,8 +11,8 @@
 | 项 | 结论 |
 |---|---|
 | SQL-A~E 能否组成可执行测试闭环 | ✅ 能。最小闭包 = `app.object_outbox`（基线）+ `evidence_signing_key`(OBJ-02) + `r2_evidence_record`(OBJ-03) + `r2_evidence_verification`(OBJ-04) + `r2_evidence_consumption`(OBJ-05) + `TRG-01`。 |
-| 是否发现 SQL 设计缺陷 | ⚠ 第九轮：1 项 P2 + 2 项 P3（已修）；**第十轮新增 D5(P0)/D6(P1)/D7(P1)**；真库首跑新增 **D8(P0)**（见 §6）。D8 已在初始化脚本与套件中修正。官方 22 项真库重跑仍待授权后的隔离 PG18 执行，静态验证不是该证据。 |
-| 是否可带着已知缺陷进入预演 | 否。全部已知缺陷已修正；D5 的 DEFINER 行为与 D6 的语法修复须在授权后真机验证 `[待PG]`。 |
+| 是否发现 SQL 设计缺陷 | ⚠ 第九轮：1 项 P2 + 2 项 P3（已修）；**第十轮新增 D5(P0)/D6(P1)/D7(P1)**；真库首跑新增 **D8(P0)**；D8 修正后的再跑新增 **D9(P0)**（见 §6）。核对 D9 的夹具时，套件计分另有 **D10**，T09 角色与授权不一致另有 **D11**。D8–D11 已在脚本中修正。官方 22 项真库重跑仍待授权后的隔离 PG18 执行，静态验证和任何非官方实例都不是该证据。 |
+| 是否可带着已知缺陷进入预演 | 否。全部已知缺陷已在脚本中修正；D5 的 DEFINER 行为、D6 的语法，以及 D9–D11，都要等授权后的隔离 PG18 验证 `[待PG]`。 |
 | 正式迁移链是否被修改 | 否。仅编辑 `.sql.draft` 设计文本，未触碰 `server/sql/*`、产品代码、前提卡、V1.2.30。 |
 
 ---
@@ -59,7 +59,7 @@
   - `r2_evidence_record.bound_outbox_id → app.object_outbox(outbox_id)` → 需基线 object_outbox 行。
   - `r2_evidence_record.signature_key_id → evidence_signing_key(key_id)` → 需先 INSERT key 行。
   - `r2_evidence_verification.evidence_record_id → r2_evidence_record(evidence_record_id)` → 需先 INSERT record 行。
-- **UNIQUE（闭环关键）**：`r2_evidence_record(evidence_snapshot_id, channel, op_type)` 保证同 sid 下 channel 不重复 → **I2「6 个 channel 真实不同」双重保证之一**。`r2_evidence_verification(evidence_record_id, verifier_id)` 去重。
+- **UNIQUE（闭环关键）**：`r2_evidence_record(evidence_snapshot_id, channel, op_type)` 保证同 sid 下 channel 不重复 → **I2「6 个 channel 真实不同」双重保证之一**。另一把 `UNIQUE(bound_request_id, bound_attempt_no, bound_lease_epoch, op_type, bound_environment, bound_bucket, bound_canonical_key, payload_sha256)` 是 I-4 / FI-17「相同证据内容重复上传拒绝」，**故意不含 channel**。六通道共享从同一 `object_outbox` 行覆写的绑定（A7），因此六行的 `payload_sha256` 必须互异；相同 hash 的第二通道是 23505，不是 I2 的第二条合法通道。`r2_evidence_verification(evidence_record_id, verifier_id)` 去重。
 - **CHECK**：channel 取值域、state 取值域、consumed 四字段非空、valid_from<valid_to 等（见 §1.1）。
 - **索引**：草稿 OBJ-06/07 含 `uq_cg_audit_quad`、`uq_cg_one_final_decision`（部分唯一索引，依赖 `phase NOT NULL`）；闭环内无额外索引需求，`evidence_record_id` / `evidence_snapshot_id` 主键索引已足够。
 
@@ -152,6 +152,23 @@ sp_evidence_verify()             -- verifier 角色
 - **原因**：`rehearsal_barrier_events.id` 为 `GENERATED ALWAYS AS IDENTITY`。`ALTER TABLE ... OWNER TO shutree_fn_owner` 把身份序列属主一并改为 fn_owner。PostgreSQL 18 `ExecuteTruncateGuts` 对 `RESTART IDENTITY` 做 `object_ownercheck`（与 `ALTER SEQUENCE` 相同）。段 F 只给了 fixture_admin 表级 `TRUNCATE`。序列上没有可授予的「属主」权限；`GRANT` ON SEQUENCE 只改 ACL，不能通过这个检查。
 - **修正**：不把序列属主转给登录角色，不向 collector/verifier/app/monitor 授予 `TRUNCATE`/`DELETE`/`UPDATE` 或序列权限。新增 `shutree_sec.truncate_rehearsal_fixture()`：`SECURITY DEFINER`、`search_path` 锁定、`OWNER=shutree_fn_owner`、`REVOKE` PUBLIC、`EXECUTE` 只给 fixture_admin。套件 `fixture_reset` 改为调用该函数。另给 fn_owner 补 `USAGE`（无 `CREATE`）于 `shutree_sec` 与 `app`：schema 属主不是 fn_owner，DEFINER 函数解析这两处对象需要它，TRG-01 走同一条路径。同一轮核对里，fixture_admin 对两张屏障表只有 DML、没有 SELECT，而套件在场景结束后用该角色读取事件与 completed；补 `SELECT` 给 fixture_admin（monitor 原有 SELECT 保留）。T12/T12A~F 的直接 DML/DDL 负向语句不改。
 - **证据边界**：`11-静态验证.py` 只锁文本结构。它变绿不是 22 项真库通过，也不能把缺失证据记成 PASS。
+
+### D9（P0，夹具与 I-4 内容唯一键冲突 → 脚本已修正，官方 22 项真库重跑未做）
+- **现象**：D8 修正之后，隔离 PG 18.7 上 T01 的 `fixture_records()` 在插入第二个 channel 时失败：`23505`，约束名 `r2_evidence_record_bound_request_id_bound_attempt_no_bound__key`，键 `(bound_request_id, bound_attempt_no, bound_lease_epoch, op_type, bound_environment, bound_bucket, bound_canonical_key, payload_sha256)=(req, 1, 1, op, env, bkt, ck, sha256:deadbeef)`。`fixture_reset()` 已先成功，不再是序列属主问题。进程退出码 1，不写 `evidence/`。六态：T01=ABORT，其余 21 项=NO_RUN。autocommit 留下 1 条 C1、1 条 outbox、1 条 signing key。本修正不连接、不清理该实例，也不把清理后的重跑写成官方 22/22。
+- **原因**：OBJ-03 同时有 I2 的 `UNIQUE(evidence_snapshot_id, channel, op_type)` 和 I-4 的内容键。内容键来自 V1.2.30 §5.1 / §8 I-4 / FI-17，注释就是「相同证据内容重复上传拒绝」，列集合不含 channel。A7 又要求六通道共享同一 outbox 覆写的绑定。两句话合在一起：六行可以共享绑定，但不能共享 `payload_sha256`。夹具把 C1–C6 都写成 `ScenarioCtx.payload_sha`（`sha256:deadbeef`），第二条就是 I-4。这是夹具与内容键的冲突，不是内容键写错。
+- **不采用的改法**：给内容键加上 `channel`，或删掉这把 UNIQUE。同一绑定、同一内容就可以借 C2–C6 或新 sid 再落库，I-4「不得创建新 evidence_snapshot_id、不得复位已有内容」不再成立。T12/T12A~F 的直接 DML/DDL 负向语句不改。
+- **修正**：内容键列集合不动（`03-init-cleanup.sql` 与设计草稿都保持原列，只加说明）。`channel_payload_sha(sid, channel)` 给每个通道一份不同的合成摘要和对应的合成 payload；同一 sid 的绑定常量仍是 `('req', 1, 1, 'w1', 'env', 'bkt', 'ck')`。复核默认使用该通道自己的摘要，I5 仍是「这一行的 verified hash = 这一行的 payload hash」。T08 仍显式提交 `sha256:WRONG` 并期望 `P0001`。T16 的两个 sid 因此也不会在同一条 C1 内容上撞 I-4。
+- **证据边界**：`11-静态验证.py` 只锁「内容键仍是那 8 列、不含 channel」以及「夹具按 (sid, channel) 取摘要、成功复核不再写死 `sha256:deadbeef`」。新的静态计数不是 22 项真库通过。官方那一次仍是 T01=ABORT、21=NO_RUN。
+
+### D10（P1，未声明的 I2 把负向场景判 FAIL → 脚本已修正，官方 22 项未跑）
+- **现象**：D9 之前官方跑次到不了这里。套件对除 T16 以外的场景调用全量 `check_invariants`，而 I2 的布尔是 `count(DISTINCT channel)=6`。T12 系列、T14 的夹具只有 C1，T15 不预置 record。会话结果已经是预期的 42501 / 23505 / 23514，裁决仍因 I2=false 成为 FAIL。T16 的注释写过同一条：全七项检查会让 I2 恒 false。
+- **修正**：T16 的双 sid 特判保留。其余场景只把 `ScenarioDef.invariant` 里点名的键列入裁决。T15 声明的 I2 按 05 的验证方式改成「非法 channel 没有落库，且状态不是 consumable」，不再强求库里有 6 行。T12/T12A~F 的 SQL 与期望 SQLSTATE 不改；权限拒绝仍先于不变量，意外成功依然 FAIL。
+- **证据边界**：这是计分与 05 映射对齐。它不是官方 22 项通过。
+
+### D11（P1，T09 用没有 INSERT 权限的 collector 去撞槽位主键 → 脚本已修正，官方 22 项未跑）
+- **现象**：`b_double_slot` 让 collector 插入 `r2_evidence_consumption`，期望第二笔 23505。第十轮授权是 collector 只 INSERT record，槽位由 fixture 预置（Runbook §4）。两笔都会 42501，主键互斥没有被执行到。T09 自己的覆盖标注写的是「槽位 PK（非 SQL-A~E，属 fixture 边界）」。
+- **修正**：两笔改由 `fixture_admin` 插入，第二笔仍期望 23505。不给 collector 补 INSERT，T12C/T12D 的 DELETE/TRUNCATE 负向不改。
+- **证据边界**：角色调整只在这个夹具边界场景。官方隔离 PG18 上的 22 项仍未重跑。
 
 ---
 

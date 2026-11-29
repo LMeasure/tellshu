@@ -75,7 +75,7 @@ export O4A_DSN_APP='... user=shutree_app password=...'
 - 预置内容（每测试隔离）：
   1. `evidence_signing_key`：1~2 行（不同 `org_unit` / `key_id`）。
   2. `app.object_outbox`：1 行（`outbox_id` 合成 UUID）。
-  3. `r2_evidence_record`：6 行，共享同一 `evidence_snapshot_id=S`，`channel=C1..C6`，`collector_org_unit='ORG_COLL'`，`payload_sha256` 一致。
+  3. `r2_evidence_record`：6 行，共享同一 `evidence_snapshot_id=S`、同一套绑定（A7：`bound_request_id` 等不按 channel 拆开）、`channel=C1..C6`、`collector_org_unit='ORG_COLL'`。各通道 `payload_sha256` 互异（I-4：相同绑定 + 相同 hash 会被 23505 拒绝，该唯一键不含 channel）。复核写入的 `verified_payload_sha256` 等于该通道自己的 hash（I5），不是六行共用一个 hash。
   4. `r2_evidence_consumption`：1 行（`evidence_snapshot_id=S`, `state='created'`）。
 - 每个测试用例在独立 `evidence_snapshot_id` 上运行，互不污染；用例前由 `fixture_admin` 在**业务事务之外**调用 `shutree_sec.truncate_rehearsal_fixture()` 再重建（见 04 `fixture_reset`）。该函数属主是 `shutree_fn_owner`，以 SECURITY DEFINER 执行 `TRUNCATE ... RESTART IDENTITY`。身份序列 `rehearsal_barrier_events_id_seq` 的属主是 fn_owner；PostgreSQL 18 对 `RESTART IDENTITY` 做序列属主检查，表级 TRUNCATE 授权和对序列的 GRANT 都不会让 fixture_admin 直接执行该语句成功。
 - `fixture_admin` 不参与任何业务事务；`verifier/collector/app` 无 TRUNCATE/DELETE/UPDATE 权限（T12A~T12F 负向覆盖）。
@@ -123,7 +123,7 @@ rm -rf "$O4A_PGDATA"        # 一次性临时卷，直接删除即彻底销毁
 ## 7. 准入预检清单（执行前逐项核对 → 见 `09-完整交付报告.md` §准入表）
 
 - [ ] 依赖完整（01 §5 六项全绿）
-- [ ] 初始化脚本真正可执行（`03-init-cleanup.sql` 全为可执行 SQL、无手工去注释；三闸门 + ON_ERROR_STOP + 单事务；`11-静态验证.py` 49/49）
+- [ ] 初始化脚本真正可执行（`03-init-cleanup.sql` 全为可执行 SQL、无手工去注释；三闸门 + ON_ERROR_STOP + 单事务；`11-静态验证.py` 当前 PASS=98 FAIL=0，只是结构断言。49/49 是第 11 轮历史计数）
 - [ ] 角色 DSN 与套件一致（5 角色环境变量齐全；无单角色回退）
 - [ ] 测试脚本完整（04 覆盖 22 场景：T01~T16 + T12A~F + T13~T16；七不变量 + SQL-A~E 映射）
 - [ ] 并发确定性（04c 四状态持久化屏障；LISTEN 先于 NOTIFY；无 sleep；psycopg≥3.2.4）
@@ -139,7 +139,7 @@ rm -rf "$O4A_PGDATA"        # 一次性临时卷，直接删除即彻底销毁
 
 ## 8. 执行流程（授权后由编排器执行，本 Agent 不参与执行）
 
-0. **本地静态验证（无需 PG）**：`python 11-静态验证.py`（当前 49/49）；此步只是结构断言，非 PG 实测。
+0. **本地静态验证（无需 PG）**：`python 11-静态验证.py`（当前 PASS=98 FAIL=0）；此步只是结构断言，非 PG 实测，也不是官方 22 项结果。
 1. 起隔离实例（§2）→ 建库 + 角色密码经 `-v` 注入（§3.1）。
 2. 超级用户整文件执行 `psql -v O4A_AUTHORIZED=1 -v ..._pw=... -f 03-init-cleanup.sql`（§3.2）。
 3. 设 5 角色 DSN（§3.4），跑套件：`python 04-并发测试套件.py --out evidence/`（自动建 `evidence/<run_id>/`）。
