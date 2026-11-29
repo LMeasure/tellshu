@@ -28,10 +28,10 @@ import {
 } from './types'
 
 const INDEXED_FIELDS: Record<TableName, readonly string[]> = {
-  vocab: ['word_id', 'word', 'layer', 'next_review', 'added_at'],
-  reviewLog: ['id', 'word_id', 'at'],
+  vocab: ['word_id', 'word', 'layer', 'next_review', 'added_at', 'owner'],
+  reviewLog: ['id', 'word_id', 'at', 'uid', 'owner'],
   readings: ['id', 'created_at', 'type', 'on_shelf', 'owner'],
-  readingTime: ['date'],
+  readingTime: ['date', 'owner'],
   diagnose: ['id', 'at'],
   recitations: ['id', 'created_at', 'doc_id', 'owner'],
   dictEntries: ['key', 'word_lower', 'pos', 'updated_at'],
@@ -323,6 +323,8 @@ export const memoryStorage: StorageService = {
           put: (value: StorageSchema[K]) =>
             t.put(value as unknown as Record<string, unknown>),
           addIfAbsent: (value: StorageSchema[K]) => memoryStorage.insertIfAbsent(name, value),
+          delete: (key: string | number) => t.delete(key),
+          whereIndex: (field: string, value: string | number) => t.whereIndex(field, value),
         }
       }
       try {

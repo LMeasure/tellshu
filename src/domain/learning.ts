@@ -309,6 +309,11 @@ export async function saveReading(input: {
   last_page?: number
   /** 音视频字幕转写的分段时间戳（type==='transcript' 时携带，供后续音频同步） */
   segments?: TranscriptSegment[]
+  /** 发现书来源快照；覆盖保存时缺省则保留原值 */
+  source_site?: string
+  source_id?: string
+  /** 作者；覆盖保存时缺省则保留原值 */
+  author?: string
 }): Promise<ReadingDoc> {
   const now = Date.now()
   const id = input.id ?? `r_${now}_${Math.random().toString(36).slice(2, 8)}`
@@ -332,6 +337,10 @@ export async function saveReading(input: {
     pinned_at: prev?.pinned_at,
     booklists: prev?.booklists,
     bookmarks: prev?.bookmarks,
+    source_site: input.source_site ?? prev?.source_site,
+    source_id: input.source_id ?? prev?.source_id,
+    author: input.author ?? prev?.author,
+    owner: prev?.owner ?? 'guest',
   }
   await T.readings.put(doc)
   return doc
@@ -362,6 +371,49 @@ function sortShelf(books: ReadingDoc[]): ReadingDoc[] {
 export async function getShelfBooks(): Promise<ReadingDoc[]> {
   const all = await T.readings.toArray()
   return sortShelf(all.filter((r) => r.type === 'book' && r.on_shelf))
+}
+
+/**
+ * 发现书稳定主键。同一 (source_site, source_id) 永远得到同一个 id。
+ * 例：discovered:gutenberg:7。用主键查询判定是否已入架，不新增索引、不升 Dexie 版本。
+ */
+export function discoveredDocId(source_site: string, source_id: string): string {
+  return `discovered:${source_site}:${source_id}`
+}
+
+/** source_site 有值即发现书（正文待接入）。导入书不写该字段。 */
+export function isDiscoveredBook(
+  doc: Pick<ReadingDoc, 'source_site'> | null | undefined,
+): boolean {
+  return typeof doc?.source_site === 'string' && doc.source_site.trim() !== ''
+}
+
+/**
+ * 把一本发现书入架。只写书架关联，正文恒为空串，不编造书稿。
+ * 重复入架按稳定 id 覆盖，并保留 created_at / pinned_at / booklists / 阅读进度。
+ */
+export async function shelveDiscoveredBook(input: {
+  title: string
+  author?: string
+  source_site: string
+  source_id: string
+}): Promise<ReadingDoc> {
+  return saveReading({
+    id: discoveredDocId(input.source_site, input.source_id),
+    title: input.title,
+    type: 'book',
+    content: '',
+    on_shelf: true,
+    source_site: input.source_site,
+    source_id: input.source_id,
+    author: input.author,
+  })
+}
+
+/** 是否已入架：按稳定主键 getReading，且该行仍在书架上。 */
+export async function isBookShelved(source_site: string, source_id: string): Promise<boolean> {
+  const doc = await getReading(discoveredDocId(source_site, source_id))
+  return !!doc && doc.type === 'book' && doc.on_shelf === true
 }
 
 /** 加入 / 移出书架 */
@@ -458,6 +510,7 @@ export async function addAnnotation(input: {
     ...input,
     created_at: now,
     updated_at: now,
+    owner: 'guest',
   }
   await T.annotations.put(row)
   return row
@@ -481,11 +534,25 @@ export async function getReading(id: string): Promise<ReadingDoc | undefined> {
   return T.readings.get(id)
 }
 
+/**
+ * 删除一篇阅读资料。
+ * 阅读主行、该 doc_id 的批注、该 doc_id 的背诵在同一笔 atomicBatch 里删除；
+ * 任一步失败则整笔回滚。书签在阅读行上，随主行消失。
+ * 不级联 transcripts / studyNotes：字幕素材的阅读 id 为 `t_<transcript.id>`，
+ * 删掉阅读行后，启动补齐仍可能按转写把阅读行写回来。
+ */
 export async function deleteReading(id: string): Promise<void> {
-  await T.readings.delete(id)
-  // 级联清理该素材的划线 / 想法（书签存在 doc 上，随 doc 一起消失）
-  const anns = await T.annotations.whereIndex('doc_id', id)
-  for (const a of anns) await T.annotations.delete(a.id)
+  await storage.atomicBatch(
+    ['readings', 'annotations', 'recitations'] as const,
+    async (ctx) => {
+      await ctx.readings.delete(id)
+      const anns = await ctx.annotations.whereIndex('doc_id', id)
+      for (const a of anns) await ctx.annotations.delete(a.id)
+      const recs = await ctx.recitations.whereIndex('doc_id', id)
+      for (const r of recs) await ctx.recitations.delete(r.id)
+      return { commit: true, result: undefined }
+    },
+  )
 }
 
 /** 更新阅读进度（最后阅读时间 + 滚动位置） */
@@ -508,9 +575,13 @@ export async function addReadingTime(seconds: number): Promise<void> {
   const date = todayStr()
   const row = await T.readingTime.get(date)
   if (row) {
-    await T.readingTime.put({ date, total_seconds: row.total_seconds + seconds })
+    await T.readingTime.put({
+      ...row,
+      total_seconds: row.total_seconds + seconds,
+      owner: row.owner ?? 'guest',
+    })
   } else {
-    await T.readingTime.put({ date, total_seconds: seconds })
+    await T.readingTime.put({ date, total_seconds: seconds, owner: 'guest' })
   }
 }
 
@@ -528,9 +599,15 @@ export async function addDictationTime(seconds: number): Promise<void> {
     await T.readingTime.put({
       ...row,
       dictation_seconds: (row.dictation_seconds ?? 0) + seconds,
+      owner: row.owner ?? 'guest',
     })
   } else {
-    await T.readingTime.put({ date, total_seconds: 0, dictation_seconds: seconds })
+    await T.readingTime.put({
+      date,
+      total_seconds: 0,
+      dictation_seconds: seconds,
+      owner: 'guest',
+    })
   }
 }
 
@@ -709,6 +786,7 @@ export async function addRecitation(input: {
     media_type: input.media_type,
     created_at: now,
     blob: input.blob,
+    owner: 'guest',
   }
   await T.recitations.put(row)
   return row

@@ -66,6 +66,7 @@ import {
   addReadingTime,
   addDictationTime,
   getReading,
+  isDiscoveredBook,
   saveDictationProgress,
   getRecitationsByDoc,
   addRecitation,
@@ -80,9 +81,15 @@ import {
   type ReadingAnnotation,
   type ReadingDoc,
 } from '@/domain/learning'
+import { MaterialShelfButton } from '@/components/import/MaterialShelfButton'
 import { useAppStore, type ReaderPrefs } from '@/store/useAppStore'
 import type { AnnotationColor, AnnotationStyle } from '@/domain/types'
 import type { ContentWord } from '@/data/types'
+
+/** 发现书已入架但正文仍空：不进入翻页 / 听书 / 默写，只展示待接入。 */
+function isPendingDiscoveredBody(doc: ReadingDoc | null | undefined): boolean {
+  return !!doc && isDiscoveredBook(doc) && doc.content.trim() === ''
+}
 
 /**
  * 阅读器 V3.0（2026-10-09 需求梳理）
@@ -441,12 +448,12 @@ export function Reader() {
   }, [doc?.id, paragraphs.length, pages.length])
 
   useEffect(() => {
-    if (!doc) return
+    if (!doc || isPendingDiscoveredBody(doc)) return
     updateReadingPage(doc.id, page)
   }, [doc?.id, page])
 
   useEffect(() => {
-    if (!doc) return
+    if (!doc || isPendingDiscoveredBody(doc)) return
     const tick = window.setInterval(() => {
       if (!listenRef.current && document.visibilityState === 'visible' && mode === 'read') {
         addReadingTime(15)
@@ -458,7 +465,7 @@ export function Reader() {
   // 默写时长：学习时间的「默写」子分支。计时器运行中（点锁自动开始/输入框聚焦自动续走）
   // 且处于记忆模式时按 15s 心跳入账，与阅读时长同表分列、互不混算。
   useEffect(() => {
-    if (!doc) return
+    if (!doc || isPendingDiscoveredBody(doc)) return
     const tick = window.setInterval(() => {
       if (memoRunning && document.visibilityState === 'visible' && mode !== 'read') {
         addDictationTime(15)
@@ -469,7 +476,7 @@ export function Reader() {
 
   /* ---------------- 恢复 / 保存默写进度 ---------------- */
   useEffect(() => {
-    if (!doc || progressLoadedRef.current) return
+    if (!doc || isPendingDiscoveredBody(doc) || progressLoadedRef.current) return
     progressLoadedRef.current = true
     const p = doc.dictation
     if (!p) return
@@ -486,7 +493,7 @@ export function Reader() {
   }, [doc])
 
   useEffect(() => {
-    if (!doc || !progressLoadedRef.current) return
+    if (!doc || isPendingDiscoveredBody(doc) || !progressLoadedRef.current) return
     const t = window.setTimeout(() => {
       saveDictationProgress(doc.id, {
         mode: maskConfig.mode,
@@ -1241,6 +1248,25 @@ export function Reader() {
   if (doc === null) {
     return <EmptyState icon={BookOpen} title="素材不存在" description="该导入素材可能已被删除。" />
   }
+  if (isPendingDiscoveredBody(doc)) {
+    return (
+      <EmptyState
+        icon={BookOpen}
+        title="正文待接入"
+        description="来自发现书库，全文阅读待线4/PG 接入，当前仅支持入架收藏"
+        action={
+          <Button
+            variant="outline"
+            aria-label="返回"
+            title="返回"
+            onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+          >
+            返回
+          </Button>
+        }
+      />
+    )
+  }
 
   const chapters = doc.chapters ?? []
   const brightness = prefs.brightness < 0.99 ? { filter: `brightness(${prefs.brightness})` } : undefined
@@ -1256,7 +1282,7 @@ export function Reader() {
     >
       {pageBookmark && <BookmarkRibbon animate={ribbonAnim} />}
 
-      {/* 顶栏（常驻）：返回 / 标题 / 编辑 / 听书快捷 / 停止 / 倒计时 */}
+      {/* 顶栏（常驻）：返回 / 标题 / 书籍加入书架 / 编辑 / 听书快捷 / 停止 / 倒计时 */}
       <header className="safe-top shrink-0 border-b border-border/60 bg-card/60 px-3 py-2 backdrop-blur">
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -1283,6 +1309,15 @@ export function Reader() {
               {chapters.length > 0 ? ` · ${chapters.length} 章` : ''} · 第 {page + 1}/{pages.length} 页
             </div>
           </div>
+          {/* 仅书籍可加入/移出书架；文章、字幕、音频由 MaterialShelfButton 直接不渲染 */}
+          <MaterialShelfButton
+            doc={doc}
+            onChanged={() => {
+              void getReading(doc.id).then((fresh) => {
+                if (fresh) setDoc(fresh)
+              })
+            }}
+          />
           {/* 仅「文章」可编辑：导入的书籍（TXT/EPUB）不支持编辑原文 */}
           {doc.type === 'article' && (
             <IconAction label="编辑原文" onClick={handleEdit}>
