@@ -64,7 +64,15 @@ VERSION_CASES: list[tuple[str, str | None]] = [
 ]
 
 # precache 里绝不能出现的关键词（410MB 数据一旦进预缓存，首屏就废了）
-FORBIDDEN_IN_PRECACHE = ('linguabase', 'books/', 'bank/', 'defs/', 'themes/', 'search-index')
+FORBIDDEN_IN_PRECACHE = (
+    'linguabase',
+    'books/',
+    'bank/',
+    'defs/',
+    'themes/',
+    'search-index',
+    'translation/',
+)
 
 
 class Report:
