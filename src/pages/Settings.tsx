@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { Card, CardBody } from '@/components/ui/card'
 import { SourceAttribution } from '@/components/SourceAttribution'
+import { TranslationAttribution } from '@/components/TranslationAttribution'
 import { useAppStore, BATCH_SIZE_OPTIONS, REPLAY_SCOPE_OPTIONS } from '@/store/useAppStore'
 import type { SettingsState } from '@/store/useAppStore'
 import { cn } from '@/lib/utils'
@@ -203,9 +204,10 @@ export function Settings() {
         </CardBody>
       </Card>
 
-      {/* 词库来源与 CC BY-SA 4.0 署名（合规要求，数据取自 index.json） */}
-      <div className="mt-4">
+      {/* 词库来源与翻译语料署名（文案都取自各自的数据清单） */}
+      <div className="mt-4 space-y-4">
         <SourceAttribution />
+        <TranslationAttribution />
       </div>
 
       {/* 离线说明：一句话讲清"按需缓存"与 iOS 的清理策略，不多做 UI */}

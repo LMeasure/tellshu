@@ -22,6 +22,9 @@ import type { ServerResponse } from 'node:http'
 const DATA_VERSION = process.env.VITE_DATA_VERSION || 'v1'
 const DATA_URL_PREFIX = `/data/linguabase/${DATA_VERSION}/`
 const DATA_DIR = fileURLToPath(new URL(`./data/linguabase/${DATA_VERSION}`, import.meta.url))
+/** 本地翻译语料：与词库同样外置，不参与打包。生产基址是 VITE_TRANSLATION_BASE_URL。 */
+const TRANSLATION_URL_PREFIX = '/data/translation/'
+const TRANSLATION_DIR = fileURLToPath(new URL('./data/translation', import.meta.url))
 
 function localDataPlugin(): Plugin {
   /** 注册到 dev server / preview server 的同一个处理函数。 */
@@ -35,11 +38,16 @@ function localDataPlugin(): Plugin {
     next: () => void,
   ): void => {
     const url = req.url ?? ''
-    if (!url.startsWith(DATA_URL_PREFIX)) {
+    const matched = url.startsWith(DATA_URL_PREFIX)
+      ? { prefix: DATA_URL_PREFIX, dir: DATA_DIR }
+      : url.startsWith(TRANSLATION_URL_PREFIX)
+        ? { prefix: TRANSLATION_URL_PREFIX, dir: TRANSLATION_DIR }
+        : null
+    if (!matched) {
       next()
       return
     }
-    const raw = url.slice(DATA_URL_PREFIX.length).split('?')[0] ?? ''
+    const raw = url.slice(matched.prefix.length).split('?')[0] ?? ''
     let rel: string
     try {
       rel = decodeURIComponent(raw)
@@ -49,8 +57,8 @@ function localDataPlugin(): Plugin {
       return
     }
     // 目录穿越防护：解析后必须仍在数据目录内
-    const file = path.resolve(DATA_DIR, rel)
-    if (file !== DATA_DIR && !file.startsWith(DATA_DIR + path.sep)) {
+    const file = path.resolve(matched.dir, rel)
+    if (file !== matched.dir && !file.startsWith(matched.dir + path.sep)) {
       res.statusCode = 403
       res.end('forbidden')
       return
@@ -240,6 +248,21 @@ export default defineConfig({
                 maxEntries: 60,
                 maxAgeSeconds: 90 * 24 * 60 * 60,
                 purgeOnQuotaError: true, // 配额吃紧时优先丢数据缓存，别把外壳挤掉
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // 必须是正则字面量。同源 `/data/translation/v1/` 与对象存储
+            // 前缀 `translation/v1/` 都含 `/translation/vN/`。不预缓存分片。
+            urlPattern: /\/translation\/v\d+\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'shushu-translation',
+              expiration: {
+                maxEntries: 30,
+                maxAgeSeconds: 90 * 24 * 60 * 60,
+                purgeOnQuotaError: true,
               },
               cacheableResponse: { statuses: [0, 200] },
             },

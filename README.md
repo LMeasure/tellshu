@@ -102,6 +102,8 @@ npm test
 > - `npm run dev` → **5173**；`npm run preview` → **4173**（分端口是为了能同时对照「开发」与「PWA 生效」）。
 > - 词库数据在 `data/` 下，**不在 public/**。dev / preview 由 `vite.config.ts` 里的 `localDataPlugin`
 >   把 `/data/linguabase/v1/**` 映射到本地目录；生产改成 `VITE_DATA_BASE_URL` 指向对象存储。
+> - 英中句对同样外置在 `data/translation/v1/`（不进 git）。dev / preview 把 `/data/translation/**`
+>   映射到本地目录；生产用单独的 `VITE_TRANSLATION_BASE_URL`（默认同源，不要指到 linguabase）。
 > - 依赖 `compromise`（语法分析）已做动态分包，仅在点词时懒加载，不拖慢首屏。
 > - 录音需要**安全上下文**：`https` 或 `localhost`。手机通过局域网 IP（http://192.168.x.x）打开时录音按钮会隐藏 —— 这是浏览器限制，不是 bug。
 
