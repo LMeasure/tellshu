@@ -1,5 +1,6 @@
 import { Loader2, Volume2 } from 'lucide-react'
 import { IconForward } from '@/components/icons/shushu'
+import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import type { ContentWord } from '@/data/types'
 import { speakFocused, isSpeechSupported } from '@/lib/speech'
 
@@ -80,6 +81,7 @@ export function WordPopover({
           ) : (
             <span className="text-muted-foreground">词库未收录这个词，暂时没有释义</span>
           )}
+          {!loading && data === null ? <OnlineWordTranslation text={raw} compact /> : null}
         </div>
 
         {matched && matched.toLowerCase() !== raw.toLowerCase() ? (

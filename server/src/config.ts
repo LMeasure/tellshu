@@ -5,16 +5,18 @@
 
 import path from 'node:path';
 import { config as loadDotenv } from 'dotenv';
+import { translateSettingsFromEnv, type TranslateSettings } from './translate/settings';
 
 loadDotenv();
 
 /** server/ 目录（编译后 __dirname 为 dist/src，源码运行时为 src，均上溯两级）。 */
 export const SERVER_ROOT = path.resolve(__dirname, '..', '..');
 
-export interface TranslateConfig {
-  url: string | null;
-  apiKey: string | null;
-}
+/**
+ * 在线翻译。LibreTranslate 兼容服务与百度通用文本翻译二选一（或只配一种）。
+ * 选择规则见 translate/settings.ts。密钥只来自环境变量。
+ */
+export type TranslateConfig = TranslateSettings;
 
 /**
  * ASR 配置（Phase 1.5：本地自建 faster-whisper sidecar）。
@@ -164,10 +166,7 @@ export function loadConfig(): AppConfig {
     adminApiKey: required('ADMIN_API_KEY'),
     corsOrigins: parseOrigins(optional('CORS_ORIGIN')),
     ocrPublicEnabled: parseBool(optional('OCR_PUBLIC_ENABLED')),
-    translate: {
-      url: optional('TRANSLATE_API_URL'),
-      apiKey: optional('TRANSLATE_API_KEY'),
-    },
+    translate: translateSettingsFromEnv(process.env),
     asr: {
       provider: optional('ASR_PROVIDER'),
       // 相对路径按 server/ 根解析（.env.example 的 asr_service/venv/... 即此口径）

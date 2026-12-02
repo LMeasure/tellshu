@@ -37,6 +37,7 @@ import { ConvertPanel as ConvertImport } from '@/components/convert/ConvertPanel
 import { MediaTranscriptImport } from '@/components/transcript/MediaTranscriptImport'
 import { extractEpubBook, parseTxtBook } from '@/lib/epub'
 import { detectLanguage, countChars, type LangKind } from '@/lib/textLang'
+import { isTranslateUnavailable, translateSourceLabel } from '@/lib/onlineTranslate'
 import { MaterialShelfButton } from '@/components/import/MaterialShelfButton'
 import {
   saveReading,
@@ -615,7 +616,7 @@ async function pollScanJob(
 /**
  * 图片识别（功能 A）
  * 识别出的文本有两个**独立**去向：
- *   1. 在线翻译 —— 后端未配置翻译服务时如实显示「未接入」，绝不返回假译文
+ *   1. 在线翻译 —— 走 /api/translate（LibreTranslate 或百度）。未接入或失败都如实说明，绝不返回假译文
  *   2. 保存到我的素材 —— 复用 saveReading 落本地 readings 表，进阅读器继续用
  */
 function ScanImport({ onSaved }: { onSaved: () => void }) {
@@ -628,6 +629,7 @@ function ScanImport({ onSaved }: { onSaved: () => void }) {
   const [err, setErr] = useState('')
   const [translation, setTranslation] = useState<TranslateResult | null>(null)
   const [translateErr, setTranslateErr] = useState('')
+  const [translateUnavailable, setTranslateUnavailable] = useState(false)
   const [translating, setTranslating] = useState(false)
 
   const pickerOk = isOcrSupported()
@@ -706,15 +708,18 @@ function ScanImport({ onSaved }: { onSaved: () => void }) {
 
   async function runTranslate(): Promise<void> {
     if (text.trim() === '') {
+      setTranslateUnavailable(false)
       setTranslateErr('先识别出文本，或粘贴一段内容')
       return
     }
     setTranslating(true)
     setTranslateErr('')
+    setTranslateUnavailable(false)
     setTranslation(null)
     try {
       setTranslation(await translateText(text.slice(0, 5000), 'auto', 'zh'))
     } catch (e) {
+      setTranslateUnavailable(isTranslateUnavailable(e))
       setTranslateErr(e instanceof Error ? e.message : '翻译失败')
     } finally {
       setTranslating(false)
@@ -856,16 +861,23 @@ function ScanImport({ onSaved }: { onSaved: () => void }) {
             </Button>
 
             {translation !== null && (
-              <div className="rounded-lg bg-secondary/50 px-3 py-2 text-sm leading-relaxed text-foreground">
-                {translation.translatedText}
+              <div className="space-y-1 rounded-lg bg-secondary/50 px-3 py-2">
+                <p className="text-[11px] text-muted-foreground">
+                  {translateSourceLabel(translation.provider)} · 在线翻译，不会写入词库
+                </p>
+                <div className="text-sm leading-relaxed text-foreground">{translation.translatedText}</div>
               </div>
             )}
 
             {translateErr !== '' && (
               <EmptyState
                 icon={Languages}
-                title="翻译服务未接入"
-                description={`${translateErr}。翻译需要后端配置 TRANSLATE_API_URL；未接入时不返回任何译文，也不会编造结果。`}
+                title={translateUnavailable ? '服务未接入' : '在线翻译失败'}
+                description={
+                  translateUnavailable
+                    ? `${translateErr}。翻译需要后端接入 LibreTranslate 或百度通用翻译；未接入时不返回任何译文，也不会编造结果。`
+                    : `${translateErr}。没有得到译文，也不会编造结果。`
+                }
               />
             )}
 

@@ -31,6 +31,7 @@ import { useAppStore } from '@/store/useAppStore'
 import { addToVocab, removeFromVocab, isInVocab } from '@/domain/learning'
 import { EmptyState } from '@/components/ui/empty-state'
 import { ExampleRow } from '@/components/word/ExampleRow'
+import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import { WordPopover } from '@/components/word/WordPopover'
 import { DictSenseSection } from '@/components/dict/DictSenseSection'
 import { useFollowMic } from '@/hooks/useFollowMic'
@@ -1009,6 +1010,7 @@ export function WordDetail() {
                   title="该词暂未收录"
                   description="内置词库与词典扫描库都没有这个词。可能是拼写不同，或还没收录；新扫描的词典页确认入库后即可查看。"
                 />
+                <OnlineWordTranslation text={target} />
               </div>
             )
           ) : (

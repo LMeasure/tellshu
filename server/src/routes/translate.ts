@@ -1,16 +1,24 @@
 // =============================================================================
-// POST /api/translate —— 转发到 LibreTranslate 兼容服务
-// 未配置 TRANSLATE_API_URL 时返回 503。
+// POST /api/translate
+// 请求体保持 q / source / target。响应在原字段之外附加 provider，
+// 标明这段文字来自百度翻译还是 LibreTranslate，不是词库词条。
+// 没有可用上游、上游失败、或响应里没有译文时返回 4xx/5xx，不编造译文。
 // =============================================================================
 
 import { Router } from 'express';
 import type { TranslateConfig } from '../config';
 import { ApiError, asyncHandler } from '../http/errors';
+import { TranslateFailure } from '../translate/failure';
+import { runTranslate } from '../translate/run';
 import { asString, isRecord, type TranslateRequest, type TranslateResponse } from '../types';
 
 export interface TranslateRouteDeps {
   translate: TranslateConfig;
   timeoutMs: number;
+  /** 测试注入。缺省用全局 fetch。 */
+  fetchImpl?: typeof fetch;
+  /** 测试注入固定 salt，避免断言随机数。 */
+  salt?: () => string;
 }
 
 const MAX_TEXT_LENGTH = 5000;
@@ -37,69 +45,39 @@ function readBody(body: unknown): TranslateRequest {
   return { q, source, target };
 }
 
+function rethrowTranslate(error: unknown): never {
+  if (error instanceof TranslateFailure) {
+    if (error.code === 'bad_request') throw ApiError.badRequest(error.message);
+    if (error.code === 'service_unavailable') throw ApiError.serviceUnavailable(error.message);
+    throw ApiError.upstream(error.message);
+  }
+  throw error;
+}
+
 export function createTranslateRouter(deps: TranslateRouteDeps): Router {
   const router = Router();
 
   router.post(
     '/translate',
     asyncHandler(async (req, res) => {
-      if (deps.translate.url === null) {
-        throw ApiError.serviceUnavailable('未配置 TRANSLATE_API_URL，翻译服务不可用');
-      }
-
       const request = readBody(req.body);
-      const payload: Record<string, unknown> = {
-        q: request.q,
-        source: request.source,
-        target: request.target,
-        format: 'text',
-      };
-      if (deps.translate.apiKey !== null) {
-        payload['api_key'] = deps.translate.apiKey;
-      }
-
-      let response: Response;
+      let outcome;
       try {
-        response = await fetch(deps.translate.url, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(deps.timeoutMs),
+        outcome = await runTranslate(deps.translate, request, {
+          fetchImpl: deps.fetchImpl,
+          timeoutMs: deps.timeoutMs,
+          salt: deps.salt,
         });
       } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        throw ApiError.upstream(`调用翻译服务失败：${message}`);
+        rethrowTranslate(error);
       }
-
-      if (!response.ok) {
-        throw ApiError.upstream(`翻译服务返回 HTTP ${response.status}`);
-      }
-
-      let parsed: unknown = null;
-      try {
-        parsed = (await response.json()) as unknown;
-      } catch {
-        throw ApiError.upstream('翻译服务返回了非 JSON 响应');
-      }
-
-      if (!isRecord(parsed)) {
-        throw ApiError.upstream('翻译服务响应格式不正确');
-      }
-      const translatedText = asString(parsed['translatedText']);
-      if (translatedText === null) {
-        throw ApiError.upstream('翻译服务响应缺少 translatedText');
-      }
-
-      const detectedRaw = parsed['detectedLanguage'];
-      const detectedSource = isRecord(detectedRaw)
-        ? asString(detectedRaw['language'])
-        : asString(detectedRaw);
 
       const body: TranslateResponse = {
-        translatedText,
+        translatedText: outcome.translatedText,
         source: request.source,
         target: request.target,
-        detectedSource,
+        detectedSource: outcome.detectedSource,
+        provider: outcome.provider,
       };
       res.json(body);
     }),

@@ -5,7 +5,7 @@
 //   GET  /api/health
 //   POST /api/ocr/material                  素材识别（可选开放，受 OCR_PUBLIC_ENABLED 控制）
 //   GET  /api/ocr/jobs/:scanId              单个任务轮询 / 结果
-//   POST /api/translate                     在线翻译（未配置时 503）
+//   POST /api/translate                     在线翻译（LibreTranslate 或百度；都未配置时 503）
 //   POST /api/asr/jobs                      音视频转字幕提交（未配置供应商时 503）
 //   GET  /api/asr/jobs/:jobId               字幕任务轮询 / 结果（410 = 已过期）
 //   GET  /api/convert/health                格式转换服务健康（含 engineEnabled）
