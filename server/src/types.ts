@@ -631,11 +631,16 @@ export interface TranslateRequest {
   target: string;
 }
 
+/** 实际产出译文的上游。前端用来标注来源，不能当成词库词条。 */
+export type TranslateProviderId = 'libretranslate' | 'baidu';
+
 export interface TranslateResponse {
   translatedText: string;
   source: string;
   target: string;
   detectedSource: string | null;
+  /** 附加字段。旧客户端可以忽略；没有这个字段时不得自行假装来自词库。 */
+  provider: TranslateProviderId;
 }
 
 // -----------------------------------------------------------------------------

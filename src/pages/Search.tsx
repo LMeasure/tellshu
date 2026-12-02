@@ -12,6 +12,7 @@ import {
 import { searchDictLocal, type DictHit } from '@/domain/dict'
 import { addToVocab, removeFromVocab, isInVocab } from '@/domain/learning'
 import { IconForward, IconStarMark } from '@/components/icons/shushu'
+import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import { cn } from '@/lib/utils'
 
 /**
@@ -212,15 +213,18 @@ export function Search() {
           <Loader2 className="h-4 w-4 animate-spin" /> 正在搜索全部词库…
         </div>
       ) : wordHits.length === 0 && dictHits.length === 0 ? (
-        <EmptyState
-          icon={SearchIcon}
-          title="该词暂未收录"
-          description={
-            offline
-              ? '服务端不可达，已检索本地缓存。恢复联网后再试，或换个拼写 / 只输入词根。'
-              : '换个拼写或只输入词根试试；新扫描的词典页确认入库后即可搜到。'
-          }
-        />
+        <>
+          <EmptyState
+            icon={SearchIcon}
+            title="该词暂未收录"
+            description={
+              offline
+                ? '服务端不可达，已检索本地缓存。恢复联网后再试，或换个拼写 / 只输入词根。'
+                : '换个拼写或只输入词根试试；新扫描的词典页确认入库后即可搜到。'
+            }
+          />
+          <OnlineWordTranslation text={q} />
+        </>
       ) : (
         <>
           {wordHits.length > 0 ? (

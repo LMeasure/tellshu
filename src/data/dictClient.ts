@@ -196,6 +196,21 @@ export interface TranslateResult {
   source: string
   target: string
   detectedSource: string | null
+  /** 后端附加的上游名称（baidu / libretranslate）。没有该字段时只标成在线翻译。 */
+  provider?: string
+}
+
+/** 后端非 2xx。保留 HTTP 状态和 error.code，方便区分「未接入」和上游失败。 */
+export class DictRequestError extends Error {
+  readonly status: number
+  readonly code: string
+
+  constructor(message: string, status: number, code = '') {
+    super(message)
+    this.name = 'DictRequestError'
+    this.status = status
+    this.code = code
+  }
 }
 
 const DEFAULT_TIMEOUT_MS = 30_000
@@ -227,7 +242,11 @@ async function requestJson<T>(
         payload !== null && typeof payload === 'object' && 'error' in payload
           ? (payload as { error?: { message?: string; code?: string } }).error
           : undefined
-      throw new Error(body?.message ?? `请求失败（HTTP ${response.status}）`)
+      throw new DictRequestError(
+        body?.message ?? `请求失败（HTTP ${response.status}）`,
+        response.status,
+        body?.code ?? '',
+      )
     }
     if (payload === null) {
       // 200 但 body 不是 JSON —— 典型场景：前端服务器没配 /api 代理时，
