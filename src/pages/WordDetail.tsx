@@ -285,7 +285,19 @@ export function WordDetail() {
     const timer = setTimeout(() => {
       repository
         .searchAllWords(q, 8)
-        .then((r) => alive && setSug(r))
+        .then((r) => {
+          if (!alive) return
+          if (r.length > 0) setSug(r)
+          return repository
+            .completeSearchIndex(q, 8, 'tiered')
+            .then((wider) => {
+              if (!alive) return
+              setSug(wider ?? r)
+            })
+            .catch(() => {
+              if (alive) setSug(r)
+            })
+        })
         .catch(() => alive && setSug([]))
     }, 150)
     return () => {

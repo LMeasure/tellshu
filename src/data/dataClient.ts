@@ -6,16 +6,19 @@
  * 现在数据移到仓库根的 `data/linguabase/v1/`，**不参与打包**：
  *
  *   - 开发 / 本地预览：vite 中间件以同源路径 `/data/linguabase/v1/` 直出本地文件
- *   - 生产部署：由 `VITE_DATA_BASE_URL` 指向 Cloudflare R2 等对象存储
- *     （例：https://data.shushu.app/linguabase/v1/，需开启 CORS）
+ *   - 生产部署：由 `VITE_DATA_BASE_URL` 指向对象存储。目标是 Cloudflare 代理的
+ *     自定义域名 https://data.tallshu.com/linguabase/v1/ ；改这个变量并重新构建即可。
+ *     自定义域名生效前，`*.r2.dev` 公开地址仍可用（未命中时 RTT 更高）。
+ *     翻译语料走单独的 `VITE_TRANSLATION_BASE_URL`，不要指到 linguabase/。
+ *     跨域时桶的 CORS 要允许页面 Origin（https://tallshu.com 与 http://localhost:5173）。
  *
  * 本模块是**唯一**的数据出口，统一负责：
  *   1. 基址解析（运行期覆盖 → 构建期 env → 同源回退）
  *   2. 相对路径拼接 + 目录穿越防护
  *   3. 超时（AbortController）/ 有限重试 / 并发请求去重
  *   4. 有界 LRU 缓存：释义分片上百 MB，绝不能无限驻留内存
- *   5. 检索索引与单词微词分片的 Cache API：只存解析成功的 JSON，
- *      回访不再重下 search-index；HTML 回落与失败占位一律不写入
+ *   5. 检索索引、前缀切片与单词微词分片的 Cache API：只存解析成功的 JSON，
+ *      回访不再重下；HTML 回落与失败占位一律不写入
  *
  * 约定：`fetchData` **永不抛异常**，失败返回调用方给的 fallback，
  * 与 repository 层"取不到就返回空集合、绝不编造假数据"的既有语义一致。
@@ -71,6 +74,26 @@ export function resetDataBaseUrl(): void {
 }
 
 /**
+ * 词库基址如果和页面不同源，HTML 壳要预连接的 origin；同源或空基址返回 null。
+ * 与 index.html 里的预连接脚本同一规则。翻译基址不从这里走。
+ */
+export function dataPreconnectHref(dataBase: string, pageHref: string): string | null {
+  const raw = dataBase.trim()
+  if (!raw || raw.includes('%VITE_')) return null
+  let page: URL
+  let data: URL
+  try {
+    page = new URL(pageHref)
+    data = new URL(raw, page)
+  } catch {
+    return null
+  }
+  if (data.protocol !== 'http:' && data.protocol !== 'https:') return null
+  if (data.origin === page.origin) return null
+  return data.origin
+}
+
+/**
  * 相对路径 → 完整 URL。
  * 传入的 rel 形如 `index.json` / `books/CET4.json` / `defs/bank_L1.json`。
  * 只允许仓库内生成的相对路径：去掉前导 `/`，出现 `..` 视为非法。
@@ -95,7 +118,7 @@ export interface DataFetchOptions {
   signal?: AbortSignal
 }
 
-/** 只把检索索引和单词微词分片放进 Cache API。整本词书与释义分片太大，不在这里再存一份。 */
+/** 只把检索索引、前缀切片和单词微词分片放进 Cache API。整本词书与释义分片太大，不在这里再存一份。 */
 const PERSIST_CACHE = 'shushu-json-v1'
 
 export function shouldPersistLookup(rel: string): boolean {
@@ -106,12 +129,15 @@ export function shouldPersistLookup(rel: string): boolean {
     rel === 'manifest.json' ||
     rel === 'themes/index.json' ||
     rel === 'bank/index.json' ||
-    rel === 'words/index.json'
+    rel === 'words/index.json' ||
+    rel === 'search-slices/index.json'
   ) {
     return true
   }
   // 与 wordShardKey 的三位键一致：words/boo.json、words/a__.json
-  return /^words\/[a-z_]{3}\.json$/.test(rel)
+  if (/^words\/[a-z_]{3}\.json$/.test(rel)) return true
+  // 与 searchSliceKey 的两位键一致：search-slices/bo.json、search-slices/a_.json
+  return /^search-slices\/[a-z_]{2}\.json$/.test(rel)
 }
 
 export type FetchJsonFailure = 'http' | 'html' | 'network' | 'aborted' | 'bad-json'

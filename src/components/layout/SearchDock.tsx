@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
  * 层级高于 Tab 栏 / 同步角标；键盘弹起时层底贴在键盘上沿）。
  *
  * 功能与规则（用户 2026-10-21 定稿）：
- *  - 输入任意字符 300ms 尾延迟防抖自动查询；竞态序号丢旧响应；
+ *  - 输入任意字符 120ms 尾延迟防抖自动查询；竞态序号丢旧响应；
  *  - onSubmit / Enter 判 isComposing：中文拼音组词期间按回车只确认候选词，
  *    不触发全页搜索跳转；
  *  - 排序与贴底：匹配度最高的结果固定在**最下方**（紧贴输入框），越往上越低；
@@ -32,8 +32,8 @@ import { cn } from '@/lib/utils'
  *    为键盘导航加的，这里按用户要求对文本输入框显式豁免）。
  */
 
-/** 防抖时长（ms）：输入停下 300ms 才查询，避免每键一次全库扫描 */
-const DEBOUNCE_MS = 300
+/** 防抖时长（ms）：输入停下 120ms 再查。词首走前缀切片，不必再等 300ms。 */
+const DEBOUNCE_MS = 120
 /** 结果最多展示几条（全页结果区可滚动） */
 const PANEL_LIMIT = 30
 
@@ -76,7 +76,19 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
       .then((r) => {
         if (seq !== reqRef.current) return
         setHits(r)
-        setLoading(false)
+        // 词首切片已经有结果就先画。空结果先保持「搜索中」，等全量索引补完包含 / 中文释义。
+        if (r.length > 0) setLoading(false)
+        return repository
+          .completeSearchIndex(query, PANEL_LIMIT, 'ranked')
+          .then((wider) => {
+            if (seq !== reqRef.current) return
+            if (wider) setHits(wider)
+            setLoading(false)
+          })
+          .catch(() => {
+            if (seq !== reqRef.current) return
+            setLoading(false)
+          })
       })
       .catch(() => {
         if (seq !== reqRef.current) return

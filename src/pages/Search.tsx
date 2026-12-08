@@ -139,7 +139,8 @@ export function Search() {
       }
     }
 
-    // 打开搜索页就预热索引；与下面的检索共享同一次 in-flight 下载。
+    // 打开搜索页就预热切片清单；与下面的检索共享同一次 in-flight 下载。
+    // 不在这里预取整份 search-index.json。
     prefetchLookupData({ immediate: true })
 
     const state: SearchSourceState<WordCardHit, DictCardHit> = {
@@ -171,9 +172,24 @@ export function Search() {
     localTask
       .then(([localHits, localDict]) => {
         if (!alive) return
-        state.localWords = localHits.map(fromLocalHit)
         state.localDict = localDict.map(fromLocalDict)
-        publish()
+        // 词首切片有命中就先画。空结果先别标成未收录，等全量索引补包含 / 中文释义。
+        if (localHits.length > 0) {
+          state.localWords = localHits.map(fromLocalHit)
+          publish()
+        }
+        return repository
+          .completeSearchIndex(q, 60, 'tiered')
+          .then((wider) => {
+            if (!alive) return
+            state.localWords = (wider ?? localHits).map(fromLocalHit)
+            publish()
+          })
+          .catch(() => {
+            if (!alive || state.localWords !== null) return
+            state.localWords = localHits.map(fromLocalHit)
+            publish()
+          })
       })
       .catch(() => {
         if (!alive) return

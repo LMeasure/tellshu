@@ -34,7 +34,7 @@ export default function App() {
     document.documentElement.classList.toggle('dark', darkMode)
   }, [darkMode])
 
-  // 首屏画完后预热搜索索引与单词分片清单，让第一次查词不用再冷下载。
+  // 首屏画完后预热切片清单和单词分片清单。不预取整份 search-index.json。
   useEffect(() => {
     prefetchLookupData()
   }, [])

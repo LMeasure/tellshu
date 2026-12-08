@@ -18,6 +18,34 @@
     <meta name="mobile-web-app-capable" content="yes" />
 
     <title>述树 · 零基础英语</title>
+    <!--
+      词库预连接。Vite 把 VITE_DATA_BASE_URL 填进下面的 buildTime。
+      仅当数据主机和当前页面不同源时插入 dns-prefetch / preconnect。
+      翻译语料走 VITE_TRANSLATION_BASE_URL，不在这里预连接。
+      规则与 src/data/dataClient.ts 的 dataPreconnectHref 一致。
+    -->
+    <script>
+      (function () {
+        var buildTime = "" /* shushu-data-base */
+        var configured = window.__SHUSHU_DATA_BASE__ || buildTime
+        if (!configured || typeof configured !== 'string') return
+        if (configured.indexOf('%VITE_') === 0) return
+        try {
+          var data = new URL(configured, location.href)
+          if (data.origin === location.origin) return
+          if (data.protocol !== 'https:' && data.protocol !== 'http:') return
+          var dns = document.createElement('link')
+          dns.rel = 'dns-prefetch'
+          dns.href = data.origin
+          var pre = document.createElement('link')
+          pre.rel = 'preconnect'
+          pre.href = data.origin
+          pre.crossOrigin = 'anonymous'
+          document.head.appendChild(dns)
+          document.head.appendChild(pre)
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

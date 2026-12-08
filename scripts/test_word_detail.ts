@@ -501,10 +501,10 @@ function main() {
   const tRank0 = performance.now()
   rankByScore(bigWords, 'word1', 30)
   const rankMs = performance.now() - tRank0
-  assert(rankMs < 150, `22,791 词全量打分排序 <150ms（实测 ${rankMs.toFixed(1)}ms，防抖 300ms 有余量）`)
+  assert(rankMs < 150, `22,791 词全量打分排序 <150ms（实测 ${rankMs.toFixed(1)}ms，防抖 120ms 仍盖得住这次排序）`)
 
   const dock = src('components/layout/SearchDock.tsx')
-  assert(dock.includes('DEBOUNCE_MS = 300') && dock.includes('useDebouncedValue'), '防抖 300ms 走 useDebouncedValue 尾延迟')
+  assert(dock.includes('DEBOUNCE_MS = 120') && dock.includes('useDebouncedValue'), '防抖 120ms 走 useDebouncedValue 尾延迟')
   assert(dock.includes('reqRef') && dock.includes('seq !== reqRef.current'), '竞态防护：旧查询响应直接丢弃')
   assert(dock.includes('lastQueryRef') && dock.includes('if (query === lastQueryRef.current) return'), '点历史后防抖再来不重复搜')
   // 2026-10-21 全屏 overlay 版（推翻 v2 底部停靠面板）
