@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Copy, Highlighter, MessageSquarePlus, Volume2, Mail } from 'lucide-react'
+import { Copy, Highlighter, Languages, MessageSquarePlus, Volume2, Mail } from 'lucide-react'
 import {
   ANNOTATION_COLOR_HEX,
   ANNOTATION_COLOR_OPTIONS,
@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
  * 划词浮窗（2026-10-07 需求 5；2026-10-08 V2.0 修复定位）
  * ------------------------------------------------------------------
  * 长按滑动选中正文文字后浮出小弹窗：
- *   听书（朗读选区）· 复制 · 划线（样式 × 五色）· 写想法 · 反馈（mailto）
+ *   听书（朗读选区）· 复制 · 翻译（本地语料精确查找）· 划线（样式 × 五色）· 写想法 · 反馈（mailto）
  *
  * 定位修复（Bug：与系统选择菜单重叠 / 划线面板出框）：
  *   · 默认放在**选区下方**（系统自带的「复制/全选/搜一搜」菜单占据选区上方，
@@ -29,6 +29,7 @@ interface Props {
   defaultColor: AnnotationColor
   onListen: () => void
   onCopy: () => void
+  onTranslate: () => void
   onAnnotate: (style: AnnotationStyle, color: AnnotationColor) => void
   onThought: () => void
   onFeedback: () => void
@@ -47,6 +48,7 @@ export function SelectionPopup({
   defaultColor,
   onListen,
   onCopy,
+  onTranslate,
   onAnnotate,
   onThought,
   onFeedback,
@@ -90,10 +92,11 @@ export function SelectionPopup({
       onClick={(e) => e.stopPropagation()}
       data-testid="selection-popup"
     >
-      {/* 主行：听书 / 复制 / 划线 / 写想法 / 反馈 */}
+      {/* 主行：听书 / 复制 / 翻译 / 划线 / 写想法 / 反馈 */}
       <div className="flex items-center gap-0.5">
         <PopBtn icon={Volume2} label="听书" onClick={onListen} />
         <PopBtn icon={Copy} label="复制" onClick={onCopy} />
+        <PopBtn icon={Languages} label="翻译" onClick={onTranslate} />
         <PopBtn
           icon={Highlighter}
           label="划线"

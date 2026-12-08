@@ -17,6 +17,7 @@ import {
   Lock,
   KeyRound,
   Pencil,
+  Copy,
 } from 'lucide-react'
 import { IconReset, IconBroom } from '@/components/icons/shushu'
 import { EmptyState } from '@/components/ui/empty-state'
@@ -60,6 +61,8 @@ import {
   type MaskConfig,
 } from '@/lib/masking'
 import { lookupWord } from '@/data/repository'
+import { lookupLocal } from '@/data/translationClient'
+import { LOCAL_TRANSLATION_MISSING } from '@/domain/localTranslation'
 import {
   addToVocab,
   isInVocab,
@@ -258,6 +261,10 @@ export function Reader() {
 
   /* ---------------- 划词与批注 ---------------- */
   const [popup, setPopup] = useState<CapturedSelection | null>(null)
+  const [translateOpen, setTranslateOpen] = useState(false)
+  const [translateSource, setTranslateSource] = useState('')
+  const [translateResult, setTranslateResult] = useState('')
+  const [translateAttribution, setTranslateAttribution] = useState('')
   const holdPopupRef = useRef(false)
   const thoughtTargetRef = useRef<CapturedSelection | null>(null)
   const [annotations, setAnnotations] = useState<ReadingAnnotation[] | null>(null)
@@ -907,6 +914,26 @@ export function Reader() {
       showToast('已复制')
     } catch {
       showToast('复制失败：当前环境不支持剪贴板')
+    }
+  }
+
+  /** 选区翻译：本地语料精确查找。未命中保持未收录，不调用在线翻译、不编造译文。 */
+  async function handleTranslateSelection() {
+    if (!popup) return
+    const text = popup.text.trim()
+    if (!text) return
+    holdPopupRef.current = false
+    setTranslateSource(text)
+    setTranslateResult('正在查找本地语料…')
+    setTranslateAttribution('')
+    setTranslateOpen(true)
+    try {
+      const hit = await lookupLocal(text)
+      setTranslateResult(hit?.text ?? LOCAL_TRANSLATION_MISSING)
+      setTranslateAttribution(hit?.attribution ?? '')
+    } catch (err) {
+      setTranslateResult(`翻译失败：${err instanceof Error ? err.message : String(err)}`)
+      setTranslateAttribution('')
     }
   }
 
@@ -1684,6 +1711,7 @@ export function Reader() {
           defaultColor={lastColorRef.current}
           onListen={handleListenSelection}
           onCopy={handleCopySelection}
+          onTranslate={() => void handleTranslateSelection()}
           onAnnotate={(s, c) => void handleAnnotate(s, c)}
           onThought={openThought}
           onFeedback={handleFeedback}
@@ -1720,6 +1748,34 @@ export function Reader() {
           className="w-full rounded-lg bg-muted p-3 text-sm outline-none"
           placeholder="记下此刻的理解或疑问…（保存在本机，可在「笔记」里编辑）"
         />
+      </Dialog>
+
+      <Dialog
+        open={translateOpen}
+        onClose={() => setTranslateOpen(false)}
+        title="翻译"
+        footer={
+          <Button
+            variant="outline"
+            className="flex-1"
+            onClick={() => void navigator.clipboard.writeText(translateResult)}
+          >
+            <Copy className="h-4 w-4" /> 复制译文
+          </Button>
+        }
+      >
+        <div className="space-y-2">
+          <p className="mb-2 line-clamp-2 border-l-2 border-primary/50 pl-2 text-xs text-muted-foreground">
+            {translateSource}
+          </p>
+          <div className="whitespace-pre-wrap text-sm leading-relaxed">{translateResult}</div>
+          {translateAttribution && (
+            <div className="text-[11px] text-muted-foreground">语料署名：{translateAttribution}</div>
+          )}
+          <p className="text-[11px] text-muted-foreground">
+            译文来自本地语料精确匹配；查不到会如实提示，不用近似句冒充。
+          </p>
+        </div>
       </Dialog>
 
       <Sheet open={!!sel} onClose={() => setSel(null)} title={sel?.word}>

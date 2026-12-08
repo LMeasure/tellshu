@@ -14,6 +14,14 @@ interface ImportMetaEnv {
    * 老客户端继续读 v1，可灰度可回滚。改它需要重新构建。
    */
   readonly VITE_DATA_VERSION?: string
+
+  /**
+   * 英中句对分片基址，末尾需带 `/`。
+   * 留空则回退到同源 `${BASE_URL}data/translation/v1/`。
+   * 与词库的 VITE_DATA_BASE_URL 分开，不要指到 linguabase/。
+   * 生产示例：https://<公开读域名>/translation/v1/
+   */
+  readonly VITE_TRANSLATION_BASE_URL?: string
 }
 
 interface Window {
