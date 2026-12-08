@@ -23,6 +23,7 @@
  */
 
 import { storage } from '../services/storage'
+import { getCurrentOwner, scopeKeyOnce } from './owner'
 import type { ContentWord } from '../data/types'
 
 const SESSIONS = storage.table('wordLearningSessions')
@@ -273,7 +274,9 @@ export interface LoadSessionResult {
  * 已学过的词仍留在队列里，右滑可以回看，只是不再挡在学习路径的最前面。
  */
 export async function loadOrCreateSession(input: LoadSessionInput): Promise<LoadSessionResult> {
-  const id = sessionIdOf(input.book, input.level)
+  const owner = await getCurrentOwner()
+  // 会话 id 与 vocab.word_id 同口径：游客原键、账号 owner:: 复合键
+  const id = scopeKeyOnce(owner, sessionIdOf(input.book, input.level))
   const queue = buildQueue(input.words)
   const existing = await SESSIONS.get(id)
 
@@ -299,7 +302,8 @@ export async function loadOrCreateSession(input: LoadSessionInput): Promise<Load
   let completed: string[] = []
   if (queue.length > 0) {
     // 已在生词本 = 已经学过的词（vocab.word_id 与 ContentWord.id 同口径，见 learning.makeWordId）
-    const rows = await VOCAB.bulkGet(queue)
+    // 账号下生词本主键是复合键，查库时按同样口径套前缀；queue 本身保持原始 id（回查词包用）
+    const rows = await VOCAB.bulkGet(queue.map((w) => scopeKeyOnce(owner, w)))
     completed = queue.filter((_, i) => rows[i] !== undefined)
   }
   const firstUnlearned = queue.findIndex((w) => !completed.includes(w))
@@ -315,7 +319,7 @@ export async function loadOrCreateSession(input: LoadSessionInput): Promise<Load
     batch_size: Math.max(1, Math.trunc(input.batchSize) || 1),
     created_at: now,
     updated_at: now,
-    owner: DEFAULT_OWNER,
+    owner,
   }
   await SESSIONS.put(session)
   return { session, created: true, skippedLearned: completed.length, dropped: 0 }
@@ -330,7 +334,8 @@ export async function getSession(
   book: string,
   level: WordLearningLevel,
 ): Promise<WordLearningSession | undefined> {
-  return SESSIONS.get(sessionIdOf(book, level))
+  const owner = await getCurrentOwner()
+  return SESSIONS.get(scopeKeyOnce(owner, sessionIdOf(book, level)))
 }
 
 /** 把队列 id 解析成词（回查词包）；解析不出的 id 直接丢掉，不占位、不空白。 */

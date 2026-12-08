@@ -22,6 +22,9 @@ import type { ServerResponse } from 'node:http'
 const DATA_VERSION = process.env.VITE_DATA_VERSION || 'v1'
 const DATA_URL_PREFIX = `/data/linguabase/${DATA_VERSION}/`
 const DATA_DIR = fileURLToPath(new URL(`./data/linguabase/${DATA_VERSION}`, import.meta.url))
+/** 本地翻译语料（2026-11-29）：与词库同样外置，不参与打包 */
+const TRANSLATION_URL_PREFIX = '/data/translation/'
+const TRANSLATION_DIR = fileURLToPath(new URL('./data/translation', import.meta.url))
 
 function localDataPlugin(): Plugin {
   /** 注册到 dev server / preview server 的同一个处理函数。 */
@@ -35,11 +38,16 @@ function localDataPlugin(): Plugin {
     next: () => void,
   ): void => {
     const url = req.url ?? ''
-    if (!url.startsWith(DATA_URL_PREFIX)) {
+    const matched = url.startsWith(DATA_URL_PREFIX)
+      ? { prefix: DATA_URL_PREFIX, dir: DATA_DIR }
+      : url.startsWith(TRANSLATION_URL_PREFIX)
+        ? { prefix: TRANSLATION_URL_PREFIX, dir: TRANSLATION_DIR }
+        : null
+    if (!matched) {
       next()
       return
     }
-    const raw = url.slice(DATA_URL_PREFIX.length).split('?')[0] ?? ''
+    const raw = url.slice(matched.prefix.length).split('?')[0] ?? ''
     let rel: string
     try {
       rel = decodeURIComponent(raw)
@@ -49,8 +57,8 @@ function localDataPlugin(): Plugin {
       return
     }
     // 目录穿越防护：解析后必须仍在数据目录内
-    const file = path.resolve(DATA_DIR, rel)
-    if (file !== DATA_DIR && !file.startsWith(DATA_DIR + path.sep)) {
+    const file = path.resolve(matched.dir, rel)
+    if (file !== matched.dir && !file.startsWith(matched.dir + path.sep)) {
       res.statusCode = 403
       res.end('forbidden')
       return
@@ -213,7 +221,8 @@ export default defineConfig({
       },
       workbox: {
         // 只预缓存应用外壳（js/css/html/图标），data/ 已不在 public 下
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
+        // mjs：pdf.js 的本地 worker（?url 导入产物为 .mjs），必须进 precache 才能离线打开 PDF
+        globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff2}'],
         globIgnores: ['**/data/**'], // 双保险：万一有数据漏进产物也不进 precache
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: 'index.html',
@@ -240,6 +249,20 @@ export default defineConfig({
                 maxEntries: 60,
                 maxAgeSeconds: 90 * 24 * 60 * 60,
                 purgeOnQuotaError: true, // 配额吃紧时优先丢数据缓存，别把外壳挤掉
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // 本地翻译语料分片：首次加载后离线可用
+            urlPattern: /\/data\/translation\/v\d+\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'shushu-translation',
+              expiration: {
+                maxEntries: 30,
+                maxAgeSeconds: 90 * 24 * 60 * 60,
+                purgeOnQuotaError: true,
               },
               cacheableResponse: { statuses: [0, 200] },
             },

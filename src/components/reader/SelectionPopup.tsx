@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Copy, Highlighter, MessageSquarePlus, Volume2, Mail } from 'lucide-react'
+import { Copy, Highlighter, Languages, MessageSquarePlus, Volume2, Mail } from 'lucide-react'
 import {
   ANNOTATION_COLOR_HEX,
   ANNOTATION_COLOR_OPTIONS,
@@ -29,6 +29,8 @@ interface Props {
   defaultColor: AnnotationColor
   onListen: () => void
   onCopy: () => void
+  /** 翻译选中文字（本地语料精确查找，查不到显示未收录） */
+  onTranslate: () => void
   onAnnotate: (style: AnnotationStyle, color: AnnotationColor) => void
   onThought: () => void
   onFeedback: () => void
@@ -47,6 +49,7 @@ export function SelectionPopup({
   defaultColor,
   onListen,
   onCopy,
+  onTranslate,
   onAnnotate,
   onThought,
   onFeedback,
@@ -94,6 +97,7 @@ export function SelectionPopup({
       <div className="flex items-center gap-0.5">
         <PopBtn icon={Volume2} label="听书" onClick={onListen} />
         <PopBtn icon={Copy} label="复制" onClick={onCopy} />
+        <PopBtn icon={Languages} label="翻译" onClick={onTranslate} />
         <PopBtn
           icon={Highlighter}
           label="划线"

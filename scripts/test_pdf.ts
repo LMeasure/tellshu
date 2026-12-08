@@ -1,0 +1,269 @@
+/**
+ * PDF 只读标注层单测（fake-indexeddb 真实 Dexie 路径）
+ * ------------------------------------------------------------------
+ * 覆盖：
+ *   1. 纯函数：矩阵变换 / 页文本与 span 偏移 / 搜索 / 翻译分块 / 选区矩形 / 选区区间
+ *   2. 存储：PDF 原件 Blob 与逐页文本落库、零新增 version 的行内字段可读写
+ *   3. 标注：source='pdf' 过滤、增删改、owner='guest'、删素材级联清理
+ *   4. 路由分流：PDF 去 /pdf/:id，其余仍去 /reader/:id
+ * 运行：npx tsx scripts/test_pdf.ts
+ */
+import 'fake-indexeddb/auto'
+import {
+  buildPageText,
+  chunkForTranslation,
+  effectivePdfPages,
+  normalizeRects,
+  rectToCss,
+  resolveSelectionRange,
+  searchPages,
+  spansInRange,
+  transformMatrix,
+  type PdfTextItem,
+} from '../src/domain/pdf'
+import { storage } from '../src/services/storage'
+import {
+  deleteReading,
+  getReading,
+  getShelfBooks,
+  saveReading,
+  updatePdfOcrIndex,
+  updatePdfTranslations,
+} from '../src/domain/learning'
+import { ocrFailureMessage, pendingOcrPages } from '../src/domain/pdfOcr'
+import {
+  addPdfAnnotation,
+  deletePdfAnnotation,
+  listPdfAnnotations,
+  readingHref,
+  updatePdfAnnotation,
+} from '../src/domain/pdfAnnotations'
+
+let failed = 0
+function assert(cond: boolean, msg: string) {
+  if (cond) console.log('  ✓', msg)
+  else {
+    console.error('  ✗', msg)
+    failed++
+  }
+}
+function eq(actual: unknown, expected: unknown, msg: string) {
+  assert(actual === expected, `${msg}（实际 ${String(actual)}，期望 ${String(expected)}）`)
+}
+
+function item(str: string, x: number, y: number, width: number): PdfTextItem {
+  return { str, transform: [10, 0, 0, 10, x, y], width }
+}
+
+console.log('PDF 纯函数')
+const tx = transformMatrix([2, 0, 0, -2, 0, 800], [1, 0, 0, 1, 10, 20])
+eq(String(tx), String([2, 0, 0, -2, 20, 760]), '矩阵变换按 pdf.js 同语义计算')
+
+const page = buildPageText(
+  [item('Hello', 10, 700, 40), item('world', 90, 700, 40), item('Next', 10, 670, 32)],
+  [2, 0, 0, -2, 0, 1600],
+)
+eq(page.text, 'Hello worldNext', '相邻文本项按间隙补空格，换行不臆造')
+eq(page.spans.length, 3, '三个文本项生成三个可选中片段')
+eq(page.spans[0]!.start, 0, '首片段从 0 开始')
+eq(page.spans[1]!.start, 6, '补空格后第二片段偏移正确')
+eq(page.spans[1]!.end, 11, '片段结束偏移正确')
+eq(page.spans[0]!.y, 1600 - 700 * 2 - 20, '片段 top 按 viewport 变换换算')
+assert(page.spans.every((s) => s.width > 0 && s.height > 0), '片段有正宽高')
+eq(buildPageText([], [1, 0, 0, -1, 0, 100]).text, '', '无文本层的页如实返回空串')
+
+const hits = searchPages(['Alpha beta ALPHA', 'no match', 'alpha again'], 'ALPHA')
+eq(hits.length, 3, '搜索大小写不敏感且跨页')
+eq(hits[0]!.page, 1, '页码从 1 开始')
+eq(hits[2]!.page, 3, '第三页命中页码正确')
+eq(searchPages(['abc'], '  ').length, 0, '空查询不返回结果')
+eq(searchPages(['abc'], 'z').length, 0, '未命中不返回假结果')
+assert(hits[0]!.excerpt.includes('Alpha beta'), '命中带原文上下文')
+
+eq(chunkForTranslation('', 10).length, 0, '空文本不分块')
+eq(chunkForTranslation('short text', 100)[0], 'short text', '短文本原样返回')
+const chunks = chunkForTranslation('A sentence. B sentence. C sentence.', 20)
+assert(chunks.length >= 2 && chunks.every((c) => c.length <= 20), '长文本按句切且每块不超限')
+const hard = chunkForTranslation('x'.repeat(45), 20)
+eq(hard.length, 3, '超长无标点文本按上限硬切')
+assert(hard.every((c) => c.length <= 20), '硬切每块不超限')
+
+const rects = normalizeRects(
+  [{ left: 110, top: 60, right: 150, bottom: 80 }, { left: 95, top: 40, right: 110, bottom: 60 }],
+  { left: 100, top: 50, width: 100, height: 100 },
+)
+eq(rects.length, 2, '两个矩形都保留')
+assert(Math.abs(rects[0]!.x - 0.1) < 1e-9 && Math.abs(rects[0]!.w - 0.4) < 1e-9, '矩形归一化正确')
+eq(rects[1]!.x, 0, '越界矩形被 clamp 到页面内')
+eq(normalizeRects([], { left: 0, top: 0, width: 0, height: 0 }).length, 0, '容器零尺寸不编造坐标')
+eq(rectToCss(rects[0]!).left, '10%', '矩形可转成 CSS 百分比')
+
+const range = resolveSelectionRange(
+  page.spans,
+  { spanIndex: 0, offset: 2 },
+  { spanIndex: 1, offset: 3 },
+)
+eq(String([range?.start, range?.end]), String([2, 9]), '跨片段选区映射为有序字符区间')
+const reversed = resolveSelectionRange(
+  page.spans,
+  { spanIndex: 1, offset: 3 },
+  { spanIndex: 0, offset: 2 },
+)
+eq(String([reversed?.start, reversed?.end]), String([2, 9]), '反向拖动同样得到有序区间')
+eq(resolveSelectionRange(page.spans, { spanIndex: 0, offset: 1 }, { spanIndex: 0, offset: 1 }), null, '零长度选区被忽略')
+eq(resolveSelectionRange(page.spans, { spanIndex: 9, offset: 0 }, { spanIndex: 0, offset: 1 }), null, '无效片段下标返回空')
+eq(String(spansInRange(page.spans, 4, 7)), String([0, 1]), '字符区间映射到覆盖片段')
+
+console.log('PDF 原件与标注持久化')
+const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })
+const doc = await saveReading({
+  title: 'Sample',
+  type: 'pdf',
+  content: 'Alpha beta\n\nNext',
+  blob,
+  media_type: 'application/pdf',
+  ext: 'pdf',
+  pdf_pages: ['Alpha beta', 'Next'],
+  pdf_page_count: 2,
+  pdf_text_available: true,
+})
+const reread = await getReading(doc.id)
+eq(reread?.type, 'pdf', 'PDF 类型落库可读回')
+eq(reread?.pdf_page_count, 2, '页数行内字段保留')
+eq(String(reread?.pdf_pages), String(['Alpha beta', 'Next']), '逐页文本行内字段保留')
+eq(reread?.pdf_text_available, true, '文本可用性标记保留')
+assert(reread?.blob instanceof Blob && reread.blob.size === 3, '原始 Blob 原样保存（未被改写）')
+eq(readingHref(reread!), '/pdf/' + doc.id, 'PDF 走独立阅读页')
+eq(readingHref({ id: 'x', type: 'book' }), '/reader/x', '非 PDF 仍走原阅读器')
+
+const ann = await addPdfAnnotation({
+  doc_id: doc.id,
+  page: 1,
+  start: 0,
+  end: 5,
+  text: 'Alpha',
+  kind: 'underline',
+  style: 'highlight',
+  color: 'yellow',
+  pdf_rects: [{ x: 0.1, y: 0.2, w: 0.3, h: 0.02 }],
+  pdf_quote: 'Alpha',
+})
+const listed = await listPdfAnnotations(doc.id)
+eq(listed.length, 1, 'PDF 标注写入 annotations 表并可查询')
+eq(listed[0]!.source, 'pdf', '写入 source 标记以区分阅读器批注')
+eq(listed[0]!.owner, 'guest', '无账号体系时新写入行带 owner=guest')
+eq(listed[0]!.para, 0, 'PDF 标注保留 para 字段兼容既有类型')
+eq(String(listed[0]!.pdf_rects), String([{ x: 0.1, y: 0.2, w: 0.3, h: 0.02 }]), '归一化矩形落库可读回')
+
+// 阅读器批注不应混进 PDF 列表
+await storage.table('annotations').put({
+  id: 'an_reader_test',
+  doc_id: doc.id,
+  page: 1,
+  para: 0,
+  start: 0,
+  end: 2,
+  text: 'other',
+  kind: 'underline',
+  created_at: Date.now(),
+  updated_at: Date.now(),
+})
+eq((await listPdfAnnotations(doc.id)).length, 1, 'PDF 列表不混入其它来源批注')
+
+await updatePdfAnnotation(ann.id, { thought: '记住这个词', color: 'blue' })
+const updated = (await listPdfAnnotations(doc.id)).find((a) => a.id === ann.id)
+eq(updated?.thought, '记住这个词', '笔记正文可更新')
+eq(updated?.color, 'blue', '划线颜色可更新')
+
+await deletePdfAnnotation(ann.id)
+eq((await listPdfAnnotations(doc.id)).length, 0, '标注可删除')
+await deleteReading(doc.id)
+eq(await getReading(doc.id), undefined, 'PDF 素材可删除')
+eq((await listPdfAnnotations(doc.id)).length, 0, '删除素材级联清理 PDF 标注')
+
+console.log('OCR 回退索引与书架')
+const merged = effectivePdfPages(['', 'Real text'], ['OCR text', 'ignored'])
+eq(String(merged.texts), String(['OCR text', 'Real text']), '空页用 OCR 补位，有提取文本的页不被覆盖')
+eq(merged.source, 'mixed', '来源如实标记为混合')
+eq(effectivePdfPages(['', 'x'], []).source, 'extracted', '没有 OCR 结果时不谎称混合')
+eq(effectivePdfPages(['', ''], ['a', 'b']).source, 'ocr', '全书 OCR 来源正确')
+eq(searchPages(merged.texts, 'ocr')[0]?.page, 1, 'OCR 文本可被搜索命中')
+eq(
+  ocrFailureMessage('paddle_submit_failed'),
+  'OCR 服务未接入（后端未配置 PaddleOCR 令牌）',
+  'OCR 未接入如实提示',
+)
+eq(
+  ocrFailureMessage('backend_unreachable'),
+  '本地后端服务未连接：请确认 shutree 后端已启动（默认 127.0.0.1:8787）',
+  '后端未启动如实提示',
+)
+eq(ocrFailureMessage('识别超时'), '识别超时', '普通失败原因原样保留')
+assert(
+  ocrFailureMessage('请求过于频繁，请在 60 秒后重试').includes('已完成页会自动跳过'),
+  '限流提示说明断点续识别',
+)
+eq(String(pendingOcrPages(['', '', ''], 3)), String([1, 2, 3]), '全部未识别时重试所有页')
+eq(String(pendingOcrPages(['有字', '', '有字'], 3)), String([2]), '重试只补未识别页，已成功页跳过')
+eq(String(pendingOcrPages(['a', 'b'], 5)), String([3, 4, 5]), '已有文本少于页数时补齐剩余页')
+
+const shelfPdf = await saveReading({
+  title: 'Shelf PDF',
+  type: 'pdf',
+  content: 'x',
+  blob: new Blob(['x']),
+  pdf_pages: ['x'],
+  pdf_page_count: 1,
+  on_shelf: true,
+})
+const shelfBook = await saveReading({ title: 'Shelf Book', type: 'book', content: 'y', on_shelf: true })
+const shelfIds = (await getShelfBooks()).map((b) => b.id)
+assert(shelfIds.includes(shelfPdf.id), 'PDF 出现在书架')
+assert(shelfIds.includes(shelfBook.id), '原书籍仍在书架')
+await updatePdfOcrIndex(shelfPdf.id, ['OCR only'], 'OCR only', 'ocr')
+const updatedDoc = await getReading(shelfPdf.id)
+eq(updatedDoc?.pdf_text_source, 'ocr', 'OCR 来源落库可读回')
+eq(String(updatedDoc?.pdf_ocr_pages), String(['OCR only']), 'OCR 文本另存为索引字段')
+assert(updatedDoc?.blob instanceof Blob && updatedDoc.blob.size === 1, '写 OCR 索引不碰原件 Blob')
+
+const scanDoc = await saveReading({
+  title: 'Scan PDF',
+  type: 'pdf',
+  content: '',
+  blob: new Blob(['s']),
+  pdf_pages: [''],
+  pdf_page_count: 1,
+  pdf_text_available: false,
+  pdf_ocr_pages: ['自动识别文字'],
+  pdf_text_source: 'ocr',
+  pdf_ocr_status: 'done',
+  pdf_ocr_message: '已自动 OCR 识别 1 / 1 页',
+})
+const scanRead = await getReading(scanDoc.id)
+eq(scanRead?.pdf_ocr_status, 'done', '自动 OCR 状态落库可读回')
+eq(scanRead?.pdf_ocr_message, '已自动 OCR 识别 1 / 1 页', '自动 OCR 提示落库可读回')
+await updatePdfOcrIndex(scanDoc.id, [], '', 'extracted', 'unavailable', '自动 OCR 未成功：未接入')
+eq((await getReading(scanDoc.id))?.pdf_ocr_status, 'unavailable', 'OCR 失败状态可更新')
+
+console.log('译文保存与管理')
+const trDoc = await saveReading({
+  title: 'Translation PDF',
+  type: 'pdf',
+  content: 'Hello',
+  blob: new Blob(['t']),
+  pdf_translations: [
+    { id: 'tr_1', page: 1, source: 'Hello', translated: '你好', created_at: 1000 },
+  ],
+})
+const trRead = await getReading(trDoc.id)
+eq(trRead?.pdf_translations?.length, 1, '译文历史落库可读回')
+eq(trRead?.pdf_translations?.[0]?.translated, '你好', '译文内容保留')
+await updatePdfTranslations(trDoc.id, [])
+eq((await getReading(trDoc.id))?.pdf_translations?.length, 0, '译文可删除且不编造残留')
+
+await storage.clearAll()
+if (failed > 0) {
+  console.error(`${failed} 项失败`)
+  process.exit(1)
+}
+console.log('PDF 单测全部通过 ✓')

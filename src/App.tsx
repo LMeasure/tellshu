@@ -19,6 +19,8 @@ import { Profile } from '@/pages/Profile'
 import { Settings } from '@/pages/Settings'
 import { Import } from '@/pages/Import'
 import { Reader } from '@/pages/Reader'
+import { PdfReader } from '@/pages/PdfReader'
+import { SeriesDetail } from '@/pages/SeriesDetail'
 import { Collections } from '@/pages/Collections'
 import { CollectionDetail } from '@/pages/CollectionDetail'
 import { Recitations } from '@/pages/Recitations'
@@ -175,6 +177,10 @@ export default function App() {
       />
       {/* 阅读器：全屏沉浸（2026-10-07 起不再套 AppShell —— 沉浸式阅读没有底部 Tab） */}
       <Route path="/reader/:id" element={<Reader />} />
+      {/* PDF 原件只读阅读器：全屏沉浸，划线/笔记/译文另存，不写回原件 */}
+      <Route path="/pdf/:id" element={<PdfReader />} />
+      {/* 丛书二级目录：大部头 EPUB 拆册后在书架仍是一个整体入口 */}
+      <Route path="/series/:id" element={<SeriesDetail />} />
       <Route
         path="/recitations"
         element={

@@ -21,6 +21,7 @@
 
 import { storage } from '@/services/storage'
 import { saveReading } from '@/domain/learning'
+import { getCurrentOwner, normalizeOwner, ownerBoundaryEnabled, rowsOwnedBy } from '@/domain/owner'
 import type { ReadingDoc } from '@/domain/learning'
 import type {
   StudyNoteBilingualNote,
@@ -77,7 +78,8 @@ export async function saveTranscriptRecord(t: Transcript): Promise<TranscriptRec
     ...(prev ?? {}),
     ...fresh,
     created_at: prev?.created_at ?? fresh.created_at,
-    owner: ownerForOverwrite(prev?.owner),
+    // 覆盖保留原行 owner（入参带的 owner / 空字符串都盖不掉）；新行写当前 owner。
+    owner: prev ? ownerForOverwrite(prev.owner) : await getCurrentOwner(),
   }
   // toTranscriptRecord 总会带上 fileName 键；未提供时值是 undefined，展开会把已有文件名抹掉。
   if (t.fileName === undefined) {
@@ -173,12 +175,15 @@ export async function reconcileTranscriptReadings(): Promise<void> {
 }
 
 export async function getTranscriptRecord(id: string): Promise<TranscriptRecord | undefined> {
-  return storage.table('transcripts').get(id)
+  const owner = await getCurrentOwner()
+  const row = await storage.table('transcripts').get(id)
+  return row && normalizeOwner(row.owner) === owner ? row : undefined
 }
 
-/** 全部字幕（无序；调用方按 created_at 排序）。 */
+/** 全部字幕（无序；调用方按 created_at 排序）。只返回当前 owner 的记录。 */
 export async function listTranscriptRecords(): Promise<TranscriptRecord[]> {
-  return storage.table('transcripts').toArray()
+  const owner = await getCurrentOwner()
+  return rowsOwnedBy(await storage.table('transcripts').toArray(), owner)
 }
 
 /* ------------------------------------------------------------------ */
@@ -197,9 +202,16 @@ export interface StudyNoteDraft {
   source?: StudyNoteSource
 }
 
-function draftToRecord(draft: StudyNoteDraft, id: string, createdAt: number, nowMs: number): StudyNoteRecord {
+function draftToRecord(
+  draft: StudyNoteDraft,
+  id: string,
+  createdAt: number,
+  nowMs: number,
+  owner: string,
+): StudyNoteRecord {
   return {
     id,
+    owner,
     transcript_id: draft.transcript_id,
     summary: draft.summary,
     bilingual_notes: draft.bilingual_notes,
@@ -219,29 +231,32 @@ function draftToRecord(draft: StudyNoteDraft, id: string, createdAt: number, now
  */
 export async function upsertStudyNote(draft: StudyNoteDraft): Promise<StudyNoteRecord> {
   const table = storage.table('studyNotes')
-  const existing = await table.whereIndex('transcript_id', draft.transcript_id)
+  const owner = await getCurrentOwner()
+  const all = await table.whereIndex('transcript_id', draft.transcript_id)
+  // 账号态：只看自己 owner 的行（不得改写别人的稿）。
+  // 游客态：沿用 PR #20 口径，不按 owner 拦截，但覆盖时绝不改写已有 owner。
+  const existing = ownerBoundaryEnabled(owner) ? rowsOwnedBy(all, owner) : all
   const now = Date.now()
   if (existing.length > 0) {
     const prev = existing[0]
-    const fresh = draftToRecord(draft, prev.id, prev.created_at, now)
     const record: StudyNoteRecord = {
       ...prev,
-      ...fresh,
-      owner: ownerForOverwrite(prev.owner),
+      ...draftToRecord(draft, prev.id, prev.created_at, now, ownerForOverwrite(prev.owner)),
     }
     await table.put(record)
     return record
   }
-  const record: StudyNoteRecord = {
-    ...draftToRecord(draft, newId(), now, now),
-    owner: 'guest',
-  }
+  const record = draftToRecord(draft, newId(), now, now, owner)
   await table.put(record)
   return record
 }
 
 export async function getStudyNoteByTranscriptId(transcriptId: string): Promise<StudyNoteRecord | undefined> {
-  const rows = await storage.table('studyNotes').whereIndex('transcript_id', transcriptId)
+  const owner = await getCurrentOwner()
+  const rows = rowsOwnedBy(
+    await storage.table('studyNotes').whereIndex('transcript_id', transcriptId),
+    owner,
+  )
   return rows[0]
 }
 
@@ -251,13 +266,19 @@ export async function patchStudyNote(
   patch: Partial<Pick<StudyNoteRecord, 'summary' | 'bilingual_notes' | 'key_points' | 'vocabulary' | 'status' | 'source'>>,
 ): Promise<StudyNoteRecord | undefined> {
   const table = storage.table('studyNotes')
+  const owner = await getCurrentOwner()
   const prev = await table.get(id)
+  // 账号态：不得改写别人的稿；游客态沿用 PR #20 口径（放行，但 owner 由 ...prev 原样保留）。
   if (prev === undefined) return undefined
+  if (ownerBoundaryEnabled(owner) && normalizeOwner(prev.owner) !== owner) return undefined
   const record: StudyNoteRecord = { ...prev, ...patch, updated_at: Date.now() }
   await table.put(record)
   return record
 }
 
 export async function deleteStudyNote(id: string): Promise<void> {
+  const owner = await getCurrentOwner()
+  const row = await storage.table('studyNotes').get(id)
+  if (!row || normalizeOwner(row.owner) !== owner) return
   await storage.table('studyNotes').delete(id)
 }

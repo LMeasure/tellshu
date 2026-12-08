@@ -75,7 +75,15 @@ export async function extractEpubText(file: File | ArrayBuffer): Promise<string>
  *   3. 都取不到 → 按 spine 顺序生成「第 N 节」占位标题（结构真实，不虚构内容）
  * 章节正文顺序始终以 spine 为准，标题只是附加信息。
  */
-export async function extractEpubBook(file: File | ArrayBuffer): Promise<ParsedBook> {
+export interface EpubChapterEntry {
+  title: string
+  text: string
+  /** 本条目段落数，供分册后重建 chapters.para */
+  paras: number
+}
+
+/** 按 spine 顺序读出每章；大 EPUB 由调用方分册，不在这里拼全文 */
+async function readSpine(file: File | ArrayBuffer): Promise<EpubChapterEntry[]> {
   const zip = await JSZip.loadAsync(file as any)
   const containerFile = zip.file('META-INF/container.xml')
   if (!containerFile) throw new Error('缺少 META-INF/container.xml')
@@ -90,12 +98,8 @@ export async function extractEpubBook(file: File | ArrayBuffer): Promise<ParsedB
   const { manifest, spine, navHref, ncxHref } = parseOpf(opfXml)
   if (spine.length === 0) throw new Error('OPF 未声明 spine')
 
-  // 1) 目录：先试 EPUB3 nav，再试 NCX
   const tocTitles = await loadTocTitles(zip, opfPath, navHref, ncxHref)
-
-  const chapters: BookChapter[] = []
-  const parts: string[] = []
-  let paraCursor = 0
+  const entries: EpubChapterEntry[] = []
   for (const id of spine) {
     const href = manifest[id]
     if (!href) continue
@@ -104,24 +108,41 @@ export async function extractEpubBook(file: File | ArrayBuffer): Promise<ParsedB
     if (!xhtml) continue
     const text = htmlToText(await xhtml.async('text'))
     if (!text) continue
+    const paras = text.split(/\n+/).filter(Boolean).length
+    if (paras === 0) continue
 
-    const paras = text.split(/\n+/).filter(Boolean)
-    if (paras.length === 0) continue
-
-    // 标题：TOC 里指向本文件的条目优先，否则用「第 N 节」
     const title =
       tocTitles.get(stripFragment(full)) ||
       tocTitles.get(stripFragment(full).split('/').pop() || '') ||
-      `第 ${chapters.length + 1} 节`
-
-    chapters.push({ title, para: paraCursor })
-    parts.push(text)
-    paraCursor += paras.length
+      `第 ${entries.length + 1} 节`
+    entries.push({ title, text, paras })
   }
+  return entries
+}
 
-  const content = parts.join('\n\n').replace(/\n{3,}/g, '\n\n').trim()
+/** 小 EPUB 走原路径：拼成单本，行为不变 */
+export async function extractEpubBook(file: File | ArrayBuffer): Promise<ParsedBook> {
+  const entries = await readSpine(file)
+  const chapters: BookChapter[] = []
+  let paraCursor = 0
+  for (const entry of entries) {
+    chapters.push({ title: entry.title, para: paraCursor })
+    paraCursor += entry.paras
+  }
+  const content = entries
+    .map((e) => e.text)
+    .join('\n\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
   if (!content) throw new Error('EPUB 未提取到可读文本')
   return { content, chapters }
+}
+
+/** 大 EPUB 用这个：保留每章原文，由导入层按体积分册，不拼 162MB 单字符串 */
+export async function extractEpubChapters(file: File | ArrayBuffer): Promise<EpubChapterEntry[]> {
+  const entries = await readSpine(file)
+  if (entries.length === 0) throw new Error('EPUB 未提取到可读文本')
+  return entries
 }
 
 /** 读取目录标题：key 为去 fragment 的资源路径（或文件名），value 为标题 */

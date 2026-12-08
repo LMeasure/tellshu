@@ -18,6 +18,7 @@ import type { DiagnoseLevel } from '../lib/diagnostic'
 import type { StudyNoteRecord, TranscriptRecord, TranscriptSegment } from './transcript/types'
 import type { SpellingSession } from './spelling'
 import type { WordLearningSession } from './wordLearning'
+import type { PdfRect, PdfTextSource } from './pdf'
 
 /** 诊断等级沿用 lib/diagnostic 的定义，避免两处各写一份后漂移 */
 export type { DiagnoseLevel }
@@ -65,7 +66,7 @@ export interface ReviewLog {
   deleted_at?: number | null
 }
 
-export type ReadingType = 'article' | 'book' | 'audio' | 'transcript'
+export type ReadingType = 'article' | 'book' | 'audio' | 'transcript' | 'pdf'
 
 /** 书签：页级标记 + 挂靠段落（目录里列出并可跳转） */
 export interface ReadingBookmark {
@@ -105,15 +106,46 @@ export interface ReadingAnnotation {
    * 无账号体系时不会有值 —— 不编造，等账号/社区接入后再写入。
    */
   author?: string
+  /** 账号范围（v12 已建索引）；无账号体系时新写入行默认 'guest' */
+  owner?: string
   created_at: number
   updated_at: number
-  /** 多端隔离（v12 已索引；新写入缺省 'guest'） */
-  owner?: string
+  /** PDF 只读标注层：归一化矩形（页面容器 0..1），跨行选区可有多段 */
+  pdf_rects?: PdfRect[]
+  /** PDF 选中的原文引文（仅用于回显，不写回原件） */
+  pdf_quote?: string
+  /** 'pdf' = PDF 标注层的批注；留空 = 原阅读器批注 */
+  source?: 'pdf'
+}
+
+/** PDF 译文记录（另存独立字段，原件不动；译文来自真实服务，不编造） */
+export interface PdfTranslation {
+  id: string
+  /** 来源页码，从 1 开始；选区翻译与整页翻译都记 */
+  page: number
+  /** 被翻译的原文 */
+  source: string
+  /** 真实语料返回的译文（或本地语料命中的译文） */
+  translated: string
+  /** 语料来源署名（本地 CC BY 语料逐句署名） */
+  attribution?: string
+  created_at: number
+}
+
+/** 扫描页 OCR 文本框（归一化 0..1），供透明文本层原位选中 */
+export interface PdfOcrSpan {
+  text: string
+  x: number
+  y: number
+  width: number
+  height: number
 }
 
 /** 导入并本地保存的阅读素材（文章/书籍/音频，见 06 §7.1） */
 export interface ReadingDoc {
   id: string
+  /** 归属账号；缺省按游客处理（行内可选字段，零 schema 变更） */
+  owner?: string
   title: string
   type: ReadingType
   /** 文本内容（文章/书籍提取的文本）；音频类型为占位空串 */
@@ -160,8 +192,36 @@ export interface ReadingDoc {
    * 非索引字段，随对象整体存储，不需 Dexie 升版本。
    */
   segments?: TranscriptSegment[]
-  /** 多端隔离（v12 已索引；新写入缺省 'guest'，覆盖保存保留原值） */
-  owner?: string
+  /**
+   * PDF 类型（type==='pdf'）：原件以 blob 只读保存，以下是从原件提取的索引，
+   * 全部为行内可选字段 —— 不新增 Dexie version、不改 stores()。
+   */
+  /** 逐页文本（无文本层的页为空串，不编造） */
+  pdf_pages?: string[]
+  /** 原件页数（提取失败时缺省） */
+  pdf_page_count?: number
+  /** 是否至少有一页提取到了文本 */
+  pdf_text_available?: boolean
+  /** OCR 回退文本（索引 = 页码-1）；只是检索索引，不是原件内嵌文字 */
+  pdf_ocr_pages?: string[]
+  /** 扫描页 OCR 文本框（按页，归一化坐标），原位选中用；零 schema 变更 */
+  pdf_ocr_blocks?: PdfOcrSpan[][]
+  /** 当前搜索索引来源，UI 必须如实显示 */
+  pdf_text_source?: PdfTextSource
+  /** 导入时自动 OCR 的结果状态（仅无文本层的扫描版写入） */
+  pdf_ocr_status?: 'done' | 'failed' | 'unavailable'
+  /** 自动 OCR 的可读结果 / 失败原因，在阅读页如实显示 */
+  pdf_ocr_message?: string
+  /** PDF 译文历史（行内字段，零 schema 变更） */
+  pdf_translations?: PdfTranslation[]
+  /** 丛书容器：书架只显示一个整体入口，点进去是二级目录 */
+  is_series?: boolean
+  /** 丛书容器的子册 doc id（按阅读顺序） */
+  series_children?: string[]
+  /** 子册所属丛书容器 id */
+  series_id?: string
+  /** 子册在丛书中的序号（从 1 开始） */
+  series_index?: number
 }
 
 /** 学习时长按日累计（计入个人中心可视化，见 06 §7.3） */
@@ -199,6 +259,8 @@ export interface DictationProgress {
 /** 背诵录音（真实音频文件，存本地，自动归档到「我的-背诵」） */
 export interface Recitation {
   id: string
+  /** 归属账号；缺省按游客处理（行内可选字段，零 schema 变更） */
+  owner?: string
   /** 来源素材（书籍 / 文章），可空（自由背诵） */
   doc_id?: string
   doc_title?: string
@@ -212,14 +274,14 @@ export interface Recitation {
   media_type: string
   created_at: number
   blob: Blob
-  /** 多端隔离（v12 已索引；新写入缺省 'guest'） */
-  owner?: string
 }
 
 /** 一次诊断的结果（个人中心展示当前等级与历史） */
 export interface DiagnoseRow {
   id?: number
   at: number
+  /** 归属账号；缺省按游客处理（行内可选字段，零 schema 变更） */
+  owner?: string
   /** 答对数 */
   correct: number
   /** 总题数 */
@@ -359,6 +421,8 @@ export interface AccountSettingsRow {
 export interface SessionRow {
   user_id: string // PK
   email: string
+  /** true = 游客会话（owner 归属仍为 'guest'）；缺省/false = 注册账号 */
+  is_guest?: boolean
   access_token: string
   refresh_token: string
   expires_at: number

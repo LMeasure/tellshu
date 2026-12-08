@@ -57,6 +57,8 @@ export interface JobStatusResponse {
   sourceBook: string
   pageKind: PageKind
   text: string | null
+  /** OCR 文本框（原图像素坐标），done 后可用于扫描页透明文本层 */
+  blocks: Array<{ text: string; bbox: [number, number, number, number] }> | null
   summary: ScanProcessSummary | null
   error: ScanError | null
 }
@@ -239,6 +241,11 @@ async function requestJson<T>(
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw new Error('请求超时，请稍后重试')
+    }
+    // fetch 断线时浏览器只给 "Failed to fetch"，直接显示给用户像莫名其妙的报错。
+    // 统一成后端 unreachable 信号，上层 ocrFailureMessage 会翻成人话。
+    if (error instanceof TypeError && /failed to fetch|networkerror|fetch failed/i.test(error.message)) {
+      throw new Error('backend_unreachable')
     }
     throw error
   } finally {
