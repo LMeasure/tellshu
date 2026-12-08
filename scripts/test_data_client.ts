@@ -18,8 +18,9 @@ import {
   resetDataBaseUrl,
   DATA_VERSION,
 } from '../src/data/dataClient'
+import { loadLinguaBank, loadLinguaThemes } from '../src/data/repository'
 
-type MockRes = { ok: boolean; status: number; body: unknown }
+type MockRes = { ok: boolean; status: number; body: unknown; contentType?: string }
 let calls: string[] = []
 let responder: (url: string) => MockRes = () => ({ ok: true, status: 200, body: {} })
 
@@ -67,6 +68,10 @@ function installMock() {
     return {
       ok: r.ok,
       status: r.status,
+      headers: {
+        get: (name: string) =>
+          name.toLowerCase() === 'content-type' ? (r.contentType ?? 'application/json') : null,
+      },
       json: async () => r.body,
     } as unknown as Response
   }) as unknown as typeof fetch
@@ -157,6 +162,62 @@ async function main() {
     `缓存条目被限制在上限内（实际 ${dataCacheSize()} ≤ 48）`,
   )
   assert(dataCacheSize() === 48, `连续 60 次请求后缓存为 48（实际 ${dataCacheSize()}）`)
+
+  console.log('[dataClient] HTML 回落不当作词库')
+  resetScenario()
+  responder = () => ({
+    ok: true,
+    status: 200,
+    body: '<!doctype html><title>述树</title>',
+    contentType: 'text/html; charset=utf-8',
+  })
+  const html1 = await fetchData<null>('index.json', null)
+  assert(html1 === null, '200 + text/html（SPA 回落）返回 fallback，不编造词条')
+  assert(calls.length === 1, `HTML 响应不重试（实际 ${calls.length}）`)
+  const html2 = await fetchData<null>('index.json', null)
+  assert(html2 === null && calls.length === 2, 'HTML 结果不入缓存，下次会重新尝试')
+
+  console.log('[repository] 主题 / 难度档失败不钉死空列表')
+  resetScenario()
+  responder = (url) => {
+    if (url.endsWith('themes/index.json')) return { ok: false, status: 404, body: null }
+    if (url.endsWith('bank/index.json')) return { ok: false, status: 404, body: null }
+    return { ok: true, status: 200, body: {} }
+  }
+  const themesMiss = await loadLinguaThemes()
+  const bankMiss = await loadLinguaBank()
+  assert(themesMiss.length === 0 && bankMiss.length === 0, '索引 404 时主题和难度档都是空列表')
+  const missedCalls = calls.length
+  responder = (url) => {
+    if (url.endsWith('themes/index.json')) {
+      return {
+        ok: true,
+        status: 200,
+        body: { themes: [{ id: 'animals', name: 'animals', name_zh: '动物', count: 428, file: 'themes/animals.json', levels: [] }] },
+      }
+    }
+    if (url.endsWith('bank/index.json')) {
+      return {
+        ok: true,
+        status: 200,
+        body: { bank: [{ id: 'L1', level: 1, label: '基础常用', count: 1775, file: 'bank/L1.json' }] },
+      }
+    }
+    return { ok: true, status: 200, body: {} }
+  }
+  const themesHit = await loadLinguaThemes()
+  const bankHit = await loadLinguaBank()
+  assert(
+    themesHit.length === 1 && themesHit[0]?.name_zh === '动物',
+    `失败后再次读取能拿到真实主题（实际 ${themesHit.map((t) => t.name_zh).join(',') || '空'}）`,
+  )
+  assert(
+    bankHit.length === 1 && bankHit[0]?.label === '基础常用',
+    `失败后再次读取能拿到真实难度档（实际 ${bankHit.map((b) => b.label).join(',') || '空'}）`,
+  )
+  assert(calls.length > missedCalls, '失败结果没有被 repository 钉死，后续请求真的发出去了')
+  const themesAgain = await loadLinguaThemes()
+  assert(themesAgain === themesHit, '成功读到的主题清单会被复用')
 
   unmuteConsole()
   restoreFetch()

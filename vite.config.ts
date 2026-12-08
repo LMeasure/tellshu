@@ -94,6 +94,30 @@ function localDataPlugin(): Plugin {
 }
 
 /**
+ * 生产构建若没带上 VITE_DATA_BASE_URL，产物会请求同源
+ * `/data/linguabase/<version>/`。Cloudflare Pages 上这条路径不存在，
+ * SPA 回落成 index.html，词库与学习页就停在「待接入」。
+ * 只警告、不让构建失败：本地自托管可以把 data/ 放到站点根，同源回退是合法的。
+ */
+function warnIfProductionDataBaseMissing(): Plugin {
+  return {
+    name: 'shushu-data-base-warning',
+    configResolved(config) {
+      if (config.command !== 'build') return
+      const configured = config.env.VITE_DATA_BASE_URL
+      if (typeof configured === 'string' && configured.trim()) return
+      config.logger.warn(
+        '\n[shushu] 这次生产构建没有 VITE_DATA_BASE_URL。' +
+          '浏览器会去同源 /data/linguabase/<version>/ 拉词库；' +
+          'Cloudflare Pages 上该路径会回落成首页 HTML，学习页与「词库 → 按主题」会停在「待接入」。' +
+          '请在构建环境设为已发布的 linguabase/v1 公开前缀（末尾带 /）后重新部署。' +
+          'Vite 在构建期把这个值写进产物，只改 Pages 的运行时变量、不重新构建不会生效。\n',
+      )
+    },
+  }
+}
+
+/**
  * PWA 配置（P1）
  * ------------------------------------------------------------------
  * 目标：可「添加到主屏幕」，离线打开已加载过的内容。
@@ -191,6 +215,7 @@ export default defineConfig({
   plugins: [
     react(),
     localDataPlugin(),
+    warnIfProductionDataBaseMissing(),
     VitePWA({
       registerType: 'autoUpdate',
       // 不配 includeAssets：public/ 下的 ico/png 已被 globPatterns 覆盖，

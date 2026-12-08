@@ -300,24 +300,41 @@ function tupleToWord(t: LinguaWordTuple, topicId: string): ContentWord {
   }
 }
 
-/** 主题清单（约 8KB）。 */
+/**
+ * 主题清单（约 8KB）。
+ * 只缓存真正读到的清单。拉取失败（404、超时、站点把 `/data/...` 回落成 HTML）
+ * 不能把空数组钉死在本会话里 —— 否则词库页会一直停在「主题词库待接入」，
+ * 即使下一次请求已经能拿到 Linguabase categories。
+ * 清单本身是空数组时照实缓存：那是数据缺失，不编造主题。
+ */
 export function loadLinguaThemes(): Promise<LinguaTheme[]> {
-  if (!linguaThemesCache) {
-    linguaThemesCache = fetchData<{ themes?: unknown } | null>('themes/index.json', null).then((d) =>
-      Array.isArray(d?.themes) ? (d.themes as LinguaTheme[]) : [],
-    )
-  }
-  return linguaThemesCache
+  if (linguaThemesCache) return linguaThemesCache
+  const pending = fetchData<{ themes?: unknown } | null>('themes/index.json', null).then((d) => {
+    if (!d || !Array.isArray(d.themes)) {
+      if (linguaThemesCache === pending) linguaThemesCache = null
+      return []
+    }
+    return d.themes as LinguaTheme[]
+  })
+  linguaThemesCache = pending
+  return pending
 }
 
-/** 难度档清单（约 1KB）。 */
+/**
+ * 难度档清单（约 1KB）。失败不缓存，理由同 `loadLinguaThemes`。
+ * 读到的 `bank: []` 是真实空档，保留缓存。
+ */
 export function loadLinguaBank(): Promise<LinguaBankLevel[]> {
-  if (!linguaBankCache) {
-    linguaBankCache = fetchData<{ bank?: unknown } | null>('bank/index.json', null).then((d) =>
-      Array.isArray(d?.bank) ? (d.bank as LinguaBankLevel[]) : [],
-    )
-  }
-  return linguaBankCache
+  if (linguaBankCache) return linguaBankCache
+  const pending = fetchData<{ bank?: unknown } | null>('bank/index.json', null).then((d) => {
+    if (!d || !Array.isArray(d.bank)) {
+      if (linguaBankCache === pending) linguaBankCache = null
+      return []
+    }
+    return d.bank as LinguaBankLevel[]
+  })
+  linguaBankCache = pending
+  return pending
 }
 
 /**
@@ -331,10 +348,15 @@ export function loadLinguaTuples(
 ): Promise<ContentWord[]> {
   let p = linguaTupleCache.get(file)
   if (!p) {
-    p = fetchData<unknown>(file, null).then((d) =>
-      Array.isArray(d) ? (d as LinguaWordTuple[]).map((t) => tupleToWord(t, topicId)) : [],
-    )
-    linguaTupleCache.set(file, p)
+    const pending = fetchData<unknown>(file, null).then((d) => {
+      if (!Array.isArray(d)) {
+        if (linguaTupleCache.get(file) === pending) linguaTupleCache.delete(file)
+        return []
+      }
+      return (d as LinguaWordTuple[]).map((t) => tupleToWord(t, topicId))
+    })
+    p = pending
+    linguaTupleCache.set(file, pending)
   }
   return p.then((all) => (limit > 0 ? all.slice(0, limit) : all))
 }
@@ -343,10 +365,15 @@ export function loadLinguaTuples(
 export function loadLinguaDefs(shard: string): Promise<Record<string, string>> {
   let p = linguaDefsCache.get(shard)
   if (!p) {
-    p = fetchData<unknown>(`defs/${shard}.json`, null).then((d) =>
-      d && typeof d === 'object' ? (d as Record<string, string>) : {},
-    )
-    linguaDefsCache.set(shard, p)
+    const pending = fetchData<unknown>(`defs/${shard}.json`, null).then((d) => {
+      if (!d || typeof d !== 'object' || Array.isArray(d)) {
+        if (linguaDefsCache.get(shard) === pending) linguaDefsCache.delete(shard)
+        return {}
+      }
+      return d as Record<string, string>
+    })
+    p = pending
+    linguaDefsCache.set(shard, pending)
   }
   return p
 }

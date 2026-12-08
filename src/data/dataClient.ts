@@ -239,6 +239,15 @@ async function runFetch<T>(
         if (!isRetryable(undefined, res.status)) return fallback
         continue
       }
+      // 站点 SPA 回落会用 200 + index.html 应答 /data/linguabase/... 。
+      // 那不是词库。当成缺失，不把 HTML 当 JSON 解析，也不编造词条。
+      const contentType = res.headers?.get?.('content-type') ?? ''
+      if (contentType.toLowerCase().includes('text/html')) {
+        console.warn(
+          `[dataClient] 数据地址返回了 HTML 而不是 JSON ${url}（未设置 VITE_DATA_BASE_URL 时，Pages 会把 /data/linguabase/ 回落成首页）`,
+        )
+        return fallback
+      }
       return (await res.json()) as T
     } catch (error) {
       if (external?.aborted) return fallback // 调用方主动取消
