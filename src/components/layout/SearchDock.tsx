@@ -6,6 +6,7 @@ import { repository, type SearchHit } from '@/data/repository'
 import { speechService } from '@/services/speech'
 import { useAppStore, MAX_SEARCH_HISTORY } from '@/store/useAppStore'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
+import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import { cn } from '@/lib/utils'
 
 /**
@@ -211,7 +212,10 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
                       </li>
                     )}
                     {!loading && hits.length === 0 && (
-                      <li className="px-4 py-6 text-center text-sm text-muted-foreground">该词暂未收录</li>
+                      <li className="px-4 py-6 text-center text-sm text-muted-foreground">
+                        该词暂未收录
+                        <OnlineWordTranslation text={q} />
+                      </li>
                     )}
                     {!loading &&
                       shown.map((h) => (

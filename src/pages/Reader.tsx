@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Dialog } from '@/components/ui/dialog'
 import { InlineDictation } from '@/components/learning/InlineDictation'
+import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import { PageFlipContainer, type PageFlipHandle } from '@/components/reader/PageFlipContainer'
 import { ReaderControlCenter, type PanelTab } from '@/components/reader/ReaderControlCenter'
 import { NoteDetail } from '@/components/reader/NotesSheet'
@@ -1841,6 +1842,7 @@ function WordSheet({ sel, onAdd }: { sel: Sel; onAdd: () => void }) {
           <p className="mt-1 text-sm text-muted-foreground">
             该词未收录进词库，仍可直接加入生词本反复学习。
           </p>
+          <OnlineWordTranslation text={sel.word} />
         </div>
       )}
 
