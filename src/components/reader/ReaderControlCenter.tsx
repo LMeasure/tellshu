@@ -8,6 +8,7 @@ import {
   StickyNote,
   Trash2,
 } from 'lucide-react'
+import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { NotesPanel, type NotesPanelProps } from '@/components/reader/NotesSheet'
@@ -99,8 +100,12 @@ export function ReaderControlCenter({
       {/* 底部导航栏：fixed 图标栏（无文字），点击正文才显示；不被内容顶起；点击内部不隐藏 */}
       <nav
         className="fixed inset-x-0 bottom-0 z-50 flex h-14 items-stretch border-t border-border/60 bg-card safe-bottom"
+        {...{ [GESTURE_SHIELD_ATTR]: '' }}
         onClick={(e) => e.stopPropagation()}
         onPointerDown={(e) => e.stopPropagation()}
+        onPointerMove={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+        onPointerCancel={(e) => e.stopPropagation()}
         aria-label="阅读器导航"
       >
         {NAV.map((n) => {
@@ -127,9 +132,13 @@ export function ReaderControlCenter({
       {/* 面板：仅当选了某个导航图标（tab !== null）才显示，fixed 在导航栏上方（bottom-14）；点击内部不关闭 */}
       {tab !== null && (
       <div
-        className="fixed inset-x-0 bottom-14 z-50 max-h-[76vh] overflow-y-auto rounded-t-2xl bg-card shadow-soft animate-slide-up safe-bottom"
+        className="fixed inset-x-0 bottom-14 z-50 max-h-[76vh] select-text overflow-y-auto rounded-t-2xl bg-card shadow-soft animate-slide-up safe-bottom"
+        {...{ [GESTURE_SHIELD_ATTR]: '' }}
         onClick={(e) => e.stopPropagation()}
         onPointerDown={(e) => e.stopPropagation()}
+        onPointerMove={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+        onPointerCancel={(e) => e.stopPropagation()}
       >
         <div className="px-4 pb-4 pt-3">
           <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-muted-foreground/25" aria-hidden />

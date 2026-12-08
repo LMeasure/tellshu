@@ -8,6 +8,7 @@ import { speechService } from '@/services/speech'
 import { useAppStore, MAX_SEARCH_HISTORY } from '@/store/useAppStore'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
+import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 
 /**
@@ -191,12 +192,17 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
       {open &&
         createPortal(
           <div
-            className="fixed inset-x-0 top-0 z-50 flex flex-col bg-card"
-            style={{ bottom: 'var(--kb-inset, 0px)' }}
+            className="fixed inset-x-0 top-0 z-50 flex select-text flex-col bg-card"
+            style={{ bottom: 'var(--kb-inset, 0px)', touchAction: 'auto', overscrollBehavior: 'contain' }}
             role="dialog"
             aria-modal="true"
             aria-label="全局搜索"
             data-testid="search-overlay"
+            {...{ [GESTURE_SHIELD_ATTR]: '' }}
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerMove={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onPointerCancel={(e) => e.stopPropagation()}
           >
             {/* 顶栏：标题 + 收起 */}
             <div className="flex h-12 shrink-0 items-center justify-between border-b border-border/60 px-4">

@@ -6,6 +6,7 @@ import {
   ANNOTATION_STYLE_OPTIONS,
 } from '@/lib/annotate'
 import type { AnnotationColor, AnnotationStyle } from '@/domain/types'
+import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 
 /**
@@ -84,11 +85,15 @@ export function SelectionPopup({
     <div
       ref={boxRef}
       style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
-      className="fixed z-50 max-w-[92vw] rounded-xl border border-border bg-card p-1.5 shadow-soft"
+      className="fixed z-50 max-w-[92vw] select-text rounded-xl border border-border bg-card p-1.5 shadow-soft"
+      {...{ [GESTURE_SHIELD_ATTR]: '' }}
       onPointerDown={(e) => {
         e.stopPropagation()
         onInteract?.()
       }}
+      onPointerMove={(e) => e.stopPropagation()}
+      onPointerUp={(e) => e.stopPropagation()}
+      onPointerCancel={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
       data-testid="selection-popup"
     >

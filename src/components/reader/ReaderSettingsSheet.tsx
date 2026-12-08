@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { Segmented } from '@/components/ui/segmented'
 import { Button } from '@/components/ui/button'
+import { GESTURE_SHIELD_ATTR, swallowFollowingClick } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 import {
   READER_BRIGHTNESS,
@@ -607,12 +608,40 @@ function CoverOverlay({
 }) {
   return (
     <>
-      <div className="fixed inset-0 z-[54] bg-black/40" onClick={onCloseAll} aria-hidden />
+      <div
+        className="fixed inset-0 z-[54] bg-black/40"
+        {...{ [GESTURE_SHIELD_ATTR]: '' }}
+        onPointerDown={(e) => {
+          e.stopPropagation()
+          e.preventDefault()
+        }}
+        onPointerUp={(e) => {
+          e.stopPropagation()
+          e.preventDefault()
+          swallowFollowingClick()
+          onCloseAll()
+        }}
+        onPointerCancel={(e) => {
+          e.stopPropagation()
+          swallowFollowingClick()
+          onCloseAll()
+        }}
+        onClick={(e) => {
+          e.stopPropagation()
+          onCloseAll()
+        }}
+        aria-hidden
+      />
       <div
         className={cn(
-          'fixed inset-x-0 bottom-0 z-[55] flex max-h-[68vh] flex-col overflow-hidden rounded-t-2xl bg-card shadow-soft safe-bottom',
+          'fixed inset-x-0 bottom-0 z-[55] flex max-h-[68vh] select-text flex-col overflow-hidden rounded-t-2xl bg-card shadow-soft safe-bottom',
           fromRight ? 'animate-drawer-in' : 'animate-slide-up',
         )}
+        {...{ [GESTURE_SHIELD_ATTR]: '' }}
+        onPointerDown={(e) => e.stopPropagation()}
+        onPointerMove={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+        onPointerCancel={(e) => e.stopPropagation()}
         onClick={onCloseAll}
       >
         <div
