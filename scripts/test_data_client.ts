@@ -219,6 +219,55 @@ async function main() {
   const themesAgain = await loadLinguaThemes()
   assert(themesAgain === themesHit, '成功读到的主题清单会被复用')
 
+  console.log('[dataClient] Cache API 只留下成功的检索 JSON')
+  class MemCache {
+    map = new Map<string, Response>()
+    async match(request: string) {
+      return this.map.get(String(request))
+    }
+    async put(request: string, response: Response) {
+      this.map.set(String(request), response)
+    }
+    async delete(request: string) {
+      return this.map.delete(String(request))
+    }
+  }
+  const mem = new MemCache()
+  const prevCaches = (globalThis as { caches?: unknown }).caches
+  ;(globalThis as { caches?: unknown }).caches = { open: async () => mem }
+  resetScenario()
+  let persistCalls = 0
+  globalThis.fetch = (async () => {
+    persistCalls += 1
+    return new Response(JSON.stringify({ words: [1] }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    })
+  }) as typeof fetch
+  const persisted = await fetchData<{ words: number[] } | null>('search-index.json', null)
+  assert(persisted?.words?.length === 1 && persistCalls === 1, '搜索索引首次从网络读取')
+  clearDataCache()
+  const persistedAgain = await fetchData<{ words: number[] } | null>('search-index.json', null)
+  assert(
+    persistedAgain?.words?.length === 1 && persistCalls === 1,
+    `回访命中 Cache API，不再下载（实际请求 ${persistCalls}）`,
+  )
+  resetScenario()
+  persistCalls = 0
+  globalThis.fetch = (async () => {
+    persistCalls += 1
+    return new Response('<!doctype html><title>述树</title>', {
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' },
+    })
+  }) as typeof fetch
+  const htmlPersisted = await fetchData<null>('catalog.json', null)
+  clearDataCache()
+  const htmlPersistedAgain = await fetchData<null>('catalog.json', null)
+  assert(htmlPersisted === null && htmlPersistedAgain === null, 'HTML 回落仍然只当缺失')
+  assert(persistCalls === 2, `HTML 不写入 Cache API，下次仍请求（实际 ${persistCalls}）`)
+  ;(globalThis as { caches?: unknown }).caches = prevCaches
+
   unmuteConsole()
   restoreFetch()
 

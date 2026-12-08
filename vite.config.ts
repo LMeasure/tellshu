@@ -123,7 +123,7 @@ function warnIfProductionDataBaseMissing(): Plugin {
  * 目标：可「添加到主屏幕」，离线打开已加载过的内容。
  *
  * ⚠️ 绝不 precache 410MB 数据。数据走 runtimeCaching 按需入缓存：
- *   - 稳定小索引（index/manifest/catalog/themes|bank 的 index.json）→ NetworkFirst
+ *   - 稳定小索引（index/manifest/catalog/themes|bank|words 的 index.json）→ NetworkFirst
  *     联网优先拿最新，断网回退缓存，避免版本更新后读到旧索引
  *   - 版本化分片（books/ themes/<id>.json bank/L*.json defs/*.json）→ CacheFirst
  *     路径里带 v1，内容不可变，命中即回缓存，最省流量
@@ -143,7 +143,7 @@ function warnIfProductionDataBaseMissing(): Plugin {
  */
 const DATA_SHARD_RE = /\/linguabase\/v\d+\//
 const DATA_INDEX_RE =
-  /\/linguabase\/v\d+\/(?:index|manifest|catalog)\.json$|\/linguabase\/v\d+\/(?:themes|bank)\/index\.json$/
+  /\/linguabase\/v\d+\/(?:index|manifest|catalog)\.json$|\/linguabase\/v\d+\/(?:themes|bank|words)\/index\.json$/
 
 /**
  * /api 反向代理（2026-10-07）：

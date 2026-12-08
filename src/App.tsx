@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { prefetchLookupData } from '@/data/prefetchLookup'
 import { AppShell } from '@/components/layout/AppShell'
 import { useAppStore } from '@/store/useAppStore'
 import { StartLogin } from '@/pages/StartLogin'
@@ -32,6 +33,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode)
   }, [darkMode])
+
+  // 首屏画完后预热搜索索引与单词分片清单，让第一次查词不用再冷下载。
+  useEffect(() => {
+    prefetchLookupData()
+  }, [])
 
   return (
     <Routes>

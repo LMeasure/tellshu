@@ -303,21 +303,31 @@ function main() {
   assert(store.includes('wordDetail'), '详情页 UI 态进了 persist')
   assert(store.includes("wordDetail: s.wordDetail"), '状态被持久化（切页回来还在）')
 
-  console.log('[边界] 数据层：详情页加载走「先定位词本」')
+  console.log('[边界] 数据层：详情页先读微词分片，再才整本')
   const repo = src('data/repository.ts')
   assert(repo.includes('loadWordDetail'), '新增按词加载完整词条')
+  // repository.ts 是 CRLF。先换成 LF，否则 `\n}\n` 对不上函数结尾，切片会吞掉后面的函数。
+  const repoLf = repo.replace(/\r\n/g, '\n')
+  const bodyOf = (signature: string) => {
+    const start = repoLf.indexOf(signature)
+    return repoLf.slice(start, repoLf.indexOf('\n}\n', start))
+  }
   // 看函数体内部的调用顺序，而不是函数在文件里的位置
-  const fnStart = repo.indexOf('export async function loadWordDetail')
-  const fnBody = repo.slice(fnStart, repo.indexOf('\n}\n', fnStart))
+  const fnBody = bodyOf('export async function loadWordDetail')
+  const iShard = fnBody.indexOf('readWordShard')
   const iSearch = fnBody.indexOf('searchAllWords')
-  const iLookup = fnBody.indexOf('lookupWord(q)')
+  const iMap = fnBody.indexOf('getWordMap')
   assert(
-    iSearch > 0 && iLookup > iSearch,
-    '先走搜索索引定位词本，查不到才回退全量（避免一上来就 19MB）',
+    iShard > 0 && iSearch > iShard && iMap > iSearch,
+    '先读微词分片，分片不可用才定位一本词书，最后才全量（避免一上来就 19MB）',
+  )
+  const lookupBody = bodyOf('export async function lookupWord')
+  assert(
+    lookupBody.includes('loadWordDetail') && !lookupBody.includes('getWordMap'),
+    '阅读器查词走 loadWordDetail，不再为点一个词 Promise.all 五本',
   )
   // 词形还原查词：先便宜（按词本索引）再兜底（全量），不是一上来就建 19MB Map
-  const varStart = repo.indexOf('export async function lookupWordVariants')
-  const varBody = repo.slice(varStart, repo.indexOf('\n}\n', varStart))
+  const varBody = bodyOf('export async function lookupWordVariants')
   const iCheap = varBody.indexOf("loadWordDetail(c, { fullScan: false })")
   const iFull = varBody.indexOf('getWordMap()')
   assert(
