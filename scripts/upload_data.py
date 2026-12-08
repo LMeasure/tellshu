@@ -40,6 +40,9 @@
       允许短缓存，改词库时不至于让用户长时间读到旧目录
   * 另：分片带 immutable 也**不影响** PWA 的 Service Worker 更新
       —— SW 的缓存名带版本，且由 sw.js 自身控制失效。
+  * 检索索引与 words/ 微词分片默认 Content-Encoding: gzip
+      （r2.dev 不会替 application/json 做传输压缩）。浏览器 fetch 自动解压。
+      `--no-gzip` 可关掉。不要对已经带 Content-Encoding 的对象再开一层压缩。
 """
 
 from __future__ import annotations
@@ -67,6 +70,21 @@ SHORT_CACHE_NAMES = {
 SHORT_CACHE_REL = {
     'themes/index.json',
     'bank/index.json',
+    'words/index.json',
+}
+
+# 这些 JSON 在 r2.dev 上目前是明文（实测 search-index.json 无 Content-Encoding，
+# Content-Length 等于未压缩体积）。上传时加上 Content-Encoding: gzip，
+# 浏览器 fetch 会自动解压，回源体积立刻下降。已经带 Content-Encoding 的对象
+# 不要再套一层 Cloudflare 压缩规则，否则会双重 gzip。
+# 整本词书和 defs 不在这里 gzip：体积大，且详情热路径已改为 words/ 微词分片。
+# 若要让 books/ 与 defs/ 也压缩，把桶绑到走 Cloudflare 代理的自定义域名，
+# 并加一条只匹配「响应还没有 Content-Encoding」的压缩规则。
+GZIP_ROOT_NAMES = {
+    'search-index.json',
+    'index.json',
+    'catalog.json',
+    'manifest.json',
 }
 SHORT_CACHE_SECONDS = 300
 LONG_CACHE_SECONDS = 31536000  # 1 年
@@ -82,6 +100,17 @@ def content_type_for(name: str) -> str:
     return 'application/octet-stream'
 
 
+def should_gzip(rel: str, enabled: bool) -> bool:
+    if not enabled or not rel.endswith('.json'):
+        return False
+    name = rel.rsplit('/', 1)[-1]
+    if rel in SHORT_CACHE_REL:
+        return True
+    if name in GZIP_ROOT_NAMES and '/' not in rel:
+        return True
+    return rel.startswith('words/')
+
+
 def cache_control_for(rel: str) -> str:
     """rel 是相对于数据根目录的 POSIX 路径，如 bank/L1.json"""
     name = rel.rsplit('/', 1)[-1]
@@ -90,7 +119,7 @@ def cache_control_for(rel: str) -> str:
     return f'public, max-age={LONG_CACHE_SECONDS}, immutable'
 
 
-def build_plan(prefix: str) -> list[dict]:
+def build_plan(prefix: str, gzip_lookup: bool) -> list[dict]:
     if not DATA_DIR.is_dir():
         sys.exit(
             f'找不到数据目录：{DATA_DIR}\n'
@@ -109,6 +138,7 @@ def build_plan(prefix: str) -> list[dict]:
                 'size': path.stat().st_size,
                 'content_type': content_type_for(path.name),
                 'cache_control': cache_control_for(rel),
+                'gzip': should_gzip(rel, gzip_lookup),
             }
         )
     return plan
@@ -126,8 +156,10 @@ def print_plan(plan: list[dict], prefix: str) -> None:
     total = sum(p['size'] for p in plan)
     print(f'数据目录 : {DATA_DIR}')
     print(f'对象前缀 : {prefix}/')
+    gzipped = [p for p in plan if p['gzip']]
     print(f'文件数   : {len(plan)}')
     print(f'总体积   : {human(total)}')
+    print(f'gzip 上传 : {len(gzipped)} 个检索 JSON（Content-Encoding: gzip）')
     print()
     print('缓存头分布：')
     buckets: dict[str, int] = {}
@@ -144,6 +176,18 @@ def print_plan(plan: list[dict], prefix: str) -> None:
 
 
 def upload_one(client, bucket: str, item: dict) -> tuple[str, int]:
+    if item['gzip']:
+        import gzip
+        payload = gzip.compress(Path(item['local']).read_bytes(), compresslevel=6)
+        client.put_object(
+            Bucket=bucket,
+            Key=item['key'],
+            Body=payload,
+            ContentType=item['content_type'],
+            CacheControl=item['cache_control'],
+            ContentEncoding='gzip',
+        )
+        return item['key'], len(payload)
     client.upload_file(
         str(item['local']),
         bucket,
@@ -163,9 +207,14 @@ def main() -> None:
         '--prefix', default=os.environ.get('S3_PREFIX', f'linguabase/{DATA_VERSION}')
     )
     ap.add_argument('--jobs', type=int, default=8, help='并发上传数，默认 8')
+    ap.add_argument(
+        '--no-gzip',
+        action='store_true',
+        help='检索索引与 words/ 微词分片也按明文上传（默认对这些 JSON 设置 Content-Encoding: gzip）',
+    )
     args = ap.parse_args()
 
-    plan = build_plan(args.prefix)
+    plan = build_plan(args.prefix, gzip_lookup=not args.no_gzip)
     print_plan(plan, args.prefix)
 
     if args.dry_run:

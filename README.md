@@ -238,10 +238,19 @@ python scripts/upload_data.py           # 正式上传
 ```bash
 # 生成全词搜索索引 + 学习路径目录（两者都由词本 JSON 预计算）
 python3 scripts/build_search_index.py
+
+# 生成单词微词分片（详情页按前缀读取，不再为了一个词下载整本）
+python3 scripts/build_word_shards.py
+
+# 上传到 R2（words/ 与 search-index.json 默认 Content-Encoding: gzip）
+python3 scripts/upload_data.py --dry-run
+python3 scripts/upload_data.py
 ```
 
-产出 `data/linguabase/v1/search-index.json`（22,791 词，约 4MB，gzip 后 ~1.2MB，按需懒加载）
-与 `catalog.json`（约 1.4KB，学习路径用）。未跑该脚本时，搜索页与路径页会显示空状态，不会退回假数据。
+产出 `data/linguabase/v1/search-index.json`（22,791 词，约 4MB；r2.dev 不会替 JSON 做传输压缩，所以上传脚本对检索索引和 `words/` 设置 `Content-Encoding: gzip`）
+与 `catalog.json`（约 1.4KB，学习路径用），以及 `words/<前缀>.json`（22,791 词切成 1,920 个分片，合计约 30MB；最大的 `con.json` 约 736KB，gzip 后约 208KB，多数前缀只有几十 KB）。未跑这些脚本时，搜索页与路径页会显示空状态，详情页在没有 `words/index.json` 时退回单本词书，不会退回假数据。
+
+`pub-….r2.dev` 实测不会压缩 `application/json`。检索索引与微词分片靠上传时的 `Content-Encoding: gzip`。整本 `books/` 与 `defs/` 若也要压缩，把桶绑到走 Cloudflare 代理的自定义域名，并只压缩「还没有 Content-Encoding」的响应，避免和已经 gzip 的对象叠成两层。
 
 ---
 

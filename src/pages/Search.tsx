@@ -9,7 +9,9 @@ import {
   type DictSearchHit,
   type GlobalWordHit,
 } from '@/data/dictClient'
+import { prefetchLookupData } from '@/data/prefetchLookup'
 import { searchDictLocal, type DictHit } from '@/domain/dict'
+import { paintSearchSources, type SearchSourceState } from '@/lib/searchPaint'
 import { addToVocab, removeFromVocab, isInVocab } from '@/domain/learning'
 import { IconForward, IconStarMark } from '@/components/icons/shushu'
 import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
@@ -17,10 +19,11 @@ import { cn } from '@/lib/utils'
 
 /**
  * 搜索 / AI 切换页（见 05 §2.2）：
- *  - 搜索模式 = 全局搜索（2026-10-06 起）：
- *      主路径走服务端 /api/search —— 内置 5 本词库（words 表）与词典扫描库
- *      （entries 表）一次返回，不再依赖本地词包加载与扫描数据手动同步；
- *      服务端不可达（离线 / 未启动）时回退本地检索（词包索引 + 已同步扫描库）。
+ *  - 搜索模式 = 全局搜索：
+ *      本地 OpenEtymology 索引与 /api/search 并行。本地命中先画，
+ *      不等 Cloudflare Pages 上那个会返回 index.html 的死接口。
+ *      API 若真的返回 JSON，再并入词典扫描库命中。
+ *      服务端不可达时结果就是本地索引 + 已同步扫描库。
  *  - AI 模式 = 联网问答（Phase 2 真实能力，此处占位）。
  *
  * 点结果 → 进单词详情页 /word/:word（详情页自己按需加载完整词条）。
@@ -130,29 +133,68 @@ export function Search() {
         .catch(() => undefined)
     }
 
-    // 主路径：服务端全局搜索
-    searchGlobal(q, 40)
-      .then((r) => {
+    if (!q.trim()) {
+      return () => {
+        alive = false
+      }
+    }
+
+    // 打开搜索页就预热索引；与下面的检索共享同一次 in-flight 下载。
+    prefetchLookupData({ immediate: true })
+
+    const state: SearchSourceState<WordCardHit, DictCardHit> = {
+      localWords: null,
+      localDict: null,
+      serverWords: null,
+      serverDict: null,
+      serverFailed: false,
+    }
+    let paintedKey = ''
+
+    function publish() {
+      if (!alive) return
+      const view = paintSearchSources(state)
+      if (view.words === null) return
+      const key = view.words.map((w) => w.id).join('\n')
+      if (key !== paintedKey) {
+        paintedKey = key
+        finishWords(view.words)
+      }
+      setDictHits(view.dict ?? [])
+      setOffline(view.offline)
+    }
+
+    // 本地索引与 API 同时起步。本地 OpenEtymology 命中先画，不进 API 的 catch 里才开始。
+    const localTask = Promise.all([repository.searchAllWords(q), searchDictLocal(q, 6)])
+    const serverTask = searchGlobal(q, 40)
+
+    localTask
+      .then(([localHits, localDict]) => {
         if (!alive) return
-        finishWords(r.words.map(fromGlobalWord))
-        setDictHits(r.hits.map(fromServerEntry))
+        state.localWords = localHits.map(fromLocalHit)
+        state.localDict = localDict.map(fromLocalDict)
+        publish()
       })
       .catch(() => {
-        // 回退：服务端不可达（离线 / 未启动）→ 本地词库索引 + 已同步扫描库
         if (!alive) return
-        setOffline(true)
-        Promise.all([repository.searchAllWords(q), searchDictLocal(q, 6)])
-          .then(([localHits, localDict]) => {
-            if (!alive) return
-            finishWords(localHits.map(fromLocalHit))
-            setDictHits(localDict.map(fromLocalDict))
-          })
-          .catch(() => {
-            if (!alive) return
-            setWordHits([])
-            setDictHits([])
-          })
+        state.localWords = []
+        state.localDict = []
+        publish()
       })
+
+    serverTask
+      .then((r) => {
+        if (!alive) return
+        state.serverWords = (Array.isArray(r.words) ? r.words : []).map(fromGlobalWord)
+        state.serverDict = (Array.isArray(r.hits) ? r.hits : []).map(fromServerEntry)
+        publish()
+      })
+      .catch(() => {
+        if (!alive) return
+        state.serverFailed = true
+        publish()
+      })
+
     return () => {
       alive = false
     }

@@ -4,7 +4,8 @@
  * 只读内容访问层。真实内容来自 OpenEtymology 五个词本 + Linguabase 全量词库，
  * 经 `scripts/*.py` 解析后产出**分片**的 bundle（现存放于仓库根 data/linguabase/v1/）：
  *   index.json                  # 极小索引（~1KB，首屏加载）
- *   books/<BOOK>.json           # 单本词包（2-8MB，按需懒加载）
+ *   words/index.json + <前缀>.json  # 单词微词分片（详情页按词读取，不拉整本）
+ *   books/<BOOK>.json           # 单本词包（2-8MB；仅在微词分片未发布时回退）
  *   themes/index.json + <id>.json  # 45 个日常主题
  *   bank/index.json + L*.json   # 难度档（L3 百万级按首字母分片）
  *   defs/<shard>.json           # 英文释义（353MB，一律懒加载）
@@ -18,6 +19,7 @@
  */
 
 import { fetchData } from './dataClient'
+import { loadWordShardManifest, readWordShard, resetWordShardCache } from './wordShard'
 import { buildDiagnostics } from '../lib/diagnostic'
 import { mergeSearchHits, rankSearchMatches } from '../lib/search'
 import { rankByScore } from '../lib/searchRank'
@@ -253,14 +255,22 @@ export const repository: ContentRepository = {
 
 let searchIndexCache: Promise<SearchIndexWord[]> | null = null
 
-/** 加载全词搜索索引（约 4MB，gzip 后 ~1.2MB）；失败返回空数组，不编造。 */
+/**
+ * 加载全词搜索索引（约 4MB，gzip 后 ~1.2MB）。
+ * 失败返回空数组，并且不把这次失败钉死——预取撞上断网后，下一次输入还要能再拉。
+ */
 export function loadSearchIndex(): Promise<SearchIndexWord[]> {
-  if (!searchIndexCache) {
-    searchIndexCache = fetchData<{ words?: unknown } | null>('search-index.json', null).then((d) =>
-      Array.isArray(d?.words) ? (d.words as SearchIndexWord[]) : [],
-    )
-  }
-  return searchIndexCache
+  if (searchIndexCache) return searchIndexCache
+  let pending: Promise<SearchIndexWord[]>
+  pending = fetchData<{ words?: unknown } | null>('search-index.json', null).then((d) => {
+    if (!d || !Array.isArray(d.words)) {
+      if (searchIndexCache === pending) searchIndexCache = null
+      return []
+    }
+    return d.words as SearchIndexWord[]
+  })
+  searchIndexCache = pending
+  return pending
 }
 
 let catalogCache: Promise<{ books: CatalogBook[] } | null> | null = null
@@ -444,6 +454,15 @@ export type { DifficultyLevel }
  */
 let wordMapCache: Promise<Map<string, ContentWord>> | null = null
 
+/** 测试用：清掉仓库层缓存（dataClient 的内存 / Cache API 另清）。 */
+export function resetContentCaches(): void {
+  indexCache = null
+  bookCache.clear()
+  searchIndexCache = null
+  wordMapCache = null
+  resetWordShardCache()
+}
+
 export function getWordMap(): Promise<Map<string, ContentWord>> {
   if (!wordMapCache) {
     wordMapCache = (async () => {
@@ -458,20 +477,23 @@ export function getWordMap(): Promise<Map<string, ContentWord>> {
   return wordMapCache
 }
 
-/** 按单词（大小写不敏感）查词库条目；命中返回 ContentWord，否则 null。 */
+/**
+ * 按单词（大小写不敏感）查词库条目。阅读器点词走这里。
+ * 优先微词分片；分片未发布时才按搜索索引加载那一本，不再 Promise.all 五本。
+ */
 export async function lookupWord(word: string): Promise<ContentWord | null> {
-  const m = await getWordMap()
-  return m.get(word.toLowerCase()) ?? null
+  return loadWordDetail(word, { fullScan: false })
 }
 
 /**
- * 按单词加载**完整**词条（单词详情页用）。
+ * 按单词加载**完整**词条（单词详情页 / 阅读器查词）。
  *
- * 路径：先用搜索索引定位所属词本 → 只加载那本（2-8MB）。
- * 不走 `getWordMap` 是因为它会 `Promise.all` 五本全量（约 19MB），
- * 详情页这种一次只看一个词的场景没必要。
+ * 热路径：`words/<前缀>.json`（多数几十 KB，最大约 750KB），不下载整本词书。
+ * 分片清单不存在（还没上传）时，才退回「搜索索引定位一本词书」。
+ * 分片清单在、词不在分片里 → null（未收录），不再为了确认缺失去拉 5–10MB。
  *
- * @param opts.fullScan 索引里查不到时，是否回退到全量建 Map（默认 true）
+ * @param opts.fullScan 分片与单本都不可用时，是否再全量建 Map（默认 true）。
+ *   阅读器与词形还原的便宜路径传 false，避免一上来就五本全量。
  */
 export async function loadWordDetail(
   word: string,
@@ -479,6 +501,9 @@ export async function loadWordDetail(
 ): Promise<ContentWord | null> {
   const q = word.trim().toLowerCase()
   if (!q) return null
+  const shard = await readWordShard(q)
+  if (shard.state === 'hit') return shard.word
+  if (shard.state === 'absent') return null
   const hits = await repository.searchAllWords(q, 20).catch(() => [] as SearchHit[])
   const exact = hits.find((h) => h.word.toLowerCase() === q)
   if (exact) {
@@ -487,12 +512,14 @@ export async function loadWordDetail(
     if (full) return full
   }
   if (opts?.fullScan === false) return null
-  return lookupWord(q)
+  const m = await getWordMap()
+  return m.get(q) ?? null
 }
 
 /**
  * 依次尝试一组候选词形（例句中点击的常是 books / went 这类屈折形式）。
- * 先走便宜的索引路径，全部落空才做一次全量建 Map。
+ * 先走微词分片（或分片未发布时的单本索引）。分片清单已就绪就到此为止，
+ * 未收录不再全量建 Map。只有分片根本没发布时，才做一次五本全量兜底。
  * 查不到就返回 null，由 UI 如实显示「词库未收录」——不猜释义。
  */
 export async function lookupWordVariants(
@@ -502,6 +529,7 @@ export async function lookupWordVariants(
     const hit = await loadWordDetail(c, { fullScan: false })
     if (hit) return hit
   }
+  if ((await loadWordShardManifest()) === 'ready') return null
   const m = await getWordMap().catch(() => null)
   if (!m) return null
   for (const c of candidates) {

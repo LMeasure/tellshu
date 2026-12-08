@@ -14,6 +14,8 @@
  *   2. 相对路径拼接 + 目录穿越防护
  *   3. 超时（AbortController）/ 有限重试 / 并发请求去重
  *   4. 有界 LRU 缓存：释义分片上百 MB，绝不能无限驻留内存
+ *   5. 检索索引与单词微词分片的 Cache API：只存解析成功的 JSON，
+ *      回访不再重下 search-index；HTML 回落与失败占位一律不写入
  *
  * 约定：`fetchData` **永不抛异常**，失败返回调用方给的 fallback，
  * 与 repository 层"取不到就返回空集合、绝不编造假数据"的既有语义一致。
@@ -93,8 +95,42 @@ export interface DataFetchOptions {
   signal?: AbortSignal
 }
 
+/** 只把检索索引和单词微词分片放进 Cache API。整本词书与释义分片太大，不在这里再存一份。 */
+const PERSIST_CACHE = 'shushu-json-v1'
+
+export function shouldPersistLookup(rel: string): boolean {
+  if (
+    rel === 'search-index.json' ||
+    rel === 'index.json' ||
+    rel === 'catalog.json' ||
+    rel === 'manifest.json' ||
+    rel === 'themes/index.json' ||
+    rel === 'bank/index.json' ||
+    rel === 'words/index.json'
+  ) {
+    return true
+  }
+  // 与 wordShardKey 的三位键一致：words/boo.json、words/a__.json
+  return /^words\/[a-z_]{3}\.json$/.test(rel)
+}
+
+export type FetchJsonFailure = 'http' | 'html' | 'network' | 'aborted' | 'bad-json'
+
+export interface FetchJsonOk<T> {
+  ok: true
+  data: T
+  /** true = 来自内存 LRU 或 Cache API，这次没有打网络 */
+  fromCache: boolean
+}
+export interface FetchJsonErr {
+  ok: false
+  reason: FetchJsonFailure
+  status?: number
+}
+export type FetchJsonResult<T> = FetchJsonOk<T> | FetchJsonErr
+
 /** 飞行中请求表：仅用于并发去重，落地后立刻移除，不复用失败结果。 */
-const inflight = new Map<string, Promise<unknown>>()
+const inflight = new Map<string, Promise<FetchJsonResult<unknown>>>()
 
 /**
  * 有界 LRU 缓存。**只缓存成功结果**——网络抖动导致的空结果如果被缓存，
@@ -185,6 +221,145 @@ function isRetryable(error: unknown, status?: number): boolean {
   return error instanceof TypeError || (error instanceof DOMException && error.name === 'AbortError')
 }
 
+function cachesAvailable(): boolean {
+  return typeof caches !== 'undefined' && typeof caches.open === 'function'
+}
+
+async function readPersistent(url: string): Promise<{ hit: true; data: unknown } | { hit: false }> {
+  if (!cachesAvailable()) return { hit: false }
+  try {
+    const cacheStore = await caches.open(PERSIST_CACHE)
+    const res = await cacheStore.match(url)
+    if (!res) return { hit: false }
+    const contentType = res.headers?.get?.('content-type') ?? ''
+    if (contentType.toLowerCase().includes('text/html')) {
+      await cacheStore.delete(url).catch(() => undefined)
+      return { hit: false }
+    }
+    const data = await res.json()
+    if (data === null || data === undefined) return { hit: false }
+    return { hit: true, data }
+  } catch {
+    return { hit: false }
+  }
+}
+
+async function writePersistent(url: string, response: Response): Promise<void> {
+  if (!cachesAvailable()) return
+  try {
+    const cacheStore = await caches.open(PERSIST_CACHE)
+    await cacheStore.put(url, response)
+  } catch {
+    // 配额或隐私模式写不进去时，内存 LRU 仍然有效。
+  }
+}
+
+/**
+ * 抓取一个 JSON 数据分片，并说明失败原因。
+ * 成功结果进内存 LRU；检索索引与单词分片再进 Cache API。
+ * HTML、4xx、网络失败、`null` 都不进任何一层缓存。
+ */
+export async function fetchJson<T>(
+  rel: string,
+  opts: DataFetchOptions = {},
+): Promise<FetchJsonResult<T>> {
+  const useCache = opts.cache !== false
+  if (useCache) {
+    const hit = cache.get<T>(rel)
+    if (hit) return { ok: true, data: await hit, fromCache: true }
+    const pending = inflight.get(rel)
+    if (pending) return pending as Promise<FetchJsonResult<T>>
+  }
+
+  const task = loadJson<T>(rel, opts).then(
+    (result) => {
+      if (useCache) inflight.delete(rel)
+      if (useCache && result.ok && result.data !== null && result.data !== undefined) {
+        cache.set(rel, Promise.resolve(result.data))
+      }
+      return result
+    },
+    (error: unknown) => {
+      if (useCache) inflight.delete(rel)
+      throw error
+    },
+  )
+  if (useCache) inflight.set(rel, task)
+  return task
+}
+
+async function loadJson<T>(rel: string, opts: DataFetchOptions): Promise<FetchJsonResult<T>> {
+  const url = dataUrl(rel)
+  if (opts.cache !== false && shouldPersistLookup(rel)) {
+    const persisted = await readPersistent(url)
+    if (persisted.hit) return { ok: true, data: persisted.data as T, fromCache: true }
+  }
+  return runFetchJson<T>(url, rel, opts)
+}
+
+/** 真正的抓取循环：超时 / 重试 / 错误分类。成功的检索 JSON 才会写入 Cache API。 */
+async function runFetchJson<T>(
+  url: string,
+  rel: string,
+  opts: DataFetchOptions,
+): Promise<FetchJsonResult<T>> {
+  const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS
+  const retries = opts.retries ?? DEFAULT_RETRIES
+  const external = opts.signal
+  let lastStatus: number | undefined
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    if (attempt > 0) await sleep(400 * attempt)
+    const { signal, dispose } = createTimeoutSignal(timeoutMs, external)
+    try {
+      const res = await fetch(url, { signal })
+      if (!res.ok) {
+        lastStatus = res.status
+        // 404/403 等：数据确实不存在，重试没有意义
+        if (!isRetryable(undefined, res.status)) return { ok: false, reason: 'http', status: res.status }
+        continue
+      }
+      // 站点 SPA 回落会用 200 + index.html 应答 /data/linguabase/... 。
+      // 那不是词库。当成缺失，不把 HTML 当 JSON 解析，也不写入缓存。
+      const contentType = res.headers?.get?.('content-type') ?? ''
+      if (contentType.toLowerCase().includes('text/html')) {
+        console.warn(
+          `[dataClient] 数据地址返回了 HTML 而不是 JSON ${url}（未设置 VITE_DATA_BASE_URL 时，Pages 会把 /data/linguabase/ 回落成首页）`,
+        )
+        return { ok: false, reason: 'html', status: res.status }
+      }
+      const persist =
+        opts.cache !== false && shouldPersistLookup(rel) && typeof res.clone === 'function'
+      const bodyClone = persist ? res.clone() : null
+      let data: T
+      try {
+        data = (await res.json()) as T
+      } catch (error) {
+        console.error(`[dataClient] JSON 解析失败 ${url}`, error)
+        return { ok: false, reason: 'bad-json', status: res.status }
+      }
+      if (data === null || data === undefined) {
+        return { ok: false, reason: 'bad-json', status: res.status }
+      }
+      if (bodyClone) await writePersistent(url, bodyClone)
+      return { ok: true, data, fromCache: false }
+    } catch (error) {
+      if (external?.aborted) return { ok: false, reason: 'aborted' }
+      if (!isRetryable(error)) {
+        console.error(`[dataClient] 读取失败 ${url}`, error)
+        return { ok: false, reason: 'network' }
+      }
+      lastStatus = undefined
+      if (attempt === retries) {
+        console.error(`[dataClient] 拉取失败（已重试 ${retries} 次）${url}`, error)
+      }
+    } finally {
+      dispose()
+    }
+  }
+  console.warn(`[dataClient] 数据不可用 ${url}${lastStatus ? ` (HTTP ${lastStatus})` : ''}`)
+  return { ok: false, reason: 'http', status: lastStatus }
+}
+
 /**
  * 抓取一个 JSON 数据分片。
  * @param rel     相对数据根目录的路径，如 `bank/L1.json`
@@ -196,75 +371,9 @@ export async function fetchData<T>(
   fallback: T,
   opts: DataFetchOptions = {},
 ): Promise<T> {
-  const useCache = opts.cache !== false
-  if (useCache) {
-    const hit = cache.get<T>(rel)
-    if (hit) return hit
-    const pending = inflight.get(rel)
-    if (pending) return pending as Promise<T>
-  }
-
-  const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS
-  const retries = opts.retries ?? DEFAULT_RETRIES
-  const url = dataUrl(rel)
-
-  const task = runFetch<T>(url, fallback, timeoutMs, retries, opts.signal).then((result) => {
-    inflight.delete(rel)
-    // 只有拿到数据（非 fallback）才入缓存；失败让下一次调用重新尝试
-    if (useCache && result !== fallback) cache.set(rel, Promise.resolve(result))
-    return result
-  })
-
-  inflight.set(rel, task)
-  return task
-}
-
-/** 真正的抓取循环：超时 / 重试 / 错误分类。 */
-async function runFetch<T>(
-  url: string,
-  fallback: T,
-  timeoutMs: number,
-  retries: number,
-  external?: AbortSignal,
-): Promise<T> {
-  let lastStatus: number | undefined
-  for (let attempt = 0; attempt <= retries; attempt += 1) {
-    if (attempt > 0) await sleep(400 * attempt)
-    const { signal, dispose } = createTimeoutSignal(timeoutMs, external)
-    try {
-      const res = await fetch(url, { signal })
-      if (!res.ok) {
-        lastStatus = res.status
-        // 404/403 等：数据确实不存在，重试没有意义
-        if (!isRetryable(undefined, res.status)) return fallback
-        continue
-      }
-      // 站点 SPA 回落会用 200 + index.html 应答 /data/linguabase/... 。
-      // 那不是词库。当成缺失，不把 HTML 当 JSON 解析，也不编造词条。
-      const contentType = res.headers?.get?.('content-type') ?? ''
-      if (contentType.toLowerCase().includes('text/html')) {
-        console.warn(
-          `[dataClient] 数据地址返回了 HTML 而不是 JSON ${url}（未设置 VITE_DATA_BASE_URL 时，Pages 会把 /data/linguabase/ 回落成首页）`,
-        )
-        return fallback
-      }
-      return (await res.json()) as T
-    } catch (error) {
-      if (external?.aborted) return fallback // 调用方主动取消
-      if (!isRetryable(error)) {
-        console.error(`[dataClient] 读取失败 ${url}`, error)
-        return fallback
-      }
-      lastStatus = undefined
-      if (attempt === retries) {
-        console.error(`[dataClient] 拉取失败（已重试 ${retries} 次）${url}`, error)
-      }
-    } finally {
-      dispose()
-    }
-  }
-  console.warn(`[dataClient] 数据不可用 ${url}${lastStatus ? ` (HTTP ${lastStatus})` : ''}`)
-  return fallback
+  const result = await fetchJson<T>(rel, opts)
+  if (!result.ok) return fallback
+  return result.data
 }
 
 /**

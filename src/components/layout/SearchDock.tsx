@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Camera, Clock, Loader2, Mic, Search, X } from 'lucide-react'
 import { repository, type SearchHit } from '@/data/repository'
+import { prefetchLookupData } from '@/data/prefetchLookup'
 import { speechService } from '@/services/speech'
 import { useAppStore, MAX_SEARCH_HISTORY } from '@/store/useAppStore'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
@@ -124,6 +125,7 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
 
   function openOverlay(withVoice = false) {
     setOpen(true)
+    prefetchLookupData({ immediate: true })
     if (withVoice) startVoice()
   }
 
