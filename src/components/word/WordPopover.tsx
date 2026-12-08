@@ -1,7 +1,9 @@
+import { createPortal } from 'react-dom'
 import { Loader2, Volume2 } from 'lucide-react'
 import { IconForward } from '@/components/icons/shushu'
 import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import type { ContentWord } from '@/data/types'
+import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
 import { speakFocused, isSpeechSupported } from '@/lib/speech'
 
 /**
@@ -12,7 +14,8 @@ import { speakFocused, isSpeechSupported } from '@/lib/speech'
  *  - 词库没收录就如实说没收录，不猜释义（项目铁律）。
  *
  * 定位：以被点词的矩形为锚点，默认挂在下方；下方空间不够就翻到上方。
- * 用 fixed + viewport 坐标，不受父容器滚动影响。
+ * 用 fixed + viewport 坐标，Portal 到 body：不受父容器滚动 / transform 影响，
+ * 也不会把「在弹层里拖动选字」冒泡成学习页切词。
  */
 
 const WIDTH = 268
@@ -45,13 +48,33 @@ export function WordPopover({
 
   const target = data?.word ?? null
 
-  return (
+  const shield = { [GESTURE_SHIELD_ATTR]: '' }
+
+  return createPortal(
     <>
-      {/* 点空白处关闭；用 pointerdown 避免和单词自身的 click 打架 */}
-      <div className="fixed inset-0 z-40" onPointerDown={onClose} />
+      {/* 点空白处关闭；用 pointerdown 避免和单词自身的 click 打架。
+          挡住事件，避免按下后拖动被下层切词 / 翻页接走。 */}
       <div
-        className="fixed z-50 rounded-xl border border-border bg-card p-3 shadow-soft"
-        style={{ left, top, width: WIDTH }}
+        className="fixed inset-0 z-40"
+        {...shield}
+        onPointerDown={(e) => {
+          e.stopPropagation()
+          e.preventDefault()
+          onClose()
+        }}
+        onPointerMove={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+        onPointerCancel={(e) => e.stopPropagation()}
+      />
+      <div
+        className="fixed z-50 select-text rounded-xl border border-border bg-card p-3 shadow-soft"
+        style={{ left, top, width: WIDTH, touchAction: 'auto' }}
+        data-testid="word-popover"
+        {...shield}
+        onPointerDown={(e) => e.stopPropagation()}
+        onPointerMove={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+        onPointerCancel={(e) => e.stopPropagation()}
       >
         <div className="flex items-baseline gap-2">
           <span className="text-lg font-semibold text-foreground">{raw}</span>
@@ -97,6 +120,7 @@ export function WordPopover({
           查看详情 <IconForward className="h-4 w-4" />
         </button>
       </div>
-    </>
+    </>,
+    document.body,
   )
 }

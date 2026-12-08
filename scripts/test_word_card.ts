@@ -189,13 +189,114 @@ async function main(): Promise<void> {
     byBtn.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }))
     await new Promise((r) => setTimeout(r, 0))
   })
-  check('点击单词弹出查词小窗（含「查看详情」入口）', /查看详情/.test(text()), '')
+  check('点击单词弹出查词小窗（含「查看详情」入口）', /查看详情/.test(document.body.textContent ?? ''), '')
+  check('查词小窗挂到 body，不留在学习卡内部（避免切词手势接走拖动）',
+    container.querySelector('[data-testid="word-popover"]') === null &&
+      document.body.querySelector('[data-testid="word-popover"]') !== null, '')
   // 点外部遮罩关闭
   await act(async () => {
-    const overlay = container.querySelector('.fixed.inset-0')
+    const overlay = document.body.querySelector('.fixed.inset-0')
     if (overlay) overlay.dispatchEvent(new dom.window.MouseEvent('pointerdown', { bubbles: true }))
   })
-  check('点外部遮罩关闭弹窗', !/查看详情/.test(text()), '')
+  check('点外部遮罩关闭弹窗', !/查看详情/.test(document.body.textContent ?? ''), '')
+
+  /* ---------------- 6. 弹层打开时拖动不得带动切词，松手后淡出要收回 ---------------- */
+  console.log('\n▶ 6. 弹层拖动不切词，淡出色还原')
+  const { useSwipeSwitch } = await import('../src/hooks/useSwipeSwitch')
+  const switches: number[] = []
+  function SwipeHarness() {
+    const ref = useSwipeSwitch({ onSwitch: (dir) => switches.push(dir) })
+    return React.createElement(
+      'div',
+      { ref, 'data-testid': 'swipe-host' },
+      React.createElement('p', { 'data-testid': 'card-body' }, 'chopped'),
+      React.createElement(
+        'div',
+        { 'data-gesture-shield': '', 'data-testid': 'shield' },
+        'chopped 的释义，拖动这里选字',
+      ),
+    )
+  }
+  if (root) {
+    await act(async () => {
+      root!.unmount()
+    })
+  }
+  root = createRoot(container)
+  await act(async () => {
+    root!.render(React.createElement(SwipeHarness))
+  })
+  const host = container.querySelector('[data-testid="swipe-host"]') as HTMLElement
+  const shield = container.querySelector('[data-testid="shield"]') as HTMLElement
+  const cardBody = container.querySelector('[data-testid="card-body"]') as HTMLElement
+
+  function pointer(type: string, x: number, y: number, target: HTMLElement) {
+    const init = {
+      bubbles: true,
+      cancelable: true,
+      clientX: x,
+      clientY: y,
+      pointerId: 1,
+      isPrimary: true,
+      button: 0,
+      pointerType: 'mouse',
+    }
+    const Ctor = (dom.window as unknown as { PointerEvent?: typeof MouseEvent }).PointerEvent
+    const ev = Ctor
+      ? new Ctor(type, init)
+      : new dom.window.MouseEvent(type, init)
+    if (!Ctor) {
+      Object.defineProperties(ev, {
+        pointerId: { value: 1 },
+        isPrimary: { value: true },
+        pointerType: { value: 'mouse' },
+      })
+    }
+    target.dispatchEvent(ev)
+  }
+
+  switches.length = 0
+  await act(async () => {
+    pointer('pointerdown', 20, 20, shield)
+    pointer('pointermove', 180, 24, shield)
+    pointer('pointerup', 180, 24, shield)
+  })
+  check('在弹层上按下并横拖，下层切词容器不平移', host.style.transform === '', host.style.transform)
+  check('在弹层上拖动不会把页面淡出', host.style.opacity === '', host.style.opacity)
+  check('在弹层上拖动不触发切词', switches.length === 0, `次数=${switches.length}`)
+
+  await act(async () => {
+    pointer('pointerdown', 10, 10, cardBody)
+    pointer('pointermove', 140, 12, cardBody)
+  })
+  check('卡片本身横拖仍会跟手位移', host.style.transform.includes('translateX'), host.style.transform)
+  check('跟手时页面会变淡', host.style.opacity !== '' && Number(host.style.opacity) < 1, host.style.opacity)
+  await act(async () => {
+    pointer('pointerup', 140, 12, cardBody)
+  })
+  check('松手后位移收回', host.style.transform === '', host.style.transform)
+  check('松手后淡出色收回', host.style.opacity === '', host.style.opacity)
+
+  await act(async () => {
+    pointer('pointerdown', 10, 10, cardBody)
+    pointer('pointermove', 160, 10, cardBody)
+  })
+  check('取消前处于发灰', host.style.opacity !== '', host.style.opacity)
+  await act(async () => {
+    pointer('pointercancel', 160, 10, cardBody)
+  })
+  check('pointercancel 后淡出色收回', host.style.opacity === '', host.style.opacity)
+  check('pointercancel 后位移收回', host.style.transform === '', host.style.transform)
+
+  await act(async () => {
+    pointer('pointerdown', 8, 8, cardBody)
+    pointer('pointermove', 200, 8, cardBody)
+  })
+  await act(async () => {
+    window.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+  })
+  check('Esc 后淡出色收回', host.style.opacity === '', host.style.opacity)
+  check('Esc 后位移收回', host.style.transform === '', host.style.transform)
 
   if (root) {
     await act(async () => {

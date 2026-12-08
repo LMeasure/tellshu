@@ -17,6 +17,7 @@
  */
 
 import { useEffect, useRef } from 'react'
+import { isGestureShieldTarget } from '@/lib/gestureShield'
 
 /** 轴向判定门槛（px） */
 const AXIS_LOCK_PX = 10
@@ -65,21 +66,40 @@ export function useSwipeSwitch({ onSwitch, enabled = true }: SwipeSwitchOptions)
     let captured = false
     let lastSwitchAt = 0
 
-    function reset() {
-      pointerId = null
-      axis = 'none'
-      consumed = false
-      el!.style.transition = 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1)'
+    /** 跟手位移和淡出都写在 inline style 上，松手 / 取消 / Esc 必须一并清掉，否则页面会停在发灰。 */
+    function restoreVisual() {
+      el!.style.transition = 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease-out'
       el!.style.transform = ''
+      el!.style.opacity = ''
       window.setTimeout(() => {
         if (el) el.style.transition = ''
       }, 200)
+    }
+
+    function reset() {
+      const id = pointerId
+      pointerId = null
+      axis = 'none'
+      consumed = false
+      if (captured && id !== null) {
+        captured = false
+        try {
+          el!.releasePointerCapture(id)
+        } catch {
+          /* 捕获可能已经因取消而释放 */
+        }
+      } else {
+        captured = false
+      }
+      restoreVisual()
     }
 
     function onDown(e: PointerEvent) {
       // 多指（捏合 / 第二根手指）直接放弃本次手势
       if (pointerId !== null || !e.isPrimary) return
       if (e.pointerType === 'mouse' && e.button !== 0) return
+      // 弹层 / 搜索层 / 对话框上的按下拖动只属于弹层（选字、滚动），不驱动下层切词
+      if (isGestureShieldTarget(e.target)) return
       pointerId = e.pointerId
       startX = e.clientX
       startY = e.clientY
@@ -132,9 +152,9 @@ export function useSwipeSwitch({ onSwitch, enabled = true }: SwipeSwitchOptions)
       const far = Math.abs(dx) >= threshold
       const quick = dt <= MAX_DURATION
       const cool = Date.now() - lastSwitchAt >= COOLDOWN_MS
+      const shouldSwitch = horizontal && far && quick && !consumed && cool
       reset()
-      pointerId = null
-      if (!horizontal || !far || !quick || consumed || !cool) return
+      if (!shouldSwitch) return
       consumed = true
       lastSwitchAt = Date.now()
       onSwitchRef.current(dx < 0 ? 1 : -1)
@@ -143,18 +163,33 @@ export function useSwipeSwitch({ onSwitch, enabled = true }: SwipeSwitchOptions)
     function onCancel(e: PointerEvent) {
       if (pointerId === null || e.pointerId !== pointerId) return
       reset()
-      pointerId = null
+    }
+
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return
+      // 手势进行中，或跟手淡出还写在节点上：Esc / 关弹层时把颜色拉回来
+      if (pointerId !== null || el!.style.opacity || el!.style.transform) reset()
     }
 
     el.addEventListener('pointerdown', onDown)
     el.addEventListener('pointermove', onMove)
     el.addEventListener('pointerup', onUp)
     el.addEventListener('pointercancel', onCancel)
+    // 捕获失败或指针移出容器时，元素上的 pointerup 可能到不了，窗口上再收一次才能清掉淡出
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onCancel)
+    window.addEventListener('keydown', onKey)
     return () => {
       el.removeEventListener('pointerdown', onDown)
       el.removeEventListener('pointermove', onMove)
       el.removeEventListener('pointerup', onUp)
       el.removeEventListener('pointercancel', onCancel)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onCancel)
+      window.removeEventListener('keydown', onKey)
+      el.style.transition = ''
+      el.style.transform = ''
+      el.style.opacity = ''
     }
   }, [enabled])
 

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 
 /**
@@ -31,13 +32,20 @@ export function Dialog({
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center px-6">
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center px-6"
+      {...{ [GESTURE_SHIELD_ATTR]: '' }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onPointerMove={(e) => e.stopPropagation()}
+      onPointerUp={(e) => e.stopPropagation()}
+      onPointerCancel={(e) => e.stopPropagation()}
+    >
       <div className="absolute inset-0 bg-black/45 backdrop-blur-[2px]" aria-hidden />
       <div
         role="dialog"
         aria-modal="true"
         className={cn(
-          'relative w-full max-w-sm animate-in rounded-2xl bg-card p-5 shadow-soft',
+          'relative w-full max-w-sm animate-in select-text rounded-2xl bg-card p-5 shadow-soft',
           className,
         )}
       >

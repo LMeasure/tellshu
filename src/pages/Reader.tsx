@@ -33,6 +33,7 @@ import { NoteDetail } from '@/components/reader/NotesSheet'
 import { SelectionPopup, FEEDBACK_MAILTO } from '@/components/reader/SelectionPopup'
 import { BookmarkRibbon } from '@/components/reader/BookmarkRibbon'
 import { captureSelection, clearSelection, type CapturedSelection } from '@/components/reader/selectionCapture'
+import { GESTURE_SHIELD_ATTR, swallowFollowingClick } from '@/lib/gestureShield'
 import { annotationCss, splitByRanges } from '@/lib/annotate'
 import { useMediaAudio } from '@/hooks/useMediaAudio'
 import { cn } from '@/lib/utils'
@@ -855,6 +856,10 @@ export function Reader() {
   useEffect(() => {
     if (mode !== 'read') return
     function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        closeAllOverlays()
+        return
+      }
       if (e.key === 'ArrowLeft' && page > 0) gotoPage(page - 1)
       if (e.key === 'ArrowRight' && page < pages.length - 1) gotoPage(page + 1)
     }
@@ -1401,7 +1406,9 @@ export function Reader() {
             pageMode={prefs.pageMode}
             page={page}
             pageCount={pages.length}
-            gesturesDisabled={false}
+            gesturesDisabled={
+              popup !== null || panelTab !== null || navOpen || translateOpen || thoughtOpen || sel !== null
+            }
             onPage={handlePageCommit}
             onTapCenter={togglePanel}
             renderPage={renderPageContent}
@@ -1598,7 +1605,27 @@ export function Reader() {
       {(panelTab !== null || popup !== null) && (
         <div
           className="fixed inset-0 z-40 bg-black/30"
-          onClick={closeAllOverlays}
+          {...{ [GESTURE_SHIELD_ATTR]: '' }}
+          onPointerDown={(e) => {
+            e.stopPropagation()
+            e.preventDefault()
+          }}
+          onPointerMove={(e) => e.stopPropagation()}
+          onPointerUp={(e) => {
+            e.stopPropagation()
+            e.preventDefault()
+            swallowFollowingClick()
+            closeAllOverlays()
+          }}
+          onPointerCancel={(e) => {
+            e.stopPropagation()
+            swallowFollowingClick()
+            closeAllOverlays()
+          }}
+          onClick={(e) => {
+            e.stopPropagation()
+            closeAllOverlays()
+          }}
           aria-hidden
         />
       )}
