@@ -192,8 +192,14 @@ python scripts/upload_data.py           # 正式上传
 # 2. 在 R2 控制台给桶配 CORS（允许你的站点域名 GET）
 #    最小配置见 .env.production.example 里的注释
 
-# 3. Vercel：导入仓库 → 设置环境变量 → 部署
-#    VITE_DATA_BASE_URL = https://<你的域名>/linguabase/v1/
+# 3. 构建前端时设置数据基址，然后部署（Vercel 或 Cloudflare Pages 都一样）
+#    Vite 在构建期把变量写进产物；只改托管平台的运行时变量、不重新构建不会生效。
+#    留空则回退同源 /data/linguabase/v1/。Pages / Vercel 的 SPA 回落会让这条路径
+#    返回 index.html，学习页与「词库 → 按主题」就停在「待接入」。
+#
+#    已发布的公开前缀（末尾带 /；CORS 允许 https://tallshu.com 与 http://localhost:5173）：
+#    VITE_DATA_BASE_URL=https://pub-8ddd0a088ebd4431a9d3f3d3d6ddf92a.r2.dev/linguabase/v1/
+#    VITE_DATA_VERSION=v1
 ```
 
 - `vercel.json` 已配好：SPA 回落（除静态文件外全部 rewrite 到 `index.html`）+
@@ -265,7 +271,7 @@ python3 scripts/build_search_index.py
 ### P3 上线（需要你的云账号，代码侧已就绪）
 - [ ] 建 Cloudflare R2 桶 + 配 CORS（模板见 `.env.production.example`）
 - [ ] `python scripts/upload_data.py` 上传 159 个对象 / 409.2MB
-- [ ] Vercel 导入仓库，设 `VITE_DATA_BASE_URL`，部署
+- [ ] 构建前端时设 `VITE_DATA_BASE_URL`（已发布前缀见上方部署步骤）并重新部署
 - [ ] 真机验收：Chrome / Safari「添加到主屏幕」→ 断网打开已加载内容
 - 详见 `部署与外部存储方案.md`
 
