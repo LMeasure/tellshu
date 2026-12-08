@@ -40,9 +40,11 @@
       允许短缓存，改词库时不至于让用户长时间读到旧目录
   * 另：分片带 immutable 也**不影响** PWA 的 Service Worker 更新
       —— SW 的缓存名带版本，且由 sw.js 自身控制失效。
-  * 检索索引与 words/ 微词分片默认 Content-Encoding: gzip
+  * 检索索引、search-slices/ 前缀切片与 words/ 微词分片默认 Content-Encoding: gzip
       （r2.dev 不会替 application/json 做传输压缩）。浏览器 fetch 自动解压。
       `--no-gzip` 可关掉。不要对已经带 Content-Encoding 的对象再开一层压缩。
+      公开读地址优先用 Cloudflare 代理的自定义域名（如 https://data.tallshu.com/linguabase/v1/），
+      前端只改 VITE_DATA_BASE_URL 并重新构建。翻译语料是另一条基址，不要写进这个前缀。
 """
 
 from __future__ import annotations
@@ -71,6 +73,7 @@ SHORT_CACHE_REL = {
     'themes/index.json',
     'bank/index.json',
     'words/index.json',
+    'search-slices/index.json',
 }
 
 # 这些 JSON 在 r2.dev 上目前是明文（实测 search-index.json 无 Content-Encoding，
@@ -78,6 +81,7 @@ SHORT_CACHE_REL = {
 # 浏览器 fetch 会自动解压，回源体积立刻下降。已经带 Content-Encoding 的对象
 # 不要再套一层 Cloudflare 压缩规则，否则会双重 gzip。
 # 整本词书和 defs 不在这里 gzip：体积大，且详情热路径已改为 words/ 微词分片。
+# search-slices/ 是搜索索引按两位前缀切开的小文件，和 words/ 一样要 gzip。
 # 若要让 books/ 与 defs/ 也压缩，把桶绑到走 Cloudflare 代理的自定义域名，
 # 并加一条只匹配「响应还没有 Content-Encoding」的压缩规则。
 GZIP_ROOT_NAMES = {
@@ -108,7 +112,7 @@ def should_gzip(rel: str, enabled: bool) -> bool:
         return True
     if name in GZIP_ROOT_NAMES and '/' not in rel:
         return True
-    return rel.startswith('words/')
+    return rel.startswith('words/') or rel.startswith('search-slices/')
 
 
 def cache_control_for(rel: str) -> str:
@@ -210,7 +214,7 @@ def main() -> None:
     ap.add_argument(
         '--no-gzip',
         action='store_true',
-        help='检索索引与 words/ 微词分片也按明文上传（默认对这些 JSON 设置 Content-Encoding: gzip）',
+        help='检索索引、search-slices/ 与 words/ 也按明文上传（默认对这些 JSON 设置 Content-Encoding: gzip）',
     )
     args = ap.parse_args()
 

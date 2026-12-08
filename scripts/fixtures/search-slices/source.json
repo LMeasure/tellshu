@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-08T10:35:25.647460+00:00",
+  "source": "OpenEtymology (CC BY-SA 4.0) + Linguabase (CC0 1.0)",
+  "license": "CC BY-SA 4.0 (OpenEtymology) + CC0 1.0 (Linguabase)",
+  "total": 4,
+  "words": [
+    {
+      "id": "oe-book",
+      "word": "book",
+      "ipa": "bʊk",
+      "pos": "n.",
+      "zh": "n. 书；书籍；本子；vt. 预订；登记",
+      "book": "CET4",
+      "dl": 2,
+      "tid": "CET4"
+    },
+    {
+      "id": "oe-booklet",
+      "word": "booklet",
+      "ipa": "ˈbʊklət",
+      "pos": "n.",
+      "zh": "n. 小册子；薄本书籍",
+      "book": "CET6",
+      "dl": 3,
+      "tid": "CET6"
+    },
+    {
+      "id": "oe-boom",
+      "word": "boom",
+      "ipa": "buːm",
+      "pos": "n.",
+      "zh": "n. 突然的增长或繁荣（如经济繁荣）；n. 低沉的回响（如爆炸声）；vi. 迅速发展；发出隆隆声",
+      "book": "CET6",
+      "dl": 3,
+      "tid": "CET6"
+    },
+    {
+      "id": "oe-boot",
+      "word": "boot",
+      "ipa": "buːt",
+      "pos": "n.",
+      "zh": "n. 靴子；长筒靴；n. （汽车后部的）行李箱（英式英语）；vt. 踢；启动（计算机系统）",
+      "book": "CET4",
+      "dl": 2,
+      "tid": "CET4"
+    }
+  ]
+}

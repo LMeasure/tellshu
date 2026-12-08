@@ -4,7 +4,8 @@ interface ImportMetaEnv {
   /**
    * 词库数据基址，末尾需带 `/`。
    * 留空则回退到同源 `${BASE_URL}data/linguabase/v1/`（由 vite 中间件直出本地 data/）。
-   * 生产示例：https://data.shushu.app/linguabase/v1/
+   * 生产目标：https://data.tallshu.com/linguabase/v1/ （Cloudflare 代理的自定义域名）。
+   * 与翻译语料的 VITE_TRANSLATION_BASE_URL 分开。跨域时 CORS 允许 https://tallshu.com。
    */
   readonly VITE_DATA_BASE_URL?: string
 

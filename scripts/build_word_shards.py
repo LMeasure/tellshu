@@ -26,7 +26,7 @@
   python3 scripts/upload_data.py --dry-run
   python3 scripts/upload_data.py
 
-upload_data.py 会把 words/ 与 search-index.json 以 Content-Encoding: gzip 上传。
+upload_data.py 会把 words/、search-slices/ 与 search-index.json 以 Content-Encoding: gzip 上传。
 未跑本脚本时，线上没有 words/，详情页会退回「按搜索索引加载一本词书」，
 不会编造未收录的词。
 """

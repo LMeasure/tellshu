@@ -1,14 +1,15 @@
 /**
  * 预热查词用的小索引。
  * ------------------------------------------------------------------
- * 首屏渲染之后再拉，避免和外壳抢带宽；搜索层打开时则立刻拉，
- * 让第一次输入撞上已经在飞或已经进 Cache API 的 search-index.json。
- * 只预取索引与分片清单，不预取整本词书。
+ * 首屏渲染之后再拉，避免和外壳抢带宽；搜索层打开时则立刻拉切片清单。
+ * 不预取 search-index.json（gzip 后仍约 738KB）。词详情和阅读器不需要那份
+ * 全量索引；英文词首查询按 search-slices/<前两位>.json 现取，包含匹配和
+ * 中文释义再按需拉全量。这里只预取清单和目录。
  */
 
 import { prefetchData } from './dataClient'
 
-const LOOKUP_INDEXES = ['search-index.json', 'index.json', 'words/index.json', 'catalog.json'] as const
+const LOOKUP_INDEXES = ['search-slices/index.json', 'index.json', 'words/index.json', 'catalog.json'] as const
 
 type IdleHost = {
   requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number

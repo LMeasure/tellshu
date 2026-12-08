@@ -13,7 +13,8 @@ import type { ServerResponse } from 'node:http'
  * 但开发与本地预览仍需要能读到它，所以在这里把同源路径
  * `/data/linguabase/v1/**` 直接映射到本地数据目录。
  *
- * 生产环境不走这里：由 VITE_DATA_BASE_URL 指向 Cloudflare R2 等对象存储。
+ * 生产环境不走这里：由 VITE_DATA_BASE_URL 指向对象存储。
+ * 目标是 Cloudflare 代理的 https://data.tallshu.com/linguabase/v1/ 。
  * 自托管（把 data/ 一起放到站点根目录）时，交给 Nginx / 静态服务器处理，
  * 与本中间件路径完全一致，因此行为一致。
  */
@@ -99,6 +100,26 @@ function localDataPlugin(): Plugin {
  * SPA 回落成 index.html，词库与学习页就停在「待接入」。
  * 只警告、不让构建失败：本地自托管可以把 data/ 放到站点根，同源回退是合法的。
  */
+/**
+ * 词库基址和页面不同源时，在 HTML 壳里插入 dns-prefetch / preconnect。
+ * 构建期把 VITE_DATA_BASE_URL 写进 index.html 的占位符；运行时再和 location.origin 比较。
+ * 翻译语料的 VITE_TRANSLATION_BASE_URL 不在这里预连接。
+ */
+function dataPreconnectPlugin(): Plugin {
+  let dataBase = ''
+  return {
+    name: 'shushu-data-preconnect',
+    configResolved(config) {
+      const value = config.env.VITE_DATA_BASE_URL
+      dataBase = typeof value === 'string' ? value : ''
+    },
+    transformIndexHtml(html) {
+      const literal = JSON.stringify(dataBase)
+      return html.replace('"" /* shushu-data-base */', `${literal} /* shushu-data-base */`)
+    },
+  }
+}
+
 function warnIfProductionDataBaseMissing(): Plugin {
   return {
     name: 'shushu-data-base-warning',
@@ -110,7 +131,8 @@ function warnIfProductionDataBaseMissing(): Plugin {
         '\n[shushu] 这次生产构建没有 VITE_DATA_BASE_URL。' +
           '浏览器会去同源 /data/linguabase/<version>/ 拉词库；' +
           'Cloudflare Pages 上该路径会回落成首页 HTML，学习页与「词库 → 按主题」会停在「待接入」。' +
-          '请在构建环境设为已发布的 linguabase/v1 公开前缀（末尾带 /）后重新部署。' +
+          '请在构建环境设为 linguabase/v1 公开前缀（末尾带 /）后重新部署。' +
+          '自定义域名就绪后用 https://data.tallshu.com/linguabase/v1/ 。' +
           'Vite 在构建期把这个值写进产物，只改 Pages 的运行时变量、不重新构建不会生效。\n',
       )
     },
@@ -143,7 +165,7 @@ function warnIfProductionDataBaseMissing(): Plugin {
  */
 const DATA_SHARD_RE = /\/linguabase\/v\d+\//
 const DATA_INDEX_RE =
-  /\/linguabase\/v\d+\/(?:index|manifest|catalog)\.json$|\/linguabase\/v\d+\/(?:themes|bank|words)\/index\.json$/
+  /\/linguabase\/v\d+\/(?:index|manifest|catalog)\.json$|\/linguabase\/v\d+\/(?:themes|bank|words|search-slices)\/index\.json$/
 
 /**
  * /api 反向代理（2026-10-07）：
@@ -215,6 +237,7 @@ export default defineConfig({
   plugins: [
     react(),
     localDataPlugin(),
+    dataPreconnectPlugin(),
     warnIfProductionDataBaseMissing(),
     VitePWA({
       registerType: 'autoUpdate',

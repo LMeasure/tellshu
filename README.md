@@ -41,7 +41,7 @@
 | `data/linguabase/v1/` | 真实词库 **410MB**（OpenEtymology 22,791 词 + Linguabase 全量 104 万单词），**不参与打包**，已 gitignore |
 | `public/` | 只放 PWA 图标等小文件（`favicon.ico` + `icons/`，约 50KB） |
 | `产品方案/` | 13 篇设计文档（PRD→IA→Flow→Pages→Components→DataModel→组件树→技术选型→MVP顺序→验收标准→数据校验→接入管线→内容层） |
-| `scripts/` | 数据管线（`build_search_index.py` / **`upload_data.py`** / `gen_icons.py`）+ 单测（`test_*.ts`） |
+| `scripts/` | 数据管线（`build_search_index.py` / `build_search_slices.py` / **`upload_data.py`** / `gen_icons.py`）+ 单测（`test_*.ts`） |
 | 根配置文件 | `package.json` `vite.config.ts` `tsconfig.json` `tailwind.config.js` `postcss.config.js` `index.html` `vercel.json` `.env.example` `.gitignore` |
 | `部署与外部存储方案.md` | 数据外置 + PWA + Service 层的完整设计（P0→P3 阶段划分） |
 | `项目续作摘要.md` | 给新任务的接手上下文（技术栈 / 已做 / 约束 / 待办） |
@@ -161,7 +161,7 @@ python scripts/gen_icons.py
 
 | 类型 | URL | 策略 | 理由 |
 |---|---|---|---|
-| 稳定索引 | `index.json` `manifest.json` `catalog.json` `themes/index.json` `bank/index.json` | **NetworkFirst**（5s 超时） | 联网优先拿最新目录，断网回退缓存 |
+| 稳定索引 | `index.json` `manifest.json` `catalog.json` `themes/index.json` `bank/index.json` `words/index.json` `search-slices/index.json` | **NetworkFirst**（5s 超时） | 联网优先拿最新目录，断网回退缓存 |
 | 版本化分片 | `books/*` `themes/<id>.json` `bank/L*.json` `defs/*` | **CacheFirst** | 路径带 `v1`，内容不可变；命中即回缓存，最省流量 |
 
 缓存上限：索引 12 条 / 7 天，数据分片 60 条 / 90 天，且 `purgeOnQuotaError`（配额吃紧时先丢数据缓存，别把应用外壳挤掉）。
@@ -197,7 +197,11 @@ python scripts/upload_data.py           # 正式上传
 #    留空则回退同源 /data/linguabase/v1/。Pages / Vercel 的 SPA 回落会让这条路径
 #    返回 index.html，学习页与「词库 → 按主题」就停在「待接入」。
 #
-#    已发布的公开前缀（末尾带 /；CORS 允许 https://tallshu.com 与 http://localhost:5173）：
+#    目标公开前缀（Cloudflare 代理的自定义域名；末尾带 /）。
+#    翻这个变量并重新构建即可，不必改客户端代码。CORS 允许 https://tallshu.com
+#    与 http://localhost:5173。翻译语料仍用 VITE_TRANSLATION_BASE_URL。
+#    VITE_DATA_BASE_URL=https://data.tallshu.com/linguabase/v1/
+#    自定义域名生效前，当前 r2.dev 前缀仍可用（未命中 RTT 更高）：
 #    VITE_DATA_BASE_URL=https://pub-8ddd0a088ebd4431a9d3f3d3d6ddf92a.r2.dev/linguabase/v1/
 #    VITE_DATA_VERSION=v1
 ```
@@ -239,18 +243,22 @@ python scripts/upload_data.py           # 正式上传
 # 生成全词搜索索引 + 学习路径目录（两者都由词本 JSON 预计算）
 python3 scripts/build_search_index.py
 
+# 按词形前两位切搜索索引（只复制 search-index.json 里已有的记录）
+python3 scripts/build_search_slices.py
+
 # 生成单词微词分片（详情页按前缀读取，不再为了一个词下载整本）
 python3 scripts/build_word_shards.py
 
-# 上传到 R2（words/ 与 search-index.json 默认 Content-Encoding: gzip）
+# 上传到 R2（words/、search-slices/ 与 search-index.json 默认 Content-Encoding: gzip）
 python3 scripts/upload_data.py --dry-run
 python3 scripts/upload_data.py
 ```
 
-产出 `data/linguabase/v1/search-index.json`（22,791 词，约 4MB；r2.dev 不会替 JSON 做传输压缩，所以上传脚本对检索索引和 `words/` 设置 `Content-Encoding: gzip`）
-与 `catalog.json`（约 1.4KB，学习路径用），以及 `words/<前缀>.json`（22,791 词切成 1,920 个分片，合计约 30MB；最大的 `con.json` 约 736KB，gzip 后约 208KB，多数前缀只有几十 KB）。未跑这些脚本时，搜索页与路径页会显示空状态，详情页在没有 `words/index.json` 时退回单本词书，不会退回假数据。
+产出 `data/linguabase/v1/search-index.json`（22,791 词，约 4MB；r2.dev 不会替 JSON 做传输压缩，所以上传脚本对检索索引、`search-slices/` 和 `words/` 设置 `Content-Encoding: gzip`）、
+`search-slices/<前两位>.json`（同一批记录按 `book → bo` 切开，冷的英文词首查询只拉匹配的那一片）、
+`catalog.json`（约 1.4KB，学习路径用），以及 `words/<前缀>.json`（22,791 词切成 1,920 个分片，合计约 30MB；最大的 `con.json` 约 736KB，gzip 后约 208KB，多数前缀只有几十 KB）。未跑这些脚本时，搜索页与路径页会显示空状态；切片清单 404 时搜索退回整份 `search-index.json`。详情页在没有 `words/index.json` 时退回单本词书，不会退回假数据。
 
-`pub-….r2.dev` 实测不会压缩 `application/json`。检索索引与微词分片靠上传时的 `Content-Encoding: gzip`。整本 `books/` 与 `defs/` 若也要压缩，把桶绑到走 Cloudflare 代理的自定义域名，并只压缩「还没有 Content-Encoding」的响应，避免和已经 gzip 的对象叠成两层。
+`pub-….r2.dev` 实测不会压缩 `application/json`。检索索引、前缀切片与微词分片靠上传时的 `Content-Encoding: gzip`。整本 `books/` 与 `defs/` 若也要压缩，把桶绑到走 Cloudflare 代理的自定义域名（目标 `https://data.tallshu.com/linguabase/v1/`），并只压缩「还没有 Content-Encoding」的响应，避免和已经 gzip 的对象叠成两层。前端切到这个域名只改 `VITE_DATA_BASE_URL` 并重新构建。
 
 ---
 

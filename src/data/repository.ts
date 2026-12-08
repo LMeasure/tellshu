@@ -19,6 +19,12 @@
  */
 
 import { fetchData } from './dataClient'
+import {
+  loadPrefixSlices,
+  loadSearchSliceManifest,
+  prefixSliceSearchReady,
+  resetSearchSliceCache,
+} from './searchSlice'
 import { loadWordShardManifest, readWordShard, resetWordShardCache } from './wordShard'
 import { buildDiagnostics } from '../lib/diagnostic'
 import { mergeSearchHits, rankSearchMatches } from '../lib/search'
@@ -67,6 +73,11 @@ export interface ContentRepository {
   searchAllWords(query: string, limit?: number): Promise<SearchHit[]>
   /** 相似度排序版全词库搜索（全局搜索浮层用，打分规则见 lib/searchRank.ts） */
   searchRanked(query: string, limit?: number): Promise<SearchHit[]>
+  /**
+   * 词首切片已经返回之后，再读整份 search-index.json，补跨前缀的包含匹配和中文释义。
+   * 这次查询本来就走了全量索引，或词首命中已经填满 limit 时，返回 null（不必再下 4MB）。
+   */
+  completeSearchIndex(query: string, limit?: number, kind?: 'tiered' | 'ranked'): Promise<SearchHit[] | null>
   /** 学习路径目录（词本 × 难度档统计，几 KB 预计算产物） */
   getCatalog(): Promise<CatalogBook[]>
   /* ---- 全量词库层（Linguabase 百万级，主题 + 难度双层） ---- */
@@ -199,31 +210,30 @@ export const repository: ContentRepository = {
     }
   },
   async searchAllWords(query: string, limit = 60) {
-    const q = query.trim().toLowerCase()
-    if (!q) return []
-    const idx = await loadIndex()
-    if (!idx) return []
-    const words = await loadSearchIndex()
-    const nameOf = new Map<string, string>(idx.books.map((b) => [b.id, b.name]))
-    // 每档多取一些留出归并余量（同一单词可能被多本收录）
-    const candidates = rankSearchMatches(words, q, limit * 3)
-    return mergeSearchHits(candidates, nameOf, limit)
+    return runSearch(query, limit, 'tiered', 'auto')
   },
   /**
    * 相似度排序版搜索（全局搜索浮层用，2026-10-21）：打分规则见 lib/searchRank.ts
    * （精确 > 前缀 > 包含 > 拼写容错 > 词形还原 > 中文释义），归并逻辑与
    * searchAllWords 完全一致，只是候选取自打分排序而非三档截取。
+   * 拉丁词首查询先读前缀切片；词本 index.json 与切片并行，索引缺失时用词本 id 当名字。
    */
   async searchRanked(query: string, limit = 30) {
+    return runSearch(query, limit, 'ranked', 'auto')
+  },
+  async completeSearchIndex(query: string, limit = 60, kind: 'tiered' | 'ranked' = 'tiered') {
     const q = query.trim().toLowerCase()
-    if (!q) return []
-    const idx = await loadIndex()
-    if (!idx) return []
-    const words = await loadSearchIndex()
-    const nameOf = new Map<string, string>(idx.books.map((b) => [b.id, b.name]))
-    // 多取一倍留归并余量（同一单词被多本收录时只展示一条）
-    const candidates = rankByScore(words, q, limit * 2)
-    return mergeSearchHits(candidates, nameOf, limit)
+    if (!q) return null
+    // 中文查询、或切片清单未发布时，第一次搜索已经读过全量索引。
+    if (!prefixSliceSearchReady(q)) {
+      const state = await loadSearchSliceManifest()
+      if (state !== 'ready' || !prefixSliceSearchReady(q)) return null
+    }
+    // 词首命中已占满 limit 时，包含 / 中文释义排不进前几条，不必再读 4MB。
+    if (await prefixResultFills(q, limit)) return null
+    const hits = await runSearch(q, limit, kind, 'full')
+    if (!searchIndexReady) return null
+    return hits
   },
   async getCatalog() {
     const c = await loadCatalog()
@@ -254,10 +264,13 @@ export const repository: ContentRepository = {
  * ------------------------------------------------------------------ */
 
 let searchIndexCache: Promise<SearchIndexWord[]> | null = null
+/** 本会话已经成功读到整份 search-index.json。失败的空数组不会把这个标成 true。 */
+let searchIndexReady = false
 
 /**
- * 加载全词搜索索引（约 4MB，gzip 后 ~1.2MB）。
+ * 加载全词搜索索引（约 4MB，gzip 后约 738KB）。
  * 失败返回空数组，并且不把这次失败钉死——预取撞上断网后，下一次输入还要能再拉。
+ * 拉丁词首查询优先走 search-slices/；这里留给中文释义、包含匹配，以及切片尚未上传时的回退。
  */
 export function loadSearchIndex(): Promise<SearchIndexWord[]> {
   if (searchIndexCache) return searchIndexCache
@@ -267,10 +280,56 @@ export function loadSearchIndex(): Promise<SearchIndexWord[]> {
       if (searchIndexCache === pending) searchIndexCache = null
       return []
     }
+    searchIndexReady = true
     return d.words as SearchIndexWord[]
   })
   searchIndexCache = pending
   return pending
+}
+
+function bookNameMap(idx: WordBundleIndex | null): Map<string, string> {
+  return new Map((idx?.books ?? []).map((b) => [b.id, b.name]))
+}
+
+/**
+ * 词首切片里以查询开头的不同词已经不少于 limit 时，全量索引改不了前 limit 条
+ * （包含 / 模糊 / 中文释义的分数都低于词首），就不必再下那 4MB。
+ */
+async function prefixResultFills(query: string, limit: number): Promise<boolean> {
+  const prefix = await loadPrefixSlices(query)
+  if (prefix.state !== 'prefix') return false
+  const q = query.trim().toLowerCase()
+  const seen = new Set<string>()
+  for (const row of prefix.words) {
+    const lw = row.word.toLowerCase()
+    if (!lw.startsWith(q)) continue
+    seen.add(lw)
+    if (seen.size >= limit) return true
+  }
+  return false
+}
+
+/** 拉丁词首走切片；切片未发布或这次要补全量时再读 search-index.json。词本目录与检索并行。 */
+async function wordsForQuery(query: string, coverage: 'auto' | 'full'): Promise<SearchIndexWord[]> {
+  if (coverage === 'full' || searchIndexReady) return loadSearchIndex()
+  const prefix = await loadPrefixSlices(query)
+  if (prefix.state === 'prefix') return prefix.words
+  return loadSearchIndex()
+}
+
+async function runSearch(
+  query: string,
+  limit: number,
+  kind: 'tiered' | 'ranked',
+  coverage: 'auto' | 'full',
+): Promise<SearchHit[]> {
+  const q = query.trim().toLowerCase()
+  if (!q) return []
+  const [idx, words] = await Promise.all([loadIndex(), wordsForQuery(q, coverage)])
+  const nameOf = bookNameMap(idx)
+  const candidates =
+    kind === 'tiered' ? rankSearchMatches(words, q, limit * 3) : rankByScore(words, q, limit * 2)
+  return mergeSearchHits(candidates, nameOf, limit)
 }
 
 let catalogCache: Promise<{ books: CatalogBook[] } | null> | null = null
@@ -459,8 +518,10 @@ export function resetContentCaches(): void {
   indexCache = null
   bookCache.clear()
   searchIndexCache = null
+  searchIndexReady = false
   wordMapCache = null
   resetWordShardCache()
+  resetSearchSliceCache()
 }
 
 export function getWordMap(): Promise<Map<string, ContentWord>> {
