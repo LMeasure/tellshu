@@ -28,6 +28,7 @@ import {
   glyphsFromShowTextArgs,
   mixMarkerRgb,
   offsetAtPoint,
+  lineBandsForRanges,
   paintMarkerLayers,
   rectsCoveringRanges,
   snapRangeToWords,
@@ -248,7 +249,6 @@ eq(stacked[0]!.blue, 1, '蓝的层数单独保留')
 
 const painted = paintMarkerLayers(
   [{ id: 'm', start: 0, end: 11, color: 'yellow' }],
-  'Hello, PDF',
   glyphPage.spans.map((span) => ({ ...span, text: 'Hello, PDF', end: 10 })),
   612 * 1.3,
   792 * 1.3,
@@ -256,6 +256,67 @@ const painted = paintMarkerLayers(
 assert(painted.length >= 1, '标亮按词铺开')
 assert(painted.every((mark) => !mark.background.includes('underline')), '罩色样式里没有下划线')
 assert(painted[0]!.background.startsWith('rgba('), '标亮是半透明罩色')
+
+console.log('逐字母选区收成行带')
+function letterSpan(ch: string, start: number, x: number, y: number): PdfTextSpan {
+  return {
+    start,
+    end: start + 1,
+    text: ch,
+    x,
+    y,
+    width: 12,
+    height: 28,
+    angle: 0,
+    advances: [0, 1],
+    originY: 0.8,
+  }
+}
+// 每个字母单独一个文本项，项与项之间留空。旧画法会得到一条条竖条。
+const letters: PdfTextSpan[] = [
+  letterSpan('H', 0, 10, 40),
+  letterSpan('e', 2, 28, 40),
+  letterSpan('l', 4, 46, 40),
+  letterSpan('l', 6, 64, 41),
+  letterSpan('o', 8, 82, 40),
+  letterSpan('W', 10, 10, 90),
+  letterSpan('o', 12, 30, 90),
+]
+const pageW = 200
+const pageH = 200
+const strips = rectsCoveringRanges(
+  letters,
+  letters.map((span) => ({ start: span.start, end: span.end })),
+  pageW,
+  pageH,
+)
+eq(strips.length, 7, '不合并时每个字母各一块竖条')
+const bands = lineBandsForRanges(letters, [{ start: 0, end: 13 }], pageW, pageH)
+eq(bands.length, 2, '两行选区各一条横带')
+assert(Math.abs(bands[0]!.x * pageW - 10) < 0.2, '第一行横带从第一个字母开始')
+assert(Math.abs(bands[0]!.w * pageW - 84) < 0.2, '第一行横带铺到最后一个字母，中间空隙补上')
+assert(Math.abs(bands[0]!.h * pageH - 28) < 0.2, '横带高度仍是字形盒')
+assert(Math.abs(bands[0]!.y * pageH - 40) < 0.2, '横带顶边对齐该行字形盒')
+assert(Math.abs(bands[1]!.x * pageW - 10) < 0.2, '第二行横带单独从行首开始')
+assert(Math.abs(bands[1]!.w * pageW - 32) < 0.2, '第二行横带只覆盖这一行')
+assert(Math.abs(bands[1]!.y * pageH - 90) < 0.2, '第二行没有并进第一行')
+const partialLine = lineBandsForRanges(letters, [{ start: 0, end: 5 }], pageW, pageH)
+eq(partialLine.length, 1, '只选中一行的前半仍是一条')
+assert(Math.abs(partialLine[0]!.w * pageW - 48) < 0.2, '半行横带停在选区末尾的字母')
+const letterPaint = paintMarkerLayers(
+  [{ id: 'm', start: 0, end: 13, color: 'yellow' }],
+  letters,
+  pageW,
+  pageH,
+)
+eq(letterPaint.length, 2, '保存的标亮也是每行一条，不是逐字母竖条')
+eq(
+  wordUnitsInRange('H e l l o', 0, 9)
+    .map((word) => word.text)
+    .join('|'),
+  'H|e|l|l|o',
+  '字母被空格隔开时翻译仍按词，不并成一个词',
+)
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

@@ -131,15 +131,21 @@ export function offsetAtPoint(spans: readonly PdfTextSpan[], x: number, y: numbe
   return best ? best.offset : null
 }
 
-/** 若干字符区间 → 归一化字形矩形。只覆盖区间本身，不把整段文本项撑满。 */
-export function rectsCoveringRanges(
+interface GlyphFrag {
+  x: number
+  y: number
+  w: number
+  h: number
+  angle: number
+  originY: number
+}
+
+/** 字符区间盖到的字形碎片。pdf.js 经常一字一个文本项，这里先不合并。 */
+function glyphFragments(
   spans: readonly PdfTextSpan[],
   ranges: readonly { start: number; end: number }[],
-  pageWidth: number,
-  pageHeight: number,
-): PdfRect[] {
-  if (pageWidth <= 0 || pageHeight <= 0) return []
-  const out: PdfRect[] = []
+): GlyphFrag[] {
+  const out: GlyphFrag[] = []
   for (const range of ranges) {
     if (range.end <= range.start) continue
     for (const span of spans) {
@@ -150,18 +156,93 @@ export function rectsCoveringRanges(
       const a1 = span.advances[to] ?? 1
       const width = span.width * (a1 - a0)
       if (width <= 0.01 || span.height <= 0) continue
-      const rect: PdfRect = {
-        x: (span.x + span.width * a0) / pageWidth,
-        y: span.y / pageHeight,
-        w: width / pageWidth,
-        h: span.height / pageHeight,
-      }
-      if (span.angle) rect.angle = span.angle
-      if (span.originY !== 1) rect.originY = span.originY
-      out.push(rect)
+      out.push({
+        x: span.x + span.width * a0,
+        y: span.y,
+        w: width,
+        h: span.height,
+        angle: span.angle || 0,
+        originY: span.originY,
+      })
     }
   }
   return out
+}
+
+function toPdfRect(frag: GlyphFrag, pageWidth: number, pageHeight: number): PdfRect {
+  const rect: PdfRect = {
+    x: frag.x / pageWidth,
+    y: frag.y / pageHeight,
+    w: frag.w / pageWidth,
+    h: frag.h / pageHeight,
+  }
+  if (frag.angle) rect.angle = frag.angle
+  if (frag.originY !== 1) rect.originY = frag.originY
+  return rect
+}
+
+/**
+ * 同一行的字形碎片收成一条横带：左端是该行选区的第一个字形，右端是最后一个，
+ * 字母和词之间的空隙补上。高度仍用该行字形盒，不把两行合成一个大矩形。
+ * 旋转文字不并进横带。
+ */
+export function mergeLineFragments(frags: readonly GlyphFrag[]): GlyphFrag[] {
+  const pending = [...frags].sort((a, b) => a.y - b.y || a.x - b.x)
+  const bands: GlyphFrag[] = []
+  while (pending.length > 0) {
+    const seed = pending.shift()!
+    if (Math.abs(seed.angle) > 0.02) {
+      bands.push(seed)
+      continue
+    }
+    const seedBase = seed.y + seed.h * seed.originY
+    const group = [seed]
+    for (let i = 0; i < pending.length; ) {
+      const frag = pending[i]!
+      const base = frag.y + frag.h * frag.originY
+      const limit = Math.max(1.5, Math.max(seed.h, frag.h) * 0.35)
+      if (Math.abs(frag.angle) <= 0.02 && Math.abs(base - seedBase) <= limit) {
+        group.push(frag)
+        pending.splice(i, 1)
+      } else {
+        i += 1
+      }
+    }
+    const tallest = group.reduce((a, b) => (a.h >= b.h ? a : b))
+    const x = Math.min(...group.map((frag) => frag.x))
+    const right = Math.max(...group.map((frag) => frag.x + frag.w))
+    bands.push({
+      x,
+      y: tallest.y,
+      w: right - x,
+      h: tallest.h,
+      angle: 0,
+      originY: tallest.originY,
+    })
+  }
+  return bands
+}
+
+/** 若干字符区间 → 归一化字形矩形。每个文本项一块，不把同一行连起来。 */
+export function rectsCoveringRanges(
+  spans: readonly PdfTextSpan[],
+  ranges: readonly { start: number; end: number }[],
+  pageWidth: number,
+  pageHeight: number,
+): PdfRect[] {
+  if (pageWidth <= 0 || pageHeight <= 0) return []
+  return glyphFragments(spans, ranges).map((frag) => toPdfRect(frag, pageWidth, pageHeight))
+}
+
+/** 选区和高亮的可见形状：一行一条横带。 */
+export function lineBandsForRanges(
+  spans: readonly PdfTextSpan[],
+  ranges: readonly { start: number; end: number }[],
+  pageWidth: number,
+  pageHeight: number,
+): PdfRect[] {
+  if (pageWidth <= 0 || pageHeight <= 0) return []
+  return mergeLineFragments(glyphFragments(spans, ranges)).map((frag) => toPdfRect(frag, pageWidth, pageHeight))
 }
 
 export interface Rgb {
@@ -307,38 +388,26 @@ export function composeMarkerSlices(layers: readonly MarkerLayer[]): Slice[] {
 }
 
 /**
- * 一条标注只铺它里面的词，不把词间的标点也涂上。
- * 区间里没有词（旧数据选在符号上）时退回原区间，避免标记消失。
+ * 上色仍用标注的整段字符区间。
+ * 词的切分只留给翻译；若按词拆开再画，逐字母的 PDF 会变成一条条竖条。
  */
-export function markerLayersForText(
-  layers: readonly MarkerLayer[],
-  text: string,
-): MarkerLayer[] {
-  const out: MarkerLayer[] = []
-  for (const layer of layers) {
-    const words = wordUnitsInRange(text, layer.start, layer.end)
-    const ranges = words.length > 0 ? words : [layer]
-    for (const range of ranges) {
-      out.push({ id: layer.id, start: range.start, end: range.end, color: layer.color })
-    }
-  }
-  return out
+export function markerLayersForText(layers: readonly MarkerLayer[]): MarkerLayer[] {
+  return layers.filter((layer) => layer.end > layer.start)
 }
 
 export function paintMarkerLayers(
   layers: readonly MarkerLayer[],
-  text: string,
   spans: readonly PdfTextSpan[],
   pageWidth: number,
   pageHeight: number,
 ): PaintedMarker[] {
-  const slices = composeMarkerSlices(markerLayersForText(layers, text))
+  const slices = composeMarkerSlices(markerLayersForText(layers))
   const painted: PaintedMarker[] = []
   for (const slice of slices) {
     const rgb = mixMarkerRgb(slice.red, slice.yellow, slice.blue)
     const background = rgb ? markerWash(rgb) : slice.legacy ? LEGACY_WASH[slice.legacy] : null
     if (!background) continue
-    for (const rect of rectsCoveringRanges(spans, [slice], pageWidth, pageHeight)) {
+    for (const rect of lineBandsForRanges(spans, [slice], pageWidth, pageHeight)) {
       painted.push({ rect, background, id: slice.id })
     }
   }

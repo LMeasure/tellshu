@@ -13,8 +13,8 @@ import {
   markerWash,
   mixMarkerRgb,
   offsetAtPoint,
+  lineBandsForRanges,
   paintMarkerLayers,
-  rectsCoveringRanges,
   snapRangeToWords,
   type MarkerLayer,
 } from '@/domain/pdfSelect'
@@ -185,12 +185,12 @@ export function PdfPageView({
       const color = ann.color ?? (ann.kind === 'thought' ? 'green' : 'yellow')
       layers.push({ id: ann.id, start: ann.start, end: ann.end, color })
     }
-    return paintMarkerLayers(layers, renderText, renderSpans, width, height)
+    return paintMarkerLayers(layers, renderSpans, width, height)
   }, [pageAnns, renderSpans, renderText, width, height])
 
   const searchRects = useMemo(() => {
     if (!searchHighlight) return []
-    return rectsCoveringRanges(renderSpans, [searchHighlight], width, height)
+    return lineBandsForRanges(renderSpans, [searchHighlight], width, height)
   }, [searchHighlight, renderSpans, width, height])
 
   const liveRects =
@@ -224,7 +224,7 @@ export function PdfPageView({
       onSelection(null)
       return
     }
-    const rects = rectsCoveringRanges(renderSpans, snapped.words, width, height)
+    const rects = lineBandsForRanges(renderSpans, [{ start: snapped.start, end: snapped.end }], width, height)
     if (rects.length === 0) return
     const anchor = clientAnchor(rects)
     const quote = renderText.slice(snapped.start, snapped.end).replace(/\s+/g, ' ').trim()
