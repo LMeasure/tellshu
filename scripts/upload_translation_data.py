@@ -43,6 +43,7 @@ import argparse
 import concurrent.futures as futures
 import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -104,17 +105,39 @@ def print_plan(plan: list[dict], prefix: str) -> None:
         print(f"  {item['key']:<52} {human(item['size']):>10}  {item['content_type']}")
 
 
-def upload_one(client, bucket: str, item: dict) -> tuple[str, int]:
-    client.upload_file(
-        str(item['path']),
-        bucket,
-        item['key'],
-        ExtraArgs={
-            'ContentType': item['content_type'],
-            'CacheControl': item['cache_control'],
-        },
-    )
-    return item['key'], item['size']
+def already_uploaded(client, bucket: str, item: dict) -> bool:
+    """远端已有同名且大小一致的对象 → 视为同一内容（版本化路径 + immutable）。"""
+    try:
+        head = client.head_object(Bucket=bucket, Key=item['key'])
+    except Exception:  # noqa: BLE001 - 不存在 / 无权限 / 网络抖动都按「未上传」处理
+        return False
+    try:
+        return int(head.get('ContentLength', -1)) == int(item['size'])
+    except (TypeError, ValueError):
+        return False
+
+
+def upload_one(client, bucket: str, item: dict, retries: int = 3, resume: bool = True) -> tuple[str, int, str]:
+    if resume and already_uploaded(client, bucket, item):
+        return item['key'], item['size'], 'skipped'
+    last: Exception | None = None
+    for attempt in range(max(1, retries)):
+        try:
+            client.upload_file(
+                str(item['path']),
+                bucket,
+                item['key'],
+                ExtraArgs={
+                    'ContentType': item['content_type'],
+                    'CacheControl': item['cache_control'],
+                },
+            )
+            return item['key'], item['size'], 'uploaded'
+        except Exception as exc:  # noqa: BLE001 - 交给上层汇总，不静默吞掉
+            last = exc
+            if attempt + 1 < max(1, retries):
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"{item['key']} 上传失败（重试 {max(1, retries)} 次）：{last}")
 
 
 def main() -> None:
@@ -122,6 +145,8 @@ def main() -> None:
     ap.add_argument('--dry-run', action='store_true', help='只打印计划，不实际上传')
     ap.add_argument('--prefix', default=os.environ.get('S3_PREFIX', f'data/translation/{DATA_VERSION}'))
     ap.add_argument('--jobs', type=int, default=8, help='并发上传数，默认 8')
+    ap.add_argument('--retries', type=int, default=3, help='单对象重试次数，默认 3')
+    ap.add_argument('--no-resume', action='store_true', help='不跳过已存在对象，强制重传')
     args = ap.parse_args()
 
     plan = build_plan(args.prefix)
@@ -149,26 +174,45 @@ def main() -> None:
         region_name=os.environ.get('AWS_DEFAULT_REGION', 'auto'),
     )
 
-    print(f'\n开始上传到 {endpoint} / {bucket} （并发 {args.jobs}）…')
+    resume = not args.no_resume
+    print(
+        f'\n开始上传到 {endpoint} / {bucket} '
+        f'（并发 {args.jobs}，重试 {args.retries}，续传 {"开" if resume else "关"}）…'
+    )
     done = 0
-    total_bytes = 0
+    uploaded_bytes = 0
+    skipped = 0
+    failures: list[str] = []
     total = len(plan)
     with futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        tasks = [pool.submit(upload_one, client, bucket, item) for item in plan]
+        tasks = [
+            pool.submit(upload_one, client, bucket, item, args.retries, resume) for item in plan
+        ]
         for task in futures.as_completed(tasks):
             try:
-                _key, size = task.result()
-            except Exception as exc:  # noqa: BLE001 - 逐条报告后中断，避免静默半成品
-                print(f'\n上传失败：{exc}')
-                for t in tasks:
-                    t.cancel()
-                sys.exit(1)
+                _key, size, status = task.result()
+            except Exception as exc:  # noqa: BLE001 - 汇总后统一报告，不中止整轮
+                failures.append(str(exc))
+                done += 1
+                continue
             done += 1
-            total_bytes += size
+            if status == 'skipped':
+                skipped += 1
+            else:
+                uploaded_bytes += size
             if done % 10 == 0 or done == total:
-                print(f'  {done}/{total}  {human(total_bytes)}')
+                print(f'  {done}/{total}  已传 {human(uploaded_bytes)}  跳过 {skipped}')
 
-    print(f'\n完成：{done} 个对象，{human(total_bytes)}')
+    ok = total - len(failures)
+    print(f'\n完成：成功 {ok}/{total}（新传 {human(uploaded_bytes)}，跳过 {skipped}）')
+    if failures:
+        print(f'\n仍有 {len(failures)} 个对象失败，可直接重跑本脚本续传：')
+        for msg in failures[:20]:
+            print(f'  - {msg}')
+        if len(failures) > 20:
+            print(f'  ... 其余 {len(failures) - 20} 条')
+        sys.exit(1)
+
     print('下一步：把 VITE_TRANSLATION_BASE_URL 设为公开访问地址，例如')
     print(f'  VITE_TRANSLATION_BASE_URL=https://<你的公开域名>/{args.prefix}/')
 
