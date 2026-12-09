@@ -13,6 +13,13 @@ export interface PdfRect {
   y: number
   w: number
   h: number
+  /**
+   * 绕左基线的旋转弧度。横排为 0 时省略。
+   * 矩形本身是旋转前的字形盒，渲染时再绕基线转回去，避免用轴对齐包围盒把选区撑大。
+   */
+  angle?: number
+  /** 基线距矩形顶边的比例（0..1）。省略时按底边为基线。 */
+  originY?: number
 }
 
 /** pdf.js TextItem 的最小投影，便于脱离 pdf.js 单测 */
@@ -23,6 +30,17 @@ export interface PdfTextItem {
   /** PDF 用户空间中的文本宽度 */
   width: number
   hasEOL?: boolean
+  /**
+   * 字体上升部 / 下降部，相对字号的比例（pdf.js text style）。
+   * 下降部为负数。缺省时按整字号向上占满（兼容旧夹具）。
+   */
+  ascent?: number
+  descent?: number
+  /**
+   * 每个 UTF-16 码元的前进宽度，与 `width` 同一单位。
+   * 来自 PDF 字形宽度（不是页面字体的 measureText）。长度须等于 `str`。
+   */
+  charWidths?: readonly number[]
 }
 
 /** 文本层里一个可选中片段 */
@@ -38,6 +56,13 @@ export interface PdfTextSpan {
   height: number
   /** 文字旋转弧度，正常横排为 0 */
   angle: number
+  /**
+   * 字符边界的累计宽度比例，长度 text.length+1，首 0 尾 1。
+   * 选区按它切，而不按浏览器行盒。
+   */
+  advances: number[]
+  /** 基线在片段盒内距顶边的比例 */
+  originY: number
 }
 
 export interface PdfPageText {
@@ -60,6 +85,33 @@ export interface PdfSelectionPoint {
 }
 
 const MAX_SEARCH_HITS = 200
+
+function clampRatio(value: number | undefined, fallback: number, min: number, max: number): number {
+  const n = typeof value === 'number' && Number.isFinite(value) ? value : fallback
+  return Math.min(max, Math.max(min, n))
+}
+
+/** 把每个码元的前进宽度收成 0..1 的边界。缺宽度时均分，仍铺满整段 PDF 宽度。 */
+export function advancesFor(text: string, charWidths?: readonly number[]): number[] {
+  const n = text.length
+  const out = new Array<number>(n + 1)
+  out[0] = 0
+  if (n === 0) return out
+  const usable =
+    charWidths && charWidths.length === n ? charWidths.map((w) => (Number.isFinite(w) && w > 0 ? w : 0)) : null
+  const sum = usable ? usable.reduce((a, b) => a + b, 0) : 0
+  if (!usable || sum <= 0) {
+    for (let i = 1; i <= n; i += 1) out[i] = i / n
+    return out
+  }
+  let acc = 0
+  for (let i = 0; i < n; i += 1) {
+    acc += usable[i] ?? 0
+    out[i + 1] = acc / sum
+  }
+  out[n] = 1
+  return out
+}
 
 /** 与 pdf.js 的 Util.transform([a,b,c,d,e,f],[a,b,c,d,e,f]) 同语义 */
 export function transformMatrix(
@@ -105,6 +157,13 @@ export function buildPageText(
     // 与 pdf.js TextLayer 一致：旋转角取 atan2(tx[1], tx[0])。
     // 用 tx[3]/tx[2] 会把正常横排误判成 -90°，选区框会整块歪掉。
     const angle = Math.atan2(tx[1], tx[0])
+    // 字形盒用 PDF 字体的 ascent/descent，而不是 CSS 行盒。
+    // 实测浏览器对 31px 字号的选区行盒高约 35px，并且比画布上的字形高出约 11px，
+    // 下降部（y/g/p）又盖不住。ascent=0.718、descent=-0.207 时顶边与墨迹对齐。
+    const ascent = clampRatio(item.ascent, 1, 0.2, 1.25)
+    const descent = clampRatio(item.descent, 0, -1, 0)
+    const boxHeight = Math.max(0.01, (ascent - descent) * fontHeight)
+    const top = tx[5] - ascent * fontHeight
 
     if (
       prevRight !== null &&
@@ -122,10 +181,12 @@ export function buildPageText(
       end: text.length,
       text: item.str,
       x: tx[4],
-      y: tx[5] - fontHeight,
+      y: top,
       width,
-      height: fontHeight,
+      height: boxHeight,
       angle,
+      advances: advancesFor(item.str, item.charWidths),
+      originY: boxHeight > 0 ? (ascent * fontHeight) / boxHeight : 1,
     })
     prevRight = tx[4] + width
     prevFontHeight = fontHeight

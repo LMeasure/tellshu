@@ -58,7 +58,7 @@ try {
     await new Promise((r) => setTimeout(r, 300))
     const selected = await page.evaluate(() => window.getSelection()?.toString() ?? '')
     console.log('[诊断] 真实拖拽选中:', JSON.stringify(selected))
-    const toolbar = await page.$('button[aria-label="用黄色划线"]')
+    const toolbar = await page.$('button[aria-label="用黄色标亮"]')
     console.log('[诊断] 划线工具条出现:', Boolean(toolbar))
   }
 } finally {

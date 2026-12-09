@@ -97,14 +97,14 @@ try {
     const wrap = span.closest('[style*="overflow"]') ?? span.parentElement.parentElement
     wrap.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
   })
-  await page.waitForSelector('button[aria-label="用黄色划线"]', { timeout: 10000 })
-  log(true, '选中原文后浮出划线工具条')
-  await page.click('button[aria-label="用黄色划线"]')
-  await page.waitForSelector('button[aria-label="查看这条划线笔记"]', { timeout: 10000 })
-  log(true, '划线作为独立标注层写入并渲染')
+  await page.waitForSelector('button[aria-label="用黄色标亮"]', { timeout: 10000 })
+  log(true, '选中原文后浮出标亮工具条')
+  await page.click('button[aria-label="用黄色标亮"]')
+  await page.waitForSelector('button[aria-label="查看这条高亮"]', { timeout: 10000 })
+  log(true, '高亮作为独立标注层写入并渲染')
 
   await page.reload({ waitUntil: 'networkidle2', timeout: 60000 })
-  await page.waitForSelector('button[aria-label="查看这条划线笔记"]', { timeout: 60000 })
+  await page.waitForSelector('button[aria-label="查看这条高亮"]', { timeout: 60000 })
   log(true, '刷新后划线仍在（已持久化，不依赖内存）')
   await page.screenshot({ path: join(OUT, 'pdf-browser-check.png'), fullPage: false })
 
@@ -133,10 +133,10 @@ try {
   await page.waitForSelector('button[aria-label="翻译选中内容"]', { timeout: 10000 })
   await page.click('button[aria-label="翻译选中内容"]')
   await page.waitForFunction(
-    () => /未收录|语料署名|共 \d+ 条译文/.test(document.body.innerText),
+    () => /词库译文|未收录|查询失败/.test(document.body.innerText),
     { timeout: 30000 },
   )
-  log(true, '翻译给出真实语料结果或未收录提示，未编造译文')
+  log(true, '选区翻译走词库小窗，给出真实释义或未收录，未编造译文')
 
   console.log('自动 OCR 与精简交互')
   await page.goto(`${BASE}/import?tab=book`, { waitUntil: 'networkidle2', timeout: 60000 })

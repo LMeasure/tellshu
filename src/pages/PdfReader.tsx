@@ -44,11 +44,23 @@ import {
 import { ocrFailureMessage, pendingOcrPages, recognizePdfPages } from '@/domain/pdfOcr'
 import type { PdfPageHandle, PdfDocumentHandle } from '@/services/pdf'
 import { lookupLocal } from '@/data/translationClient'
+import { lookupWordVariants } from '@/data/repository'
 import { LOCAL_TRANSLATION_MISSING } from '@/domain/localTranslation'
-import { ANNOTATION_COLOR_HEX } from '@/lib/annotate'
+import { MARKER_SWATCH } from '@/domain/pdfSelect'
+import { lemmaCandidates } from '@/lib/wordSense'
+import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
+import {
+  PdfTranslatePopup,
+  type PdfWordTranslation,
+} from '@/components/pdf/PdfTranslatePopup'
 import type { AnnotationColor, PdfOcrSpan, PdfTranslation } from '@/domain/types'
 
-const COLORS: AnnotationColor[] = ['yellow', 'green', 'blue']
+const MARKER_COLORS = ['red', 'yellow', 'blue'] as const
+const MARKER_LABEL: Record<(typeof MARKER_COLORS)[number], string> = {
+  red: '红',
+  yellow: '黄',
+  blue: '蓝',
+}
 
 /** 翻译未接入是事实，不是错误码猜测失败时的兜底文案 */
 function translationMessage(err: unknown): string {
@@ -85,6 +97,10 @@ export function PdfReader() {
   const [ocrBlocks, setOcrBlocks] = useState<PdfOcrSpan[][]>([])
   const [ocrBusy, setOcrBusy] = useState(false)
   const [ocrStatus, setOcrStatus] = useState('')
+  const [wordPopup, setWordPopup] = useState<{
+    anchor: PdfSelectionCapture['anchor']
+    items: PdfWordTranslation[]
+  } | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -165,7 +181,7 @@ export function PdfReader() {
     setAnns(await listPdfAnnotations(doc.id))
   }
 
-  async function saveUnderline(color: AnnotationColor) {
+  async function saveMarker(color: AnnotationColor) {
     if (!doc || !selection) return
     await addPdfAnnotation({
       doc_id: doc.id,
@@ -181,6 +197,7 @@ export function PdfReader() {
     })
     await refreshAnns()
     setSelection(null)
+    setWordPopup(null)
     window.getSelection()?.removeAllRanges()
   }
 
@@ -209,7 +226,48 @@ export function PdfReader() {
     await refreshAnns()
   }
 
-  /** 本地语料精确查找；命中即落库一条，查不到显示未收录，不编造 */
+  /**
+   * 选区翻译：按词去 R2 词库（linguabase，与单击查词同一条 lookupWordVariants）。
+   * 结果贴在选区旁边的小窗里，不打开侧栏。查不到写「未收录」，不编造。
+   */
+  async function translateSelection() {
+    if (!selection || selection.words.length === 0) return
+    const anchor = selection.anchor
+    const words = selection.words
+    const pageNo = selection.page
+    let items: PdfWordTranslation[] = words.map((word) => ({ word, status: 'loading', entry: null }))
+    setWordPopup({ anchor, items })
+    let saved = [...translations]
+    for (let i = 0; i < words.length; i += 1) {
+      const word = words[i]!
+      let next: PdfWordTranslation = { word, status: 'missing', entry: null }
+      try {
+        const entry = await lookupWordVariants(lemmaCandidates(word))
+        if (entry && (entry.definition_zh || entry.definition_en)) {
+          next = { word, status: 'found', entry }
+          const row: PdfTranslation = {
+            id: `tr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+            page: pageNo,
+            source: word,
+            translated: entry.definition_zh || entry.definition_en || '',
+            created_at: Date.now(),
+          }
+          saved = [row, ...saved]
+          setTranslations(saved)
+          if (doc) await updatePdfTranslations(doc.id, saved)
+        } else {
+          next = { word, status: 'missing', entry: null }
+        }
+      } catch (err) {
+        next = { word, status: 'error', entry: null }
+        setTranslateError(translationMessage(err))
+      }
+      items = items.map((item, index) => (index === i ? next : item))
+      setWordPopup({ anchor, items })
+    }
+  }
+
+  /** 整页翻译仍走本地语料精确查找；命中即落库一条，查不到显示未收录，不编造 */
   async function translate(parts: string[], page: number) {
     setPanel('translate')
     setTranslating(true)
@@ -485,7 +543,11 @@ export function PdfReader() {
                   : ocrBlocks[currentPage - 1]
               }
               searchHighlight={highlight?.page === currentPage ? highlight : null}
-              onSelection={setSelection}
+              selection={selection}
+              onSelection={(next) => {
+                setSelection(next)
+                setWordPopup(null)
+              }}
               onAnnotationClick={(ann) => {
                 setEditing(ann)
                 setNoteDraft(ann.thought ?? ann.pdf_quote ?? '')
@@ -506,15 +568,18 @@ export function PdfReader() {
         <div
           className="fixed z-40 flex items-center gap-1 rounded-xl border border-border bg-card px-2 py-1.5 shadow-soft"
           style={{ left: toolbarLeft, top: toolbarTop }}
+          data-testid="pdf-selection-toolbar"
+          {...{ [GESTURE_SHIELD_ATTR]: '' }}
+          onPointerDown={(e) => e.stopPropagation()}
         >
-          {COLORS.map((c) => (
+          {MARKER_COLORS.map((c) => (
             <button
               key={c}
               className="h-9 w-9 rounded-lg border border-border"
-              style={{ background: ANNOTATION_COLOR_HEX[c] }}
-              onClick={() => void saveUnderline(c)}
-              aria-label={`用${c === 'yellow' ? '黄' : c === 'green' ? '绿' : '蓝'}色划线`}
-              title={`用${c === 'yellow' ? '黄' : c === 'green' ? '绿' : '蓝'}色划线`}
+              style={{ background: MARKER_SWATCH[c] }}
+              onClick={() => void saveMarker(c)}
+              aria-label={`用${MARKER_LABEL[c]}色标亮`}
+              title={`用${MARKER_LABEL[c]}色标亮`}
             />
           ))}
           <button
@@ -531,7 +596,7 @@ export function PdfReader() {
           </button>
           <button
             className="flex h-9 items-center gap-1 rounded-lg px-2 text-xs hover:bg-muted"
-            onClick={() => void translate([selection.quote], selection.page)}
+            onClick={() => void translateSelection()}
             aria-label="翻译选中内容"
             title="翻译选中内容"
           >
@@ -625,7 +690,7 @@ export function PdfReader() {
           <EmptyState
             icon={NotebookPen}
             title="还没有划线或笔记"
-            description="在 PDF 原文上长按 / 拖选文字，再点颜色或「笔记」。"
+            description="在 PDF 原文上按词拖选，再点红、黄或蓝色标亮，或写笔记。"
           />
         ) : (
           <div className="space-y-2">
@@ -726,6 +791,13 @@ export function PdfReader() {
         )}
       </Sheet>
 
+      {wordPopup && (
+        <PdfTranslatePopup
+          anchor={wordPopup.anchor}
+          items={wordPopup.items}
+          onClose={() => setWordPopup(null)}
+        />
+      )}
     </div>
   )
 }

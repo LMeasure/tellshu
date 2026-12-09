@@ -20,7 +20,19 @@ import {
   spansInRange,
   transformMatrix,
   type PdfTextItem,
+  type PdfTextSpan,
 } from '../src/domain/pdf'
+import {
+  charWidthsForItems,
+  composeMarkerSlices,
+  glyphsFromShowTextArgs,
+  mixMarkerRgb,
+  offsetAtPoint,
+  paintMarkerLayers,
+  rectsCoveringRanges,
+  snapRangeToWords,
+  wordUnitsInRange,
+} from '../src/domain/pdfSelect'
 import { storage } from '../src/services/storage'
 import {
   deleteReading,
@@ -113,6 +125,137 @@ eq(String([reversed?.start, reversed?.end]), String([2, 9]), '反向拖动同样
 eq(resolveSelectionRange(page.spans, { spanIndex: 0, offset: 1 }, { spanIndex: 0, offset: 1 }), null, '零长度选区被忽略')
 eq(resolveSelectionRange(page.spans, { spanIndex: 9, offset: 0 }, { spanIndex: 0, offset: 1 }), null, '无效片段下标返回空')
 eq(String(spansInRange(page.spans, 4, 7)), String([0, 1]), '字符区间映射到覆盖片段')
+eq(page.spans[0]!.advances.at(-1), 1, '缺省前进宽度铺满整段')
+eq(page.spans[0]!.originY, 1, '未给 ascent 时基线仍在盒底，兼容旧坐标')
+
+console.log('字形盒与按词选区')
+const helloWidths = [722, 556, 222, 222, 556, 278, 667, 722, 611, 278, 722, 556, 333, 222, 556]
+const glyphPage = buildPageText(
+  [
+    {
+      str: 'Hello PDF world',
+      transform: [24, 0, 0, 24, 72, 720],
+      width: 173.352,
+      ascent: 0.718,
+      descent: -0.207,
+      charWidths: helloWidths,
+    },
+  ],
+  [1.3, 0, 0, -1.3, 0, 792 * 1.3],
+)
+const glyph = glyphPage.spans[0]!
+const fontPx = 24 * 1.3
+const baseline = (792 - 720) * 1.3
+assert(Math.abs(glyph.y - (baseline - 0.718 * fontPx)) < 0.05, '字形盒顶边按 PDF ascent 对齐基线')
+assert(Math.abs(glyph.height - (0.718 + 0.207) * fontPx) < 0.05, '字形盒高度是 ascent 到 descent，不是 CSS 行盒')
+assert(Math.abs(glyph.width - 173.352 * 1.3) < 0.05, '字形盒宽度等于 PDF 前进宽度')
+const pdfWord = rectsCoveringRanges(glyphPage.spans, [{ start: 6, end: 9 }], 612 * 1.3, 792 * 1.3)
+const widthSum = helloWidths.reduce((a, b) => a + b, 0)
+const before = helloWidths.slice(0, 6).reduce((a, b) => a + b, 0)
+const pdfUnits = helloWidths.slice(6, 9).reduce((a, b) => a + b, 0)
+assert(pdfWord.length === 1, '词内区间只生成一个矩形')
+assert(
+  Math.abs(pdfWord[0]!.x * 612 * 1.3 - (72 * 1.3 + (before / widthSum) * glyph.width)) < 0.2,
+  '单词水平位置按字形前进宽度，而不是均分',
+)
+assert(
+  Math.abs(pdfWord[0]!.w * 612 * 1.3 - (pdfUnits / widthSum) * glyph.width) < 0.2,
+  '单词宽度等于其字形前进宽度之和',
+)
+assert(Math.abs(pdfWord[0]!.h * 792 * 1.3 - glyph.height) < 0.05, '单词高度与该行字形盒相同')
+
+const joined = wordUnitsInRange('well-known, state-of-the-art!', 0, 40)
+eq(joined.map((w) => w.text).join('|'), 'well-known|state-of-the-art', '连字符不拆词，逗号和感叹号要拆')
+eq(
+  wordUnitsInRange("don't stop", 0, 20)
+    .map((w) => w.text)
+    .join('|'),
+  'don|t|stop',
+  '撇号算分隔，左右各自成词',
+)
+const partialWord = snapRangeToWords('Hello PDF world', 1, 3)
+eq(partialWord?.words.map((w) => w.text).join('|'), 'Hello', '选中词的一部分时扩成整词')
+const several = snapRangeToWords('Hello, PDF!', 0, 11)
+eq(several?.words.map((w) => w.text).join('|'), 'Hello|PDF', '多词选区把每个词都列出来')
+eq(snapRangeToWords('---', 0, 3), null, '只有符号时不编造单词')
+eq(wordUnitsInRange('COVID-19', 0, 8)[0]?.text, 'COVID-19', '字母与数字用连字符连在一起仍是一个词')
+
+const hitSpan: PdfTextSpan = {
+  start: 0,
+  end: 2,
+  text: 'Ab',
+  x: 10,
+  y: 20,
+  width: 100,
+  height: 10,
+  angle: 0,
+  advances: [0, 0.25, 1],
+  originY: 1,
+}
+eq(offsetAtPoint([hitSpan], 20, 25), 0, '点在窄字形上命中第一个字符')
+eq(offsetAtPoint([hitSpan], 70, 25), 1, '点在宽字形上命中第二个字符')
+eq(offsetAtPoint([hitSpan], 20, 5), null, '点在字形盒外面不选中')
+
+const widths = charWidthsForItems(
+  [{ str: 'Hello PDF world' }],
+  helloWidths.map((width, i) => ({ unicode: 'Hello PDF world'[i]!, width })),
+)
+eq(widths[0]?.length, 15, '字形宽度按字符回填')
+eq(widths[0]?.[6], 667, 'P 的宽度来自 PDF 字形而不是均分')
+eq(
+  charWidthsForItems([{ str: 'AB' }], [{ unicode: 'A', width: 1 }])[0],
+  null,
+  '字形串对不上时不猜宽度',
+)
+const kerned = glyphsFromShowTextArgs([
+  { unicode: 'A', width: 500 },
+  -100,
+  { unicode: 'B', width: 500 },
+])
+eq(kerned[0]?.width, 600, 'TJ 负数调整会拉开间距，加进前一个字形的前进宽度')
+eq(kerned[1]?.width, 500, '后一个字形保持自身宽度')
+
+console.log('红黄蓝叠色')
+const yellow = mixMarkerRgb(0, 1, 0)!
+const blue = mixMarkerRgb(0, 0, 1)!
+const green = mixMarkerRgb(0, 1, 1)!
+const yellowGreen = mixMarkerRgb(0, 2, 1)!
+assert(yellow.r > 200 && yellow.g > 180 && yellow.b < 40, '单黄仍是黄')
+assert(blue.b > blue.r && blue.b > blue.g, '单蓝仍是蓝')
+assert(green.g > green.r + 40 && green.g > green.b + 40, '黄加蓝混成绿')
+assert(yellowGreen.r > green.r, '在绿上再叠一笔黄，红色通道升高，偏向黄绿')
+assert(yellowGreen.g > yellowGreen.b, '黄绿仍然不是蓝')
+const again = mixMarkerRgb(0, 2, 0)!
+eq(again.r, yellow.r, '同色叠两层不变成别的颜色')
+eq(again.g, yellow.g, '同色叠两层饱和度不另造')
+
+const slices = composeMarkerSlices([
+  { id: 'y', start: 0, end: 10, color: 'yellow' },
+  { id: 'b', start: 4, end: 10, color: 'blue' },
+])
+eq(slices.length, 2, '部分重叠切成两段')
+eq(slices[0]!.yellow, 1, '未重叠的一段只有黄')
+eq(slices[0]!.blue, 0, '未重叠的一段没有蓝')
+eq(slices[1]!.yellow, 1, '重叠段记一笔黄')
+eq(slices[1]!.blue, 1, '重叠段记一笔蓝')
+const stacked = composeMarkerSlices([
+  { id: 'y1', start: 0, end: 4, color: 'yellow' },
+  { id: 'b1', start: 0, end: 4, color: 'blue' },
+  { id: 'y2', start: 0, end: 4, color: 'yellow' },
+])
+eq(stacked[0]!.yellow, 2, '同一段两笔黄记数而不是互相覆盖')
+eq(stacked[0]!.blue, 1, '蓝的层数单独保留')
+
+const painted = paintMarkerLayers(
+  [{ id: 'm', start: 0, end: 11, color: 'yellow' }],
+  'Hello, PDF',
+  glyphPage.spans.map((span) => ({ ...span, text: 'Hello, PDF', end: 10 })),
+  612 * 1.3,
+  792 * 1.3,
+)
+assert(painted.length >= 1, '标亮按词铺开')
+assert(painted.every((mark) => !mark.background.includes('underline')), '罩色样式里没有下划线')
+assert(painted[0]!.background.startsWith('rgba('), '标亮是半透明罩色')
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

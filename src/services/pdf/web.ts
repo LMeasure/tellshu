@@ -9,8 +9,29 @@
 import * as pdfjs from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { buildPageText, type PdfPageText, type PdfTextItem } from '@/domain/pdf'
+import { charWidthsForItems, glyphsFromShowTextArgs, type PdfGlyphWidth } from '@/domain/pdfSelect'
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
+
+const SHOW_TEXT_OPS = new Set<number>([
+  pdfjs.OPS.showText,
+  pdfjs.OPS.showSpacedText,
+  pdfjs.OPS.nextLineShowText,
+  pdfjs.OPS.nextLineSetSpacingShowText,
+])
+
+/** 从已求值的操作符列表取出按阅读顺序排列的字形宽度。 */
+function glyphsFromOperators(fnArray: readonly number[], argsArray: readonly unknown[]): PdfGlyphWidth[] {
+  const out: PdfGlyphWidth[] = []
+  for (let i = 0; i < fnArray.length; i += 1) {
+    if (!SHOW_TEXT_OPS.has(fnArray[i]!)) continue
+    const args = argsArray[i]
+    const glyphs = Array.isArray(args) ? args[0] : null
+    if (!Array.isArray(glyphs)) continue
+    out.push(...glyphsFromShowTextArgs(glyphs))
+  }
+  return out
+}
 
 export interface PdfPageInfo {
   pageNumber: number
@@ -79,9 +100,18 @@ export async function openPdfDocument(blob: Blob): Promise<PdfDocumentHandle> {
         async text(scale: number): Promise<PdfPageText> {
           const viewport = page.getViewport({ scale })
           const content = await page.getTextContent()
+          // 字形宽度在操作符列表里，不在 TextItem 上。对不上时均分，不猜坐标。
+          let glyphs: PdfGlyphWidth[] = []
+          try {
+            const operators = await page.getOperatorList()
+            glyphs = glyphsFromOperators(operators.fnArray, operators.argsArray)
+          } catch {
+            glyphs = []
+          }
           const items: PdfTextItem[] = []
           for (const item of content.items) {
             if (!('str' in item)) continue
+            const style = content.styles[item.fontName]
             items.push({
               str: item.str,
               transform: [
@@ -94,7 +124,14 @@ export async function openPdfDocument(blob: Blob): Promise<PdfDocumentHandle> {
               ],
               width: item.width,
               hasEOL: item.hasEOL,
+              ascent: typeof style?.ascent === 'number' ? style.ascent : undefined,
+              descent: typeof style?.descent === 'number' ? style.descent : undefined,
             })
+          }
+          const widths = charWidthsForItems(items, glyphs)
+          for (let i = 0; i < items.length; i += 1) {
+            const row = widths[i]
+            if (row) items[i]!.charWidths = row
           }
           return buildPageText(items, viewport.transform)
         },

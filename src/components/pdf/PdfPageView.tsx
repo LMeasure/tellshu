@@ -1,16 +1,23 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import { AlertCircle } from 'lucide-react'
 import type { PdfPageHandle } from '@/services/pdf'
 import {
-  normalizeRects,
+  advancesFor,
   rectToCss,
   resolveSelectionRange,
-  spansInRange,
   type PdfRect,
   type PdfSelectionPoint,
   type PdfTextSpan,
 } from '@/domain/pdf'
-import { ANNOTATION_COLOR_HEX } from '@/lib/annotate'
+import {
+  markerWash,
+  mixMarkerRgb,
+  offsetAtPoint,
+  paintMarkerLayers,
+  rectsCoveringRanges,
+  snapRangeToWords,
+  type MarkerLayer,
+} from '@/domain/pdfSelect'
 import type { PdfOcrSpan, ReadingAnnotation } from '@/domain/types'
 
 /** 一次选区的完整快照：由本组件捕获，交给页面保存/翻译 */
@@ -19,10 +26,14 @@ export interface PdfSelectionCapture {
   start: number
   end: number
   quote: string
+  /** 按词切开后的单位（连字符不拆） */
+  words: string[]
   rects: PdfRect[]
   /** 第一个矩形的视口坐标，供浮层定位 */
   clientX: number
   clientY: number
+  /** 选区包围盒的视口坐标，译文小窗贴着它放 */
+  anchor: { left: number; top: number; right: number; bottom: number }
 }
 
 function spanPoint(node: Node | null, offset: number): PdfSelectionPoint | null {
@@ -36,12 +47,26 @@ function spanPoint(node: Node | null, offset: number): PdfSelectionPoint | null 
   return { spanIndex: index, offset: isText ? offset : 0 }
 }
 
+function textFromSpans(spans: readonly PdfTextSpan[]): string {
+  if (spans.length === 0) return ''
+  const end = spans[spans.length - 1]!.end
+  const chars = new Array<string>(end).fill(' ')
+  for (const span of spans) {
+    for (let i = 0; i < span.text.length; i += 1) chars[span.start + i] = span.text[i] ?? ' '
+  }
+  return chars.join('')
+}
+
+/** 选区罩色：不是红黄蓝标记，只表示「当前选中」，无下划线。 */
+const SELECTION_WASH = 'rgba(26, 115, 232, 0.28)'
+
 export function PdfPageView({
   page,
   scale,
   annotations,
   ocrSpans,
   searchHighlight,
+  selection,
   onSelection,
   onAnnotationClick,
 }: {
@@ -51,14 +76,30 @@ export function PdfPageView({
   /** 扫描页 OCR 文本框（归一化），无原生文本层时生成透明文本层 */
   ocrSpans?: PdfOcrSpan[]
   searchHighlight?: { start: number; end: number } | null
+  /** 当前选区（父级持有）。本页据此画罩色，父级清空后罩色一起消失。 */
+  selection: PdfSelectionCapture | null
   onSelection: (selection: PdfSelectionCapture | null) => void
   onAnnotationClick: (annotation: ReadingAnnotation) => void
 }) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [spans, setSpans] = useState<PdfTextSpan[]>([])
+  const [pageText, setPageText] = useState('')
   const [renderError, setRenderError] = useState('')
   const [visible, setVisible] = useState(false)
+  const pointerCommit = useRef(0)
+  const dragRef = useRef<{
+    pointerId: number
+    x: number
+    y: number
+    anchor: number | null
+    moved: boolean
+    active: boolean
+    /** 触摸长按已经进入选词，松手时不再当成「点开笔记」 */
+    longPressed: boolean
+    type: string
+    timer: number
+  } | null>(null)
 
   // 页面宽度一律由 scale 决定，不用 CSS max-width 压缩：
   // canvas 被 CSS 缩小时文本层坐标不会跟着缩，划线会整体错位。
@@ -80,11 +121,15 @@ export function PdfPageView({
         width: s.width * width,
         height: s.height * height,
         angle: 0,
+        advances: advancesFor(s.text),
+        originY: 1,
       }
       cursor += s.text.length + 1
       return span
     })
   }, [spans, ocrSpans, width, height])
+
+  const renderText = spans.length > 0 ? pageText : textFromSpans(renderSpans)
 
   useEffect(() => {
     const el = wrapRef.current
@@ -111,10 +156,16 @@ export function PdfPageView({
     page
       .text(scale)
       .then((text) => {
-        if (!cancelled) setSpans(text.spans)
+        if (!cancelled) {
+          setSpans(text.spans)
+          setPageText(text.text)
+        }
       })
       .catch(() => {
-        if (!cancelled) setSpans([])
+        if (!cancelled) {
+          setSpans([])
+          setPageText('')
+        }
       })
     return () => {
       cancelled = true
@@ -123,26 +174,189 @@ export function PdfPageView({
   }, [page, scale, visible])
 
   const pageAnns = useMemo(
-    () => annotations.filter((a) => a.page === page.pageNumber && a.pdf_rects?.length),
+    () => annotations.filter((a) => a.page === page.pageNumber && (a.pdf_rects?.length || a.end > a.start)),
     [annotations, page.pageNumber],
   )
 
+  const painted = useMemo(() => {
+    if (!renderSpans.length || !renderText) return null
+    const layers: MarkerLayer[] = []
+    for (const ann of pageAnns) {
+      const color = ann.color ?? (ann.kind === 'thought' ? 'green' : 'yellow')
+      layers.push({ id: ann.id, start: ann.start, end: ann.end, color })
+    }
+    return paintMarkerLayers(layers, renderText, renderSpans, width, height)
+  }, [pageAnns, renderSpans, renderText, width, height])
+
   const searchRects = useMemo(() => {
     if (!searchHighlight) return []
-    const indexes = spansInRange(renderSpans, searchHighlight.start, searchHighlight.end)
-    return indexes
-      .map((i) => renderSpans[i])
-      .filter((s): s is PdfTextSpan => Boolean(s))
-      .map((s) => ({
-        x: (s.x / width) || 0,
-        y: (s.y / height) || 0,
-        w: (s.width / width) || 0,
-        h: (s.height / height) || 0,
-      }))
-      .filter((r) => r.w > 0 && r.h > 0)
+    return rectsCoveringRanges(renderSpans, [searchHighlight], width, height)
   }, [searchHighlight, renderSpans, width, height])
 
-  function captureSelection() {
+  const liveRects =
+    selection && selection.page === page.pageNumber ? selection.rects : []
+
+  function clientAnchor(rects: PdfRect[]): PdfSelectionCapture['anchor'] {
+    const wrap = wrapRef.current?.getBoundingClientRect()
+    if (!wrap || rects.length === 0) {
+      const left = wrap?.left ?? 0
+      const top = wrap?.top ?? 0
+      return { left, top, right: left + 20, bottom: top + 20 }
+    }
+    let left = Infinity
+    let top = Infinity
+    let right = -Infinity
+    let bottom = -Infinity
+    for (const rect of rects) {
+      const x = wrap.left + rect.x * wrap.width
+      const y = wrap.top + rect.y * wrap.height
+      left = Math.min(left, x)
+      top = Math.min(top, y)
+      right = Math.max(right, x + rect.w * wrap.width)
+      bottom = Math.max(bottom, y + rect.h * wrap.height)
+    }
+    return { left, top, right, bottom }
+  }
+
+  function emitRange(start: number, end: number) {
+    const snapped = snapRangeToWords(renderText, start, end)
+    if (!snapped) {
+      onSelection(null)
+      return
+    }
+    const rects = rectsCoveringRanges(renderSpans, snapped.words, width, height)
+    if (rects.length === 0) return
+    const anchor = clientAnchor(rects)
+    const quote = renderText.slice(snapped.start, snapped.end).replace(/\s+/g, ' ').trim()
+    onSelection({
+      page: page.pageNumber,
+      start: snapped.start,
+      end: snapped.end,
+      quote,
+      words: snapped.words.map((word) => word.text),
+      rects,
+      clientX: (anchor.left + anchor.right) / 2,
+      clientY: anchor.top,
+      anchor,
+    })
+  }
+
+  function offsetFromClient(clientX: number, clientY: number): number | null {
+    const wrap = wrapRef.current
+    if (!wrap) return null
+    const box = wrap.getBoundingClientRect()
+    return offsetAtPoint(renderSpans, clientX - box.left, clientY - box.top)
+  }
+
+  function clearDrag() {
+    const drag = dragRef.current
+    if (drag) window.clearTimeout(drag.timer)
+    dragRef.current = null
+  }
+
+  function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return
+    const offset = offsetFromClient(event.clientX, event.clientY)
+    const touch = event.pointerType === 'touch'
+    if (!touch) {
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId)
+      } catch {
+        /* 鼠标仍可在元素内拖动 */
+      }
+    }
+    const timer = touch
+      ? window.setTimeout(() => {
+          const drag = dragRef.current
+          if (!drag || drag.moved || drag.anchor == null) return
+          drag.active = true
+          drag.longPressed = true
+          emitRange(drag.anchor, drag.anchor + 1)
+          const wrap = wrapRef.current
+          if (wrap) {
+            try {
+              wrap.setPointerCapture(drag.pointerId)
+            } catch {
+              /* 长按后捕获失败时，后续移动只要还在页内就能扩展 */
+            }
+          }
+        }, 380)
+      : 0
+    dragRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      anchor: offset,
+      moved: false,
+      active: !touch,
+      longPressed: false,
+      type: event.pointerType,
+      timer,
+    }
+  }
+
+  function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const dx = event.clientX - drag.x
+    const dy = event.clientY - drag.y
+    if (!drag.moved && dx * dx + dy * dy > 36) {
+      drag.moved = true
+      if (drag.type === 'touch' && !drag.active) {
+        window.clearTimeout(drag.timer)
+        return
+      }
+    }
+    if (!drag.active || drag.anchor == null) return
+    const offset = offsetFromClient(event.clientX, event.clientY)
+    if (offset == null) return
+    event.preventDefault()
+    emitRange(Math.min(drag.anchor, offset), Math.max(drag.anchor, offset) + 1)
+  }
+
+  function markerIdAt(clientX: number, clientY: number): string | null {
+    if (!painted?.length) return null
+    const wrap = wrapRef.current?.getBoundingClientRect()
+    if (!wrap || wrap.width <= 0 || wrap.height <= 0) return null
+    const x = (clientX - wrap.left) / wrap.width
+    const y = (clientY - wrap.top) / wrap.height
+    for (let i = painted.length - 1; i >= 0; i -= 1) {
+      const rect = painted[i]!.rect
+      if (rect.angle) continue
+      if (x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h) return painted[i]!.id
+    }
+    return null
+  }
+
+  function onPointerUp(event: ReactPointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current
+    clearDrag()
+    if (!drag || drag.pointerId !== event.pointerId) return
+    pointerCommit.current = Date.now()
+    if (!drag.moved && !drag.longPressed) {
+      const id = markerIdAt(event.clientX, event.clientY)
+      const ann = id ? pageAnns.find((item) => item.id === id) : undefined
+      if (ann) {
+        onAnnotationClick(ann)
+        onSelection(null)
+        return
+      }
+    }
+    if (drag.anchor == null) {
+      onSelection(null)
+      return
+    }
+    if (drag.type === 'touch' && !drag.active) {
+      if (!drag.moved) emitRange(drag.anchor, drag.anchor + 1)
+      return
+    }
+    const offset = offsetFromClient(event.clientX, event.clientY) ?? drag.anchor
+    emitRange(Math.min(drag.anchor, offset), Math.max(drag.anchor, offset) + 1)
+  }
+
+  /** 程序化选区（验收脚本）仍走 DOM Selection，几何改由字形盒重算。 */
+  function captureDomSelection() {
+    if (Date.now() - pointerCommit.current < 400) return
     const sel = window.getSelection()
     const wrap = wrapRef.current
     if (!sel || sel.isCollapsed || !wrap || sel.rangeCount === 0) {
@@ -153,34 +367,42 @@ export function PdfPageView({
     const b = spanPoint(sel.focusNode, sel.focusOffset)
     if (!a || !b) return
     const range = resolveSelectionRange(renderSpans, a, b)
-    const quote = sel.toString().trim()
-    if (!range || !quote) return
-    const wrapRect = wrap.getBoundingClientRect()
-    const rects = normalizeRects(
-      Array.from(sel.getRangeAt(0).getClientRects()).filter(
-        (r) => r.top >= wrapRect.top - 2 && r.bottom <= wrapRect.bottom + 2,
-      ),
-      { left: wrapRect.left, top: wrapRect.top, width: wrapRect.width, height: wrapRect.height },
-    )
-    const first = rects[0]
-    onSelection({
-      page: page.pageNumber,
-      start: range.start,
-      end: range.end,
-      quote,
-      rects,
-      clientX: first ? wrapRect.left + first.x * wrapRect.width : wrapRect.left + 20,
-      clientY: first ? wrapRect.top + first.y * wrapRect.height : wrapRect.top + 20,
-    })
+    if (!range) return
+    emitRange(range.start, range.end)
+  }
+
+  function paintStyle(rect: PdfRect, background: string): CSSProperties {
+    return {
+      ...rectToCss(rect),
+      background,
+      borderRadius: 2,
+      transform: rect.angle ? `rotate(${rect.angle}rad)` : undefined,
+      transformOrigin: rect.angle ? `0 ${(rect.originY ?? 1) * 100}%` : undefined,
+    }
+  }
+
+  const fallbackMarks = painted ? [] : pageAnns.filter((ann) => ann.pdf_rects?.length)
+
+  function fallbackWash(color: ReadingAnnotation['color']): string {
+    if (color === 'red' || color === 'yellow' || color === 'blue') {
+      const rgb = mixMarkerRgb(color === 'red' ? 1 : 0, color === 'yellow' ? 1 : 0, color === 'blue' ? 1 : 0)
+      if (rgb) return markerWash(rgb)
+    }
+    if (color === 'green') return 'rgba(69, 182, 73, 0.45)'
+    if (color === 'orange') return 'rgba(245, 158, 11, 0.45)'
+    return markerWash({ r: 255, g: 214, b: 0 })
   }
 
   return (
     <div
       ref={wrapRef}
-      className="relative mx-auto mb-4 overflow-hidden bg-white shadow-soft"
+      className="pdf-text-layer relative mx-auto mb-4 overflow-hidden bg-white shadow-soft"
       style={{ width: `${width}px`, height: `${height}px` }}
-      onMouseUp={captureSelection}
-      onTouchEnd={captureSelection}
+      onMouseUp={captureDomSelection}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => clearDrag()}
     >
       <canvas
         ref={canvasRef}
@@ -188,33 +410,29 @@ export function PdfPageView({
         style={{ width: '100%', height: '100%', zIndex: 0 }}
       />
 
-      {/* 透明文本层：保持原件视觉不变，只负责可选中与定位。
-          显式写 webkit 前缀与 zIndex：部分国产 Chromium 浏览器（夸克/360/QQ/搜狗）
-          对 Tailwind 的 select-text 支持不完整，且会把透明文字当成不可选内容。 */}
+      {/* 透明文本层：盒子就是 PDF 字形盒。命中用字形前进宽度，不用浏览器行盒。 */}
       <div
-        className="absolute inset-0 select-text"
+        className="absolute inset-0"
         aria-label={`第 ${page.pageNumber} 页文本层`}
-        style={{ zIndex: 1, WebkitUserSelect: 'text', userSelect: 'text' }}
+        style={{ zIndex: 1 }}
       >
         {renderSpans.map((s, i) => (
           <span
             key={i}
             data-pdf-span={i}
-            className="absolute select-text whitespace-pre"
+            className="absolute whitespace-pre"
             style={{
-              WebkitUserSelect: 'text',
-              userSelect: 'text',
-              WebkitTouchCallout: 'default',
               left: `${s.x}px`,
               top: `${s.y}px`,
-              width: `${s.width}px`,
-              height: `${s.height}px`,
+              width: `${Math.max(s.width, 0)}px`,
+              height: `${Math.max(s.height, 0)}px`,
+              overflow: 'hidden',
               fontFamily: 'sans-serif',
-              fontSize: `${s.height}px`,
+              fontSize: `${Math.max(s.height, 1)}px`,
               lineHeight: 1,
               color: 'transparent',
-              transformOrigin: 'left bottom',
-              transform: `rotate(${s.angle}rad)`,
+              userSelect: 'none',
+              WebkitUserSelect: 'none',
             }}
           >
             {s.text}
@@ -222,33 +440,42 @@ export function PdfPageView({
         ))}
       </div>
 
-      {/* 标注层：只存独立行，原件一像素不动 */}
-      <div className="pointer-events-none absolute inset-0">
-        {pageAnns.flatMap((ann) =>
-          (ann.pdf_rects ?? []).map((r, i) => (
+      {/* 标记层：红黄蓝叠色后的马克笔罩，无下划线。几何按当前字形盒重算。 */}
+      <div className="absolute inset-0" style={{ zIndex: 2 }}>
+        {(painted ?? []).map((mark, i) => (
+          <button
+            key={`${mark.id}-${i}`}
+            type="button"
+            className="pointer-events-none absolute border-0 bg-transparent p-0"
+            style={paintStyle(mark.rect, mark.background)}
+            aria-label="查看这条高亮"
+            title="查看这条高亮"
+          />
+        ))}
+        {fallbackMarks.flatMap((ann) =>
+          (ann.pdf_rects ?? []).map((rect, i) => (
             <button
-              key={`${ann.id}-${i}`}
+              key={`${ann.id}-fallback-${i}`}
               type="button"
-              className="pointer-events-auto absolute border-b-2"
-              style={{
-                ...rectToCss(r),
-                borderColor: ANNOTATION_COLOR_HEX[ann.color ?? 'yellow'],
-                background: `${ANNOTATION_COLOR_HEX[ann.color ?? 'yellow']}40`,
-              }}
-              aria-label="查看这条划线笔记"
-              title="查看这条划线笔记"
-              onClick={(e) => {
-                e.stopPropagation()
-                onAnnotationClick(ann)
-              }}
+              className="pointer-events-none absolute border-0 bg-transparent p-0"
+              style={paintStyle(rect, fallbackWash(ann.color))}
+              aria-label="查看这条高亮"
+              title="查看这条高亮"
             />
           )),
         )}
-        {searchRects.map((r, i) => (
+        {searchRects.map((rect, i) => (
           <div
             key={`hit-${i}`}
-            className="absolute rounded-sm bg-accent/40 ring-1 ring-accent"
-            style={{ left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%` }}
+            className="pointer-events-none absolute rounded-sm bg-accent/40 ring-1 ring-accent"
+            style={rectToCss(rect)}
+          />
+        ))}
+        {liveRects.map((rect, i) => (
+          <div
+            key={`live-${i}`}
+            className="pointer-events-none absolute"
+            style={paintStyle(rect, SELECTION_WASH)}
           />
         ))}
       </div>
@@ -258,7 +485,7 @@ export function PdfPageView({
           <AlertCircle className="h-3 w-3" /> {renderError}
         </div>
       )}
-      <div className="absolute right-2 top-2 rounded bg-black/40 px-2 py-0.5 text-[11px] text-white">
+      <div className="pointer-events-none absolute right-2 top-2 rounded bg-black/40 px-2 py-0.5 text-[11px] text-white">
         {page.pageNumber}
       </div>
     </div>
