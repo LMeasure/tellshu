@@ -70,16 +70,37 @@ function ownerForOverwrite(prevOwner: string | undefined): string {
   return prevOwner ?? 'guest'
 }
 
+/**
+ * 账号态越权写：当前账号试图覆盖另一个账号的转写记录。
+ *
+ * transcripts 主键 = ASR job_id，**不能像 readings 那样换 id 另存**（幂等键被
+ * readings `t_<id>` / studyNotes.transcript_id 引用）。因此账号态只能拒绝，
+ * 绝不能「静默返回原行」——那会把别人的字幕当成自己的结果展示（串号）。
+ * 抛错后调用方（transcribeAndSave）按既有口径 catch，持久化失败不阻断转写结果展示。
+ */
+export class TranscriptOwnershipError extends Error {
+  constructor(public readonly id: string) {
+    super(`转写记录 ${id} 属于其它账号，拒绝覆盖`)
+    this.name = 'TranscriptOwnershipError'
+  }
+}
+
 export async function saveTranscriptRecord(t: Transcript): Promise<TranscriptRecord> {
   const table = storage.table('transcripts')
+  const owner = await getCurrentOwner()
   const prev = await table.get(t.id)
+  // 账号态：不得改写别人 owner 的行（内容与 owner 都不许动）。
+  // 游客态：沿用 PR #20 口径，允许覆盖但保留原 owner。
+  if (prev && ownerBoundaryEnabled(owner) && normalizeOwner(prev.owner) !== owner) {
+    throw new TranscriptOwnershipError(t.id)
+  }
   const fresh = toTranscriptRecord(t)
   const record: TranscriptRecord = {
     ...(prev ?? {}),
     ...fresh,
     created_at: prev?.created_at ?? fresh.created_at,
     // 覆盖保留原行 owner（入参带的 owner / 空字符串都盖不掉）；新行写当前 owner。
-    owner: prev ? ownerForOverwrite(prev.owner) : await getCurrentOwner(),
+    owner: prev ? ownerForOverwrite(prev.owner) : owner,
   }
   // toTranscriptRecord 总会带上 fileName 键；未提供时值是 undefined，展开会把已有文件名抹掉。
   if (t.fileName === undefined) {

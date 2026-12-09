@@ -4,6 +4,13 @@
  * - 数据外置在 `/data/translation/v1/`，按英文首字母分 25 片，按需加载并缓存；
  * - 只做精确查找，查不到返回 null，界面显示「未收录」，不编造译文；
  * - 每条真实译文附 CC BY 逐句署名（数据第三列）。
+ *
+ * 基址（2026-12-09 修）：原先硬编码同源 `/data/translation/v1/`，而生产环境（Vercel）
+ * 只部署 `dist/`，不含 `data/`，导致线上整包 404。现与词库一致支持外置：
+ *   1. 运行期覆盖 `__SHUSHU_TRANSLATION_BASE__`（写在 index.html inline script）
+ *   2. 构建期 `VITE_TRANSLATION_BASE_URL`
+ *   3. 同源回退 `/data/translation/v1/`（开发中间件 / 自托管）
+ * 路径形状保持 `/data/translation/v\d+/`，以便继续命中 PWA 的 CacheFirst 规则。
  */
 import {
   lookupLocalTranslation,
@@ -11,7 +18,34 @@ import {
   splitForLookup,
 } from '@/domain/localTranslation'
 
-const BASE = '/data/translation/v1/'
+type RuntimeOverride = { __SHUSHU_TRANSLATION_BASE__?: string }
+
+const APP_BASE = (import.meta.env?.BASE_URL as string | undefined) || '/'
+const SAME_ORIGIN_BASE = `${APP_BASE}data/translation/v1/`
+
+function normalizeBase(raw: string): string {
+  const base = raw.trim()
+  if (!base) return SAME_ORIGIN_BASE
+  return base.endsWith('/') ? base : `${base}/`
+}
+
+let cachedBase: string | null = null
+
+/** 当前译文语料基址（惰性解析并缓存，末尾一定带 `/`）。 */
+export function translationBaseUrl(): string {
+  if (cachedBase === null) {
+    const runtime = (globalThis as unknown as RuntimeOverride).__SHUSHU_TRANSLATION_BASE__
+    const env = import.meta.env?.VITE_TRANSLATION_BASE_URL as string | undefined
+    cachedBase = normalizeBase(runtime || env || '')
+  }
+  return cachedBase
+}
+
+/** 测试用：重置基址缓存 */
+export function resetTranslationBaseUrl(): void {
+  cachedBase = null
+}
+
 type Row = [string, string, string?]
 const loaded = new Set<string>()
 const entries = new Map<string, Row>()
@@ -25,7 +59,7 @@ function shardOf(key: string): string {
 
 async function loadShard(name: string): Promise<void> {
   if (loaded.has(name)) return
-  const response = await fetch(`${BASE}${name}.json`)
+  const response = await fetch(`${translationBaseUrl()}${name}.json`)
   if (!response.ok) throw new Error(`本地翻译语料分片加载失败（${response.status}）`)
   const rows = (await response.json()) as Row[]
   if (!Array.isArray(rows)) throw new Error('本地翻译语料格式错误')
@@ -49,7 +83,7 @@ export interface TranslationAttribution {
 /** 署名信息取自数据清单，不在代码里硬编码版权文案 */
 export async function getTranslationAttribution(): Promise<TranslationAttribution | null> {
   try {
-    const response = await fetch(`${BASE}manifest.json`)
+    const response = await fetch(`${translationBaseUrl()}manifest.json`)
     if (!response.ok) return null
     const data = (await response.json()) as TranslationAttribution
     return data && data.source && data.license ? data : null
@@ -62,7 +96,7 @@ export async function getTranslationAttribution(): Promise<TranslationAttributio
 export async function ensureTranslationIndex(): Promise<string[]> {
   if (loading) return loading
   loading = (async (): Promise<string[]> => {
-    const response = await fetch(`${BASE}manifest.json`)
+    const response = await fetch(`${translationBaseUrl()}manifest.json`)
     if (!response.ok) throw new Error(`本地翻译语料清单加载失败（${response.status}）`)
     const manifest = (await response.json()) as { shards?: string[] }
     return manifest.shards ?? []

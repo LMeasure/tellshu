@@ -14,9 +14,18 @@ interface ImportMetaEnv {
    * 老客户端继续读 v1，可灰度可回滚。改它需要重新构建。
    */
   readonly VITE_DATA_VERSION?: string
+
+  /**
+   * 本地翻译语料基址，末尾需带 `/`。
+   * 留空则回退到同源 `${BASE_URL}data/translation/v1/`。
+   * 生产示例：https://pub-xxxxxxxxxxxxxxxx.r2.dev/data/translation/v1/
+   */
+  readonly VITE_TRANSLATION_BASE_URL?: string
 }
 
 interface Window {
   /** 运行期覆盖数据基址（不重新构建即可换数据源），见 src/data/dataClient.ts */
   __SHUSHU_DATA_BASE__?: string
+  /** 运行期覆盖翻译语料基址，见 src/data/translationClient.ts */
+  __SHUSHU_TRANSLATION_BASE__?: string
 }

@@ -10,6 +10,8 @@
  *   5. 书籍 / 批注 / 诊断 / 背诵 / 默写会话：按 owner 过滤，跨账号单条读不可见
  *   6. 升级不迁移：登录账号后看不到游客数据；退出回游客，游客数据仍在
  *   7. 跨账号越权：直接拿对方 id 改 / 删，不得生效
+ *   8. 字幕 / 学习稿：账号态不得覆盖他人转写（抛 TranscriptOwnershipError），
+ *      也不得改写 / 删除他人学习稿；游客态仍沿用 PR #20 口径（可覆盖、保留原 owner）
  *
  * 运行：npx tsx scripts/test_identity_isolation.ts
  */
@@ -46,6 +48,15 @@ import {
   type ReadingDoc,
 } from '../src/domain/learning'
 import { createSession, getAllSessions } from '../src/domain/spellingSession'
+import {
+  saveTranscriptRecord,
+  upsertStudyNote,
+  patchStudyNote,
+  deleteStudyNote,
+  getStudyNoteByTranscriptId,
+  TranscriptOwnershipError,
+} from '../src/domain/transcript/store'
+import type { Transcript } from '../src/domain/transcript/types'
 
 let checks = 0
 function eq(actual: unknown, expected: unknown, msg: string) {
@@ -125,6 +136,24 @@ async function run() {
   eq(await authService.isLoggedIn(), false, '游客不算已登录账号')
   eq((await getReadings()).length, 1, '游客登录后仍看得到自己的素材')
 
+  // 字幕 / 学习稿（游客资产，供后面账号态越权断言使用）
+  const guestTranscript: Transcript = {
+    id: 'job-guest',
+    language: 'en',
+    duration: 1,
+    segments: [{ start: 0, end: 1, text: 'Hello' }],
+  }
+  const guestSaved = await saveTranscriptRecord(guestTranscript)
+  eq(guestSaved.owner, 'guest', '游客转写 owner=guest')
+  const guestNote = await upsertStudyNote({
+    transcript_id: guestTranscript.id,
+    summary: '游客的稿',
+    bilingual_notes: [],
+    key_points: [],
+    vocabulary: [],
+  })
+  eq(guestNote.owner, 'guest', '游客学习稿 owner=guest')
+
   // ---------- 3. 注册账号：不迁移、各自独立 ----------
   await authService.register({ email: 'alice@example.com', password: 'x' })
   const aliceOwner = await getCurrentOwner()
@@ -160,6 +189,40 @@ async function run() {
   await deleteReading(guestDocId)
   eq((await getReadings()).length, 1, '账号删不掉游客素材')
 
+  // 字幕 / 学习稿：账号态越权写必须被拒（2026-12-09 补齐）
+  let ownershipErr: unknown
+  try {
+    await saveTranscriptRecord({ ...guestTranscript, duration: 99 })
+  } catch (e) {
+    ownershipErr = e
+  }
+  ok(ownershipErr instanceof TranscriptOwnershipError, '账号覆盖游客转写应抛 TranscriptOwnershipError')
+  eq(
+    (await storage.table('transcripts').get(guestTranscript.id))?.duration,
+    1,
+    '游客转写内容未被账号改写',
+  )
+  eq(
+    await patchStudyNote(guestNote.id, { summary: '账号改写' }),
+    undefined,
+    '账号改写不了游客学习稿',
+  )
+  eq(
+    (await storage.table('studyNotes').get(guestNote.id))?.summary,
+    '游客的稿',
+    '游客学习稿内容未被改写',
+  )
+  await deleteStudyNote(guestNote.id)
+  ok(
+    (await storage.table('studyNotes').get(guestNote.id)) !== undefined,
+    '账号删不掉游客学习稿',
+  )
+  eq(
+    await getStudyNoteByTranscriptId(guestTranscript.id),
+    undefined,
+    '账号读不到游客学习稿',
+  )
+
   // 默写会话按 owner 隔离（补一条有释义的词，否则选词池为空）
   await addToVocab({ id: 'cet4:banana', word: 'banana', book: 'CET4', definition_zh: '香蕉' })
   await createSession({ mode: 'random', count: 1 })
@@ -185,6 +248,10 @@ async function run() {
   eq((await getLatestDiagnose())?.correct, 1, '游客诊断仍在')
   eq((await getRecitations()).length, 1, '游客背诵仍在')
   eq((await getAllSessions()).length, 0, '游客看不到账号的默写会话')
+  // 游客态仍沿用 PR #20 口径：可覆盖，但原行 owner 不得被改写
+  const guestOverwrite = await saveTranscriptRecord({ ...guestTranscript, duration: 7 })
+  eq(guestOverwrite.owner, 'guest', '游客覆盖后 owner 仍是 guest')
+  eq(guestOverwrite.duration, 7, '游客覆盖生效')
 
   // ---------- 6. 第三个账号也独立 ----------
   await authService.register({ email: 'bob@example.com', password: 'x' })

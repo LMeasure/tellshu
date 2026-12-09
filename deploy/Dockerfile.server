@@ -1,0 +1,60 @@
+# 述树 · Node 后端镜像（OCR / 词典 / ASR / 转换 / AI 学习稿 / 邮件验证码）
+#
+# 为什么必须用容器而不是 Vercel serverless：
+#   · ASR 是 Node 启动时 spawn 的常驻 Python sidecar（faster-whisper，模型 ~461MB）
+#   · OCR / ASR / 转换都要本地磁盘中转文件
+#   · 长任务（转录 2 倍实时、SSE 流式生成）超出 serverless 超时上限
+#
+# 构建（在仓库根执行）：
+#   docker build -f deploy/Dockerfile.server -t tellshu-server:latest server
+# 运行：
+#   docker compose -f deploy/docker-compose.yml up -d
+
+# ---------- 构建阶段：只编 TypeScript ----------
+FROM node:22-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
+
+# ---------- 运行阶段：Node + Python venv（ASR sidecar 用） ----------
+FROM node:22-bookworm-slim AS runtime
+
+# python3-venv / pip 供 ASR sidecar；curl 供 HEALTHCHECK
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends python3 python3-venv python3-pip curl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 只装运行时依赖（devDependencies 含 embedded-postgres，生产不需要）
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+COPY --from=build /app/dist ./dist
+# 迁移脚本按文件名升序读 server/sql/*.sql，必须随镜像
+COPY sql ./sql
+# ASR sidecar 代码（Node 以 cwd=asr_service spawn uvicorn）
+COPY asr_service ./asr_service
+
+# ASR sidecar 的 Python 环境（版本锁定见 asr_service/requirements-asr.txt）
+RUN python3 -m venv /opt/asr-venv \
+  && /opt/asr-venv/bin/pip install --no-cache-dir --upgrade pip \
+  && /opt/asr-venv/bin/pip install --no-cache-dir -r asr_service/requirements-asr.txt
+
+ENV NODE_ENV=production \
+    ASR_PYTHON_PATH=/opt/asr-venv/bin/python \
+    OCR_STORAGE_DIR=/data/ocr \
+    ASR_DATA_DIR=/data/asr \
+    ASR_MODEL_DIR=/data/asr-models/whisper-small
+
+# PORT 由环境变量给（config.ts 缺失即启动失败，不给默认值兜底）
+EXPOSE 8787
+
+# ASR sidecar 启动 + 模型加载有 health 门控宽限（默认 60s），start-period 给足
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
+  CMD curl -fsS "http://127.0.0.1:${PORT:-8787}/api/health" || exit 1
+
+CMD ["node", "dist/src/index.js"]
