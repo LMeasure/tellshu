@@ -269,7 +269,8 @@ export default defineConfig({
       },
       workbox: {
         // 只预缓存应用外壳（js/css/html/图标），data/ 已不在 public 下
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
+        // mjs：pdf.js 的本地 worker（?url 导入产物为 .mjs），必须进 precache 才能离线打开 PDF
+        globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff2}'],
         globIgnores: ['**/data/**'], // 双保险：万一有数据漏进产物也不进 precache
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: 'index.html',
@@ -302,7 +303,8 @@ export default defineConfig({
           },
           {
             // 必须是正则字面量。同源 `/data/translation/v1/` 与对象存储
-            // 前缀 `translation/v1/` 都含 `/translation/vN/`。不预缓存分片。
+            // 前缀 `translation/v1/`（如 data.tallshu.com）都含 `/translation/vN/`。
+            // 不预缓存分片；首次加载后 CacheFirst，离线可再读。
             urlPattern: /\/translation\/v\d+\//,
             handler: 'CacheFirst',
             options: {

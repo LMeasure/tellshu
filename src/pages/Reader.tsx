@@ -2,8 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useNavigate, useParams } from 'react-router-dom'
 import {
   Volume2,
-  Star,
-  Check,
+  Copy,
   Headphones,
   Square,
   BookOpen,
@@ -14,19 +13,18 @@ import {
   Trash2,
   Eye,
   EyeOff,
+  Languages,
+  Search,
   Lock,
   KeyRound,
   Pencil,
-  Copy,
 } from 'lucide-react'
 import { IconReset, IconBroom } from '@/components/icons/shushu'
 import { EmptyState } from '@/components/ui/empty-state'
-import { Sheet } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Dialog } from '@/components/ui/dialog'
 import { InlineDictation } from '@/components/learning/InlineDictation'
-import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import { PageFlipContainer, type PageFlipHandle } from '@/components/reader/PageFlipContainer'
 import { ReaderControlCenter, type PanelTab } from '@/components/reader/ReaderControlCenter'
 import { NoteDetail } from '@/components/reader/NotesSheet'
@@ -45,7 +43,6 @@ import {
   firstUnitIndexOfSentence,
   lastUnitIndexOfSentence,
 } from '@/lib/listenPlan'
-import { analyzeSentence, type GrammarAnalysis } from '@/lib/grammar'
 import { detectBilingual, detectLanguage, type LangKind } from '@/lib/textLang'
 import { createRecorderSession, isRecordingSupported, fmtDuration, recitationTitle } from '@/lib/recorder'
 import type { RecordingSession } from '@/services/recording'
@@ -61,12 +58,12 @@ import {
   tokenize,
   type MaskConfig,
 } from '@/lib/masking'
-import { lookupWord } from '@/data/repository'
+import { lookupWordVariants } from '@/data/repository'
+import { lemmaCandidates, stripWordPunct } from '@/lib/wordSense'
+import { WordPopover } from '@/components/word/WordPopover'
 import { lookupLocal } from '@/data/translationClient'
 import { LOCAL_TRANSLATION_MISSING } from '@/domain/localTranslation'
 import {
-  addToVocab,
-  isInVocab,
   updateReadingPage,
   addReadingTime,
   addDictationTime,
@@ -87,6 +84,7 @@ import {
   type ReadingDoc,
 } from '@/domain/learning'
 import { MaterialShelfButton } from '@/components/import/MaterialShelfButton'
+import { searchPages } from '@/domain/pdf'
 import { useAppStore, type ReaderPrefs } from '@/store/useAppStore'
 import type { AnnotationColor, AnnotationStyle } from '@/domain/types'
 import type { ContentWord } from '@/data/types'
@@ -111,14 +109,6 @@ function isPendingDiscoveredBody(doc: ReadingDoc | null | undefined): boolean {
  * 【听书】独立 Tab：播放/暂停、语速、刻度定时关闭、本集结束后关闭。
  */
 type Mode = 'read' | 'memo'
-type Sel = {
-  word: string
-  info: ContentWord | null
-  added: boolean
-  grammar: GrammarAnalysis | null
-  grammarLoading: boolean
-}
-
 const LANG_LABEL: Record<LangKind, string> = {
   zh: '中文',
   en: '英文',
@@ -258,14 +248,48 @@ export function Reader() {
   /** 点击正文虚线笔记标识弹出的详情卡 */
   const [noteDetail, setNoteDetail] = useState<ReadingAnnotation | null>(null)
 
-  const [sel, setSel] = useState<Sel | null>(null)
+  /* ---------------- 单击查词弹窗（WordPopover，与学习卡/详情页同款） ---------------- */
+  const [pop, setPop] = useState<{ raw: string; rect: DOMRect } | null>(null)
+  const [popData, setPopData] = useState<{ data: ContentWord | null; matched: string | null } | null>(null)
+  const [popLoading, setPopLoading] = useState(false)
+  const popSeq = useRef(0)
 
-  /* ---------------- 划词与批注 ---------------- */
-  const [popup, setPopup] = useState<CapturedSelection | null>(null)
+  /** 单击英文单词 → 弹出 WordPopover（查词 + 查看详情入口），与全局查词体验统一 */
+  function openWordPopover(raw: string, rect: DOMRect) {
+    const seq = ++popSeq.current
+    setPop({ raw, rect })
+    setPopData(null)
+    setPopLoading(true)
+    lookupWordVariants(lemmaCandidates(raw))
+      .then((hit) => {
+        if (seq !== popSeq.current) return
+        setPopData({ data: hit, matched: hit?.word ?? null })
+        setPopLoading(false)
+      })
+      .catch(() => {
+        if (seq !== popSeq.current) return
+        setPopData({ data: null, matched: null })
+        setPopLoading(false)
+      })
+  }
+
+  function goWordDetail(w: string) {
+    const t = w.trim()
+    if (!t) return
+    setPop(null)
+    navigate(`/word/${encodeURIComponent(t)}`)
+  }
+
+  /* ---------------- 全文搜索与选区翻译（与 PDF 阅读器对齐） ---------------- */
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
   const [translateOpen, setTranslateOpen] = useState(false)
   const [translateSource, setTranslateSource] = useState('')
   const [translateResult, setTranslateResult] = useState('')
   const [translateAttribution, setTranslateAttribution] = useState('')
+
+  /* ---------------- 划词与批注 ---------------- */
+  const [popup, setPopup] = useState<CapturedSelection | null>(null)
   const holdPopupRef = useRef(false)
   const thoughtTargetRef = useRef<CapturedSelection | null>(null)
   const [annotations, setAnnotations] = useState<ReadingAnnotation[] | null>(null)
@@ -329,8 +353,15 @@ export function Reader() {
 
   useEffect(() => {
     if (!id) return
-    getReading(id).then(setDoc)
-  }, [id])
+    // PDF 原件走独立只读阅读器；旧链接/其它入口误入时在这里分流，不让 PDF 掉进文本分页管线
+    getReading(id).then((found) => {
+      if (found?.type === 'pdf') {
+        navigate(`/pdf/${id}`, { replace: true })
+        return
+      }
+      setDoc(found)
+    })
+  }, [id, navigate])
 
   const loadAnnotations = useCallback(() => {
     if (!id) return
@@ -425,6 +456,16 @@ export function Reader() {
   }, [pages, page])
 
   const pageParagraphs = useMemo(() => pageParas.map((p) => paragraphs[p] ?? ''), [pageParas, paragraphs])
+
+  /** 全文搜索索引：按当前分页方案拼每页文本，不额外存一份数据 */
+  const pageTexts = useMemo(
+    () => pages.map((pg) => pg.frags.map((f) => paragraphs[f.para] ?? '').join('\n')),
+    [pages, paragraphs],
+  )
+  const searchHits = useMemo(
+    () => (searchOpen ? searchPages(pageTexts, searchQuery) : []),
+    [searchOpen, pageTexts, searchQuery],
+  )
   const basePara = pageParas[0] ?? 0
   const lastPara = pageParas[pageParas.length - 1] ?? 0
 
@@ -595,44 +636,6 @@ export function Reader() {
     )
   }, [])
 
-  /* ---------------- 阅读模式：双击查词 ---------------- */
-  async function onWord(t: string, context: string) {
-    void speakFocused(t, false)
-    const info = await lookupWord(t)
-    let added = false
-    if (mode === 'read') {
-      await addToVocab({
-        id: info?.id,
-        word: t,
-        book: info?.book,
-        ipa: info?.ipa,
-        definition_zh: info?.definition_zh,
-        pos: info?.pos,
-      })
-      added = true
-    } else {
-      added = info ? await isInVocab(info.id || `${info.book ?? 'x'}:${t.toLowerCase()}`) : false
-    }
-    setSel({ word: t, info, added, grammar: null, grammarLoading: true })
-    analyzeSentence(context)
-      .then((g) => setSel((s) => (s && s.word === t ? { ...s, grammar: g, grammarLoading: false } : s)))
-      .catch(() => setSel((s) => (s && s.word === t ? { ...s, grammarLoading: false } : s)))
-  }
-
-  async function handleAdd() {
-    if (!sel) return
-    const info = sel.info
-    await addToVocab({
-      id: info?.id,
-      word: sel.word,
-      book: info?.book,
-      ipa: info?.ipa,
-      definition_zh: info?.definition_zh,
-      pos: info?.pos,
-    })
-    setSel({ ...sel, added: true })
-  }
-
   /* ---------------- 听书 ---------------- */
   const listenUnits = useMemo<ListenUnit[]>(
     () => buildListenUnits(pageSentences, { rate: speechRate }),
@@ -801,7 +804,7 @@ export function Reader() {
     if (idx < 0) return
     const stopAt = scopeRef.current === 'single' ? lastUnitIndexOfSentence(listenUnits, fragIdx, si) : null
     cancelSpeech()
-    setSel(null)
+    setPop(null)
     const selection = typeof window === 'undefined' ? null : window.getSelection()
     if (selection && !selection.isCollapsed) selection.removeAllRanges()
     startFrom(idx, stopAt)
@@ -819,6 +822,7 @@ export function Reader() {
     setPage(Math.min(Math.max(p, 0), Math.max(0, pages.length - 1)))
     setShowCompare(false)
     setPopup(null)
+    setPop(null)
     clearSelection()
     if (prefs.pageMode === 'scroll') flipRef.current?.scrollToPage(Math.min(Math.max(p, 0), Math.max(0, pages.length - 1)))
   }
@@ -850,6 +854,7 @@ export function Reader() {
     setNavOpen(false)
     setPanelTab(null)
     setPopup(null)
+    setPop(null)
     clearSelection()
   }
 
@@ -1219,20 +1224,22 @@ export function Reader() {
 
       if (!tk.word) return <span key={j}>{content}</span>
 
+      const raw = stripWordPunct(tk.t)
       return (
         <span
           key={j}
           onClick={(e) => {
             if (activeSentence && listening) return
             e.stopPropagation()
-            togglePanel()
-          }}
-          onDoubleClick={(e) => {
-            e.stopPropagation()
-            void onWord(tk.t, context)
+            // 单击英文单词 → 弹出查词窗（查词 + 查看详情入口），与全局体验统一
+            if (raw) {
+              openWordPopover(raw, e.currentTarget.getBoundingClientRect())
+            } else {
+              togglePanel()
+            }
           }}
           className="cursor-pointer rounded transition-colors hover:bg-primary/15 active:bg-primary/25"
-          title="双击查看释义并听发音"
+          title="点击查词"
         >
           {content}
         </span>
@@ -1351,6 +1358,9 @@ export function Reader() {
               })
             }}
           />
+          <IconAction label="搜索全文" onClick={() => setSearchOpen(true)}>
+            <Search className="h-4 w-4" />
+          </IconAction>
           {/* 仅「文章」可编辑：导入的书籍（TXT/EPUB）不支持编辑原文 */}
           {doc.type === 'article' && (
             <IconAction label="编辑原文" onClick={handleEdit}>
@@ -1407,7 +1417,13 @@ export function Reader() {
             page={page}
             pageCount={pages.length}
             gesturesDisabled={
-              popup !== null || panelTab !== null || navOpen || translateOpen || thoughtOpen || sel !== null
+              popup !== null ||
+              panelTab !== null ||
+              navOpen ||
+              translateOpen ||
+              thoughtOpen ||
+              searchOpen ||
+              pop !== null
             }
             onPage={handlePageCommit}
             onTapCenter={togglePanel}
@@ -1578,7 +1594,13 @@ export function Reader() {
                 </div>
                 {!isRecordingSupported() && (
                   <p className="mt-2 text-xs reader-muted">
-                    当前浏览器不支持录音（可换 Chrome / Edge 试试）。
+                    {(() => {
+                      const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
+                      if (/Android/i.test(ua) && /Quark|UCBrowser|UCWEB|AliApp/i.test(ua)) {
+                        return '夸克/UC 浏览器不支持录音，请用 Chrome / Edge / Safari 打开本页。'
+                      }
+                      return '当前浏览器不支持录音（可换 Chrome / Edge 试试）。'
+                    })()}
                   </p>
                 )}
                 {recError && <p className="mt-2 text-xs text-rose-600">{recError}</p>}
@@ -1777,6 +1799,40 @@ export function Reader() {
         />
       </Dialog>
 
+      <Dialog open={searchOpen} onClose={() => setSearchOpen(false)} title="搜索全文">
+        <div className="space-y-3">
+          <input
+            autoFocus
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="输入关键词，搜索整本书"
+            aria-label="搜索关键词"
+            className="w-full rounded-lg bg-muted p-3 text-sm outline-none"
+          />
+          <div className="text-xs text-muted-foreground">
+            {searchQuery.trim() ? `命中 ${searchHits.length} 处` : '输入关键词开始搜索'}
+          </div>
+          <div className="max-h-80 space-y-2 overflow-y-auto">
+            {searchHits.map((hit, i) => (
+              <button
+                key={`${hit.page}-${hit.start}-${i}`}
+                className="w-full rounded-lg bg-muted p-2 text-left text-xs"
+                onClick={() => {
+                  handlePageCommit(hit.page - 1)
+                  setSearchOpen(false)
+                }}
+              >
+                <div className="font-medium text-primary">第 {hit.page} 页</div>
+                <div className="line-clamp-2">{hit.excerpt}</div>
+              </button>
+            ))}
+            {searchQuery.trim() && searchHits.length === 0 && (
+              <EmptyState icon={Search} title="未找到" description="换一个关键词试试。" />
+            )}
+          </div>
+        </div>
+      </Dialog>
+
       <Dialog
         open={translateOpen}
         onClose={() => setTranslateOpen(false)}
@@ -1805,9 +1861,18 @@ export function Reader() {
         </div>
       </Dialog>
 
-      <Sheet open={!!sel} onClose={() => setSel(null)} title={sel?.word}>
-        {sel && <WordSheet sel={sel} onAdd={handleAdd} />}
-      </Sheet>
+      {/* 单击英文单词弹出的查词窗。Portal 到 body，并挡住翻页手势。 */}
+      {pop ? (
+        <WordPopover
+          raw={pop.raw}
+          matched={popData?.matched ?? null}
+          data={popData?.data ?? null}
+          loading={popLoading}
+          rect={pop.rect}
+          onClose={() => setPop(null)}
+          onDetail={goWordDetail}
+        />
+      ) : null}
 
       {toast && (
         <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-6">
@@ -1844,81 +1909,5 @@ export function RecitationRow({ rec, onDelete }: { rec: Recitation; onDelete: ()
       </div>
       {url && <audio ref={mediaRef} controls src={url} className="w-full" />}
     </li>
-  )
-}
-
-/* ============================ 单词弹层 ============================ */
-function WordSheet({ sel, onAdd }: { sel: Sel; onAdd: () => void }) {
-  const g = sel.grammar
-  return (
-    <div className="space-y-4">
-      {sel.info ? (
-        <div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold">{sel.info.word}</span>
-            {sel.info.pos && <span className="text-xs text-muted-foreground">{sel.info.pos}</span>}
-          </div>
-          {sel.info.ipa && <div className="mt-1 text-sm text-muted-foreground">/{sel.info.ipa}/</div>}
-          {sel.info.definition_zh && (
-            <p className="mt-2 text-base leading-relaxed">{sel.info.definition_zh}</p>
-          )}
-        </div>
-      ) : (
-        <div>
-          <div className="text-2xl font-bold">{sel.word}</div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            该词未收录进词库，仍可直接加入生词本反复学习。
-          </p>
-          <OnlineWordTranslation text={sel.word} />
-        </div>
-      )}
-
-      <div className="rounded-lg bg-secondary/50 p-3 text-sm">
-        <div className="mb-2 flex items-center gap-1 font-semibold text-muted-foreground">
-          <BookOpen className="h-4 w-4" /> 语法分析
-        </div>
-        {sel.grammarLoading ? (
-          <div className="text-muted-foreground">分析中…</div>
-        ) : g ? (
-          <div className="space-y-1">
-            <div>
-              句型结构：<b>{g.sentenceType}</b>
-            </div>
-            <div>
-              时态：<b>{g.tense}</b>
-            </div>
-            {(() => {
-              const term = g.terms.find((t) => t.text.toLowerCase() === sel.word.toLowerCase())
-              if (!term) return null
-              return (
-                <div>
-                  该词角色：<b>{term.posZh}</b>
-                  {term.role ? <span className="text-accent"> · {term.role}</span> : null}
-                </div>
-              )
-            })()}
-            {g.engine === 'fallback' && (
-              <div className="text-xs text-muted-foreground">（基础分析；联网/加载词法引擎后更精确）</div>
-            )}
-          </div>
-        ) : (
-          <div className="text-muted-foreground">暂不可用</div>
-        )}
-      </div>
-
-      <div className="grid grid-cols-2 gap-2">
-        <Button variant={sel.added ? 'secondary' : 'primary'} onClick={onAdd} disabled={sel.added}>
-          {sel.added ? <Check className="h-4 w-4" /> : <Star className="h-4 w-4" />}
-          {sel.added ? '已加入' : '加入生词本'}
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() => void speakFocused(sel.word, false)}
-          disabled={!isSpeechSupported()}
-        >
-          <Volume2 className="h-4 w-4" /> 发音
-        </Button>
-      </div>
-    </div>
   )
 }

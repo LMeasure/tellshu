@@ -29,6 +29,10 @@ export function createHealthRouter(deps: HealthRouteDeps): Router {
         paddleConfigured: deps.config.paddle.accessToken !== '',
         translateConfigured: selectTranslateProvider(deps.config.translate).ready,
         ocrPublicEnabled: deps.config.ocrPublicEnabled,
+        mailConfigured:
+          deps.config.mail.accessKeyId !== null &&
+          deps.config.mail.accessKeySecret !== null &&
+          deps.config.mail.fromAddress !== '',
       };
       res.status(databaseOk ? 200 : 503).json(body);
     }),

@@ -106,27 +106,35 @@ export function ExampleRow({
                 ? 'bg-destructive text-white'
                 : phase === 'recognizing'
                   ? 'bg-primary text-white'
-                  : 'bg-secondary text-primary',
+                  : phase === 'replaying'
+                    ? 'bg-primary text-white'
+                    : 'bg-secondary text-primary',
             )}
             aria-label={
               phase === 'recording'
                 ? '停止录音并评分'
                 : phase === 'recognizing'
                   ? '正在识别'
-                  : `跟读第 ${index + 1} 句并评分`
+                  : phase === 'replaying'
+                    ? '停止回放'
+                    : `跟读第 ${index + 1} 句并评分`
             }
             title={
               phase === 'recording'
                 ? '停止录音并评分'
                 : phase === 'recognizing'
                   ? '正在识别'
-                  : '跟读这句并评分'
+                  : phase === 'replaying'
+                    ? '停止回放'
+                    : '跟读这句并评分'
             }
           >
             {phase === 'recognizing' ? (
               <Loader2 className="h-[18px] w-[18px] animate-spin" />
             ) : phase === 'recording' ? (
               <Square className="h-4 w-4" />
+            ) : phase === 'replaying' ? (
+              <Volume2 className="h-[18px] w-[18px]" />
             ) : (
               <Mic className="h-[18px] w-[18px]" />
             )}
@@ -159,6 +167,9 @@ export function ExampleRow({
       ) : null}
       {phase === 'recognizing' ? (
         <p className="mt-1.5 text-xs text-primary">正在听你读…</p>
+      ) : null}
+      {phase === 'replaying' ? (
+        <p className="mt-1.5 text-xs text-primary">正在回放你的录音…点击停止</p>
       ) : null}
     </div>
   )

@@ -2,8 +2,12 @@
  * 本地翻译语料客户端（唯一 fetch 翻译分片的地方）。
  *
  * - 数据外置在 `data/translation/v1/`，按英文首字母分片，按需加载并缓存；
- * - 基址只读 `VITE_TRANSLATION_BASE_URL`。留空则同源 `/data/translation/v1/`。
- *   不使用、不改写词库的 `VITE_DATA_BASE_URL`；
+ * - 基址与词库分开，不使用、不改写 `VITE_DATA_BASE_URL`。解析顺序：
+ *   1. 运行期覆盖 `window.__SHUSHU_TRANSLATION_BASE__`（不必重新构建）
+ *   2. 构建期 `VITE_TRANSLATION_BASE_URL`
+ *   3. 同源回退 `/data/translation/v1/`（开发中间件 / 自托管）
+ *   生产前缀示例：`https://data.tallshu.com/translation/v1/`。
+ *   对象键不必再套一层 `/data/`，PWA 规则匹配 `/translation/vN/`；
  * - 只做精确查找，查不到返回 null，界面显示「未收录」，不编造译文；
  * - 每条真实译文附逐句署名（数据第三列）。
  */
@@ -17,6 +21,7 @@ const APP_BASE = (import.meta.env?.BASE_URL as string | undefined) || '/'
 const SAME_ORIGIN_TRANSLATION_BASE = `${APP_BASE}data/translation/v1/`
 
 type StoredRow = [zh: string, attribution: string]
+type RuntimeOverride = { __SHUSHU_TRANSLATION_BASE__?: string }
 
 const loaded = new Set<string>()
 const entries = new Map<string, StoredRow>()
@@ -29,10 +34,11 @@ export function normalizeTranslationBase(raw: string | undefined): string {
   return base.endsWith('/') ? base : `${base}/`
 }
 
-/** 当前翻译语料基址（末尾一定带 `/`）。 */
+/** 当前翻译语料基址（末尾一定带 `/`）。每次读取，方便运行期覆盖立刻生效。 */
 export function translationBaseUrl(): string {
+  const runtime = (globalThis as unknown as RuntimeOverride).__SHUSHU_TRANSLATION_BASE__
   const env = import.meta.env?.VITE_TRANSLATION_BASE_URL as string | undefined
-  return normalizeTranslationBase(env)
+  return normalizeTranslationBase(runtime || env)
 }
 
 /** 测试用：清空已加载分片与清单缓存。 */

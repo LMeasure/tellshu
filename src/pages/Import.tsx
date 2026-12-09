@@ -35,10 +35,18 @@ import {
 import { isCameraSupported, isOcrSupported, ocrService, type PickedImage } from '@/services/ocr'
 import { ConvertPanel as ConvertImport } from '@/components/convert/ConvertPanel'
 import { MediaTranscriptImport } from '@/components/transcript/MediaTranscriptImport'
-import { extractEpubBook, parseTxtBook } from '@/lib/epub'
-import { detectLanguage, countChars, type LangKind } from '@/lib/textLang'
+import {
+  extractEpubBook,
+  extractEpubChapters,
+  parseTxtBook,
+  type EpubChapterEntry,
+} from '@/lib/epub'
+import { readingHref } from '@/domain/pdfAnnotations'
+import { ocrFailureMessage, recognizePdfPages } from '@/domain/pdfOcr'
 import { isTranslateUnavailable, translateSourceLabel } from '@/lib/onlineTranslate'
 import { MaterialShelfButton } from '@/components/import/MaterialShelfButton'
+import type { PdfTextSource } from '@/domain/pdf'
+import { detectLanguage, countChars, type LangKind } from '@/lib/textLang'
 import {
   saveReading,
   getReadings,
@@ -47,6 +55,27 @@ import {
   type ReadingDoc,
   type ReadingType,
 } from '@/domain/learning'
+
+/** 大 EPUB 分册阈值：超过 8MB 文本就按章节边界拆，避免 162MB 单字符串进 Dexie */
+const SERIES_TEXT_THRESHOLD = 8_000_000
+const VOLUME_TARGET_CHARS = 4_000_000
+
+function splitEpubVolumes(entries: EpubChapterEntry[], maxChars: number): EpubChapterEntry[][] {
+  const groups: EpubChapterEntry[][] = []
+  let current: EpubChapterEntry[] = []
+  let chars = 0
+  for (const entry of entries) {
+    if (current.length > 0 && chars + entry.text.length > maxChars) {
+      groups.push(current)
+      current = []
+      chars = 0
+    }
+    current.push(entry)
+    chars += entry.text.length
+  }
+  if (current.length > 0) groups.push(current)
+  return groups
+}
 
 /**
  * 需求【7】从阅读器点「编辑」过来时携带的上下文。
@@ -58,8 +87,11 @@ export interface EditSeed {
   content: string
 }
 
-/** 导入页页签：前三个是素材类型，最后三个是「图片识别」「格式转换」「音视频字幕」 */
-type ImportTab = ReadingType | 'scan' | 'convert' | 'media'
+/** 导入页页签：前三个是素材类型，「格式转换」从标签移到底部工具链接 */
+type ImportTab = 'text' | 'audio' | 'scan' | 'media' | 'convert'
+
+/** 文本/书籍合并后的子模式 */
+type TextMode = 'paste' | 'upload'
 
 const LANG_LABEL: Record<LangKind, string> = {
   zh: '中文',
@@ -75,8 +107,7 @@ function unitLabel(lang: LangKind, n: number): string {
 /**
  * 导入页（见优化计划）：个人中心 → 导入
  *  - 文本：粘贴**中文 / 英文 / 中英混排**文章（自动判断语言）
- *  - 书籍：上传 TXT / EPUB（真实提取文本，复用阅读器）；其余格式标注「敬请期待」。
- *    导入时不写 on_shelf，默认不进首页书架；在「我的素材」对书籍点「加入书架」后才上架。
+ *  - 书籍：上传 TXT / EPUB（真实提取文本，复用阅读器）；其余格式标注「敬请期待」
  *  - 音频：上传 MP3 / M4A / M4B（文件存入本地，内联播放）
  * 全部本地解析/保存，完全离线。
  */
@@ -87,10 +118,12 @@ export function Import() {
   const [searchParams] = useSearchParams()
   const tabParam = searchParams.get('tab')
   const [tab, setTab] = useState<ImportTab>(
-    ['article', 'book', 'audio', 'scan', 'convert', 'media'].includes(tabParam ?? '')
+    ['text', 'audio', 'scan', 'media', 'convert'].includes(tabParam ?? '')
       ? (tabParam as ImportTab)
-      : 'article',
+      : 'text',
   )
+  /** 文本/书籍合并后的子模式（粘贴 vs 上传） */
+  const [textMode, setTextMode] = useState<TextMode>('paste')
   const [readings, setReadings] = useState<ReadingDoc[] | null>(null)
 
   /** 阅读器「编辑」跳过来时带的原文（需求【7】） */
@@ -112,24 +145,78 @@ export function Import() {
 
       <Tabs
         items={[
-          { key: 'article', label: '文本' },
-          { key: 'book', label: '书籍' },
+          { key: 'text', label: '文本' },
           { key: 'audio', label: '音频' },
-          { key: 'scan', label: '扫描识别' },
-          { key: 'convert', label: '格式转换' },
+          { key: 'scan', label: '拍照识别' },
           { key: 'media', label: '音视频字幕' },
         ]}
-        active={tab}
+        active={tab === 'convert' ? 'text' : tab}
         onChange={(k) => setTab(k as ImportTab)}
         className="mb-4"
       />
 
-      {tab === 'article' && <TextImport onSaved={loadList} edit={edit} />}
-      {tab === 'book' && <BookImport onSaved={loadList} />}
+      {tab === 'text' && (
+        <div className="space-y-3">
+          {/* 文本/书籍子模式切换 */}
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setTextMode('paste')}
+              className={cn(
+                'flex-1 rounded-lg py-2 text-sm font-medium transition-colors',
+                textMode === 'paste'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-secondary text-secondary-foreground',
+              )}
+            >
+              粘贴文本
+            </button>
+            <button
+              type="button"
+              onClick={() => setTextMode('upload')}
+              className={cn(
+                'flex-1 rounded-lg py-2 text-sm font-medium transition-colors',
+                textMode === 'upload'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-secondary text-secondary-foreground',
+              )}
+            >
+              上传书籍
+            </button>
+          </div>
+          {textMode === 'paste' ? (
+            <TextImport onSaved={loadList} edit={edit} />
+          ) : (
+            <BookImport onSaved={loadList} />
+          )}
+        </div>
+      )}
       {tab === 'audio' && <AudioImport onSaved={loadList} />}
       {tab === 'scan' && <ScanImport onSaved={loadList} />}
-      {tab === 'convert' && <ConvertImport />}
       {tab === 'media' && <MediaTranscriptImport />}
+      {tab === 'convert' && <ConvertImport />}
+
+      {/* 格式转换从标签移到底部工具链接，减少导入页标签数量 */}
+      {tab !== 'convert' && (
+        <button
+          type="button"
+          onClick={() => setTab('convert')}
+          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-input py-2.5 text-sm text-muted-foreground transition-colors hover:bg-secondary/50"
+        >
+          <FileText className="h-4 w-4" />
+          格式转换（PDF / DOCX / 图片互转）
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      )}
+      {tab === 'convert' && (
+        <button
+          type="button"
+          onClick={() => setTab('text')}
+          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm text-muted-foreground transition-colors hover:bg-secondary/50"
+        >
+          ← 返回导入
+        </button>
+      )}
 
       <div className="mt-6">
         <div className="mb-2 text-sm font-semibold text-muted-foreground">我的素材</div>
@@ -167,7 +254,7 @@ function ReadingRow({
     return <AudioRow doc={doc} onChanged={onChanged} />
   }
   return (
-    <Card className="cursor-pointer" onClick={() => navigate(`/reader/${doc.id}`)}>
+    <Card className="cursor-pointer" onClick={() => navigate(readingHref(doc))}>
       <CardBody className="flex items-center gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
           {doc.type === 'book' ? <BookOpen className="h-4 w-4" /> : <FileText className="h-4 w-4" />}
@@ -179,7 +266,13 @@ function ReadingRow({
             return (
               <div className="text-xs text-muted-foreground">
                 {LANG_LABEL[lang]} · {unitLabel(lang, doc.word_count)} ·{' '}
-                {doc.type === 'book' ? '书籍' : doc.type === 'transcript' ? '字幕' : '文章'}
+                {doc.type === 'book'
+                  ? '书籍'
+                  : doc.type === 'pdf'
+                    ? 'PDF（原件只读）'
+                    : doc.type === 'transcript'
+                      ? '字幕'
+                      : '文章'}
                 {doc.type === 'book' && doc.on_shelf ? ' · 已在书架' : ''}
               </div>
             )
@@ -345,10 +438,12 @@ function TextImport({ onSaved, edit }: { onSaved: () => void; edit: EditSeed | n
   )
 }
 
-const BOOK_HINT = '支持 TXT / EPUB；MOBI / AZW3 / FB2 / PDF / DJVU / CBZ / CBR 敬请期待'
+const BOOK_HINT =
+  '支持 TXT / EPUB / PDF；PDF 原件只读保存在本机，可划线笔记、翻译与搜索；MOBI / AZW3 / FB2 / DJVU / CBZ / CBR 敬请期待'
 
-/** 书籍导入：上传 .txt / .epub（真实提取文本） */
+/** 书籍导入：上传 .txt / .epub（真实提取文本）/ .pdf（原件只读 + 文本索引） */
 function BookImport({ onSaved }: { onSaved: () => void }) {
+  const navigate = useNavigate()
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -385,20 +480,152 @@ function BookImport({ onSaved }: { onSaved: () => void }) {
     } else if (lower.endsWith('.epub')) {
       setBusy(true)
       try {
-        const parsed = await extractEpubBook(file)
         const title = file.name.replace(/\.epub$/i, '')
+        const entries = await extractEpubChapters(file)
+        const totalChars = entries.reduce((n, e) => n + e.text.length, 0)
+
+        if (totalChars <= SERIES_TEXT_THRESHOLD) {
+          // 小 EPUB 行为不变：仍是单本书、连续阅读
+          const parsed = await extractEpubBook(file)
+          await saveReading({
+            title,
+            type: 'book',
+            content: parsed.content,
+            chapters: parsed.chapters,
+          })
+          onSaved()
+          setStatus(
+            `已保存到本机：「${title}」（${parsed.content.length} 字 · ${parsed.chapters.length} 章）`,
+          )
+          return
+        }
+
+        // 大部头：按章节边界拆成子册，书架只留一个丛书入口（二级目录）
+        const groups = splitEpubVolumes(entries, VOLUME_TARGET_CHARS)
+        const containerId = crypto.randomUUID()
+        const childIds = groups.map(() => crypto.randomUUID())
+        setStatus(`正在整理整套丛书：${entries.length} 章 → ${groups.length} 册…`)
+        for (let i = 0; i < groups.length; i += 1) {
+          const group = groups[i]
+          const content = group
+            .map((e) => e.text)
+            .join('\n\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim()
+          let paraCursor = 0
+          const chapters = group.map((e) => {
+            const chapter = { title: e.title, para: paraCursor }
+            paraCursor += e.paras
+            return chapter
+          })
+          await saveReading({
+            id: childIds[i],
+            title: `${title} · 第 ${i + 1} 册`,
+            type: 'book',
+            content,
+            chapters,
+            series_id: containerId,
+            series_index: i + 1,
+          })
+          setStatus(`正在整理整套丛书：已保存 ${i + 1} / ${groups.length} 册…`)
+        }
         await saveReading({
+          id: containerId,
           title,
           type: 'book',
-          content: parsed.content,
-          chapters: parsed.chapters,
+          content: '',
+          is_series: true,
+          series_children: childIds,
+        })
+        onSaved()
+        setStatus(`已保存为整套丛书：「${title}」（${groups.length} 册）`)
+        navigate(`/series/${containerId}`)
+      } catch (e: any) {
+        setStatus(`EPUB 解析失败：${e?.message ?? e}`)
+      } finally {
+        setBusy(false)
+      }
+    } else if (lower.endsWith('.pdf')) {
+      setBusy(true)
+      try {
+        const title = file.name.replace(/\.pdf$/i, '')
+        // pdf.js 按需加载：不读 PDF 的用户不承担这段包体
+        const { extractPdfText } = await import('@/services/pdf')
+        const { pages, text } = await extractPdfText(file, (done, total) => {
+          setStatus(`正在提取第 ${done} / ${total} 页文本…`)
+        })
+        const hasExtracted = pages.some((p) => p.trim().length > 0)
+        let ocrPages: string[] | undefined
+        let ocrBlocks: ReadingDoc['pdf_ocr_blocks']
+        let ocrStatus: ReadingDoc['pdf_ocr_status']
+        let ocrMessage: string | undefined
+        let textSource: PdfTextSource = 'extracted'
+
+        // 扫描版没有文本层：导入即自动 OCR，结果作为索引一起保存，不让用户再点按钮。
+        // OCR 不可用不阻塞导入，原件与已提取文本照常保存，原因如实带到阅读页。
+        if (!hasExtracted) {
+          try {
+            const outcome = await recognizePdfPages({
+              blob: file,
+              pageNumbers: pages.map((_, i) => i + 1),
+              sourceBook: title,
+              // 静默处理：OCR 进度不刷状态栏；失败原因仍会在阅读页提示条如实显示
+              onProgress: () => undefined,
+            })
+            ocrPages = pages.map((_, i) => outcome.pages.find((p) => p.page === i + 1)?.text ?? '')
+            ocrBlocks = outcome.blocks
+            const firstFailure = outcome.failures[0]?.message ?? ''
+            const recognized = ocrPages.filter((t) => t?.trim()).length
+            if (recognized > 0) {
+              textSource = 'ocr'
+              // 部分成功（典型：后端限流每批 20 页）不能标 done，
+              // 否则重试入口消失，用户就卡在「只能识别 20 页」。
+              ocrStatus = recognized >= pages.length ? 'done' : 'failed'
+              ocrMessage =
+                recognized >= pages.length
+                  ? `已自动 OCR 识别 ${recognized} / ${pages.length} 页（只作搜索索引，原件未改动）`
+                  : `已自动 OCR 识别 ${recognized} / ${pages.length} 页，剩余 ${
+                      pages.length - recognized
+                    } 页待识别；已完成页会自动跳过，可点「重新识别」继续。`
+            } else {
+              ocrStatus = /未接入|未连接/.test(firstFailure) ? 'unavailable' : 'failed'
+              ocrMessage = firstFailure
+                ? `自动 OCR 未成功：${firstFailure}`
+                : '自动 OCR 未识别到文字'
+            }
+          } catch (err) {
+            const msg = ocrFailureMessage(err instanceof Error ? err.message : String(err))
+            ocrStatus = /未接入|未连接/.test(msg) ? 'unavailable' : 'failed'
+            ocrMessage = `自动 OCR 未成功：${msg}`
+          }
+          setStatus(`「${title}」已保存；${ocrMessage ?? ''}`)
+        }
+
+        const saved = await saveReading({
+          title,
+          type: 'pdf',
+          content: ocrPages?.join('\n\n') || text,
+          blob: file,
+          media_type: 'application/pdf',
+          ext: 'pdf',
+          pdf_pages: pages,
+          pdf_page_count: pages.length,
+          pdf_text_available: hasExtracted,
+          pdf_ocr_pages: ocrPages,
+          pdf_ocr_blocks: ocrBlocks,
+          pdf_text_source: textSource,
+          pdf_ocr_status: ocrStatus,
+          pdf_ocr_message: ocrMessage,
         })
         onSaved()
         setStatus(
-          `已保存到本机：「${title}」（${parsed.content.length} 字 · ${parsed.chapters.length} 章）`,
+          `已保存到本机：「${title}」（${pages.length} 页，原件只读；${
+            hasExtracted ? '可搜索' : ocrMessage ?? '未取得可搜索文本'
+          }）`,
         )
+        navigate(`/pdf/${saved.id}`)
       } catch (e: any) {
-        setStatus(`EPUB 解析失败：${e?.message ?? e}`)
+        setStatus(`PDF 解析失败：${e?.message ?? e}`)
       } finally {
         setBusy(false)
       }
@@ -415,15 +642,15 @@ function BookImport({ onSaved }: { onSaved: () => void }) {
           onClick={() => inputRef.current?.click()}
         >
           <BookOpen className="h-8 w-8 text-primary" />
-          <div className="text-sm font-medium">点击上传 TXT / EPUB 书籍</div>
+          <div className="text-sm font-medium">点击上传 TXT / EPUB / PDF 书籍</div>
           <div className="text-xs text-muted-foreground">
-            选中即解析并直接存入本机（IndexedDB），文件不会上传服务器
+            选中即解析并直接存入本机（IndexedDB），文件不会上传服务器；PDF 原件保持只读
           </div>
         </div>
         <input
           ref={inputRef}
           type="file"
-          accept=".txt,.epub,text/plain,application/epub+zip"
+          accept=".txt,.epub,.pdf,text/plain,application/epub+zip,application/pdf"
           className="hidden"
           onChange={(e) => {
             const f = e.target.files?.[0]
@@ -431,11 +658,9 @@ function BookImport({ onSaved }: { onSaved: () => void }) {
             e.target.value = ''
           }}
         />
-        {busy && <div className="text-xs text-accent">正在解析 EPUB…</div>}
-        {status && <div className="text-xs text-muted-foreground">{status}</div>}
-        <div className="rounded-lg bg-secondary/50 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
-          弱提示：{BOOK_HINT}
-        </div>
+        {(busy || status) && (
+          <div className="text-xs text-muted-foreground">{status || '正在解析文件…'}</div>
+        )}
       </CardBody>
     </Card>
   )
@@ -579,9 +804,6 @@ function AudioImport({ onSaved }: { onSaved: () => void }) {
           </div>
         )}
 
-        <div className="rounded-lg bg-secondary/50 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
-          弱提示：{AUDIO_HINT}
-        </div>
       </CardBody>
     </Card>
   )
@@ -814,9 +1036,6 @@ function ScanImport({ onSaved }: { onSaved: () => void }) {
               <AlertCircle className="h-3.5 w-3.5" /> {err}
             </div>
           )}
-          <div className="rounded-lg bg-secondary/50 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
-            弱提示：{SCAN_HINT}
-          </div>
         </CardBody>
       </Card>
 

@@ -917,7 +917,9 @@ export function WordDetail() {
                 ? '停止录音并评分'
                 : wordMic.phase === 'recognizing'
                   ? '正在识别'
-                  : '跟读这个单词并评分'
+                  : wordMic.phase === 'replaying'
+                    ? '停止回放'
+                    : '跟读这个单词并评分'
             }
             onClick={() => void wordMic.toggle(word?.word ?? target)}
             className={cn(
@@ -925,13 +927,17 @@ export function WordDetail() {
                 ? 'bg-destructive text-white'
                 : wordMic.phase === 'recognizing'
                   ? 'bg-primary text-white'
-                  : '',
+                  : wordMic.phase === 'replaying'
+                    ? 'bg-primary text-white'
+                    : '',
             )}
           >
             {wordMic.phase === 'recognizing' ? (
               <Loader2 className="h-[18px] w-[18px] animate-spin" />
             ) : wordMic.phase === 'recording' ? (
               <Square className="h-4 w-4" />
+            ) : wordMic.phase === 'replaying' ? (
+              <Volume2 className="h-[18px] w-[18px]" />
             ) : (
               <Mic className="h-[18px] w-[18px]" />
             )}

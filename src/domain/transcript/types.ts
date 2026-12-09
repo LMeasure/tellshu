@@ -57,6 +57,8 @@ export interface AsrJobResponse {
 export interface TranscriptRecord {
   /** = ASR job_id */
   id: string
+  /** 归属账号；缺省按游客处理（行内可选字段，零 schema 变更） */
+  owner?: string
   language: string
   duration: number
   segments: TranscriptSegment[]
@@ -66,11 +68,6 @@ export interface TranscriptRecord {
   created_at: number
   /** 'asr'；后续学习稿可能另有来源 */
   source: string
-  /**
-   * 多端隔离（v12 已索引）。新写入默认 'guest'，覆盖保留已有 owner。
-   * 可选：存量行不在本轮回填，也不为此升 Dexie 版本。
-   */
-  owner?: string
 }
 
 /** studyNotes 表 · vocabulary 契约（与 LLM 输出一致，评审冻结 2026-10-18）。 */
@@ -114,6 +111,8 @@ export type StudyNoteSource = 'ai_generated' | 'user_modified'
 export interface StudyNoteRecord {
   /** uuid，服务层生成（调用方不管理 id） */
   id: string
+  /** 归属账号；缺省按游客处理（行内可选字段，零 schema 变更） */
+  owner?: string
   transcript_id: string
   summary: string
   /** 双语解释（述树差异化主力，与 summary 拆开独立可编辑；M2 起为逐句结构化数组） */
@@ -124,9 +123,4 @@ export interface StudyNoteRecord {
   created_at: number
   updated_at: number
   source: StudyNoteSource
-  /**
-   * 多端隔离（v12 已索引）。新写入默认 'guest'，覆盖保留已有 owner。
-   * 可选：存量行不在本轮回填，也不为此升 Dexie 版本。
-   */
-  owner?: string
 }

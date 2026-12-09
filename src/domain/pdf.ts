@@ -1,0 +1,287 @@
+/**
+ * PDF 阅读的纯领域逻辑（不碰 pdf.js、不碰 DOM、不碰 Dexie）。
+ *
+ * 设计约束（2026-11-29）：
+ * - 原始 PDF 只读：本模块只处理「从原件提取出的文本/坐标」，永不产生写回原件的操作。
+ * - 标注独立层：划线矩形是页面容器的归一化坐标（0..1），页面缩放/视口变化后仍可复现。
+ * - 不编造：提取不到文本时返回空串，由界面如实显示「该页无可提取文本」。
+ */
+
+/** 归一化矩形：相对页面容器宽高的 0..1 比例 */
+export interface PdfRect {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/** pdf.js TextItem 的最小投影，便于脱离 pdf.js 单测 */
+export interface PdfTextItem {
+  str: string
+  /** PDF 用户空间变换矩阵 [a,b,c,d,e,f] */
+  transform: [number, number, number, number, number, number]
+  /** PDF 用户空间中的文本宽度 */
+  width: number
+  hasEOL?: boolean
+}
+
+/** 文本层里一个可选中片段 */
+export interface PdfTextSpan {
+  /** 该片段在页文本中的 [start,end) */
+  start: number
+  end: number
+  text: string
+  /** 相对页面左上角的 CSS 像素（已乘缩放） */
+  x: number
+  y: number
+  width: number
+  height: number
+  /** 文字旋转弧度，正常横排为 0 */
+  angle: number
+}
+
+export interface PdfPageText {
+  text: string
+  spans: PdfTextSpan[]
+}
+
+/** 搜索命中（页码从 1 开始，与用户看到的页码一致） */
+export interface PdfSearchHit {
+  page: number
+  start: number
+  end: number
+  excerpt: string
+}
+
+/** 选区两端在文本层中的位置 */
+export interface PdfSelectionPoint {
+  spanIndex: number
+  offset: number
+}
+
+const MAX_SEARCH_HITS = 200
+
+/** 与 pdf.js 的 Util.transform([a,b,c,d,e,f],[a,b,c,d,e,f]) 同语义 */
+export function transformMatrix(
+  m: readonly number[],
+  r: readonly number[],
+): [number, number, number, number, number, number] {
+  return [
+    m[0] * r[0] + m[2] * r[1],
+    m[1] * r[0] + m[3] * r[1],
+    m[0] * r[2] + m[2] * r[3],
+    m[1] * r[2] + m[3] * r[3],
+    m[0] * r[4] + m[2] * r[5] + m[4],
+    m[1] * r[4] + m[3] * r[5] + m[5],
+  ]
+}
+
+/**
+ * 把 pdf.js 提取的文本项变成「页文本 + 可定位片段」。
+ *
+ * `viewportTransform` 由调用方给出（pdf.js 的 viewport.transform）：
+ * `[scale,0,0,-scale,0,pageHeight*scale]`。传进来而不是在此构造，
+ * 是为了让本函数保持纯函数、可单测。
+ */
+export function buildPageText(
+  items: readonly PdfTextItem[],
+  viewportTransform: readonly number[],
+): PdfPageText {
+  let text = ''
+  const spans: PdfTextSpan[] = []
+  let prevRight: number | null = null
+  let prevFontHeight = 0
+
+  for (const item of items) {
+    if (!item.str) {
+      if (item.hasEOL) text += '\n'
+      continue
+    }
+    const tx = transformMatrix(viewportTransform, item.transform)
+    const fontHeight = Math.hypot(tx[2], tx[3])
+    const rawFontHeight = Math.hypot(item.transform[2], item.transform[3])
+    const widthScale = rawFontHeight > 0 ? fontHeight / rawFontHeight : 1
+    const width = Math.abs(item.width * widthScale)
+    // 与 pdf.js TextLayer 一致：旋转角取 atan2(tx[1], tx[0])。
+    // 用 tx[3]/tx[2] 会把正常横排误判成 -90°，选区框会整块歪掉。
+    const angle = Math.atan2(tx[1], tx[0])
+
+    if (
+      prevRight !== null &&
+      !/\s$/.test(text) &&
+      !/^\s/.test(item.str) &&
+      tx[4] - prevRight > Math.max(prevFontHeight, fontHeight) * 0.22
+    ) {
+      text += ' '
+    }
+
+    const start = text.length
+    text += item.str
+    spans.push({
+      start,
+      end: text.length,
+      text: item.str,
+      x: tx[4],
+      y: tx[5] - fontHeight,
+      width,
+      height: fontHeight,
+      angle,
+    })
+    prevRight = tx[4] + width
+    prevFontHeight = fontHeight
+    if (item.hasEOL) text += '\n'
+  }
+
+  return { text, spans }
+}
+
+/** 大小写不敏感的全文检索；空查询返回空数组，不返回假结果。 */
+export function searchPages(pages: readonly string[], query: string): PdfSearchHit[] {
+  const q = query.trim().toLocaleLowerCase()
+  if (!q) return []
+  const hits: PdfSearchHit[] = []
+  for (let p = 0; p < pages.length && hits.length < MAX_SEARCH_HITS; p += 1) {
+    const raw = pages[p] ?? ''
+    const lower = raw.toLocaleLowerCase()
+    let from = 0
+    while (from <= lower.length - q.length) {
+      const at = lower.indexOf(q, from)
+      if (at < 0) break
+      const end = at + q.length
+      const excerptStart = Math.max(0, at - 40)
+      const excerptEnd = Math.min(raw.length, end + 40)
+      hits.push({
+        page: p + 1,
+        start: at,
+        end,
+        excerpt: `${excerptStart > 0 ? '…' : ''}${raw.slice(excerptStart, excerptEnd)}${
+          excerptEnd < raw.length ? '…' : ''
+        }`,
+      })
+      from = end
+      if (hits.length >= MAX_SEARCH_HITS) break
+    }
+  }
+  return hits
+}
+
+/** 按句子/换行边界切分翻译请求，单块不超过 maxChars（后端 q 上限 5000）。 */
+export function chunkForTranslation(text: string, maxChars = 3000): string[] {
+  const clean = text.trim()
+  if (!clean) return []
+  if (clean.length <= maxChars) return [clean]
+
+  const out: string[] = []
+  let buf = ''
+  const flush = () => {
+    if (buf.trim()) out.push(buf.trim())
+    buf = ''
+  }
+  for (const token of clean.split(/(?<=[.!?。！？\n])\s*/u)) {
+    if (token.length > maxChars) {
+      flush()
+      for (let i = 0; i < token.length; i += maxChars) out.push(token.slice(i, i + maxChars))
+      continue
+    }
+    if (buf.length + token.length > maxChars) flush()
+    buf += (buf ? ' ' : '') + token
+  }
+  flush()
+  return out
+}
+
+/**
+ * 把浏览器 Selection 的 client rects 转成归一化矩形。
+ * 只在 0..1 内保留有面积的矩形；容器尺寸为 0 时返回空（不编造坐标）。
+ */
+export function normalizeRects(
+  rects: readonly { left: number; top: number; right: number; bottom: number }[],
+  container: { left: number; top: number; width: number; height: number },
+): PdfRect[] {
+  if (container.width <= 0 || container.height <= 0) return []
+  const out: PdfRect[] = []
+  for (const r of rects) {
+    const x = (r.left - container.left) / container.width
+    const y = (r.top - container.top) / container.height
+    const w = (r.right - r.left) / container.width
+    const h = (r.bottom - r.top) / container.height
+    const x1 = Math.max(0, Math.min(1, x))
+    const y1 = Math.max(0, Math.min(1, y))
+    const x2 = Math.max(0, Math.min(1, x + w))
+    const y2 = Math.max(0, Math.min(1, y + h))
+    if (x2 - x1 > 0.0005 && y2 - y1 > 0.0005) {
+      out.push({ x: x1, y: y1, w: x2 - x1, h: y2 - y1 })
+    }
+  }
+  return out
+}
+
+/** 归一化矩形 → CSS 百分比定位，供标注层渲染 */
+export function rectToCss(rect: PdfRect): {
+  left: string
+  top: string
+  width: string
+  height: string
+} {
+  return {
+    left: `${rect.x * 100}%`,
+    top: `${rect.y * 100}%`,
+    width: `${rect.w * 100}%`,
+    height: `${rect.h * 100}%`,
+  }
+}
+
+/** 选区两端（可能反向拖动）→ 页文本内的有序 [start,end) */
+export function resolveSelectionRange(
+  spans: readonly PdfTextSpan[],
+  anchor: PdfSelectionPoint,
+  focus: PdfSelectionPoint,
+): { start: number; end: number } | null {
+  const a = spans[anchor.spanIndex]
+  const b = spans[focus.spanIndex]
+  if (!a || !b) return null
+  const pa = a.start + Math.max(0, Math.min(a.text.length, anchor.offset))
+  const pb = b.start + Math.max(0, Math.min(b.text.length, focus.offset))
+  if (pa === pb) return null
+  return { start: Math.min(pa, pb), end: Math.max(pa, pb) }
+}
+
+/** 按字符区间找覆盖到的片段下标（搜索命中定位用） */
+export function spansInRange(
+  spans: readonly PdfTextSpan[],
+  start: number,
+  end: number,
+): number[] {
+  const out: number[] = []
+  for (let i = 0; i < spans.length; i += 1) {
+    const s = spans[i]!
+    if (s.end > start && s.start < end) out.push(i)
+  }
+  return out
+}
+
+/** 搜索索引的文本来源：提取 / OCR / 两者混合 */
+export type PdfTextSource = 'extracted' | 'ocr' | 'mixed'
+
+/**
+ * 合并原件内嵌文本与 OCR 回退文本，作为「搜索索引」使用。
+ * 原件内嵌文本优先；只有空页才用 OCR 结果补位。
+ * 返回的 source 必须在 UI 如实显示 —— OCR 文本不是原件内嵌文字。
+ */
+export function effectivePdfPages(
+  pages: readonly string[],
+  ocrPages?: readonly string[],
+): { texts: string[]; source: PdfTextSource } {
+  const texts = pages.map((page, i) => {
+    if (page && page.trim()) return page
+    const ocr = ocrPages?.[i]
+    return ocr && ocr.trim() ? ocr : ''
+  })
+  const anyExtracted = pages.some((p) => Boolean(p?.trim()))
+  const anyOcrUsed = texts.some((t, i) => Boolean(t) && !pages[i]?.trim())
+  const source: PdfTextSource = anyOcrUsed ? (anyExtracted ? 'mixed' : 'ocr') : 'extracted'
+  return { texts, source }
+}
+
+/** 原文件只读的诚实提示：提取文本为 0 时不显示空白，由 UI 走此文案。 */
+export const PDF_NO_TEXT_MESSAGE = '该页无可提取文本（扫描版图片 PDF；导入时会自动 OCR 识别）'

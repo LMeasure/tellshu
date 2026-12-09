@@ -1,0 +1,32 @@
+# 述树 · API 网关（自动 HTTPS）
+#
+# 前端所有请求都打到 VITE_API_BASE_URL=https://api.tallshu.com/api，
+# 这里按路径分流到两个后端，前端无需知道内部拓扑：
+#   /api/discover*  → 检索 API（Python / BGE-M3 / HNSW）
+#   /api/*          → Node 后端（OCR / 词典 / ASR / 转换 / AI / 邮件验证码）
+
+api.tallshu.com {
+	encode zstd gzip
+
+	# 发现书检索：独立 Python 服务
+	handle /api/discover* {
+		reverse_proxy api:8000
+	}
+
+	# AI 学习稿是 SSE 流式，必须关掉缓冲，否则前端收不到增量 token
+	handle /api/ai/* {
+		reverse_proxy server:8787 {
+			flush_interval -1
+		}
+	}
+
+	# 其余全部走 Node 后端
+	handle {
+		reverse_proxy server:8787
+	}
+
+	# 音视频上传上限 100MB（server/src/types.ts 的 ASR_MAX_FILE_BYTES）
+	request_body {
+		max_size 120MB
+	}
+}

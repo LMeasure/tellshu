@@ -30,6 +30,7 @@ interface Props {
   defaultColor: AnnotationColor
   onListen: () => void
   onCopy: () => void
+  /** 翻译选中文字（本地语料精确查找，查不到显示未收录） */
   onTranslate: () => void
   onAnnotate: (style: AnnotationStyle, color: AnnotationColor) => void
   onThought: () => void

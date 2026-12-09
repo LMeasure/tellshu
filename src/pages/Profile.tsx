@@ -4,6 +4,7 @@ import {
   BookOpen,
   ChevronRight,
   Clock,
+  FileText,
   Flame,
   Mic,
   Settings as SettingsIcon,
@@ -39,6 +40,7 @@ import {
   type DiagnoseRow,
   type ReadingDoc,
 } from '@/domain/learning'
+import { readingHref } from '@/domain/pdfAnnotations'
 import { fmtDuration as fmtMs } from '@/lib/recorder'
 
 type RangeKey = 'week' | 'month' | 'year' | 'total'
@@ -82,7 +84,10 @@ export function Profile() {
   const [msgOpen, setMsgOpen] = useState(false)
 
   const loadBooks = useCallback(
-    () => getReadings().then((all) => setBooks(all.filter((r) => r.type === 'book'))),
+    () =>
+      getReadings().then((all) =>
+        setBooks(all.filter((r) => r.type === 'book' || r.type === 'pdf')),
+      ),
     [],
   )
 
@@ -275,7 +280,7 @@ export function Profile() {
         </CardBody>
       </Card>
 
-      {/* 书籍（导入的 TXT/EPUB，可加入书架） */}
+      {/* 书籍（导入的 TXT/EPUB/PDF，可加入书架） */}
       <div>
         <div className="mb-2 flex items-center gap-2 px-1 text-base font-semibold">
           <Library className="h-5 w-5 text-primary" /> 我的书籍
@@ -286,19 +291,25 @@ export function Profile() {
           <EmptyState
             icon={Library}
             title="还没有书籍"
-            description="去「导入素材 → 书籍」上传 TXT / EPUB，导入后在这里加入书架。"
+            description="去「导入素材 → 书籍」上传 TXT / EPUB / PDF，导入后在这里加入书架。"
           />
         ) : (
           <div className="space-y-2">
             {books.map((b) => (
-              <Card key={b.id} className="cursor-pointer" onClick={() => navigate(`/reader/${b.id}`)}>
+              <Card key={b.id} className="cursor-pointer" onClick={() => navigate(readingHref(b))}>
                 <CardBody className="flex items-center gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
-                    <BookOpen className="h-4 w-4" />
+                    {b.type === 'pdf' ? <FileText className="h-4 w-4" /> : <BookOpen className="h-4 w-4" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-medium">{b.title}</div>
-                    <div className="text-xs text-muted-foreground">{b.word_count} 词</div>
+                    <div className="text-xs text-muted-foreground">
+                      {b.is_series
+                        ? `整套丛书 · ${b.series_children?.length ?? 0} 册`
+                        : b.type === 'pdf'
+                          ? `PDF · ${b.pdf_page_count ?? '?'} 页`
+                          : `${b.word_count} 词`}
+                    </div>
                   </div>
                   <Button
                     variant={b.on_shelf ? 'secondary' : 'outline'}

@@ -37,7 +37,7 @@ export function TranslationAttribution() {
           <p className="text-xs leading-relaxed text-muted-foreground">引用：{info.citation}</p>
         )}
         <p className="text-xs leading-relaxed text-muted-foreground">
-          逐句署名随语料一起保存在本地，每条译文在阅读页可查看。只做精确匹配，
+          逐句署名随语料一起保存在本地，每条译文在阅读页和 PDF 阅读页可查看。只做精确匹配，
           查不到会显示「未收录」，不用近似句冒充译文。
         </p>
         <a

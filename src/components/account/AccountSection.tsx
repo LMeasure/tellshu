@@ -4,12 +4,13 @@ import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/useAuth'
 
 /**
- * 账号区块（Phase D）：展示登录态与 userId，提供登录入口 / 退出登录。
+ * 账号区块：展示游客 / 注册账号身份，提供登录入口 / 退出登录。
  * 会话来自 authService（存 Dexie `session` 表，令牌不进 localStorage）。
+ * 游客与账号的数据归属（owner）各自独立，退出登录后回到游客身份、看不到账号数据。
  * subtitle 由调用方传入（如诊断等级），在游客态下作为副标题。
  */
 export function AccountSection({ subtitle }: { subtitle?: string }) {
-  const { session, isLoggedIn, logout } = useAuth()
+  const { session, owner, isLoggedIn, logout } = useAuth()
   const navigate = useNavigate()
 
   if (!isLoggedIn) {
@@ -44,7 +45,7 @@ export function AccountSection({ subtitle }: { subtitle?: string }) {
         <div className="min-w-0">
           <div className="truncate font-semibold">{session!.email}</div>
           <div className="text-xs text-muted-foreground">
-            已登录 · ID {session!.user_id.slice(0, 8)}
+            已登录 · ID {owner.slice(0, 8)}
           </div>
         </div>
       </div>
