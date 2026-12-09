@@ -3,6 +3,8 @@
 //
 // 路由总表（全部挂在 /api 下）：
 //   GET  /api/health
+//   POST /api/auth/send-code                发送邮箱验证码（未配邮件服务时 503）
+//   POST /api/auth/verify-code              校验邮箱验证码
 //   POST /api/ocr/material                  素材识别（可选开放，受 OCR_PUBLIC_ENABLED 控制）
 //   GET  /api/ocr/jobs/:scanId              单个任务轮询 / 结果
 //   POST /api/translate                     在线翻译（LibreTranslate 或百度；都未配置时 503）
@@ -31,6 +33,7 @@ import { OcrPipeline } from './ocr/pipeline';
 import { ensureStorageDir } from './ocr/storage';
 import { PaddleOcrClient } from './paddle/client';
 import { ASR_JOB_TTL_MS } from './types';
+import { resolveMailProvider } from './mail/provider';
 
 // ---------------------------------------------------------------------------
 // 结果文件 TTL 自动清理：安全拼图最后一块（默认引擎关，无实际文件；启用后自动回收）
@@ -101,7 +104,17 @@ async function main(): Promise<void> {
     config.asr.dataDir,
   );
 
-  const app = createApp({ config, repository, pipeline, asr: asrService, convertStore });
+  // 邮件 provider：凭据不齐时为 null，发码接口如实 503「邮件服务未接入」
+  const mailProvider = resolveMailProvider(config.mail);
+
+  const app = createApp({
+    config,
+    repository,
+    pipeline,
+    asr: asrService,
+    convertStore,
+    mailProvider,
+  });
 
   // 结果文件 TTL 自动清理定时器（默认引擎关，无实际文件；启用后自动回收过期结果）
   const cleanupTimer = startConvertCleanup(convertStore);
@@ -109,6 +122,9 @@ async function main(): Promise<void> {
   const server = app.listen(config.port, () => {
     process.stdout.write(`[shutree-server] 监听 http://127.0.0.1:${config.port}/api\n`);
     process.stdout.write(`[shutree-server] 图片存储目录：${config.storageDir}\n`);
+    process.stdout.write(
+      `[shutree-server] 邮件服务：${mailProvider ? `${mailProvider.name} 已接入` : '未接入（发码接口返回 503）'}\n`,
+    );
   });
 
   let shuttingDown = false;

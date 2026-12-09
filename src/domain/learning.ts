@@ -16,7 +16,19 @@ import { gradeDiagnosis, type DiagnoseAnswer, type DiagnoseLevel } from '../lib/
 import { storage } from '../services/storage'
 import { uuid } from '@/lib/uuid'
 import type { TranscriptSegment } from './transcript/types'
+import type { PdfTextSource } from './pdf'
 import { enqueueSync } from '../services/sync'
+import {
+  GUEST_OWNER,
+  getCurrentOwner,
+  normalizeOwner,
+  ownerBoundaryEnabled,
+  rowOwnedBy,
+  rowsOwnedBy,
+  scopeKey,
+  scopeKeyOnce,
+  unscopeKey,
+} from './owner'
 import type {
   DailyStat,
   DictationProgress,
@@ -27,6 +39,8 @@ import type {
   QuizForm,
   ReadingAnnotation,
   ReadingBookmark,
+  PdfOcrSpan,
+  PdfTranslation,
   ReadingDoc,
   ReadingType,
   Recitation,
@@ -45,6 +59,8 @@ export type {
   QuizForm,
   ReadingAnnotation,
   ReadingBookmark,
+  PdfOcrSpan,
+  PdfTranslation,
   ReadingDoc,
   ReadingType,
   Recitation,
@@ -65,6 +81,18 @@ const T = {
   recitations: storage.table('recitations'),
   annotations: storage.table('annotations'),
 } as const
+
+/**
+ * 单条文档读。
+ * · 账号态：只看得见自己 owner 的行（缺 owner 的存量行归游客）。
+ * · 游客态：不做归属拦截（见 ownerBoundaryEnabled），但调用方覆盖写时必须保留原 owner。
+ */
+async function ownedReading(id: string, owner: string): Promise<ReadingDoc | undefined> {
+  const doc = await T.readings.get(id)
+  if (!doc) return undefined
+  if (!ownerBoundaryEnabled(owner)) return doc
+  return rowOwnedBy(doc, owner) ? doc : undefined
+}
 
 /** SRS 间隔（毫秒）：10min / 1h / 1d / 3d / 7d / 14d / 30d */
 const SRS_INTERVALS = [
@@ -93,7 +121,9 @@ export async function addToVocab(w: {
   definition_zh?: string
   pos?: string
 }): Promise<VocabEntry> {
-  const word_id = makeWordId(w)
+  const owner = await getCurrentOwner()
+  // 复合键：游客保持原键（存量兼容），账号 owner::raw；scopeKeyOnce 防二次套前缀
+  const word_id = scopeKeyOnce(owner, makeWordId(w))
   const existing = await T.vocab.get(word_id)
   if (existing) return existing
   const now = Date.now()
@@ -111,7 +141,7 @@ export async function addToVocab(w: {
     next_review: now + SRS_INTERVALS[0],
     added_at: now,
     updated_at: now,
-    owner: 'guest',
+    owner,
   }
   await T.vocab.put(entry)
   await enqueueSync('vocab', word_id, 'upsert', entry as unknown as Record<string, unknown>)
@@ -134,11 +164,12 @@ export async function addManyToVocab(
     pos?: string
   }[],
 ): Promise<{ added: number; existed: number }> {
+  const owner = await getCurrentOwner()
   const now = Date.now()
   const seen = new Set<string>()
   const candidates: VocabEntry[] = []
   for (const w of words) {
-    const word_id = makeWordId(w)
+    const word_id = scopeKeyOnce(owner, makeWordId(w))
     if (seen.has(word_id)) continue
     seen.add(word_id)
     candidates.push({
@@ -155,7 +186,7 @@ export async function addManyToVocab(
       next_review: now + SRS_INTERVALS[0],
       added_at: now,
       updated_at: now,
-      owner: 'guest',
+      owner,
     })
   }
   if (candidates.length === 0) return { added: 0, existed: 0 }
@@ -171,26 +202,32 @@ export async function addManyToVocab(
 }
 
 export async function removeFromVocab(word_id: string): Promise<void> {
-  await T.vocab.delete(word_id)
+  const owner = await getCurrentOwner()
+  const key = scopeKeyOnce(owner, word_id)
+  await T.vocab.delete(key)
   const now = Date.now()
-  await enqueueSync('vocab', word_id, 'delete', {
-    word_id,
-    owner: 'guest',
+  await enqueueSync('vocab', key, 'delete', {
+    word_id: key,
+    owner,
     updated_at: now,
     deleted_at: now,
   })
 }
 
 export async function isInVocab(word_id: string): Promise<boolean> {
-  return (await T.vocab.get(word_id)) !== undefined
+  const owner = await getCurrentOwner()
+  return (await T.vocab.get(scopeKeyOnce(owner, word_id))) !== undefined
 }
 
 export async function getVocabByLayer(layer: LearnLayer): Promise<VocabEntry[]> {
-  return T.vocab.whereIndex('layer', layer)
+  const owner = await getCurrentOwner()
+  // 复合键只影响主键；layer 索引仍可直接查，再按 owner 过滤
+  return rowsOwnedBy(await T.vocab.whereIndex('layer', layer), owner)
 }
 
 export async function getWrongPool(): Promise<VocabEntry[]> {
-  const all = await T.vocab.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.vocab.toArray(), owner)
   return all.filter((v) => v.in_wrong_pool)
 }
 
@@ -199,7 +236,8 @@ export async function getWrongPool(): Promise<VocabEntry[]> {
  * 按 added_at 交错排序，使不同单词错落分布、避免连片疲劳（见 06 §4.2）。
  */
 export async function getDueReviews(now = Date.now()): Promise<VocabEntry[]> {
-  const all = await T.vocab.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.vocab.toArray(), owner)
   return all
     .filter((v) => v.next_review <= now && v.layer !== 'mastered')
     .sort((a, b) => a.added_at - b.added_at)
@@ -215,11 +253,13 @@ export async function recordQuiz(
   correct: boolean,
   quiz_form: QuizForm,
 ): Promise<VocabEntry | null> {
-  const e = await T.vocab.get(word_id)
+  const owner = await getCurrentOwner()
+  const key = scopeKeyOnce(owner, word_id)
+  const e = await T.vocab.get(key)
   if (!e) return null
   const now = Date.now()
   const uid = uuid()
-  const review = { word_id, at: now, correct, quiz_form, uid, owner: 'guest', updated_at: now }
+  const review = { word_id: key, at: now, correct, quiz_form, uid, owner, updated_at: now }
   await T.reviewLog.add(review)
   if (correct) {
     e.consecutive_correct += 1
@@ -240,15 +280,16 @@ export async function recordQuiz(
   }
   e.last_quiz_form = quiz_form
   e.updated_at = now
-  e.owner = e.owner ?? 'guest'
+  e.owner = normalizeOwner(e.owner)
   await T.vocab.put(e)
-  await enqueueSync('vocab', word_id, 'upsert', e as unknown as Record<string, unknown>)
+  await enqueueSync('vocab', key, 'upsert', e as unknown as Record<string, unknown>)
   await enqueueSync('reviewLog', uid, 'upsert', review as unknown as Record<string, unknown>)
   return e
 }
 
 export async function getLayerCounts(): Promise<LayerCounts> {
-  const all = await T.vocab.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.vocab.toArray(), owner)
   const now = Date.now()
   return {
     new: all.filter((v) => v.layer === 'new').length,
@@ -314,11 +355,34 @@ export async function saveReading(input: {
   source_id?: string
   /** 作者；覆盖保存时缺省则保留原值 */
   author?: string
+  /** PDF 只读索引：逐页文本 / 页数 / 是否有可提取文本 */
+  pdf_pages?: string[]
+  pdf_page_count?: number
+  pdf_text_available?: boolean
+  /** OCR 回退索引与来源（只作搜索用，不冒充原件内嵌文字） */
+  pdf_ocr_pages?: string[]
+  pdf_ocr_blocks?: PdfOcrSpan[][]
+  pdf_text_source?: ReadingDoc['pdf_text_source']
+  pdf_ocr_status?: ReadingDoc['pdf_ocr_status']
+  pdf_ocr_message?: string
+  pdf_translations?: PdfTranslation[]
+  is_series?: boolean
+  series_children?: string[]
+  series_id?: string
+  series_index?: number
 }): Promise<ReadingDoc> {
   const now = Date.now()
-  const id = input.id ?? `r_${now}_${Math.random().toString(36).slice(2, 8)}`
-  // 覆盖保存时保留原有的阅读进度 / 书架状态，避免重导入把进度清掉
-  const prev = input.id ? await T.readings.get(id) : undefined
+  const owner = await getCurrentOwner()
+  // 覆盖保存时保留原有的阅读进度 / 书架状态，避免重导入把进度清掉。
+  // 账号态：若传入 id 已被别的 owner 占用，不允许覆盖 —— 换新 id 写入自己的归属。
+  // 游客态：沿用 PR #20 口径，允许覆盖，但原行 owner 不得被改写（见下方 owner 字段）。
+  const requestedId = input.id
+  const requestedDoc = requestedId ? await T.readings.get(requestedId) : undefined
+  const id =
+    requestedId && requestedDoc && ownerBoundaryEnabled(owner) && !rowOwnedBy(requestedDoc, owner)
+      ? `r_${now}_${Math.random().toString(36).slice(2, 8)}`
+      : (requestedId ?? `r_${now}_${Math.random().toString(36).slice(2, 8)}`)
+  const prev = requestedId ? await ownedReading(requestedId, owner) : undefined
   const doc: ReadingDoc = {
     id,
     title: input.title.trim() || '未命名素材',
@@ -332,6 +396,19 @@ export async function saveReading(input: {
     ext: input.ext,
     chapters: input.chapters ?? prev?.chapters,
     segments: input.segments ?? prev?.segments,
+    pdf_pages: input.pdf_pages ?? prev?.pdf_pages,
+    pdf_page_count: input.pdf_page_count ?? prev?.pdf_page_count,
+    pdf_text_available: input.pdf_text_available ?? prev?.pdf_text_available,
+    pdf_ocr_pages: input.pdf_ocr_pages ?? prev?.pdf_ocr_pages,
+    pdf_ocr_blocks: input.pdf_ocr_blocks ?? prev?.pdf_ocr_blocks,
+    pdf_text_source: input.pdf_text_source ?? prev?.pdf_text_source,
+    pdf_ocr_status: input.pdf_ocr_status ?? prev?.pdf_ocr_status,
+    pdf_ocr_message: input.pdf_ocr_message ?? prev?.pdf_ocr_message,
+    pdf_translations: input.pdf_translations ?? prev?.pdf_translations,
+    is_series: input.is_series ?? prev?.is_series,
+    series_children: input.series_children ?? prev?.series_children,
+    series_id: input.series_id ?? prev?.series_id,
+    series_index: input.series_index ?? prev?.series_index,
     last_page: input.last_page ?? prev?.last_page ?? 0,
     last_read_at: prev?.last_read_at,
     pinned_at: prev?.pinned_at,
@@ -340,14 +417,16 @@ export async function saveReading(input: {
     source_site: input.source_site ?? prev?.source_site,
     source_id: input.source_id ?? prev?.source_id,
     author: input.author ?? prev?.author,
-    owner: prev?.owner ?? 'guest',
+    // 覆盖保存保留原行 owner（含空字符串/缺省，不得被本次入参盖掉）；新行写当前 owner。
+    owner: prev ? normalizeOwner(prev.owner) : owner,
   }
   await T.readings.put(doc)
   return doc
 }
 
 export async function getReadings(): Promise<ReadingDoc[]> {
-  const all = await T.readings.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.readings.toArray(), owner)
   return all.sort((a, b) => b.created_at - a.created_at)
 }
 
@@ -367,10 +446,13 @@ function sortShelf(books: ReadingDoc[]): ReadingDoc[] {
   return [...pinned, ...rest]
 }
 
-/** 书架上的书（on_shelf 且 type='book'），置顶在前 + 最近阅读倒序。 */
+/** 书架上的书（on_shelf 且 type='book'|'pdf'），置顶在前 + 最近阅读倒序。 */
 export async function getShelfBooks(): Promise<ReadingDoc[]> {
-  const all = await T.readings.toArray()
-  return sortShelf(all.filter((r) => r.type === 'book' && r.on_shelf))
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.readings.toArray(), owner)
+  return sortShelf(
+    all.filter((r) => (r.type === 'book' || r.type === 'pdf') && r.on_shelf),
+  )
 }
 
 /**
@@ -418,14 +500,14 @@ export async function isBookShelved(source_site: string, source_id: string): Pro
 
 /** 加入 / 移出书架 */
 export async function setOnShelf(id: string, on_shelf: boolean): Promise<void> {
-  const doc = await T.readings.get(id)
+  const doc = await ownedReading(id, await getCurrentOwner())
   if (!doc) return
   await T.readings.put({ ...doc, on_shelf })
 }
 
 /** 置顶 / 取消置顶（书架多选操作）；返回置顶后的新状态。 */
 export async function toggleShelfPin(id: string, pinned: boolean): Promise<boolean> {
-  const doc = await T.readings.get(id)
+  const doc = await ownedReading(id, await getCurrentOwner())
   if (!doc) return false
   const pinned_at = pinned ? Date.now() : undefined
   await T.readings.put({ ...doc, pinned_at })
@@ -434,7 +516,7 @@ export async function toggleShelfPin(id: string, pinned: boolean): Promise<boole
 
 /** 设置一本书所属的书单（全量覆盖，空数组 = 移出所有书单）。 */
 export async function setDocBooklists(id: string, lists: string[]): Promise<void> {
-  const doc = await T.readings.get(id)
+  const doc = await ownedReading(id, await getCurrentOwner())
   if (!doc) return
   const cleaned = [...new Set(lists.map((s) => s.trim()).filter(Boolean))]
   await T.readings.put({ ...doc, booklists: cleaned.length > 0 ? cleaned : undefined })
@@ -442,7 +524,8 @@ export async function setDocBooklists(id: string, lists: string[]): Promise<void
 
 /** 全部书单名（从书架书收集，去重；按名字排序）。 */
 export async function getAllBooklists(): Promise<string[]> {
-  const all = await T.readings.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.readings.toArray(), owner)
   const names = new Set<string>()
   for (const r of all) for (const l of r.booklists ?? []) names.add(l)
   return [...names].sort((a, b) => a.localeCompare(b, 'zh'))
@@ -458,7 +541,7 @@ export async function addBookmark(
   page: number,
   para: number,
 ): Promise<ReadingBookmark> {
-  const doc = await T.readings.get(docId)
+  const doc = await ownedReading(docId, await getCurrentOwner())
   if (!doc) throw new Error(`素材不存在：${docId}`)
   const existing = (doc.bookmarks ?? []).find((b) => b.page === page)
   if (existing) return existing
@@ -474,7 +557,7 @@ export async function addBookmark(
 
 /** 移除书签（再次下拉同一个已书签页 = 移除）。 */
 export async function removeBookmark(docId: string, bookmarkId: string): Promise<void> {
-  const doc = await T.readings.get(docId)
+  const doc = await ownedReading(docId, await getCurrentOwner())
   if (!doc) return
   await T.readings.put({
     ...doc,
@@ -487,7 +570,8 @@ export async function removeBookmark(docId: string, bookmarkId: string): Promise
  * ------------------------------------------------------------------ */
 
 export async function getAnnotationsByDoc(docId: string): Promise<ReadingAnnotation[]> {
-  const rows = await T.annotations.whereIndex('doc_id', docId)
+  const owner = await getCurrentOwner()
+  const rows = rowsOwnedBy(await T.annotations.whereIndex('doc_id', docId), owner)
   return rows.sort((a, b) => a.created_at - b.created_at)
 }
 
@@ -508,9 +592,9 @@ export async function addAnnotation(input: {
   const row: ReadingAnnotation = {
     id: `an_${now}_${Math.random().toString(36).slice(2, 8)}`,
     ...input,
+    owner: await getCurrentOwner(),
     created_at: now,
     updated_at: now,
-    owner: 'guest',
   }
   await T.annotations.put(row)
   return row
@@ -521,17 +605,21 @@ export async function updateAnnotation(
   id: string,
   patch: Partial<Pick<ReadingAnnotation, 'style' | 'color' | 'thought'>>,
 ): Promise<void> {
+  const owner = await getCurrentOwner()
   const row = await T.annotations.get(id)
-  if (!row) return
+  if (!row || !rowOwnedBy(row, owner)) return
   await T.annotations.put({ ...row, ...patch, updated_at: Date.now() })
 }
 
 export async function deleteAnnotation(id: string): Promise<void> {
+  const owner = await getCurrentOwner()
+  const row = await T.annotations.get(id)
+  if (!row || !rowOwnedBy(row, owner)) return
   await T.annotations.delete(id)
 }
 
 export async function getReading(id: string): Promise<ReadingDoc | undefined> {
-  return T.readings.get(id)
+  return ownedReading(id, await getCurrentOwner())
 }
 
 /**
@@ -542,6 +630,10 @@ export async function getReading(id: string): Promise<ReadingDoc | undefined> {
  * 删掉阅读行后，启动补齐仍可能按转写把阅读行写回来。
  */
 export async function deleteReading(id: string): Promise<void> {
+  const owner = await getCurrentOwner()
+  const doc = await T.readings.get(id)
+  // 删除比读更严：任何 owner 都只能删自己的行（账号之间、游客与账号之间都不得越权删）。
+  if (!doc || !rowOwnedBy(doc, owner)) return
   await storage.atomicBatch(
     ['readings', 'annotations', 'recitations'] as const,
     async (ctx) => {
@@ -557,14 +649,50 @@ export async function deleteReading(id: string): Promise<void> {
 
 /** 更新阅读进度（最后阅读时间 + 滚动位置） */
 export async function updateReadingProgress(id: string, scroll_pos: number): Promise<void> {
-  const doc = await T.readings.get(id)
+  const doc = await ownedReading(id, await getCurrentOwner())
   if (!doc) return
   await T.readings.put({ ...doc, last_read_at: Date.now(), scroll_pos })
 }
 
+/**
+ * 保存 PDF 的 OCR 回退索引。只写行内字段，不碰原件 blob；
+ * source 必须在 UI 如实显示，OCR 文本不是原件内嵌文字。
+ */
+export async function updatePdfOcrIndex(
+  id: string,
+  ocrPages: string[],
+  text: string,
+  source: PdfTextSource,
+  status?: ReadingDoc['pdf_ocr_status'],
+  message?: string,
+  blocks?: PdfOcrSpan[][],
+): Promise<void> {
+  const doc = await ownedReading(id, await getCurrentOwner())
+  if (!doc || doc.type !== 'pdf') return
+  await T.readings.put({
+    ...doc,
+    pdf_ocr_pages: ocrPages,
+    pdf_ocr_blocks: blocks ?? doc.pdf_ocr_blocks,
+    pdf_text_source: source,
+    pdf_ocr_status: status ?? doc.pdf_ocr_status,
+    pdf_ocr_message: message ?? doc.pdf_ocr_message,
+    content: text,
+  })
+}
+
+/** 保存 PDF 译文历史（只写行内字段，原件不动） */
+export async function updatePdfTranslations(
+  id: string,
+  translations: PdfTranslation[],
+): Promise<void> {
+  const doc = await ownedReading(id, await getCurrentOwner())
+  if (!doc || doc.type !== 'pdf') return
+  await T.readings.put({ ...doc, pdf_translations: translations })
+}
+
 /** 更新分页阅读进度（页码）：下次打开从该页继续 */
 export async function updateReadingPage(id: string, page: number): Promise<void> {
-  const doc = await T.readings.get(id)
+  const doc = await ownedReading(id, await getCurrentOwner())
   if (!doc) return
   await T.readings.put({ ...doc, last_read_at: Date.now(), last_page: page })
 }
@@ -572,48 +700,49 @@ export async function updateReadingPage(id: string, page: number): Promise<void>
 /** 累计当日阅读/听书时长（秒），用于个人中心可视化（06 §7.3） */
 export async function addReadingTime(seconds: number): Promise<void> {
   if (seconds <= 0) return
-  const date = todayStr()
+  const owner = await getCurrentOwner()
+  // 复合键：date 是主键，账号用 owner::date 存，游客保持原键
+  const date = scopeKeyOnce(owner, todayStr())
   const row = await T.readingTime.get(date)
   if (row) {
+    // 已有行保留原 owner（含缺省→guest），不得被本次写入改写
     await T.readingTime.put({
       ...row,
       total_seconds: row.total_seconds + seconds,
-      owner: row.owner ?? 'guest',
+      owner: row.owner ?? GUEST_OWNER,
     })
   } else {
-    await T.readingTime.put({ date, total_seconds: seconds, owner: 'guest' })
+    await T.readingTime.put({ date, total_seconds: seconds, owner })
   }
 }
 
 export async function getTotalReadingSeconds(): Promise<number> {
-  const all = await T.readingTime.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.readingTime.toArray(), owner)
   return all.reduce((s, r) => s + r.total_seconds, 0)
 }
 
 /** 累计当日默写时长（秒）：学习时间的「默写」子分支（与阅读时长同表分列，不混入 total_seconds） */
 export async function addDictationTime(seconds: number): Promise<void> {
   if (seconds <= 0) return
-  const date = todayStr()
+  const owner = await getCurrentOwner()
+  const date = scopeKeyOnce(owner, todayStr())
   const row = await T.readingTime.get(date)
   if (row) {
     await T.readingTime.put({
       ...row,
       dictation_seconds: (row.dictation_seconds ?? 0) + seconds,
-      owner: row.owner ?? 'guest',
+      owner: row.owner ?? GUEST_OWNER,
     })
   } else {
-    await T.readingTime.put({
-      date,
-      total_seconds: 0,
-      dictation_seconds: seconds,
-      owner: 'guest',
-    })
+    await T.readingTime.put({ date, total_seconds: 0, dictation_seconds: seconds, owner })
   }
 }
 
 /** 默写总时长（秒）（个人中心学习时间的「默写」子分支展示用） */
 export async function getTotalDictationSeconds(): Promise<number> {
-  const all = await T.readingTime.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.readingTime.toArray(), owner)
   return all.reduce((s, r) => s + (r.dictation_seconds ?? 0), 0)
 }
 
@@ -628,14 +757,16 @@ export async function saveDiagnoseResult(input: {
   level: DiagnoseLevel
   start_book: string
 }): Promise<DiagnoseRow> {
-  const row: DiagnoseRow = { at: Date.now(), ...input }
+  const owner = await getCurrentOwner()
+  const row: DiagnoseRow = { at: Date.now(), owner, ...input }
   const id = await T.diagnose.add(row)
   return { ...row, id }
 }
 
 /** 最近一次诊断结果（用于个人中心展示当前等级）；无则 null。 */
 export async function getLatestDiagnose(): Promise<DiagnoseRow | null> {
-  const all = await T.diagnose.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.diagnose.toArray(), owner)
   if (all.length === 0) return null
   return all.sort((a, b) => b.at - a.at)[0]
 }
@@ -654,11 +785,19 @@ function dateStr(d: Date): string {
  * 全部来自本地真实行为日志，无数据时为全 0（不编造）。
  */
 export async function getDailyStats(days = 7): Promise<DailyStat[]> {
+  const owner = await getCurrentOwner()
   const [logs, vocab, times] = await Promise.all([
     T.reviewLog.toArray(),
     T.vocab.toArray(),
     T.readingTime.toArray(),
   ])
+  const ownedLogs = rowsOwnedBy(logs, owner)
+  const ownedVocab = rowsOwnedBy(vocab, owner)
+  // readingTime 主键在账号下是 owner::date，比较时还原为裸日期
+  const ownedTimes = rowsOwnedBy(times, owner).map((t) => ({
+    ...t,
+    date: unscopeKey(owner, t.date),
+  }))
   const out: DailyStat[] = []
   const today = new Date()
   for (let i = days - 1; i >= 0; i--) {
@@ -666,11 +805,11 @@ export async function getDailyStats(days = 7): Promise<DailyStat[]> {
     const date = dateStr(d)
     out.push({
       date,
-      reviews: logs.filter((l) => dateStr(new Date(l.at)) === date).length,
-      mastered: vocab.filter((v) => v.mastered_at && dateStr(new Date(v.mastered_at)) === date)
+      reviews: ownedLogs.filter((l) => dateStr(new Date(l.at)) === date).length,
+      mastered: ownedVocab.filter((v) => v.mastered_at && dateStr(new Date(v.mastered_at)) === date)
         .length,
-      readingSeconds: times.find((t) => t.date === date)?.total_seconds ?? 0,
-      dictationSeconds: times.find((t) => t.date === date)?.dictation_seconds ?? 0,
+      readingSeconds: ownedTimes.find((t) => t.date === date)?.total_seconds ?? 0,
+      dictationSeconds: ownedTimes.find((t) => t.date === date)?.dictation_seconds ?? 0,
     })
   }
   return out
@@ -681,7 +820,10 @@ export async function getDailyStats(days = 7): Promise<DailyStat[]> {
  * 单次遍历分组（O(n)），避免年度视图按天遍历 365 次造成卡顿。
  */
 export async function getMonthlyStats(months = 12): Promise<MonthlyStat[]> {
+  const owner = await getCurrentOwner()
   const [logs, vocab] = await Promise.all([T.reviewLog.toArray(), T.vocab.toArray()])
+  const ownedLogs = rowsOwnedBy(logs, owner)
+  const ownedVocab = rowsOwnedBy(vocab, owner)
   const buckets = new Map<string, MonthlyStat>()
   const now = new Date()
   for (let i = months - 1; i >= 0; i--) {
@@ -698,11 +840,11 @@ export async function getMonthlyStats(months = 12): Promise<MonthlyStat[]> {
     const p = (n: number) => String(n).padStart(2, '0')
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}`
   }
-  for (const l of logs) {
+  for (const l of ownedLogs) {
     const b = buckets.get(monthKey(l.at))
     if (b) b.reviews += 1
   }
-  for (const v of vocab) {
+  for (const v of ownedVocab) {
     if (!v.mastered_at) continue
     const b = buckets.get(monthKey(v.mastered_at))
     if (b) b.mastered += 1
@@ -715,18 +857,21 @@ export async function getMonthlyStats(months = 12): Promise<MonthlyStat[]> {
  * 今日尚未活跃时不中断连续，从昨日回溯（常见的「当天还有机会」语义）。
  */
 export async function getStreakDays(): Promise<number> {
+  const owner = await getCurrentOwner()
   const [logs, vocab, times] = await Promise.all([
     T.reviewLog.toArray(),
     T.vocab.toArray(),
     T.readingTime.toArray(),
   ])
   const active = new Set<string>()
-  for (const l of logs) active.add(dateStr(new Date(l.at)))
-  for (const v of vocab) {
+  for (const l of rowsOwnedBy(logs, owner)) active.add(dateStr(new Date(l.at)))
+  for (const v of rowsOwnedBy(vocab, owner)) {
     active.add(dateStr(new Date(v.added_at)))
     if (v.mastered_at) active.add(dateStr(new Date(v.mastered_at)))
   }
-  for (const t of times) if (t.total_seconds > 0) active.add(t.date)
+  for (const t of rowsOwnedBy(times, owner)) {
+    if (t.total_seconds > 0) active.add(unscopeKey(owner, t.date))
+  }
 
   const cursor = new Date()
   if (!active.has(dateStr(cursor))) cursor.setDate(cursor.getDate() - 1)
@@ -747,14 +892,14 @@ export async function saveDictationProgress(
   id: string,
   progress: Omit<DictationProgress, 'updated_at'>,
 ): Promise<void> {
-  const doc = await T.readings.get(id)
+  const doc = await ownedReading(id, await getCurrentOwner())
   if (!doc) return
   await T.readings.put({ ...doc, dictation: { ...progress, updated_at: Date.now() } })
 }
 
 /** 清除默写进度（重新开始背诵时用） */
 export async function clearDictationProgress(id: string): Promise<void> {
-  const doc = await T.readings.get(id)
+  const doc = await ownedReading(id, await getCurrentOwner())
   if (!doc) return
   delete doc.dictation
   await T.readings.put(doc)
@@ -777,6 +922,7 @@ export async function addRecitation(input: {
   const now = Date.now()
   const row: Recitation = {
     id: `rec_${now}_${Math.random().toString(36).slice(2, 8)}`,
+    owner: await getCurrentOwner(),
     doc_id: input.doc_id,
     doc_title: input.doc_title,
     page: input.page,
@@ -786,7 +932,6 @@ export async function addRecitation(input: {
     media_type: input.media_type,
     created_at: now,
     blob: input.blob,
-    owner: 'guest',
   }
   await T.recitations.put(row)
   return row
@@ -794,23 +939,29 @@ export async function addRecitation(input: {
 
 /** 全部背诵录音，按时间倒序。 */
 export async function getRecitations(): Promise<Recitation[]> {
-  const all = await T.recitations.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.recitations.toArray(), owner)
   return all.sort((a, b) => b.created_at - a.created_at)
 }
 
 /** 某素材（书 / 文章）的背诵录音，按时间倒序（阅读页内展示用）。 */
 export async function getRecitationsByDoc(docId: string): Promise<Recitation[]> {
-  const all = await T.recitations.whereIndex('doc_id', docId)
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.recitations.whereIndex('doc_id', docId), owner)
   return all.sort((a, b) => b.created_at - a.created_at)
 }
 
 export async function deleteRecitation(id: string): Promise<void> {
+  const owner = await getCurrentOwner()
+  const row = await T.recitations.get(id)
+  if (!row || !rowOwnedBy(row, owner)) return
   await T.recitations.delete(id)
 }
 
 /** 累计背诵时长（毫秒），用于个人中心统计。 */
 export async function getTotalRecitationMs(): Promise<number> {
-  const all = await T.recitations.toArray()
+  const owner = await getCurrentOwner()
+  const all = rowsOwnedBy(await T.recitations.toArray(), owner)
   return all.reduce((s, r) => s + r.duration_ms, 0)
 }
 

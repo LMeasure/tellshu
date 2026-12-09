@@ -108,8 +108,8 @@ export const PADDLE_MAX_FILE_BYTES = 50 * 1024 * 1024;
 /** 单个 batchId 内文件数上限。 */
 export const PADDLE_MAX_BATCH_FILES = 100;
 
-/** 单次请求的批量上限（服务端自保阈值，<= PADDLE_MAX_BATCH_FILES）。 */
-export const SERVER_MAX_BATCH_FILES = 20;
+/** 单次请求的批量上限。默认放开到 PaddleOCR 上游允许的 100 张（用户要求取消 20 页限制）。 */
+export const SERVER_MAX_BATCH_FILES = PADDLE_MAX_BATCH_FILES;
 
 export type PaddleJobState = 'pending' | 'running' | 'done' | 'failed';
 
@@ -572,6 +572,8 @@ export interface HealthResponse {
   paddleConfigured: boolean;
   translateConfigured: boolean;
   ocrPublicEnabled: boolean;
+  /** 邮件验证码服务是否已配置（未配置时发码接口 503） */
+  mailConfigured: boolean;
 }
 
 export interface SubmitScansResponse {
@@ -586,6 +588,13 @@ export interface SubmitScansResponse {
   }>;
 }
 
+/** 供前端给扫描页生成透明文本层：PaddleOCR 原始像素坐标的文本框 */
+export interface OcrTextBlock {
+  text: string;
+  /** [x0, y0, x1, y1]，相对上传图片的像素；前端按图片宽高归一化 */
+  bbox: readonly [number, number, number, number];
+}
+
 export interface JobStatusResponse {
   scanId: string;
   batchId: string;
@@ -596,6 +605,8 @@ export interface JobStatusResponse {
   pageKind: PageKind;
   /** material 用途在 done 后返回识别文本 */
   text: string | null;
+  /** material 用途在 done 后返回文本框坐标（归一化），供扫描页原位选中 */
+  blocks: OcrTextBlock[] | null;
   /** dictionary 用途在 done 后返回入库摘要 */
   summary: ScanProcessSummary | null;
   error: { code: string; message: string } | null;

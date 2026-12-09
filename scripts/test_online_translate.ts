@@ -326,8 +326,14 @@ async function main(): Promise<void> {
   assert(label.includes('在线翻译'), '未知来源标成在线翻译')
 
   const reader = src('src/pages/Reader.tsx')
-  const readerMiss = reader.indexOf('该词未收录进词库')
-  assert(readerMiss > 0 && reader.slice(readerMiss, readerMiss + 400).includes('<OnlineWordTranslation'), '阅读器单词卡未收录处提供在线翻译')
+  assert(reader.includes('<WordPopover'), '阅读器单击查词挂上 WordPopover')
+  assert(reader.includes('lookupWordVariants'), '阅读器查词走词形候选，不退回整本扫描')
+  const readerCard = src('src/components/word/WordPopover.tsx')
+  const readerMiss = readerCard.indexOf('词库未收录')
+  assert(
+    readerMiss > 0 && readerCard.slice(readerMiss, readerMiss + 400).includes('<OnlineWordTranslation'),
+    '阅读器单词卡未收录处提供在线翻译',
+  )
 
   const detail = src('src/pages/WordDetail.tsx')
   const detailMiss = detail.indexOf('title="该词暂未收录"')

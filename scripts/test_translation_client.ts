@@ -86,10 +86,20 @@ async function main() {
   assert(base.endsWith('/'), '运行时基址以 / 结尾')
   assert(!base.includes('linguabase'), '运行时基址不指向词库前缀')
   assert(!base.includes('data.shushu.app'), '运行时基址不写死 data.shushu.app')
+  assert(!base.includes('r2.dev'), '运行时基址不写死 r2.dev')
   assert(
     base === BASE || /\/translation\/v1\/$/.test(base),
     `基址是同源或 translation/v1 前缀（实际 ${base}）`,
   )
+  const runtimeGlobal = globalThis as { __SHUSHU_TRANSLATION_BASE__?: string }
+  runtimeGlobal.__SHUSHU_TRANSLATION_BASE__ = 'https://data.tallshu.com/translation/v1'
+  eq(
+    translationBaseUrl(),
+    'https://data.tallshu.com/translation/v1/',
+    '运行期覆盖优先，并补上末尾斜杠',
+  )
+  delete runtimeGlobal.__SHUSHU_TRANSLATION_BASE__
+  eq(translationBaseUrl(), base, '清掉运行期覆盖后回到构建期或同源基址')
 
   console.log('[translationClient] 精确查找')
   resetTranslationClient()

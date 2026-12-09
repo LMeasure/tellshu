@@ -12,6 +12,7 @@ import type { IncomingImage } from './storage';
 import { saveImage } from './storage';
 import {
   EMPTY_PARSER_RULES,
+  type OcrTextBlock,
   type OcrPage,
   type PageKind,
   type ParsedDrafts,
@@ -59,6 +60,7 @@ export interface SyncScanResult {
   sourceBook: string;
   pageKind: PageKind;
   text: string | null;
+  blocks: OcrTextBlock[] | null;
   summary: ScanProcessSummary | null;
   error: { code: string; message: string } | null;
 }
@@ -114,6 +116,37 @@ function parseJsonl(jsonl: string): { pages: OcrPage[]; rawResults: unknown[] } 
     pages.push(...extractOcrPagesFromJsonLines(trimmed));
   }
   return { pages, rawResults };
+}
+
+/** 从归一化页里取出文本框，供前端给扫描页生成透明文本层（坐标是原图像素） */
+function extractBlocks(pages: readonly OcrPage[]): OcrTextBlock[] {
+  const blocks: OcrTextBlock[] = [];
+  for (const page of pages) {
+    for (const block of page.blocks) {
+      if (block.bbox !== null && block.text.trim() !== '') {
+        blocks.push({ text: block.text, bbox: block.bbox });
+      }
+    }
+  }
+  return blocks;
+}
+
+/** 已完成的 scan 从 raw_ocr_json 里取回文本框（不额外加数据库列） */
+function blocksFromRaw(raw: unknown): OcrTextBlock[] | null {
+  if (raw === null || typeof raw !== 'object') return null;
+  const value = (raw as Record<string, unknown>)['responseBlocks'];
+  if (!Array.isArray(value)) return null;
+  const out: OcrTextBlock[] = [];
+  for (const item of value) {
+    if (item === null || typeof item !== 'object') continue;
+    const row = item as Record<string, unknown>;
+    const text = row['text'];
+    const bbox = row['bbox'];
+    if (typeof text !== 'string' || !Array.isArray(bbox) || bbox.length !== 4) continue;
+    if (!bbox.every((n) => typeof n === 'number' && Number.isFinite(n))) continue;
+    out.push({ text, bbox: bbox as unknown as readonly [number, number, number, number] });
+  }
+  return out.length > 0 ? out : null;
 }
 
 function pagesToText(pages: readonly OcrPage[]): string {
@@ -281,6 +314,7 @@ export class OcrPipeline {
       sourceBook: scan.source_book,
       pageKind: scan.page_kind,
       text: scan.result_text,
+      blocks: blocksFromRaw(scan.raw_ocr_json),
       summary: null,
       error:
         scan.error_code === null ? null : { code: scan.error_code, message: scan.error_message ?? '' },
@@ -332,12 +366,13 @@ export class OcrPipeline {
 
     // material 用途：没有结构化草稿，识别文本即最终产物，完成即 done（历史行为不变）
     if (scan.purpose !== 'dictionary') {
+      const blocks = extractBlocks(pages);
       await this.repository.completeScan(scan.id, {
         resultText: text,
-        rawOcrJson: { lineResults: rawResults },
+        rawOcrJson: { lineResults: rawResults, responseBlocks: blocks },
         parserRules: null,
       });
-      return { ...base, status: 'done', text };
+      return { ...base, status: 'done', text, blocks };
     }
 
     // dictionary 用途：解析出结构化草稿后【暂存待确认】，不直接写正式表。

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import {
   BookOpen,
   Check,
+  FileText,
   Import,
   ListPlus,
   Pin,
@@ -25,6 +26,7 @@ import {
   toggleShelfPin,
   type ReadingDoc,
 } from '@/domain/learning'
+import { readingHref } from '@/domain/pdfAnnotations'
 
 /**
  * 首页书架（2026-10-07 改版，需求 3）：
@@ -224,7 +226,7 @@ export function Bookshelf() {
       {shelf.length === 0 ? (
         <Card className="cursor-pointer" onClick={() => navigate('/import?tab=book')}>
           <CardBody className="text-sm text-muted-foreground">
-            书架还是空的，去「导入 → 书籍」上传 TXT/EPUB 并加入书架。
+            书架还是空的，去「导入 → 书籍」上传 TXT/EPUB/PDF 并加入书架。
           </CardBody>
         </Card>
       ) : (
@@ -249,14 +251,14 @@ export function Bookshelf() {
                     setSelected(new Set([b.id]))
                   }
                 }}
-                onClick={() => (selecting ? toggleSelect(b.id) : navigate(`/reader/${b.id}`))}
+                onClick={() => (selecting ? toggleSelect(b.id) : navigate(readingHref(b)))}
                 className={cn(
                   'shelf-card w-28 shrink-0 rounded-lg text-left',
                   isSelected && 'ring-2 ring-primary',
                 )}
               >
                 <div className="relative mb-2 flex h-20 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 text-primary">
-                  <BookOpen className="h-7 w-7" />
+                  {b.type === 'pdf' ? <FileText className="h-7 w-7" /> : <BookOpen className="h-7 w-7" />}
                   {/* 发现书没有本地正文：左上角如实标「待接入」，不编造封面内容 */}
                   {discovered && (
                     <span className="absolute left-1 top-1 rounded-full bg-foreground/80 px-1.5 py-0.5 text-[10px] text-background">
@@ -289,6 +291,10 @@ export function Bookshelf() {
                 <div className="truncate text-[11px] text-muted-foreground">
                   {discovered
                     ? discoveredSubtitle
+                    : b.is_series
+                    ? `整套丛书 · ${b.series_children?.length ?? 0} 册`
+                    : b.type === 'pdf'
+                    ? `PDF · ${b.pdf_page_count ?? '?'} 页`
                     : b.booklists && b.booklists.length > 0
                       ? b.booklists[0]
                       : `${b.word_count} 词`}

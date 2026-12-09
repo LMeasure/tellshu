@@ -29,7 +29,18 @@ numpy>=2.0
 # B.11 已实现（EMBEDDING_BACKEND=onnx）。跑 ONNX 后端只装下面两个即可，
 # 不需要 torch / sentence-transformers —— 这正是 ONNX 的意义：把常驻内存
 # 从 ~2.2GB（torch）压到 ~1.3GB（INT8），省下的内存留给 PG 页缓存。
-onnxruntime==1.31.0
+# 候选：FP32+CUDA 需要 GPU 版 wheel + CUDA 13 运行时包（项目级，不改系统 PATH）
+onnxruntime-gpu==1.31.0
+nvidia-cuda-runtime>=13.5,<14
+nvidia-cublas>=13.10,<14
+nvidia-cudnn-cu13>=9.28,<10
+nvidia-cufft>=12.5,<13
+nvidia-curand>=10.4,<11
+nvidia-cusolver>=12.4,<13
+nvidia-cusparse>=12.9,<13
+nvidia-nvtx>=13.5,<14
+nvidia-cuda-nvrtc>=13.5,<14
+nvidia-nvjitlink>=13.5,<14
 transformers==5.19.0
 #
 # 生成 ONNX 模型额外需要（一次性，不需要常驻生产环境）：

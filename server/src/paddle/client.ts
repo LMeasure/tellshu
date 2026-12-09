@@ -286,7 +286,8 @@ export class PaddleOcrClient {
     if (state === 'done' && resultUrl === null) {
       throw new PaddleOcrError('OCR 任务已完成但未返回 resultUrl.jsonUrl', { kind: 'protocol' });
     }
-    const { errorCode, errorMsg } = readApiError(body.json);
+    // 失败详情通常在 data 里；顶层 error 字段可能只是 success 状态，别用它报错
+    const { errorCode, errorMsg } = readApiError(data ?? body.json);
     return {
       jobId,
       state,

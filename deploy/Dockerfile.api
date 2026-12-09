@@ -1,0 +1,57 @@
+# 述树 · 发现书检索 API 镜像（BGE-M3 + PG HNSW，/api/discover）
+#
+# 编码后端选 ONNX INT8（EMBEDDING_BACKEND=onnx）：
+#   常驻内存 ~1.3GB（torch 后端 ~2.2GB），省下的内存留给 PG 页缓存。
+#   ⚠ api/requirements-api.txt 里的 onnx 段是 **GPU** 版（onnxruntime-gpu + CUDA 13），
+#   CPU 服务器不要照抄装；本镜像只装 CPU 版 onnxruntime + transformers。
+#
+# 模型不放镜像（544MB），走卷挂载：
+#   ONNX_MODEL_PATH=/models/bge-m3-onnx/model_int8.onnx
+#   把仓库里的 bge-m3-onnx/ 拷到卷目录即可。
+#
+# 目录结构必须保持 <root>/api + <root>/server：api/config.py 用
+#   SERVER_ROOT = PROJECT_ROOT / "server"
+#   INIT_SQL_PATH = SERVER_ROOT / "src" / "scripts" / "db-conn-init.sql"
+#   并从 server/.env 读 DATABASE_URL（真实环境变量优先，.env 只 setdefault）。
+#
+# 构建（在仓库根执行）：
+#   docker build -f deploy/Dockerfile.api -t tellshu-api:latest .
+
+FROM python:3.12-slim
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends curl ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /srv/tellshu
+
+# CPU 版依赖（不装 torch / sentence-transformers / CUDA）
+RUN pip install --no-cache-dir \
+      "fastapi==0.146.0" \
+      "uvicorn[standard]==0.54.0" \
+      "pydantic==2.14.1" \
+      "psycopg2-binary==2.9.13" \
+      "numpy>=2.0" \
+      "onnxruntime>=1.19" \
+      "transformers==5.19.0"
+
+# api/ 不是 Python 包（无 __init__.py），按本地验证过的方式用 --app-dir 拉起；
+# 同时必须带上 server/src/scripts/db-conn-init.sql（每连接 GUC 初始化的唯一真相源）。
+COPY api ./api
+COPY server/src/scripts/db-conn-init.sql ./server/src/scripts/db-conn-init.sql
+
+ENV PYTHONUNBUFFERED=1 \
+    EMBEDDING_BACKEND=onnx \
+    ONNX_MODEL_PATH=/models/bge-m3-onnx/model_int8.onnx \
+    ONNX_PROVIDERS=CPUExecutionProvider \
+    ONNX_THREADS=4 \
+    API_HOST=0.0.0.0 \
+    API_PORT=8000
+
+EXPOSE 8000
+
+# 模型加载 + 启动自检（GUC/执行计划）失败即拒绝启动，start-period 给足
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8000/api/discover/health || exit 1
+
+CMD ["python", "-m", "uvicorn", "main:app", "--app-dir", "api", "--host", "0.0.0.0", "--port", "8000"]

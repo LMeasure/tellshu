@@ -167,6 +167,17 @@ export function MediaTranscriptImport() {
         setPhase('idle')
         return
       }
+      // 502/405/404：后端未部署到生产环境（SPA rewrite 拦截 POST / 反代找不到后端）。
+      // 200 + 非 JSON：SPA 回退接住了 /api 请求（返回 index.html 而非 API 响应）。
+      // 这两类都不是用户能修复的问题，给出明确的部署指引而不是原始 HTTP 错误码。
+      if (
+        e instanceof ApiRequestError &&
+        (e.status === 502 || e.status === 405 || e.status === 404 || e.status === 200)
+      ) {
+        setError('转录服务尚未部署到线上环境（后端服务未接入），暂不可用')
+        setPhase('failed')
+        return
+      }
       setError(e instanceof Error ? e.message : '转写失败')
       setPhase('failed')
     }
