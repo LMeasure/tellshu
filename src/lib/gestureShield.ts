@@ -15,6 +15,8 @@ const SHIELD_SELECTOR = [
   '[data-testid="search-overlay"]',
   '[data-testid="word-popover"]',
   '[data-testid="selection-popup"]',
+  '[data-testid="pdf-translate-popup"]',
+  '[data-testid="pdf-selection-toolbar"]',
 ].join(',')
 
 /** 这次按下是不是落在已打开的弹层 / 对话框 / 搜索层上 */

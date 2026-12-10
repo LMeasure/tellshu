@@ -520,6 +520,10 @@ input[type='range'].range-primary::-moz-range-thumb {
 .reader-surface ::selection {
   background: transparent;
 }
+/* PDF 文本层的原生选区行盒比字形大，视觉改由字形盒自绘，这里只是兜底。 */
+.pdf-text-layer ::selection {
+  background: transparent;
+}
 .reader-sel-hl {
   position: fixed;
   z-index: 20;
