@@ -318,6 +318,38 @@ eq(
   '字母被空格隔开时翻译仍按词，不并成一个词',
 )
 
+console.log('竖向文本矩阵不再撑成整页竖条')
+// 横向 14、竖向 600：pdf.js 会给出约一词宽、一页高的文本项。
+// 旧算法把每一行画成竖条，再因为容差跟着变高，几行合成一条穿过各行的竖带。
+const stretched = buildPageText(
+  [
+    { str: 'UNIT ONE BURN', transform: [14, 0, 0, 600, 80, 700], width: 110.4 },
+    { str: 'UNIT TWO ACTIVE', transform: [14, 0, 0, 600, 80, 660], width: 123.7 },
+    { str: 'UNIT THREE AMAZING', transform: [14, 0, 0, 600, 80, 620], width: 151.7 },
+  ],
+  [1.3, 0, 0, -1.3, 0, 792 * 1.3],
+)
+eq(stretched.spans.length, 3, '三行仍是三个片段')
+for (const span of stretched.spans) {
+  assert(span.height < 40, `片段高度跟横向字号，不是 600（实际 ${span.height.toFixed(1)}）`)
+  assert(span.width > 100, `片段宽度仍是词宽（实际 ${span.width.toFixed(1)}）`)
+}
+const stretchedBands = lineBandsForRanges(
+  stretched.spans,
+  [{ start: 0, end: stretched.text.length }],
+  612 * 1.3,
+  792 * 1.3,
+)
+eq(stretchedBands.length, 3, '三行各一条横带，不合成一条竖带')
+for (const band of stretchedBands) {
+  assert(band.h * 792 * 1.3 < 40, `横带高度小于一行（实际 ${(band.h * 792 * 1.3).toFixed(1)}）`)
+  assert(band.w * 612 * 1.3 > 100, '横带宽度盖住这一行的词')
+}
+assert(
+  Math.abs(stretchedBands[0]!.y * 792 * 1.3 - stretchedBands[1]!.y * 792 * 1.3) > 30,
+  '相邻两行的横带上下分开',
+)
+
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })
 const doc = await saveReading({

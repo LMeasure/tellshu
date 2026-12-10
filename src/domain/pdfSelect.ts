@@ -200,7 +200,8 @@ export function mergeLineFragments(frags: readonly GlyphFrag[]): GlyphFrag[] {
     for (let i = 0; i < pending.length; ) {
       const frag = pending[i]!
       const base = frag.y + frag.h * frag.originY
-      const limit = Math.max(1.5, Math.max(seed.h, frag.h) * 0.35)
+      // 用较矮的那个做容差。竖向被撑大的盒子不能把上下几行收成一条。
+      const limit = Math.max(1.5, Math.min(seed.h, frag.h) * 0.65)
       if (Math.abs(frag.angle) <= 0.02 && Math.abs(base - seedBase) <= limit) {
         group.push(frag)
         pending.splice(i, 1)
