@@ -516,9 +516,12 @@ eq(wordsInVisualOrder([placedSpan('blockborrow', 0, 0, 0, 80)]).join('|'), 'bloc
 eq(wordsInVisualOrder([placedSpan('reason', 0, 0, 0, 40)]).join('|'), 'reason', '本来就是一个词的 reason 不拆开')
 eq(
   wordsInVisualOrder([placedSpan('echaneitroduceofeardonopular', 0, 0, 0, 120)]).join('|'),
-  'echaneitroduceofeardonopular',
-  '缺了字母的粘连串无法还原，保持原样',
+  'exchange|introduce|offer|pardon|popular',
+  '缺了字母但能对上词库的粘连串按印出的词拆开',
 )
+eq(wordsInVisualOrder([placedSpan('rpare', 0, 0, 0, 40)]).join('|'), 'prepare', 'rpare 补成 prepare')
+eq(wordsInVisualOrder([placedSpan('keymid', 0, 0, 0, 40)]).join('|'), 'key|mid', 'keymid 拆成 key 和 mid')
+eq(wordsInVisualOrder([placedSpan('ak', 0, 0, 0, 20)]).join('|'), 'ak', '太短的碎片不猜成别的词')
 const caseLine = [
   placedSpan('ca', 0, 195, 100, 18),
   placedSpan('se, exam', 2, 233, 100, 80),

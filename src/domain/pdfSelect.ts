@@ -548,32 +548,85 @@ function medSpanHeight(spans: readonly PdfTextSpan[]): number {
 
 /** 能整段覆盖的才切开。reason 本身在词表里，保持一个词。blockborrow 才分成 block 和 borrow。 */
 const BREAK_WORDS = new Set(
-  `able about above across active add advice afraid after again against airplane airport allow also always among area attend audience back base because become before believe bell below between bill block blow board borrow both bowl brain brave bring build burn button call camp case cause celebrate century choice college collect comfortable confuse contest create cross culture custom decide deliver describe develop direct energy engine environment especially ever every exam exchange experience express fact fair fall field finally focus follow force foreign forest form gift goal grade ground happen heat history hole human hunt ice imagine important include inform insect interview invent island item key kick knock language lazy leaf leave level look magazine mail make many march match meal medicine memory message mind modern nation nature newspaper offer often once only open order other over pardon part path people perfect perform place popular possible pot power prepare price prince princess problem product protect public rainbow reach real reason result review rise roll roof rope safe same save scene secret seem several shape share shout side sign simple soccer soil solve sore space special spread stage still stone stress string subject succeed suddenly support taste tent terrible thick tight tired topic tower tradition traffic treat unique upset usually village vote whole wild wise word work world young`
+  `able about above across active add advice afraid after again against airplane airport allow also always among area attend audience back base bat because become before believe bell below between bill block blow board borrow both bowl brain brave bring build burn button call camp case cause celebrate century choice college collect comfortable confuse contest create cross culture custom decide deliver describe develop direct energy engine environment especially ever every exam exchange experience express fact fair fall field finally focus follow force foreign forest form gift goal grade ground happen heat history hole human hunt ice imagine important include inform insect international interview introduce invent island item key kick knock language lazy leaf leave level look magazine mail make many march match meal medicine memory message mid mind modern nation nature newspaper offer once only open order other over pardon part path people perfect perform place popular possible pot power prepare price prince princess problem product protect public rainbow reach real reason result review rise roll roof rope safe same save scene secret seem several shake shape share shout side sign simple smart soccer soil solve sore space special spread stage still stone stress string subject succeed suddenly support taste tent terrible thick tight tired topic tower tradition traffic treat unique upset usually village vote whole wild wise word work world young`
     .split(/\s+/),
 )
 
+function editDistance(a: string, b: string): number {
+  const prev = new Array<number>(b.length + 1)
+  const next = new Array<number>(b.length + 1)
+  for (let j = 0; j <= b.length; j += 1) prev[j] = j
+  for (let i = 1; i <= a.length; i += 1) {
+    next[0] = i
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1
+      next[j] = Math.min(next[j - 1]! + 1, prev[j]! + 1, prev[j - 1]! + cost)
+    }
+    for (let j = 0; j <= b.length; j += 1) prev[j] = next[j]!
+  }
+  return prev[b.length]!
+}
+
+function closeWord(slice: string, limit: number): string | null {
+  if (BREAK_WORDS.has(slice)) return slice
+  let found: string | null = null
+  let best = limit + 1
+  let ambiguous = false
+  for (const word of BREAK_WORDS) {
+    if (Math.abs(word.length - slice.length) > 2) continue
+    const dist = editDistance(slice, word)
+    if (dist > limit) continue
+    if (!found || dist < best || (dist === best && word.length > found.length)) {
+      found = word
+      best = dist
+      ambiguous = false
+    } else if (dist === best && word.length === found.length && word !== found) {
+      ambiguous = true
+    }
+  }
+  return ambiguous ? null : found
+}
+
 function splitGluedToken(token: string): string[] {
   const raw = token.toLowerCase()
-  if (raw.length < 6 || BREAK_WORDS.has(raw)) return [token]
+  if (raw.length < 4 || BREAK_WORDS.has(raw)) return [token]
+  if (raw.length < 6) {
+    const fixed = closeWord(raw, raw.length >= 5 ? 2 : 1)
+    return fixed ? [fixed] : [token]
+  }
   const n = raw.length
   const best: string[][] = Array.from({ length: n + 1 }, () => [])
-  const count = new Array<number>(n + 1).fill(1e9)
-  count[0] = 0
+  const cost = new Array<number>(n + 1).fill(1e9)
+  const ambiguous = new Array<boolean>(n + 1).fill(false)
+  cost[0] = 0
   for (let i = 0; i < n; i += 1) {
-    if (count[i]! >= 1e9) continue
-    for (let len = 3; len <= n - i; len += 1) {
-      const part = raw.slice(i, i + len)
-      if (!BREAK_WORDS.has(part)) continue
+    if (cost[i]! >= 1e9) continue
+    const maxLen = Math.min(n - i, 14)
+    for (let len = 2; len <= maxLen; len += 1) {
+      const slice = raw.slice(i, i + len)
+      const word = closeWord(slice, slice.length >= 3 ? 2 : 1)
+      if (!word) continue
+      const edits = editDistance(slice, word)
       const next = i + len
-      const parts = count[i]! + 1
-      if (parts < count[next]!) {
-        count[next] = parts
-        best[next] = [...best[i]!, part]
+      const total = cost[i]! + edits
+      const parts = [...best[i]!, word]
+      const span = parts.reduce((sum, part) => sum + part.length, 0)
+      const prevSpan = best[next]!.reduce((sum, part) => sum + part.length, 0)
+      if (total < cost[next]! || (total === cost[next]! && span > prevSpan)) {
+        cost[next] = total
+        best[next] = parts
+        ambiguous[next] = false
+      } else if (total === cost[next]! && parts.join('\0') !== best[next]!.join('\0')) {
+        ambiguous[next] = true
       }
     }
   }
   const split = best[n]!
-  return split.length >= 2 ? split : [token]
+  if (ambiguous[n] || split.length < 2 || cost[n]! > split.length * 2) {
+    const single = closeWord(raw, raw.length >= 5 ? 2 : 1)
+    return single ? [single] : [token]
+  }
+  return split
 }
 
 /** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
