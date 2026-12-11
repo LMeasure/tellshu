@@ -294,12 +294,18 @@ export function lineBandsForSpans(
     if (group) group.push(frag)
     else groups.push([frag])
   }
+  const lineLefts = groups.map((group) => Math.min(...group.map((frag) => frag.x)))
+  const columnLeft = Math.min(...lineLefts)
   return groups.map((group) => {
     const heights = group.map((frag) => frag.h).sort((a, b) => a - b)
     const h = heights[heights.length >> 1] ?? group[0]!.h
     const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
     const y = ys[ys.length >> 1] ?? group[0]!.y
-    const x = Math.min(...group.map((frag) => frag.x))
+    const rawLeft = Math.min(...group.map((frag) => frag.x))
+    // 这一行已经顶到单词栏左缘时，向左补一个字宽，盖住被切掉的 c / o。
+    // 拖动从行中间开始的那一行不补，避免把起点左边的词涂上。
+    const atEdge = rawLeft - columnLeft <= Math.max(8, h)
+    const x = atEdge ? Math.max(0, rawLeft - Math.min(28, h * 1.35)) : rawLeft
     const right = Math.max(...group.map((frag) => frag.x + frag.w))
     return toPdfRect({ x, y, w: right - x, h, angle: 0, originY: 1 }, pageWidth, pageHeight)
   })

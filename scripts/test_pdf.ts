@@ -512,6 +512,26 @@ eq(gapped.length, 1, '一行中间缺了盒子仍然连成一条横带')
 assert((gapped[0]!.x + gapped[0]!.w) * 900 - gapped[0]!.x * 900 > 140, '横带补上 solve 和 stick 之间的空洞')
 const burnSlices = [placedSpan('bu', 0, 10, 10, 16), placedSpan('rn', 2, 30, 10, 16)]
 eq(wordsInVisualOrder(burnSlices, 'burn').join('|'), 'burn', '跨在两个盒子上的 burn 仍是一个词，不拆成字母')
+const packed = alignOcrToVisual('burn,introduce', [
+  {
+    words: [
+      { x: 10, y: 10, w: 40, h: 14 },
+      { x: 70, y: 10, w: 80, h: 14 },
+    ],
+  },
+])
+eq(packed?.[0]?.text, 'burn', 'burn 落在行首的盒子上')
+eq(packed?.[1]?.text, 'introduce', 'introduce 落在下一个盒子上')
+const introduceOnly = packed?.[1]
+  ? [
+      placedSpan(packed[1].text, packed[1].start, packed[1].x, packed[1].y, packed[1].w),
+    ]
+  : []
+eq(
+  wordsInVisualOrder(introduceOnly, 'burn,introduce').join('|'),
+  'introduce',
+  '高亮从 introduce 开始时，词表不带前面的 burn',
+)
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

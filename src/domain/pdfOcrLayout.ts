@@ -299,7 +299,7 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
     if (band < Math.max(6, medH * 0.55)) continue
     const cy = median(group.map((c) => c.cy))
     const y0 = Math.round(cy - band / 2)
-    const words = wordsFromProjection(ink, width, y0, y0 + band, wordGap)
+    const words = joinShortRuns(wordsFromProjection(ink, width, y0, y0 + band, wordGap), medH)
     if (words.length) lines.push({ words })
   }
   return lines
@@ -341,6 +341,23 @@ function wordsFromProjection(
   return words
 }
 
+/** 词首被切下来的一两字母（case 的 ca、odd 的 o）并回后面的词。长条底纹不并。 */
+function joinShortRuns(words: VisualWord[], medH: number): VisualWord[] {
+  const maxFrag = Math.max(16, medH * 2)
+  const maxHole = Math.max(14, medH * 1.8)
+  const out: VisualWord[] = []
+  for (const word of words) {
+    const prev = out[out.length - 1]
+    const hole = prev ? word.x - (prev.x + prev.w) : Infinity
+    if (prev && hole >= 0 && hole <= maxHole && prev.w <= maxFrag && word.w >= prev.w * 0.8) {
+      prev.w = word.x + word.w - prev.x
+      continue
+    }
+    out.push({ ...word })
+  }
+  return out
+}
+
 interface OcrLine {
   text: string
   start: number
@@ -379,7 +396,111 @@ function lineBox(line: VisualLine): { y: number; h: number } {
   return { y: ys[ys.length >> 1] ?? 0, h: Math.max(1, hs[hs.length >> 1] ?? 1) }
 }
 
+function tokensOf(text: string, base: number): { text: string; start: number; end: number }[] {
+  const out: { text: string; start: number; end: number }[] = []
+  for (const match of text.matchAll(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu)) {
+    const raw = match[0]
+    const at = (match.index ?? 0) + base
+    let last = 0
+    for (const part of raw.split(/(?<=\p{N})(?=\p{L})/u)) {
+      if (!part) continue
+      out.push({ text: part, start: at + last, end: at + last + part.length })
+      last += part.length
+    }
+  }
+  return out
+}
+
 function piecesOnLines(text: string, start: number, lines: VisualLine[]): Piece[] {
+  const tokens = tokensOf(text, start)
+  if (tokens.length > 1) {
+    const packed = packTokens(tokens, lines)
+    if (packed.length > 0) return packed
+  }
+  return slicesOnLines(text, start, lines)
+}
+
+function packTokens(
+  tokens: { text: string; start: number; end: number }[],
+  lines: VisualLine[],
+): Piece[] {
+  const left: { x: number; y: number; w: number; h: number }[] = []
+  const mid: { x: number; y: number; w: number; h: number }[] = []
+  const right: { x: number; y: number; w: number; h: number }[] = []
+  const widthOf = (run: { w: number }[]) => run.reduce((sum, slot) => sum + slot.w, 0)
+  for (const line of lines) {
+    const box = lineBox(line)
+    const words = [...line.words].sort((a, b) => a.x - b.x)
+    if (words.length === 0) continue
+    const medH = box.h || 12
+    const colGap = Math.max(24, medH * 3)
+    const runs: typeof words[] = []
+    let cur: typeof words = []
+    for (const word of words) {
+      const prev = cur[cur.length - 1]
+      if (prev && word.x - (prev.x + prev.w) > colGap) {
+        runs.push(cur)
+        cur = []
+      }
+      cur.push(word)
+    }
+    if (cur.length) runs.push(cur)
+    const asSlot = (run: typeof words) => run.map((word) => ({ x: word.x, y: box.y, w: word.w, h: box.h }))
+    let startRun = 0
+    let endRun = runs.length
+    if (runs.length >= 2) {
+      const first = runs[0]!
+      const restW = runs.slice(1).reduce((sum, run) => sum + widthOf(run), 0)
+      if (widthOf(first) < medH * 8 && widthOf(first) < restW * 0.45) {
+        left.push(...asSlot(first))
+        startRun = 1
+      }
+    }
+    if (endRun - startRun >= 2) {
+      const last = runs[endRun - 1]!
+      const bodyW = runs.slice(startRun, endRun - 1).reduce((sum, run) => sum + widthOf(run), 0)
+      if (widthOf(last) < medH * 5 && widthOf(last) < bodyW * 0.45) {
+        right.push(...asSlot(last))
+        endRun -= 1
+      }
+    }
+    for (const run of runs.slice(startRun, endRun)) mid.push(...asSlot(run))
+  }
+  const slots = [...left, ...mid, ...right]
+  if (slots.length === 0) return []
+  const isUnit = (token: { text: string }) => /^unit\d*$/i.test(token.text)
+  const isPage = (token: { text: string }) => /^\d{1,3}$/.test(token.text)
+  const units = left.length ? tokens.filter(isUnit) : []
+  const pages = right.length ? tokens.filter(isPage) : []
+  const used = new Set([...units, ...pages])
+  const words = tokens.filter((token) => !used.has(token))
+  const out: Piece[] = []
+  const place = (group: typeof tokens, targets: typeof slots) => {
+    const n = Math.min(group.length, targets.length)
+    for (let i = 0; i < n; i += 1) {
+      const token = group[i]!
+      const slot = targets[i]!
+      out.push({ text: token.text, start: token.start, end: token.end, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
+    }
+    const anchor = group.length ? group[Math.min(group.length, targets.length) - 1]!.end : tokens[0]!.start
+    for (let i = group.length; i < targets.length; i += 1) {
+      const slot = targets[i]!
+      out.push({ text: '', start: anchor, end: anchor, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
+    }
+    if (group.length > targets.length && targets.length > 0) {
+      const slot = targets[targets.length - 1]!
+      for (const token of group.slice(targets.length)) {
+        out.push({ text: token.text, start: token.start, end: token.end, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
+      }
+    }
+  }
+  place(units, left)
+  place(words, mid.length ? mid : slots)
+  place(pages, right)
+  return out
+}
+
+function slicesOnLines(text: string, start: number, lines: VisualLine[]): Piece[] {
   const out: Piece[] = []
   const cuts = cutsFor(text.length, lines.map(lineWidth))
   for (let i = 0; i < lines.length; i += 1) {
@@ -489,7 +610,7 @@ function overlapsBlock(line: VisualLine, block: PdfOcrSpan, width: number, heigh
 }
 
 function toSpan(piece: Piece, base: number, pixelW: number, pixelH: number, pageW: number, pageH: number): PdfTextSpan | null {
-  if (!piece.text) return null
+  if (piece.text == null || piece.w <= 0 || piece.h <= 0) return null
   return {
     text: piece.text,
     start: base + piece.start,
