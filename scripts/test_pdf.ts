@@ -30,6 +30,7 @@ import {
   mixMarkerRgb,
   offsetAtPoint,
   lineBandsForRanges,
+  lineBandsForSpans,
   pickSpansForDrag,
   wordsInVisualOrder,
   paintMarkerLayers,
@@ -468,31 +469,40 @@ function placedSpan(text: string, start: number, x: number, y: number, w: number
   }
 }
 const tableSpans = [
-  placedSpan('introduce', 0, 300, 100, 70),
-  placedSpan('offer', 10, 380, 100, 40),
-  placedSpan('6', 20, 700, 100, 18),
-  placedSpan('active', 30, 200, 140, 50),
-  placedSpan('believe', 40, 260, 140, 60),
-  placedSpan('12', 50, 700, 140, 22),
+  placedSpan('burn', 0, 210, 100, 70),
+  placedSpan('introduce', 10, 300, 100, 70),
+  placedSpan('offer', 20, 380, 100, 40),
+  placedSpan('6', 30, 700, 100, 18),
+  placedSpan('active', 40, 210, 140, 50),
+  placedSpan('believe', 50, 270, 140, 60),
+  placedSpan('12', 60, 700, 140, 22),
 ]
 const dragged = pickSpansForDrag(tableSpans, 320, 108, 340, 148, 900)
 const draggedText = wordsInVisualOrder(dragged)
 assert(draggedText.includes('introduce') && draggedText.includes('offer'), '第一行从起点选到单词栏行尾')
 assert(draggedText.includes('active') && draggedText.includes('believe'), '中间行选中这一栏的词')
 assert(!draggedText.includes('6') && !draggedText.includes('12'), '页码不在单词栏的拖动里')
-const dragBands = lineBandsForRanges(
-  tableSpans,
-  dragged.map((span) => ({ start: span.start, end: span.end })),
-  900,
-  400,
-)
+const dragBands = lineBandsForSpans(dragged, 900, 400)
 assert(dragBands.every((band) => band.x * 900 + band.w * 900 < 650), '横带停在单词栏，不穿过页码前的空档')
 eq(dragBands.length, 2, '两行各一条横带')
 eq(
-  wordsInVisualOrder([placedSpan('Unit2active, 12', 0, 200, 140, 80)]).join('|'),
-  'Unit2|active|12',
-  'Unit2active 在数字后切开，页码仍是单独的词',
+  wordsInVisualOrder([placedSpan('Unit1burn, echaneit, 12', 0, 200, 140, 120)]).join('|'),
+  'burn|echaneit',
+  '译文去掉 Unit 标签和纯页码，保留单词',
 )
+const pageChip = placedSpan('12', 80, 700, 100, 18)
+const unitChip = placedSpan('Unit1', 90, 40, 100, 50)
+const wordOnly = pickSpansForDrag([...tableSpans, pageChip, unitChip], 320, 108, 340, 148, 900)
+assert(
+  wordOnly.every((span) => span.text !== '12' && span.text !== 'Unit1' && span.text !== '6'),
+  '竖拖不选中页码片段和 Unit 标签',
+)
+const wordBand = lineBandsForSpans(
+  wordOnly.filter((span) => span.y < 120),
+  900,
+  400,
+)
+assert(wordBand.every((band) => (band.x + band.w) * 900 < 650), '画出的横带不含页码盒子')
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

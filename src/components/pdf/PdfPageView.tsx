@@ -15,6 +15,7 @@ import {
   mixMarkerRgb,
   offsetAtPoint,
   lineBandsForRanges,
+  lineBandsForSpans,
   paintMarkerLayers,
   pickSpansForDrag,
   snapRangeToWords,
@@ -271,10 +272,10 @@ export function PdfPageView({
 
   function emitPicked(picked: readonly PdfTextSpan[]) {
     if (picked.length === 0) return
-    const ranges = picked.map((span) => ({ start: span.start, end: span.end }))
-    const rects = lineBandsForRanges(renderSpans, ranges, width, height)
+    // 只用选中的盒子。按字符下标去画会把同一段 OCR 里的页码和 Unit 标签也涂上。
+    const rects = lineBandsForSpans(picked, width, height)
     if (rects.length === 0) return
-    const words = wordsInVisualOrder(picked, renderText)
+    const words = wordsInVisualOrder(picked)
     const anchor = clientAnchor(rects)
     onSelection({
       page: page.pageNumber,
@@ -377,7 +378,8 @@ export function PdfPageView({
         return
       }
     }
-    if (!drag.active || drag.anchor == null) return
+    if (!drag.active) return
+    if (!ocrMode && drag.anchor == null) return
     const point = pagePointFromClient(event.clientX, event.clientY)
     if (ocrMode && point) {
       event.preventDefault()
@@ -385,9 +387,10 @@ export function PdfPageView({
       return
     }
     const offset = point ? offsetAtPoint(renderSpans, point.x, point.y) : null
-    if (offset == null) return
+    const anchor = drag.anchor
+    if (offset == null || anchor == null) return
     event.preventDefault()
-    emitRange(Math.min(drag.anchor, offset), Math.max(drag.anchor, offset) + 1)
+    emitRange(Math.min(anchor, offset), Math.max(anchor, offset) + 1)
   }
 
   function markerIdAt(clientX: number, clientY: number): string | null {
@@ -418,14 +421,14 @@ export function PdfPageView({
         return
       }
     }
-    if (drag.anchor == null) {
+    if (drag.anchor == null && !drag.moved) {
       onSelection(null)
       return
     }
     if (drag.type === 'touch' && !drag.active) {
       if (!drag.moved) {
         if (ocrMode) emitOcrDrag(drag.ax, drag.ay, drag.ax, drag.ay)
-        else emitRange(drag.anchor, drag.anchor + 1)
+        else if (drag.anchor != null) emitRange(drag.anchor, drag.anchor + 1)
       }
       return
     }
@@ -435,6 +438,7 @@ export function PdfPageView({
       if (!kept && drag.held) emitPicked(drag.held)
       return
     }
+    if (drag.anchor == null) return
     const offset = offsetFromClient(event.clientX, event.clientY) ?? drag.anchor
     emitRange(Math.min(drag.anchor, offset), Math.max(drag.anchor, offset) + 1)
   }
@@ -446,7 +450,7 @@ export function PdfPageView({
     const wrap = wrapRef.current
     if (!sel || sel.isCollapsed || !wrap || sel.rangeCount === 0) {
       // 扫描页的选区由指针几何决定。浏览器在松手时选区是空的，不能把刚画好的横带清掉。
-      if (!ocrMode) onSelection(null)
+      if (!ocrMode && !(ocrLayout && ocrLayout.length > 0)) onSelection(null)
       return
     }
     const a = spanPoint(sel.anchorNode, sel.anchorOffset)

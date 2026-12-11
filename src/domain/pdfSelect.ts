@@ -264,6 +264,24 @@ export function lineBandsForRanges(
   return mergeLineFragments(glyphFragments(spans, ranges)).map((frag) => toPdfRect(frag, pageWidth, pageHeight))
 }
 
+/** 只画这几个片段自己的盒子。不能按字符下标再去把页码、Unit 标签收进来。 */
+export function lineBandsForSpans(
+  spans: readonly PdfTextSpan[],
+  pageWidth: number,
+  pageHeight: number,
+): PdfRect[] {
+  if (pageWidth <= 0 || pageHeight <= 0 || spans.length === 0) return []
+  const frags: GlyphFrag[] = spans.map((span) => ({
+    x: span.x,
+    y: span.y,
+    w: span.width,
+    h: span.height,
+    angle: span.angle || 0,
+    originY: span.originY,
+  }))
+  return mergeLineFragments(frags).map((frag) => toPdfRect(frag, pageWidth, pageHeight))
+}
+
 interface SpanRun {
   spans: PdfTextSpan[]
   left: number
@@ -346,6 +364,53 @@ function runsOnLines(lines: readonly PdfTextSpan[][], pageWidth: number): SpanRu
   return runs
 }
 
+function isPageNumberText(text: string): boolean {
+  return /^\s*\d{1,3}\s*$/.test(text)
+}
+
+function isUnitLabelText(text: string): boolean {
+  return /^\s*unit\d*\s*$/i.test(text)
+}
+
+/** 锚点所在的那一截：遇到页码或 Unit 标签就停，避免整行被收成一栏。 */
+function columnSlice(line: readonly PdfTextSpan[], x: number): PdfTextSpan[] {
+  const ordered = [...line].sort((a, b) => a.x - b.x)
+  if (ordered.length === 0) return []
+  const heights = ordered.map((span) => span.height).sort((a, b) => a - b)
+  const medH = heights[heights.length >> 1] ?? 14
+  const gap = Math.max(22, medH * 2.2)
+  let idx = ordered.findIndex((span) => x >= span.x - 4 && x <= span.x + span.width + 4)
+  if (idx < 0) {
+    let best = 0
+    let bestDx = Infinity
+    ordered.forEach((span, i) => {
+      const dx = Math.abs(span.x + span.width / 2 - x)
+      if (dx < bestDx) {
+        bestDx = dx
+        best = i
+      }
+    })
+    idx = best
+  }
+  let lo = idx
+  let hi = idx
+  while (lo > 0) {
+    const prev = ordered[lo - 1]!
+    const cur = ordered[lo]!
+    const hole = cur.x - (prev.x + prev.width)
+    if (hole > gap || isUnitLabelText(prev.text) || isPageNumberText(prev.text)) break
+    lo -= 1
+  }
+  while (hi < ordered.length - 1) {
+    const cur = ordered[hi]!
+    const next = ordered[hi + 1]!
+    const hole = next.x - (cur.x + cur.width)
+    if (hole > gap || isPageNumberText(next.text) || isUnitLabelText(next.text)) break
+    hi += 1
+  }
+  return ordered.slice(lo, hi + 1)
+}
+
 function runAtPoint(runs: readonly SpanRun[], x: number, y: number): SpanRun | null {
   const inside = runs.find((run) => x >= run.left - 3 && x <= run.right + 3 && y >= run.top - 3 && y <= run.bottom + 3)
   if (inside) return inside
@@ -393,11 +458,20 @@ export function pickSpansForDrag(
   const firstTop = Math.min(...chosen.map((run) => run.top))
   const lastTop = Math.max(...chosen.map((run) => run.top))
   const sameLine = Math.abs(firstTop - lastTop) < 4
+  const anchorLine = groupSpanLines(spans).find((line) =>
+    line.some((span) => ay >= span.y - 4 && ay <= span.y + span.height + 4),
+  )
+  const slice = columnSlice(anchorLine ?? anchor.spans, ax)
+  const colLeft = Math.min(...slice.map((span) => span.x))
+  const colRight = Math.max(...slice.map((span) => span.x + span.width))
   const selected: PdfTextSpan[] = []
   for (const run of chosen) {
     const isFirst = Math.abs(run.top - firstTop) < 4
     const isLast = Math.abs(run.top - lastTop) < 4
     for (const span of run.spans) {
+      const center = span.x + span.width / 2
+      if (center < colLeft - 8 || center > colRight + 8) continue
+      if (isPageNumberText(span.text) || isUnitLabelText(span.text)) continue
       const right = span.x + span.width
       if (sameLine && isFirst) {
         const lo = Math.min(upper.x, lower.x)
@@ -431,7 +505,10 @@ export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: str
       if (pageText) seen.add(word.start)
       // Unit2active 这种数字后面又接字母的，按两个词翻译。连字符仍不拆。
       const parts = word.text.split(/(?<=\p{N})(?=\p{L})/u).filter((part) => part.length > 0)
-      out.push(...parts)
+      for (const part of parts) {
+        if (isUnitLabelText(part) || isPageNumberText(part)) continue
+        out.push(part)
+      }
     }
   }
   return out
