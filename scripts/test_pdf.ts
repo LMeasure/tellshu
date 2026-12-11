@@ -10,6 +10,7 @@
  */
 import 'fake-indexeddb/auto'
 import {
+  advancesFor,
   buildPageText,
   chunkForTranslation,
   effectivePdfPages,
@@ -29,6 +30,8 @@ import {
   mixMarkerRgb,
   offsetAtPoint,
   lineBandsForRanges,
+  pickSpansForDrag,
+  wordsInVisualOrder,
   paintMarkerLayers,
   rectsCoveringRanges,
   snapRangeToWords,
@@ -448,6 +451,48 @@ assert(clicked !== undefined, '第一视觉行上有词')
 const clickBand = lineBandsForRanges(ocrPage, [{ start: clicked!.start, end: clicked!.end }], inkW, inkH)
 eq(clickBand.length, 1, '点一个词只有一条选区')
 assert(clickBand[0]!.h * inkH < 40 && clickBand[0]!.w * inkW < 120, '这个词的选区是横的小盒子')
+
+console.log('拖动停在单词栏，不把页码和空档画进去')
+function placedSpan(text: string, start: number, x: number, y: number, w: number): PdfTextSpan {
+  return {
+    text,
+    start,
+    end: start + text.length,
+    x,
+    y,
+    width: w,
+    height: 16,
+    angle: 0,
+    advances: advancesFor(text),
+    originY: 1,
+  }
+}
+const tableSpans = [
+  placedSpan('introduce', 0, 300, 100, 70),
+  placedSpan('offer', 10, 380, 100, 40),
+  placedSpan('6', 20, 700, 100, 18),
+  placedSpan('active', 30, 200, 140, 50),
+  placedSpan('believe', 40, 260, 140, 60),
+  placedSpan('12', 50, 700, 140, 22),
+]
+const dragged = pickSpansForDrag(tableSpans, 320, 108, 340, 148, 900)
+const draggedText = wordsInVisualOrder(dragged)
+assert(draggedText.includes('introduce') && draggedText.includes('offer'), '第一行从起点选到单词栏行尾')
+assert(draggedText.includes('active') && draggedText.includes('believe'), '中间行选中这一栏的词')
+assert(!draggedText.includes('6') && !draggedText.includes('12'), '页码不在单词栏的拖动里')
+const dragBands = lineBandsForRanges(
+  tableSpans,
+  dragged.map((span) => ({ start: span.start, end: span.end })),
+  900,
+  400,
+)
+assert(dragBands.every((band) => band.x * 900 + band.w * 900 < 650), '横带停在单词栏，不穿过页码前的空档')
+eq(dragBands.length, 2, '两行各一条横带')
+eq(
+  wordsInVisualOrder([placedSpan('Unit2active, 12', 0, 200, 140, 80)]).join('|'),
+  'Unit2|active|12',
+  'Unit2active 在数字后切开，页码仍是单独的词',
+)
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

@@ -294,9 +294,11 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
   const wordGap = Math.max(5, Math.round(medH * 0.38))
   const lines: VisualLine[] = []
   for (const group of groups) {
-    const y0 = Math.round(median(group.map((c) => c.y)))
-    const band = Math.max(4, Math.round(median(group.map((c) => c.h))))
+    const rawBand = Math.max(4, Math.round(median(group.map((c) => c.h))))
+    const band = Math.min(rawBand, Math.max(8, Math.round(medH * 1.7)))
     if (band < Math.max(6, medH * 0.55)) continue
+    const cy = median(group.map((c) => c.cy))
+    const y0 = Math.round(cy - band / 2)
     const words = wordsFromProjection(ink, width, y0, y0 + band, wordGap)
     if (words.length) lines.push({ words })
   }
@@ -371,6 +373,12 @@ interface Piece {
   h: number
 }
 
+function lineBox(line: VisualLine): { y: number; h: number } {
+  const ys = line.words.map((word) => word.y).sort((a, b) => a - b)
+  const hs = line.words.map((word) => word.h).sort((a, b) => a - b)
+  return { y: ys[ys.length >> 1] ?? 0, h: Math.max(1, hs[hs.length >> 1] ?? 1) }
+}
+
 function piecesOnLines(text: string, start: number, lines: VisualLine[]): Piece[] {
   const out: Piece[] = []
   const cuts = cutsFor(text.length, lines.map(lineWidth))
@@ -380,8 +388,7 @@ function piecesOnLines(text: string, start: number, lines: VisualLine[]): Piece[
     const b = cuts[i + 1] ?? text.length
     if (b <= a) continue
     const sliceText = text.slice(a, b)
-    const y = Math.min(...line.words.map((word) => word.y))
-    const bottom = Math.max(...line.words.map((word) => word.y + word.h))
+    const box = lineBox(line)
     const wordCuts = cutsFor(sliceText.length, line.words.map((word) => word.w))
     for (let w = 0; w < line.words.length; w += 1) {
       const wa = wordCuts[w] ?? 0
@@ -394,9 +401,9 @@ function piecesOnLines(text: string, start: number, lines: VisualLine[]): Piece[
         start: start + a + wa,
         end: start + a + wb,
         x: word.x,
-        y,
+        y: box.y,
         w: word.w,
-        h: Math.max(1, bottom - y),
+        h: box.h,
       })
     }
   }

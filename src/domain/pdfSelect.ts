@@ -209,17 +209,35 @@ export function mergeLineFragments(frags: readonly GlyphFrag[]): GlyphFrag[] {
         i += 1
       }
     }
-    const tallest = group.reduce((a, b) => (a.h >= b.h ? a : b))
-    const x = Math.min(...group.map((frag) => frag.x))
-    const right = Math.max(...group.map((frag) => frag.x + frag.w))
-    bands.push({
-      x,
-      y: tallest.y,
-      w: right - x,
-      h: tallest.h,
-      angle: 0,
-      originY: tallest.originY,
-    })
+    const ordered = [...group].sort((a, b) => a.x - b.x)
+    const heights = ordered.map((frag) => frag.h).sort((a, b) => a - b)
+    const medH = heights[heights.length >> 1] ?? 12
+    // 词间空隙要补上。目录右边的页码和单词之间是一整列空白，不能连成一条。
+    const columnGap = Math.max(36, medH * 3.2)
+    let run: GlyphFrag[] = []
+    const flush = () => {
+      if (run.length === 0) return
+      const tallest = run.reduce((a, b) => (a.h >= b.h ? a : b))
+      const x = Math.min(...run.map((frag) => frag.x))
+      const right = Math.max(...run.map((frag) => frag.x + frag.w))
+      bands.push({
+        x,
+        y: tallest.y,
+        w: right - x,
+        h: tallest.h,
+        angle: 0,
+        originY: tallest.originY,
+      })
+      run = []
+    }
+    for (const frag of ordered) {
+      if (run.length > 0) {
+        const prev = run[run.length - 1]!
+        if (frag.x - (prev.x + prev.w) > columnGap) flush()
+      }
+      run.push(frag)
+    }
+    flush()
   }
   return bands
 }
@@ -244,6 +262,179 @@ export function lineBandsForRanges(
 ): PdfRect[] {
   if (pageWidth <= 0 || pageHeight <= 0) return []
   return mergeLineFragments(glyphFragments(spans, ranges)).map((frag) => toPdfRect(frag, pageWidth, pageHeight))
+}
+
+interface SpanRun {
+  spans: PdfTextSpan[]
+  left: number
+  right: number
+  top: number
+  bottom: number
+  col: number
+}
+
+function groupSpanLines(spans: readonly PdfTextSpan[]): PdfTextSpan[][] {
+  const pending = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
+  const lines: PdfTextSpan[][] = []
+  while (pending.length > 0) {
+    const seed = pending.shift()!
+    const seedBase = seed.y + seed.height * (seed.originY || 1)
+    const group = [seed]
+    for (let i = 0; i < pending.length; ) {
+      const span = pending[i]!
+      const base = span.y + span.height * (span.originY || 1)
+      const limit = Math.max(1.5, Math.min(seed.height, span.height) * 0.65)
+      if (Math.abs(span.angle || 0) <= 0.02 && Math.abs(base - seedBase) <= limit) {
+        group.push(span)
+        pending.splice(i, 1)
+      } else i += 1
+    }
+    lines.push(group)
+  }
+  return lines
+}
+
+/** 同一行里隔得很开的几段是不同的栏（单词列、页码列）。 */
+function runsOnLines(lines: readonly PdfTextSpan[][], pageWidth: number): SpanRun[] {
+  const gap = Math.max(36, pageWidth * 0.04)
+  const runs: SpanRun[] = []
+  for (const line of lines) {
+    const ordered = [...line].sort((a, b) => a.x - b.x)
+    let cur: PdfTextSpan[] = []
+    const flush = () => {
+      if (cur.length === 0) return
+      runs.push({
+        spans: cur,
+        left: Math.min(...cur.map((span) => span.x)),
+        right: Math.max(...cur.map((span) => span.x + span.width)),
+        top: Math.min(...cur.map((span) => span.y)),
+        bottom: Math.max(...cur.map((span) => span.y + span.height)),
+        col: -1,
+      })
+      cur = []
+    }
+    for (const span of ordered) {
+      if (cur.length > 0) {
+        const prev = cur[cur.length - 1]!
+        if (span.x - (prev.x + prev.width) > gap) flush()
+      }
+      cur.push(span)
+    }
+    flush()
+  }
+  const cols: { left: number; right: number }[] = []
+  for (const run of [...runs].sort((a, b) => a.left - b.left || a.top - b.top)) {
+    let best = -1
+    let bestOverlap = 0
+    for (let i = 0; i < cols.length; i += 1) {
+      const col = cols[i]!
+      const overlap = Math.min(run.right, col.right) - Math.max(run.left, col.left)
+      if (overlap > bestOverlap) {
+        bestOverlap = overlap
+        best = i
+      }
+    }
+    if (best >= 0 && bestOverlap > 8) {
+      run.col = best
+      cols[best]!.left = Math.min(cols[best]!.left, run.left)
+      cols[best]!.right = Math.max(cols[best]!.right, run.right)
+    } else {
+      run.col = cols.length
+      cols.push({ left: run.left, right: run.right })
+    }
+  }
+  return runs
+}
+
+function runAtPoint(runs: readonly SpanRun[], x: number, y: number): SpanRun | null {
+  const inside = runs.find((run) => x >= run.left - 3 && x <= run.right + 3 && y >= run.top - 3 && y <= run.bottom + 3)
+  if (inside) return inside
+  let nearest: SpanRun | null = null
+  let best = Infinity
+  for (const run of runs) {
+    if (x < run.left - 4 || x > run.right + 4) continue
+    const cy = (run.top + run.bottom) / 2
+    const dy = Math.abs(y - cy)
+    const limit = Math.max(10, (run.bottom - run.top) * 1.6)
+    if (dy <= limit && dy < best) {
+      best = dy
+      nearest = run
+    }
+  }
+  return nearest
+}
+
+/**
+ * 扫描页按拖动的栏选词，不按 OCR 字符串里两个下标之间的全部字符。
+ * 起点和终点在同一栏时，不把另一栏（页码）卷进来。
+ * 第一行从起点选到该栏行尾，中间行选整栏，最后一行选到终点。
+ */
+export function pickSpansForDrag(
+  spans: readonly PdfTextSpan[],
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+  pageWidth: number,
+): PdfTextSpan[] {
+  if (spans.length === 0 || pageWidth <= 0) return []
+  const runs = runsOnLines(groupSpanLines(spans), pageWidth)
+  const anchor = runAtPoint(runs, ax, ay)
+  if (!anchor) return []
+  const focus = runAtPoint(runs, bx, by)
+  const columns = new Set<number>([anchor.col])
+  if (focus && focus.col !== anchor.col) columns.add(focus.col)
+  const upper = ay <= by ? { x: ax, y: ay } : { x: bx, y: by }
+  const lower = ay <= by ? { x: bx, y: by } : { x: ax, y: ay }
+  const chosen = runs.filter(
+    (run) => columns.has(run.col) && run.bottom >= upper.y - 4 && run.top <= lower.y + 4,
+  )
+  if (chosen.length === 0) return []
+  const firstTop = Math.min(...chosen.map((run) => run.top))
+  const lastTop = Math.max(...chosen.map((run) => run.top))
+  const sameLine = Math.abs(firstTop - lastTop) < 4
+  const selected: PdfTextSpan[] = []
+  for (const run of chosen) {
+    const isFirst = Math.abs(run.top - firstTop) < 4
+    const isLast = Math.abs(run.top - lastTop) < 4
+    for (const span of run.spans) {
+      const right = span.x + span.width
+      if (sameLine && isFirst) {
+        const lo = Math.min(upper.x, lower.x)
+        const hi = Math.max(upper.x, lower.x)
+        if (right >= lo - 1 && span.x <= hi + 1) selected.push(span)
+      } else if (isFirst && !isLast) {
+        if (right >= upper.x - 1) selected.push(span)
+      } else if (isLast && !isFirst) {
+        if (span.x <= lower.x + 1) selected.push(span)
+      } else {
+        selected.push(span)
+      }
+    }
+  }
+  return selected
+}
+
+/** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
+export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
+  const ordered = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
+  const seen = new Set<number>()
+  const out: string[] = []
+  for (const span of ordered) {
+    const units = pageText
+      ? wordUnitsInRange(pageText, span.start, span.end).filter((word) => {
+          const mid = (word.start + word.end) / 2
+          return mid >= span.start && mid < span.end && !seen.has(word.start)
+        })
+      : wordUnitsInRange(span.text, 0, span.text.length)
+    for (const word of units) {
+      if (pageText) seen.add(word.start)
+      // Unit2active 这种数字后面又接字母的，按两个词翻译。连字符仍不拆。
+      const parts = word.text.split(/(?<=\p{N})(?=\p{L})/u).filter((part) => part.length > 0)
+      out.push(...parts)
+    }
+  }
+  return out
 }
 
 export interface Rgb {
