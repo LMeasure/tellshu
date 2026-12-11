@@ -512,6 +512,16 @@ eq(gapped.length, 1, '一行中间缺了盒子仍然连成一条横带')
 assert((gapped[0]!.x + gapped[0]!.w) * 900 - gapped[0]!.x * 900 > 140, '横带补上 solve 和 stick 之间的空洞')
 const burnSlices = [placedSpan('bu', 0, 10, 10, 16), placedSpan('rn', 2, 30, 10, 16)]
 eq(wordsInVisualOrder(burnSlices, 'burn').join('|'), 'burn', '跨在两个盒子上的 burn 仍是一个词，不拆成字母')
+const caseLine = [
+  placedSpan('ca', 0, 195, 100, 18),
+  placedSpan('se, exam', 2, 233, 100, 80),
+  placedSpan('5', 20, 150, 100, 22),
+]
+const casePick = pickSpansForDrag(caseLine, 250, 108, 260, 108, 900)
+assert(casePick.some((span) => span.text === 'ca'), '行首被切开的 ca 并回 case')
+assert(!casePick.some((span) => span.text === '5'), '更远的 Unit 数字不并进单词栏')
+const caseBand = lineBandsForSpans(casePick, 900, 200)
+assert(caseBand.length === 1 && caseBand[0]!.x * 900 <= 195, '横带从 ca 开始，不靠凭空左移')
 const packed = alignOcrToVisual('burn,introduce', [
   {
     words: [

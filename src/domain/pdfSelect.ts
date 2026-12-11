@@ -294,18 +294,12 @@ export function lineBandsForSpans(
     if (group) group.push(frag)
     else groups.push([frag])
   }
-  const lineLefts = groups.map((group) => Math.min(...group.map((frag) => frag.x)))
-  const columnLeft = Math.min(...lineLefts)
   return groups.map((group) => {
     const heights = group.map((frag) => frag.h).sort((a, b) => a - b)
     const h = heights[heights.length >> 1] ?? group[0]!.h
     const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
     const y = ys[ys.length >> 1] ?? group[0]!.y
-    const rawLeft = Math.min(...group.map((frag) => frag.x))
-    // 这一行已经顶到单词栏左缘时，向左补一个字宽，盖住被切掉的 c / o。
-    // 拖动从行中间开始的那一行不补，避免把起点左边的词涂上。
-    const atEdge = rawLeft - columnLeft <= Math.max(8, h)
-    const x = atEdge ? Math.max(0, rawLeft - Math.min(28, h * 1.35)) : rawLeft
+    const x = Math.min(...group.map((frag) => frag.x))
     const right = Math.max(...group.map((frag) => frag.x + frag.w))
     return toPdfRect({ x, y, w: right - x, h, angle: 0, originY: 1 }, pageWidth, pageHeight)
   })
@@ -515,7 +509,41 @@ export function pickSpansForDrag(
       }
     }
   }
-  return selected
+  return absorbLeadingLetters(selected, spans, medSpanHeight(selected))
+}
+
+/** case 的「ca」、odd 的「o」常常单独成一个窄盒子，落在单词栏左缘外面。把它并回来。Unit 标签更远，不并。 */
+function absorbLeadingLetters(selected: PdfTextSpan[], all: readonly PdfTextSpan[], medH: number): PdfTextSpan[] {
+  if (selected.length === 0) return selected
+  const reach = Math.max(14, medH * 1.5)
+  const maxFrag = Math.max(16, medH * 2)
+  const have = new Set(selected)
+  const extra: PdfTextSpan[] = []
+  const lines = groupSpanLines(selected)
+  for (const line of lines) {
+    const left = Math.min(...line.map((span) => span.x))
+    const top = Math.min(...line.map((span) => span.y))
+    const bottom = Math.max(...line.map((span) => span.y + span.height))
+    for (const span of all) {
+      if (have.has(span)) continue
+      if (isPageNumberText(span.text) || isUnitLabelText(span.text)) continue
+      if (span.width > maxFrag) continue
+      const spanBottom = span.y + span.height
+      const overlap = Math.min(bottom, spanBottom) - Math.max(top, span.y)
+      if (overlap < Math.min(span.height, bottom - top) * 0.45) continue
+      const hole = left - (span.x + span.width)
+      if (hole < -2 || hole > reach) continue
+      extra.push(span)
+      have.add(span)
+    }
+  }
+  return extra.length ? [...selected, ...extra] : selected
+}
+
+function medSpanHeight(spans: readonly PdfTextSpan[]): number {
+  if (spans.length === 0) return 14
+  const heights = spans.map((span) => span.height).sort((a, b) => a - b)
+  return heights[heights.length >> 1] ?? 14
 }
 
 /** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
