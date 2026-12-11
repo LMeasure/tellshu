@@ -9,13 +9,17 @@ import {
   type PdfSelectionPoint,
   type PdfTextSpan,
 } from '@/domain/pdf'
+import { layoutOcrSpans, ocrBlockNeedsSplit } from '@/domain/pdfOcrLayout'
 import {
   markerWash,
   mixMarkerRgb,
   offsetAtPoint,
   lineBandsForRanges,
+  lineBandsForSpans,
   paintMarkerLayers,
+  pickSpansForDrag,
   snapRangeToWords,
+  wordsInVisualOrder,
   type MarkerLayer,
 } from '@/domain/pdfSelect'
 import type { PdfOcrSpan, ReadingAnnotation } from '@/domain/types'
@@ -85,6 +89,7 @@ export function PdfPageView({
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [spans, setSpans] = useState<PdfTextSpan[]>([])
   const [pageText, setPageText] = useState('')
+  const [ocrLayout, setOcrLayout] = useState<PdfTextSpan[] | null>(null)
   const [renderError, setRenderError] = useState('')
   const [visible, setVisible] = useState(false)
   const pointerCommit = useRef(0)
@@ -93,12 +98,17 @@ export function PdfPageView({
     x: number
     y: number
     anchor: number | null
+    /** 按下时在页面里的坐标。扫描页按这个栏选，不按字符下标扫过整段 OCR。 */
+    ax: number
+    ay: number
     moved: boolean
     active: boolean
     /** 触摸长按已经进入选词，松手时不再当成「点开笔记」 */
     longPressed: boolean
     type: string
     timer: number
+    /** 拖动过程中最后一次选中的片段。松手点落在空隙里时用它，避免选区被清掉。 */
+    held: PdfTextSpan[] | null
   } | null>(null)
 
   // 页面宽度一律由 scale 决定，不用 CSS max-width 压缩：
@@ -109,12 +119,17 @@ export function PdfPageView({
   /** 有原生文本层就用原生的；扫描页用 OCR 文本框生成同构的透明文本层 */
   const renderSpans = useMemo<PdfTextSpan[]>(() => {
     if (spans.length > 0) return spans
+    if (ocrLayout && ocrLayout.length > 0) return ocrLayout
     if (!ocrSpans?.length) return []
     let cursor = 0
-    return ocrSpans.map((s) => {
+    return ocrSpans.flatMap((s) => {
+      const next = cursor + s.text.length
+      const own = cursor
+      cursor = next + 1
+      if (ocrBlockNeedsSplit(s)) return []
       const span: PdfTextSpan = {
-        start: cursor,
-        end: cursor + s.text.length,
+        start: own,
+        end: next,
         text: s.text,
         x: s.x * width,
         y: s.y * height,
@@ -124,12 +139,15 @@ export function PdfPageView({
         advances: advancesFor(s.text),
         originY: 1,
       }
-      cursor += s.text.length + 1
-      return span
+      return [span]
     })
-  }, [spans, ocrSpans, width, height])
+  }, [spans, ocrSpans, ocrLayout, width, height])
 
   const renderText = spans.length > 0 ? pageText : textFromSpans(renderSpans)
+  const ocrRef = useRef(ocrSpans)
+  ocrRef.current = ocrSpans
+  const paintKeyRef = useRef('')
+  const pendingDrag = useRef<{ ax: number; ay: number; bx: number; by: number } | null>(null)
 
   useEffect(() => {
     const el = wrapRef.current
@@ -144,34 +162,50 @@ export function PdfPageView({
 
   useEffect(() => {
     if (!visible) return
-    let cancelled = false
+    const key = `${page.pageNumber}:${scale}`
+    if (paintKeyRef.current === key) return
+    paintKeyRef.current = key
+    let alive = true
     setRenderError('')
     const canvas = canvasRef.current
     if (!canvas) return
+    const finish = () => {
+      if (!alive || paintKeyRef.current !== key) return
+      const blocks = ocrRef.current
+      if (!blocks?.some(ocrBlockNeedsSplit)) {
+        setOcrLayout(null)
+        return
+      }
+      const ctx = canvas.getContext('2d')
+      if (!ctx || canvas.width < 8 || canvas.height < 8) return
+      const image = ctx.getImageData(0, 0, canvas.width, canvas.height)
+      const laid = layoutOcrSpans(image.data, canvas.width, canvas.height, blocks, width, height)
+      if (alive && paintKeyRef.current === key) setOcrLayout(laid)
+    }
     page
       .render(canvas, scale)
+      .then(finish)
       .catch((err: unknown) => {
-        if (!cancelled) setRenderError(err instanceof Error ? err.message : '页面渲染失败')
+        if (alive) setRenderError(err instanceof Error ? err.message : '页面渲染失败')
       })
     page
       .text(scale)
       .then((text) => {
-        if (!cancelled) {
-          setSpans(text.spans)
-          setPageText(text.text)
-        }
+        if (!alive || paintKeyRef.current !== key) return
+        setSpans(text.spans)
+        setPageText(text.text)
       })
       .catch(() => {
-        if (!cancelled) {
-          setSpans([])
-          setPageText('')
-        }
+        if (!alive || paintKeyRef.current !== key) return
+        setSpans([])
+        setPageText('')
       })
     return () => {
-      cancelled = true
-      page.cancelRender()
+      alive = false
+      // 不在这里 cancelRender。选区更新会让父组件重绘，清理函数若取消绘制，
+      // 画布会在按下期间被清空，第一次拖动就变成白页并且松手没有选区。
     }
-  }, [page, scale, visible])
+  }, [page, scale, visible, width, height])
 
   const pageAnns = useMemo(
     () => annotations.filter((a) => a.page === page.pageNumber && (a.pdf_rects?.length || a.end > a.start)),
@@ -218,6 +252,8 @@ export function PdfPageView({
     return { left, top, right, bottom }
   }
 
+  const ocrMode = spans.length === 0 && (ocrLayout?.length ?? 0) > 0
+
   function emitRange(start: number, end: number) {
     const snapped = snapRangeToWords(renderText, start, end)
     if (!snapped) {
@@ -241,11 +277,62 @@ export function PdfPageView({
     })
   }
 
+  function emitPicked(picked: readonly PdfTextSpan[]) {
+    if (picked.length === 0) return
+    // 只用选中的盒子。按字符下标去画会把同一段 OCR 里的页码和 Unit 标签也涂上。
+    const rects = lineBandsForSpans(picked, width, height)
+    if (rects.length === 0) return
+    // 用盒子上的整词，不用页文本里“中点落在盒子里”的别的词。
+    // 否则高亮已经盖住 burn，词表却从后面的粘连串开始。
+    const words = wordsInVisualOrder(picked)
+    const anchor = clientAnchor(rects)
+    onSelection({
+      page: page.pageNumber,
+      start: Math.min(...picked.map((span) => span.start)),
+      end: Math.max(...picked.map((span) => span.end)),
+      quote: words.join(' '),
+      words,
+      rects,
+      clientX: (anchor.left + anchor.right) / 2,
+      clientY: anchor.top,
+      anchor,
+    })
+  }
+
+  /** 扫描页：只选拖动所在栏里的词。选不中时不把已有选区清掉。 */
+  function emitOcrDrag(ax: number, ay: number, bx: number, by: number): boolean {
+    if (!ocrLayout?.length) {
+      pendingDrag.current = { ax, ay, bx, by }
+      return false
+    }
+    const picked = pickSpansForDrag(renderSpans, ax, ay, bx, by, width)
+    if (picked.length === 0) return false
+    pendingDrag.current = null
+    const drag = dragRef.current
+    if (drag) drag.held = picked
+    emitPicked(picked)
+    return true
+  }
+
+  useEffect(() => {
+    const pending = pendingDrag.current
+    if (!pending || !ocrLayout?.length) return
+    pendingDrag.current = null
+    emitOcrDrag(pending.ax, pending.ay, pending.bx, pending.by)
+  }, [ocrLayout])
+
   function offsetFromClient(clientX: number, clientY: number): number | null {
+    const point = pagePointFromClient(clientX, clientY)
+    if (!point) return null
+    return offsetAtPoint(renderSpans, point.x, point.y)
+  }
+
+  function pagePointFromClient(clientX: number, clientY: number): { x: number; y: number } | null {
     const wrap = wrapRef.current
     if (!wrap) return null
     const box = wrap.getBoundingClientRect()
-    return offsetAtPoint(renderSpans, clientX - box.left, clientY - box.top)
+    if (box.width <= 0 || box.height <= 0) return null
+    return { x: ((clientX - box.left) / box.width) * width, y: ((clientY - box.top) / box.height) * height }
   }
 
   function clearDrag() {
@@ -257,6 +344,7 @@ export function PdfPageView({
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return
     const offset = offsetFromClient(event.clientX, event.clientY)
+    const point = pagePointFromClient(event.clientX, event.clientY)
     const touch = event.pointerType === 'touch'
     if (!touch) {
       try {
@@ -271,7 +359,8 @@ export function PdfPageView({
           if (!drag || drag.moved || drag.anchor == null) return
           drag.active = true
           drag.longPressed = true
-          emitRange(drag.anchor, drag.anchor + 1)
+          if (ocrMode) emitOcrDrag(drag.ax, drag.ay, drag.ax, drag.ay)
+          else emitRange(drag.anchor, drag.anchor + 1)
           const wrap = wrapRef.current
           if (wrap) {
             try {
@@ -287,11 +376,14 @@ export function PdfPageView({
       x: event.clientX,
       y: event.clientY,
       anchor: offset,
+      ax: point?.x ?? 0,
+      ay: point?.y ?? 0,
       moved: false,
       active: !touch,
       longPressed: false,
       type: event.pointerType,
       timer,
+      held: null,
     }
   }
 
@@ -307,11 +399,19 @@ export function PdfPageView({
         return
       }
     }
-    if (!drag.active || drag.anchor == null) return
-    const offset = offsetFromClient(event.clientX, event.clientY)
-    if (offset == null) return
+    if (!drag.active) return
+    if (!ocrMode && drag.anchor == null) return
+    const point = pagePointFromClient(event.clientX, event.clientY)
+    if (ocrMode && point) {
+      event.preventDefault()
+      emitOcrDrag(drag.ax, drag.ay, point.x, point.y)
+      return
+    }
+    const offset = point ? offsetAtPoint(renderSpans, point.x, point.y) : null
+    const anchor = drag.anchor
+    if (offset == null || anchor == null) return
     event.preventDefault()
-    emitRange(Math.min(drag.anchor, offset), Math.max(drag.anchor, offset) + 1)
+    emitRange(Math.min(anchor, offset), Math.max(anchor, offset) + 1)
   }
 
   function markerIdAt(clientX: number, clientY: number): string | null {
@@ -342,14 +442,24 @@ export function PdfPageView({
         return
       }
     }
-    if (drag.anchor == null) {
+    if (drag.anchor == null && !drag.moved) {
       onSelection(null)
       return
     }
     if (drag.type === 'touch' && !drag.active) {
-      if (!drag.moved) emitRange(drag.anchor, drag.anchor + 1)
+      if (!drag.moved) {
+        if (ocrMode) emitOcrDrag(drag.ax, drag.ay, drag.ax, drag.ay)
+        else if (drag.anchor != null) emitRange(drag.anchor, drag.anchor + 1)
+      }
       return
     }
+    if (ocrMode) {
+      const point = pagePointFromClient(event.clientX, event.clientY)
+      const kept = point ? emitOcrDrag(drag.ax, drag.ay, point.x, point.y) : false
+      if (!kept && drag.held) emitPicked(drag.held)
+      return
+    }
+    if (drag.anchor == null) return
     const offset = offsetFromClient(event.clientX, event.clientY) ?? drag.anchor
     emitRange(Math.min(drag.anchor, offset), Math.max(drag.anchor, offset) + 1)
   }
@@ -360,7 +470,8 @@ export function PdfPageView({
     const sel = window.getSelection()
     const wrap = wrapRef.current
     if (!sel || sel.isCollapsed || !wrap || sel.rangeCount === 0) {
-      onSelection(null)
+      // 扫描页的选区由指针几何决定。浏览器在松手时选区是空的，不能把刚画好的横带清掉。
+      if (!ocrMode && !(ocrLayout && ocrLayout.length > 0)) onSelection(null)
       return
     }
     const a = spanPoint(sel.anchorNode, sel.anchorOffset)

@@ -129,6 +129,30 @@ export function transformMatrix(
 }
 
 /**
+ * 选区用的字号和宽度。
+ * 正常横排里横向、竖向缩放差不多，字号取竖向分量。
+ * 有些字体（Type3 的字框，或文本矩阵把竖向单独放大）会让竖向分量比横向大几倍到几十倍，
+ * 画布上的字仍按横向 em 画。这时若用竖向分量当高度，一个词宽的盒子会从基线向上撑满整页，
+ * 看起来就是一条竖带穿过每一行。高度改跟横向 em，宽度仍用视口缩放，不跟着缩。
+ */
+function glyphBox(
+  item: PdfTextItem,
+  tx: readonly number[],
+): { fontHeight: number; width: number } {
+  const horiz = Math.hypot(tx[0] ?? 0, tx[1] ?? 0)
+  const vert = Math.hypot(tx[2] ?? 0, tx[3] ?? 0)
+  const rawHoriz = Math.hypot(item.transform[0], item.transform[1])
+  const rawVert = Math.hypot(item.transform[2], item.transform[3])
+  const baseRaw = rawVert > 0.01 ? rawVert : rawHoriz > 0.01 ? rawHoriz : 1
+  const baseScaled = rawVert > 0.01 ? vert : horiz
+  const viewportScale = baseScaled > 0 ? baseScaled / baseRaw : 1
+  const width = Math.abs(item.width * viewportScale)
+  let fontHeight = vert > 0.01 ? vert : horiz
+  if (horiz > 0.5 && fontHeight > horiz * 2.5) fontHeight = horiz
+  return { fontHeight: Math.max(fontHeight, 0.01), width }
+}
+
+/**
  * 把 pdf.js 提取的文本项变成「页文本 + 可定位片段」。
  *
  * `viewportTransform` 由调用方给出（pdf.js 的 viewport.transform）：
@@ -150,10 +174,7 @@ export function buildPageText(
       continue
     }
     const tx = transformMatrix(viewportTransform, item.transform)
-    const fontHeight = Math.hypot(tx[2], tx[3])
-    const rawFontHeight = Math.hypot(item.transform[2], item.transform[3])
-    const widthScale = rawFontHeight > 0 ? fontHeight / rawFontHeight : 1
-    const width = Math.abs(item.width * widthScale)
+    const { fontHeight, width } = glyphBox(item, tx)
     // 与 pdf.js TextLayer 一致：旋转角取 atan2(tx[1], tx[0])。
     // 用 tx[3]/tx[2] 会把正常横排误判成 -90°，选区框会整块歪掉。
     const angle = Math.atan2(tx[1], tx[0])

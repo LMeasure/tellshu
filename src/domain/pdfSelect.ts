@@ -200,7 +200,8 @@ export function mergeLineFragments(frags: readonly GlyphFrag[]): GlyphFrag[] {
     for (let i = 0; i < pending.length; ) {
       const frag = pending[i]!
       const base = frag.y + frag.h * frag.originY
-      const limit = Math.max(1.5, Math.max(seed.h, frag.h) * 0.35)
+      // 用较矮的那个做容差。竖向被撑大的盒子不能把上下几行收成一条。
+      const limit = Math.max(1.5, Math.min(seed.h, frag.h) * 0.65)
       if (Math.abs(frag.angle) <= 0.02 && Math.abs(base - seedBase) <= limit) {
         group.push(frag)
         pending.splice(i, 1)
@@ -208,17 +209,35 @@ export function mergeLineFragments(frags: readonly GlyphFrag[]): GlyphFrag[] {
         i += 1
       }
     }
-    const tallest = group.reduce((a, b) => (a.h >= b.h ? a : b))
-    const x = Math.min(...group.map((frag) => frag.x))
-    const right = Math.max(...group.map((frag) => frag.x + frag.w))
-    bands.push({
-      x,
-      y: tallest.y,
-      w: right - x,
-      h: tallest.h,
-      angle: 0,
-      originY: tallest.originY,
-    })
+    const ordered = [...group].sort((a, b) => a.x - b.x)
+    const heights = ordered.map((frag) => frag.h).sort((a, b) => a - b)
+    const medH = heights[heights.length >> 1] ?? 12
+    // 词间空隙要补上。目录右边的页码和单词之间是一整列空白，不能连成一条。
+    const columnGap = Math.max(36, medH * 3.2)
+    let run: GlyphFrag[] = []
+    const flush = () => {
+      if (run.length === 0) return
+      const tallest = run.reduce((a, b) => (a.h >= b.h ? a : b))
+      const x = Math.min(...run.map((frag) => frag.x))
+      const right = Math.max(...run.map((frag) => frag.x + frag.w))
+      bands.push({
+        x,
+        y: tallest.y,
+        w: right - x,
+        h: tallest.h,
+        angle: 0,
+        originY: tallest.originY,
+      })
+      run = []
+    }
+    for (const frag of ordered) {
+      if (run.length > 0) {
+        const prev = run[run.length - 1]!
+        if (frag.x - (prev.x + prev.w) > columnGap) flush()
+      }
+      run.push(frag)
+    }
+    flush()
   }
   return bands
 }
@@ -243,6 +262,396 @@ export function lineBandsForRanges(
 ): PdfRect[] {
   if (pageWidth <= 0 || pageHeight <= 0) return []
   return mergeLineFragments(glyphFragments(spans, ranges)).map((frag) => toPdfRect(frag, pageWidth, pageHeight))
+}
+
+/**
+ * 只画这几个片段。同一行从最左画到最右，行内的空洞补上。
+ * 不按字符下标把页码或 Unit 标签再加进来。
+ */
+export function lineBandsForSpans(
+  spans: readonly PdfTextSpan[],
+  pageWidth: number,
+  pageHeight: number,
+): PdfRect[] {
+  if (pageWidth <= 0 || pageHeight <= 0 || spans.length === 0) return []
+  const pending = spans.map((span) => ({
+    x: span.x,
+    y: span.y,
+    w: span.width,
+    h: span.height,
+    angle: span.angle || 0,
+    originY: span.originY,
+  }))
+  pending.sort((a, b) => a.y + a.h / 2 - (b.y + b.h / 2))
+  const groups: GlyphFrag[][] = []
+  for (const frag of pending) {
+    const cy = frag.y + frag.h / 2
+    const group = groups.find((items) => {
+      const seed = items[0]!
+      const seedCy = seed.y + seed.h / 2
+      return Math.abs(cy - seedCy) <= Math.max(4, Math.min(frag.h, seed.h) * 0.8)
+    })
+    if (group) group.push(frag)
+    else groups.push([frag])
+  }
+  return groups.map((group) => {
+    const heights = group.map((frag) => frag.h).sort((a, b) => a - b)
+    const h = heights[heights.length >> 1] ?? group[0]!.h
+    const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
+    const y = ys[ys.length >> 1] ?? group[0]!.y
+    const x = Math.min(...group.map((frag) => frag.x))
+    const right = Math.max(...group.map((frag) => frag.x + frag.w))
+    return toPdfRect({ x, y, w: right - x, h, angle: 0, originY: 1 }, pageWidth, pageHeight)
+  })
+}
+
+interface SpanRun {
+  spans: PdfTextSpan[]
+  left: number
+  right: number
+  top: number
+  bottom: number
+  col: number
+}
+
+function groupSpanLines(spans: readonly PdfTextSpan[]): PdfTextSpan[][] {
+  const pending = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
+  const lines: PdfTextSpan[][] = []
+  while (pending.length > 0) {
+    const seed = pending.shift()!
+    const seedBase = seed.y + seed.height * (seed.originY || 1)
+    const group = [seed]
+    for (let i = 0; i < pending.length; ) {
+      const span = pending[i]!
+      const base = span.y + span.height * (span.originY || 1)
+      const limit = Math.max(1.5, Math.min(seed.height, span.height) * 0.65)
+      if (Math.abs(span.angle || 0) <= 0.02 && Math.abs(base - seedBase) <= limit) {
+        group.push(span)
+        pending.splice(i, 1)
+      } else i += 1
+    }
+    lines.push(group)
+  }
+  return lines
+}
+
+/** 同一行里隔得很开的几段是不同的栏（单词列、页码列）。 */
+function runsOnLines(lines: readonly PdfTextSpan[][], pageWidth: number): SpanRun[] {
+  const gap = Math.max(36, pageWidth * 0.04)
+  const runs: SpanRun[] = []
+  for (const line of lines) {
+    const ordered = [...line].sort((a, b) => a.x - b.x)
+    let cur: PdfTextSpan[] = []
+    const flush = () => {
+      if (cur.length === 0) return
+      runs.push({
+        spans: cur,
+        left: Math.min(...cur.map((span) => span.x)),
+        right: Math.max(...cur.map((span) => span.x + span.width)),
+        top: Math.min(...cur.map((span) => span.y)),
+        bottom: Math.max(...cur.map((span) => span.y + span.height)),
+        col: -1,
+      })
+      cur = []
+    }
+    for (const span of ordered) {
+      if (cur.length > 0) {
+        const prev = cur[cur.length - 1]!
+        if (span.x - (prev.x + prev.width) > gap) flush()
+      }
+      cur.push(span)
+    }
+    flush()
+  }
+  const cols: { left: number; right: number }[] = []
+  for (const run of [...runs].sort((a, b) => a.left - b.left || a.top - b.top)) {
+    let best = -1
+    let bestOverlap = 0
+    for (let i = 0; i < cols.length; i += 1) {
+      const col = cols[i]!
+      const overlap = Math.min(run.right, col.right) - Math.max(run.left, col.left)
+      if (overlap > bestOverlap) {
+        bestOverlap = overlap
+        best = i
+      }
+    }
+    if (best >= 0 && bestOverlap > 8) {
+      run.col = best
+      cols[best]!.left = Math.min(cols[best]!.left, run.left)
+      cols[best]!.right = Math.max(cols[best]!.right, run.right)
+    } else {
+      run.col = cols.length
+      cols.push({ left: run.left, right: run.right })
+    }
+  }
+  return runs
+}
+
+function isPageNumberText(text: string): boolean {
+  return /^\s*\d{1,3}\s*$/.test(text)
+}
+
+function isUnitLabelText(text: string): boolean {
+  return /^\s*unit\d*\s*$/i.test(text)
+}
+
+/** 锚点所在的那一截：遇到页码或 Unit 标签就停，避免整行被收成一栏。 */
+function columnSlice(line: readonly PdfTextSpan[], x: number): PdfTextSpan[] {
+  const ordered = [...line].sort((a, b) => a.x - b.x)
+  if (ordered.length === 0) return []
+  const heights = ordered.map((span) => span.height).sort((a, b) => a - b)
+  const medH = heights[heights.length >> 1] ?? 14
+  const gap = Math.max(22, medH * 2.2)
+  let idx = ordered.findIndex((span) => x >= span.x - 4 && x <= span.x + span.width + 4)
+  if (idx < 0) {
+    let best = 0
+    let bestDx = Infinity
+    ordered.forEach((span, i) => {
+      const dx = Math.abs(span.x + span.width / 2 - x)
+      if (dx < bestDx) {
+        bestDx = dx
+        best = i
+      }
+    })
+    idx = best
+  }
+  let lo = idx
+  let hi = idx
+  while (lo > 0) {
+    const prev = ordered[lo - 1]!
+    const cur = ordered[lo]!
+    const hole = cur.x - (prev.x + prev.width)
+    if (hole > gap || isUnitLabelText(prev.text) || isPageNumberText(prev.text)) break
+    lo -= 1
+  }
+  while (hi < ordered.length - 1) {
+    const cur = ordered[hi]!
+    const next = ordered[hi + 1]!
+    const hole = next.x - (cur.x + cur.width)
+    if (hole > gap || isPageNumberText(next.text) || isUnitLabelText(next.text)) break
+    hi += 1
+  }
+  return ordered.slice(lo, hi + 1)
+}
+
+function runAtPoint(runs: readonly SpanRun[], x: number, y: number): SpanRun | null {
+  const inside = runs.find((run) => x >= run.left - 3 && x <= run.right + 3 && y >= run.top - 3 && y <= run.bottom + 3)
+  if (inside) return inside
+  let nearest: SpanRun | null = null
+  let best = Infinity
+  for (const run of runs) {
+    if (x < run.left - 4 || x > run.right + 4) continue
+    const cy = (run.top + run.bottom) / 2
+    const dy = Math.abs(y - cy)
+    const limit = Math.max(10, (run.bottom - run.top) * 1.6)
+    if (dy <= limit && dy < best) {
+      best = dy
+      nearest = run
+    }
+  }
+  return nearest
+}
+
+/**
+ * 扫描页按拖动的栏选词，不按 OCR 字符串里两个下标之间的全部字符。
+ * 起点和终点在同一栏时，不把另一栏（页码）卷进来。
+ * 第一行从起点选到该栏行尾，中间行选整栏，最后一行选到终点。
+ */
+export function pickSpansForDrag(
+  spans: readonly PdfTextSpan[],
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+  pageWidth: number,
+): PdfTextSpan[] {
+  if (spans.length === 0 || pageWidth <= 0) return []
+  const runs = runsOnLines(groupSpanLines(spans), pageWidth)
+  const anchor = runAtPoint(runs, ax, ay)
+  if (!anchor) return []
+  const focus = runAtPoint(runs, bx, by)
+  const columns = new Set<number>([anchor.col])
+  if (focus && focus.col !== anchor.col) columns.add(focus.col)
+  const upper = ay <= by ? { x: ax, y: ay } : { x: bx, y: by }
+  const lower = ay <= by ? { x: bx, y: by } : { x: ax, y: ay }
+  const chosen = runs.filter(
+    (run) => columns.has(run.col) && run.bottom >= upper.y - 4 && run.top <= lower.y + 4,
+  )
+  if (chosen.length === 0) return []
+  const firstTop = Math.min(...chosen.map((run) => run.top))
+  const lastTop = Math.max(...chosen.map((run) => run.top))
+  const sameLine = Math.abs(firstTop - lastTop) < 4
+  const anchorLine = groupSpanLines(spans).find((line) =>
+    line.some((span) => ay >= span.y - 4 && ay <= span.y + span.height + 4),
+  )
+  const slice = columnSlice(anchorLine ?? anchor.spans, ax)
+  const colLeft = Math.min(...slice.map((span) => span.x))
+  const colRight = Math.max(...slice.map((span) => span.x + span.width))
+  const selected: PdfTextSpan[] = []
+  for (const run of chosen) {
+    const isFirst = Math.abs(run.top - firstTop) < 4
+    const isLast = Math.abs(run.top - lastTop) < 4
+    for (const span of run.spans) {
+      const center = span.x + span.width / 2
+      if (center < colLeft - 8 || center > colRight + 8) continue
+      if (isPageNumberText(span.text) || isUnitLabelText(span.text)) continue
+      const right = span.x + span.width
+      if (sameLine && isFirst) {
+        const lo = Math.min(upper.x, lower.x)
+        const hi = Math.max(upper.x, lower.x)
+        if (right >= lo - 1 && span.x <= hi + 1) selected.push(span)
+      } else if (isFirst && !isLast) {
+        if (right >= upper.x - 1) selected.push(span)
+      } else if (isLast && !isFirst) {
+        if (span.x <= lower.x + 1) selected.push(span)
+      } else {
+        selected.push(span)
+      }
+    }
+  }
+  return absorbLeadingLetters(selected, spans, medSpanHeight(selected))
+}
+
+/** case 的「ca」、odd 的「o」常常单独成一个窄盒子，落在单词栏左缘外面。把它并回来。Unit 标签更远，不并。 */
+function absorbLeadingLetters(selected: PdfTextSpan[], all: readonly PdfTextSpan[], medH: number): PdfTextSpan[] {
+  if (selected.length === 0) return selected
+  const reach = Math.max(14, medH * 1.5)
+  const maxFrag = Math.max(16, medH * 2)
+  const have = new Set(selected)
+  const extra: PdfTextSpan[] = []
+  const lines = groupSpanLines(selected)
+  for (const line of lines) {
+    const left = Math.min(...line.map((span) => span.x))
+    const top = Math.min(...line.map((span) => span.y))
+    const bottom = Math.max(...line.map((span) => span.y + span.height))
+    for (const span of all) {
+      if (have.has(span)) continue
+      if (isPageNumberText(span.text) || isUnitLabelText(span.text)) continue
+      if (span.width > maxFrag) continue
+      const spanBottom = span.y + span.height
+      const overlap = Math.min(bottom, spanBottom) - Math.max(top, span.y)
+      if (overlap < Math.min(span.height, bottom - top) * 0.45) continue
+      const hole = left - (span.x + span.width)
+      if (hole < -2 || hole > reach) continue
+      extra.push(span)
+      have.add(span)
+    }
+  }
+  return extra.length ? [...selected, ...extra] : selected
+}
+
+function medSpanHeight(spans: readonly PdfTextSpan[]): number {
+  if (spans.length === 0) return 14
+  const heights = spans.map((span) => span.height).sort((a, b) => a - b)
+  return heights[heights.length >> 1] ?? 14
+}
+
+/** 能整段覆盖的才切开。reason 本身在词表里，保持一个词。blockborrow 才分成 block 和 borrow。 */
+const BREAK_WORDS = new Set(
+  `able about above across active add advice afraid after again against airplane airport allow also always among area attend audience back base bat because become before believe bell below between bill block blow board borrow both bowl brain brave bring build burn button call camp case cause celebrate century choice college collect comfortable confuse contest create cross culture custom decide deliver describe develop direct energy engine environment especially ever every exam exchange experience express fact fair fall field finally focus follow force foreign forest form gift goal grade ground happen heat history hole human hunt ice imagine important include inform insect international interview introduce invent island item key kick knock language lazy leaf leave level look magazine mail make many march match meal medicine memory message mid mind modern nation nature newspaper offer once only open order other over pardon part path people perfect perform place popular possible pot power prepare price prince princess problem product protect public rainbow reach real reason result review rise roll roof rope safe same save scene secret seem several shake shape share shout side sign simple smart soccer soil solve sore space special spread stage still stone stress string subject succeed suddenly support taste tent terrible thick tight tired topic tower tradition traffic treat unique upset usually village vote whole wild wise word work world young`
+    .split(/\s+/),
+)
+
+function editDistance(a: string, b: string): number {
+  const prev = new Array<number>(b.length + 1)
+  const next = new Array<number>(b.length + 1)
+  for (let j = 0; j <= b.length; j += 1) prev[j] = j
+  for (let i = 1; i <= a.length; i += 1) {
+    next[0] = i
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1
+      next[j] = Math.min(next[j - 1]! + 1, prev[j]! + 1, prev[j - 1]! + cost)
+    }
+    for (let j = 0; j <= b.length; j += 1) prev[j] = next[j]!
+  }
+  return prev[b.length]!
+}
+
+function closeWord(slice: string, limit: number): string | null {
+  if (BREAK_WORDS.has(slice)) return slice
+  let found: string | null = null
+  let best = limit + 1
+  let ambiguous = false
+  for (const word of BREAK_WORDS) {
+    if (Math.abs(word.length - slice.length) > 2) continue
+    const dist = editDistance(slice, word)
+    if (dist > limit) continue
+    if (!found || dist < best || (dist === best && word.length > found.length)) {
+      found = word
+      best = dist
+      ambiguous = false
+    } else if (dist === best && word.length === found.length && word !== found) {
+      ambiguous = true
+    }
+  }
+  return ambiguous ? null : found
+}
+
+function splitGluedToken(token: string): string[] {
+  const raw = token.toLowerCase()
+  if (raw.length < 4 || BREAK_WORDS.has(raw)) return [token]
+  if (raw.length < 6) {
+    const fixed = closeWord(raw, raw.length >= 5 ? 2 : 1)
+    return fixed ? [fixed] : [token]
+  }
+  const n = raw.length
+  const best: string[][] = Array.from({ length: n + 1 }, () => [])
+  const cost = new Array<number>(n + 1).fill(1e9)
+  const ambiguous = new Array<boolean>(n + 1).fill(false)
+  cost[0] = 0
+  for (let i = 0; i < n; i += 1) {
+    if (cost[i]! >= 1e9) continue
+    const maxLen = Math.min(n - i, 14)
+    for (let len = 2; len <= maxLen; len += 1) {
+      const slice = raw.slice(i, i + len)
+      const word = closeWord(slice, slice.length >= 3 ? 2 : 1)
+      if (!word) continue
+      const edits = editDistance(slice, word)
+      const next = i + len
+      const total = cost[i]! + edits
+      const parts = [...best[i]!, word]
+      const span = parts.reduce((sum, part) => sum + part.length, 0)
+      const prevSpan = best[next]!.reduce((sum, part) => sum + part.length, 0)
+      if (total < cost[next]! || (total === cost[next]! && span > prevSpan)) {
+        cost[next] = total
+        best[next] = parts
+        ambiguous[next] = false
+      } else if (total === cost[next]! && parts.join('\0') !== best[next]!.join('\0')) {
+        ambiguous[next] = true
+      }
+    }
+  }
+  const split = best[n]!
+  if (ambiguous[n] || split.length < 2 || cost[n]! > split.length * 2) {
+    const single = closeWord(raw, raw.length >= 5 ? 2 : 1)
+    return single ? [single] : [token]
+  }
+  return split
+}
+
+/** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
+export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
+  const ordered = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
+  const seen = new Set<number>()
+  const out: string[] = []
+  for (const span of ordered) {
+    const units = pageText
+      ? wordUnitsInRange(pageText, span.start, span.end).filter((word) => {
+          const mid = (word.start + word.end) / 2
+          return mid >= span.start && mid < span.end && !seen.has(word.start)
+        })
+      : wordUnitsInRange(span.text, 0, span.text.length)
+    for (const word of units) {
+      if (pageText) seen.add(word.start)
+      // Unit2active 这种数字后面又接字母的，按两个词翻译。连字符仍不拆。
+      const parts = word.text.split(/(?<=\p{N})(?=\p{L})/u).filter((part) => part.length > 0)
+      for (const part of parts) {
+        if (isUnitLabelText(part) || isPageNumberText(part)) continue
+        out.push(...splitGluedToken(part))
+      }
+    }
+  }
+  return out
 }
 
 export interface Rgb {
