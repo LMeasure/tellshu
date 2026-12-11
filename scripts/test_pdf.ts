@@ -503,6 +503,15 @@ const wordBand = lineBandsForSpans(
   400,
 )
 assert(wordBand.every((band) => (band.x + band.w) * 900 < 650), '画出的横带不含页码盒子')
+const gapped = lineBandsForSpans(
+  [placedSpan('sock', 0, 100, 40, 36), placedSpan('stick', 4, 220, 44, 40)],
+  900,
+  200,
+)
+eq(gapped.length, 1, '一行中间缺了盒子仍然连成一条横带')
+assert((gapped[0]!.x + gapped[0]!.w) * 900 - gapped[0]!.x * 900 > 140, '横带补上 solve 和 stick 之间的空洞')
+const burnSlices = [placedSpan('bu', 0, 10, 10, 16), placedSpan('rn', 2, 30, 10, 16)]
+eq(wordsInVisualOrder(burnSlices, 'burn').join('|'), 'burn', '跨在两个盒子上的 burn 仍是一个词，不拆成字母')
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

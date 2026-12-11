@@ -275,7 +275,7 @@ export function PdfPageView({
     // 只用选中的盒子。按字符下标去画会把同一段 OCR 里的页码和 Unit 标签也涂上。
     const rects = lineBandsForSpans(picked, width, height)
     if (rects.length === 0) return
-    const words = wordsInVisualOrder(picked)
+    const words = wordsInVisualOrder(picked, renderText)
     const anchor = clientAnchor(rects)
     onSelection({
       page: page.pageNumber,

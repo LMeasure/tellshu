@@ -264,14 +264,17 @@ export function lineBandsForRanges(
   return mergeLineFragments(glyphFragments(spans, ranges)).map((frag) => toPdfRect(frag, pageWidth, pageHeight))
 }
 
-/** 只画这几个片段自己的盒子。不能按字符下标再去把页码、Unit 标签收进来。 */
+/**
+ * 只画这几个片段。同一行从最左画到最右，行内的空洞补上。
+ * 不按字符下标把页码或 Unit 标签再加进来。
+ */
 export function lineBandsForSpans(
   spans: readonly PdfTextSpan[],
   pageWidth: number,
   pageHeight: number,
 ): PdfRect[] {
   if (pageWidth <= 0 || pageHeight <= 0 || spans.length === 0) return []
-  const frags: GlyphFrag[] = spans.map((span) => ({
+  const pending = spans.map((span) => ({
     x: span.x,
     y: span.y,
     w: span.width,
@@ -279,7 +282,27 @@ export function lineBandsForSpans(
     angle: span.angle || 0,
     originY: span.originY,
   }))
-  return mergeLineFragments(frags).map((frag) => toPdfRect(frag, pageWidth, pageHeight))
+  pending.sort((a, b) => a.y + a.h / 2 - (b.y + b.h / 2))
+  const groups: GlyphFrag[][] = []
+  for (const frag of pending) {
+    const cy = frag.y + frag.h / 2
+    const group = groups.find((items) => {
+      const seed = items[0]!
+      const seedCy = seed.y + seed.h / 2
+      return Math.abs(cy - seedCy) <= Math.max(4, Math.min(frag.h, seed.h) * 0.8)
+    })
+    if (group) group.push(frag)
+    else groups.push([frag])
+  }
+  return groups.map((group) => {
+    const heights = group.map((frag) => frag.h).sort((a, b) => a - b)
+    const h = heights[heights.length >> 1] ?? group[0]!.h
+    const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
+    const y = ys[ys.length >> 1] ?? group[0]!.y
+    const x = Math.min(...group.map((frag) => frag.x))
+    const right = Math.max(...group.map((frag) => frag.x + frag.w))
+    return toPdfRect({ x, y, w: right - x, h, angle: 0, originY: 1 }, pageWidth, pageHeight)
+  })
 }
 
 interface SpanRun {
