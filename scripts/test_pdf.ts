@@ -512,6 +512,13 @@ eq(gapped.length, 1, '一行中间缺了盒子仍然连成一条横带')
 assert((gapped[0]!.x + gapped[0]!.w) * 900 - gapped[0]!.x * 900 > 140, '横带补上 solve 和 stick 之间的空洞')
 const burnSlices = [placedSpan('bu', 0, 10, 10, 16), placedSpan('rn', 2, 30, 10, 16)]
 eq(wordsInVisualOrder(burnSlices, 'burn').join('|'), 'burn', '跨在两个盒子上的 burn 仍是一个词，不拆成字母')
+eq(wordsInVisualOrder([placedSpan('blockborrow', 0, 0, 0, 80)]).join('|'), 'block|borrow', '粘在一起的 blockborrow 拆成两个词')
+eq(wordsInVisualOrder([placedSpan('reason', 0, 0, 0, 40)]).join('|'), 'reason', '本来就是一个词的 reason 不拆开')
+eq(
+  wordsInVisualOrder([placedSpan('echaneitroduceofeardonopular', 0, 0, 0, 120)]).join('|'),
+  'echaneitroduceofeardonopular',
+  '缺了字母的粘连串无法还原，保持原样',
+)
 const caseLine = [
   placedSpan('ca', 0, 195, 100, 18),
   placedSpan('se, exam', 2, 233, 100, 80),

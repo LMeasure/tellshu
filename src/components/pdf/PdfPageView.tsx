@@ -144,6 +144,10 @@ export function PdfPageView({
   }, [spans, ocrSpans, ocrLayout, width, height])
 
   const renderText = spans.length > 0 ? pageText : textFromSpans(renderSpans)
+  const ocrRef = useRef(ocrSpans)
+  ocrRef.current = ocrSpans
+  const paintKeyRef = useRef('')
+  const pendingDrag = useRef<{ ax: number; ay: number; bx: number; by: number } | null>(null)
 
   useEffect(() => {
     const el = wrapRef.current
@@ -158,47 +162,50 @@ export function PdfPageView({
 
   useEffect(() => {
     if (!visible) return
-    let cancelled = false
+    const key = `${page.pageNumber}:${scale}`
+    if (paintKeyRef.current === key) return
+    paintKeyRef.current = key
+    let alive = true
     setRenderError('')
-    setOcrLayout(null)
     const canvas = canvasRef.current
     if (!canvas) return
+    const finish = () => {
+      if (!alive || paintKeyRef.current !== key) return
+      const blocks = ocrRef.current
+      if (!blocks?.some(ocrBlockNeedsSplit)) {
+        setOcrLayout(null)
+        return
+      }
+      const ctx = canvas.getContext('2d')
+      if (!ctx || canvas.width < 8 || canvas.height < 8) return
+      const image = ctx.getImageData(0, 0, canvas.width, canvas.height)
+      const laid = layoutOcrSpans(image.data, canvas.width, canvas.height, blocks, width, height)
+      if (alive && paintKeyRef.current === key) setOcrLayout(laid)
+    }
     page
       .render(canvas, scale)
-      .then(() => {
-        if (cancelled) return
-        if (!ocrSpans?.some(ocrBlockNeedsSplit)) {
-          setOcrLayout(null)
-          return
-        }
-        const ctx = canvas.getContext('2d')
-        if (!ctx || canvas.width < 8 || canvas.height < 8) return
-        const image = ctx.getImageData(0, 0, canvas.width, canvas.height)
-        const laid = layoutOcrSpans(image.data, canvas.width, canvas.height, ocrSpans, width, height)
-        if (!cancelled) setOcrLayout(laid)
-      })
+      .then(finish)
       .catch((err: unknown) => {
-        if (!cancelled) setRenderError(err instanceof Error ? err.message : '页面渲染失败')
+        if (alive) setRenderError(err instanceof Error ? err.message : '页面渲染失败')
       })
     page
       .text(scale)
       .then((text) => {
-        if (!cancelled) {
-          setSpans(text.spans)
-          setPageText(text.text)
-        }
+        if (!alive || paintKeyRef.current !== key) return
+        setSpans(text.spans)
+        setPageText(text.text)
       })
       .catch(() => {
-        if (!cancelled) {
-          setSpans([])
-          setPageText('')
-        }
+        if (!alive || paintKeyRef.current !== key) return
+        setSpans([])
+        setPageText('')
       })
     return () => {
-      cancelled = true
-      page.cancelRender()
+      alive = false
+      // 不在这里 cancelRender。选区更新会让父组件重绘，清理函数若取消绘制，
+      // 画布会在按下期间被清空，第一次拖动就变成白页并且松手没有选区。
     }
-  }, [page, scale, visible, ocrSpans, width, height])
+  }, [page, scale, visible, width, height])
 
   const pageAnns = useMemo(
     () => annotations.filter((a) => a.page === page.pageNumber && (a.pdf_rects?.length || a.end > a.start)),
@@ -294,13 +301,25 @@ export function PdfPageView({
 
   /** 扫描页：只选拖动所在栏里的词。选不中时不把已有选区清掉。 */
   function emitOcrDrag(ax: number, ay: number, bx: number, by: number): boolean {
+    if (!ocrLayout?.length) {
+      pendingDrag.current = { ax, ay, bx, by }
+      return false
+    }
     const picked = pickSpansForDrag(renderSpans, ax, ay, bx, by, width)
     if (picked.length === 0) return false
+    pendingDrag.current = null
     const drag = dragRef.current
     if (drag) drag.held = picked
     emitPicked(picked)
     return true
   }
+
+  useEffect(() => {
+    const pending = pendingDrag.current
+    if (!pending || !ocrLayout?.length) return
+    pendingDrag.current = null
+    emitOcrDrag(pending.ax, pending.ay, pending.bx, pending.by)
+  }, [ocrLayout])
 
   function offsetFromClient(clientX: number, clientY: number): number | null {
     const point = pagePointFromClient(clientX, clientY)

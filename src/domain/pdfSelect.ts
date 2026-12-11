@@ -546,6 +546,36 @@ function medSpanHeight(spans: readonly PdfTextSpan[]): number {
   return heights[heights.length >> 1] ?? 14
 }
 
+/** 能整段覆盖的才切开。reason 本身在词表里，保持一个词。blockborrow 才分成 block 和 borrow。 */
+const BREAK_WORDS = new Set(
+  `able about above across active add advice afraid after again against airplane airport allow also always among area attend audience back base because become before believe bell below between bill block blow board borrow both bowl brain brave bring build burn button call camp case cause celebrate century choice college collect comfortable confuse contest create cross culture custom decide deliver describe develop direct energy engine environment especially ever every exam exchange experience express fact fair fall field finally focus follow force foreign forest form gift goal grade ground happen heat history hole human hunt ice imagine important include inform insect interview invent island item key kick knock language lazy leaf leave level look magazine mail make many march match meal medicine memory message mind modern nation nature newspaper offer often once only open order other over pardon part path people perfect perform place popular possible pot power prepare price prince princess problem product protect public rainbow reach real reason result review rise roll roof rope safe same save scene secret seem several shape share shout side sign simple soccer soil solve sore space special spread stage still stone stress string subject succeed suddenly support taste tent terrible thick tight tired topic tower tradition traffic treat unique upset usually village vote whole wild wise word work world young`
+    .split(/\s+/),
+)
+
+function splitGluedToken(token: string): string[] {
+  const raw = token.toLowerCase()
+  if (raw.length < 6 || BREAK_WORDS.has(raw)) return [token]
+  const n = raw.length
+  const best: string[][] = Array.from({ length: n + 1 }, () => [])
+  const count = new Array<number>(n + 1).fill(1e9)
+  count[0] = 0
+  for (let i = 0; i < n; i += 1) {
+    if (count[i]! >= 1e9) continue
+    for (let len = 3; len <= n - i; len += 1) {
+      const part = raw.slice(i, i + len)
+      if (!BREAK_WORDS.has(part)) continue
+      const next = i + len
+      const parts = count[i]! + 1
+      if (parts < count[next]!) {
+        count[next] = parts
+        best[next] = [...best[i]!, part]
+      }
+    }
+  }
+  const split = best[n]!
+  return split.length >= 2 ? split : [token]
+}
+
 /** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
 export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
   const ordered = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
@@ -564,7 +594,7 @@ export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: str
       const parts = word.text.split(/(?<=\p{N})(?=\p{L})/u).filter((part) => part.length > 0)
       for (const part of parts) {
         if (isUnitLabelText(part) || isPageNumberText(part)) continue
-        out.push(part)
+        out.push(...splitGluedToken(part))
       }
     }
   }
