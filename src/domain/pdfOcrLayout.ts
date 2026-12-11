@@ -299,7 +299,10 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
     if (band < Math.max(6, medH * 0.55)) continue
     const cy = median(group.map((c) => c.cy))
     const y0 = Math.round(cy - band / 2)
-    const words = joinShortRuns(wordsFromProjection(ink, width, y0, y0 + band, wordGap), medH)
+    const words = joinShortRuns(
+      extendDarkLeft(wordsFromProjection(ink, width, y0, y0 + band, wordGap), gray, bg, width, medH),
+      medH,
+    )
     if (words.length) lines.push({ words })
   }
   return lines
@@ -339,6 +342,48 @@ function wordsFromProjection(
     x = end
   }
   return words
+}
+
+/**
+ * 盒子如果从第二个字母开始，向左吃进更黑的笔画。
+ * 只认比底色更暗的像素，白字绿底的 Unit 标签不会被吃进来。
+ * 字母间的小缝可以跨过，词与词之间的空白就停下。
+ */
+function extendDarkLeft(
+  words: VisualWord[],
+  gray: Uint8Array,
+  bg: Uint8Array,
+  width: number,
+  medH: number,
+): VisualWord[] {
+  const height = (gray.length / width) | 0
+  const reach = Math.round(Math.max(12, medH * 2.6))
+  const maxEmpty = Math.round(Math.max(4, medH * 0.45))
+  return words.map((word) => {
+    const y0 = Math.max(0, Math.round(word.y) - 1)
+    const y1 = Math.min(height, Math.round(word.y + word.h) + 1)
+    const limit = Math.max(0, word.x - reach)
+    let x = word.x
+    let empty = 0
+    for (let col = word.x - 1; col >= limit; col -= 1) {
+      let dark = 0
+      for (let y = y0; y < y1; y += 1) {
+        const i = y * width + col
+        const g = gray[i]!
+        const b = bg[i]!
+        if (g + 28 < b && g < 170) dark += 1
+      }
+      if (dark >= 2) {
+        x = col
+        empty = 0
+      } else {
+        empty += 1
+        if (empty > maxEmpty) break
+      }
+    }
+    if (x === word.x) return word
+    return { ...word, x, w: word.w + (word.x - x) }
+  })
 }
 
 /** 词首被切下来的一两字母（case 的 ca、odd 的 o）并回后面的词。长条底纹不并。 */
@@ -420,6 +465,55 @@ function piecesOnLines(text: string, start: number, lines: VisualLine[]): Piece[
   return slicesOnLines(text, start, lines)
 }
 
+/** 每行从第一个够宽的词开始放 OCR 词，行首落在 Unit 栏里的碎片不占词。 */
+function dropGutterSlots(
+  slots: { x: number; y: number; w: number; h: number }[],
+  medH: number,
+): { x: number; y: number; w: number; h: number }[] {
+  const minW = Math.max(26, medH * 2.2)
+  const out: { x: number; y: number; w: number; h: number }[] = []
+  let i = 0
+  while (i < slots.length) {
+    const y = slots[i]!.y
+    const line: { x: number; y: number; w: number; h: number }[] = []
+    while (i < slots.length && Math.abs(slots[i]!.y - y) < 4) line.push(slots[i++]!)
+    const wide = line.find((slot) => slot.w >= minW)
+    const start = wide ? wide.x - medH * 0.35 : 0
+    out.push(...line.filter((slot) => slot.x + slot.w >= start))
+  }
+  return out
+}
+
+/** 只把一行开头的窄碎片并进后面的词，避免整行被收成一个盒子。 */
+function mergeLeadingNarrow(
+  slots: { x: number; y: number; w: number; h: number }[],
+  medH: number,
+): { x: number; y: number; w: number; h: number }[] {
+  const minW = Math.max(8, medH * 0.85)
+  const out: { x: number; y: number; w: number; h: number }[] = []
+  for (let i = 0; i < slots.length; i += 1) {
+    const slot = slots[i]!
+    const next = slots[i + 1]
+    const leading =
+      next &&
+      slot.w < minW &&
+      Math.abs(slot.y - next.y) < 4 &&
+      next.x - (slot.x + slot.w) <= medH * 1.6 &&
+      next.w >= slot.w
+    if (leading && next) {
+      const x = Math.min(slot.x, next.x)
+      const y = Math.min(slot.y, next.y)
+      const right = Math.max(slot.x + slot.w, next.x + next.w)
+      const bottom = Math.max(slot.y + slot.h, next.y + next.h)
+      out.push({ x, y, w: right - x, h: bottom - y })
+      i += 1
+      continue
+    }
+    out.push(slot)
+  }
+  return out
+}
+
 function packTokens(
   tokens: { text: string; start: number; end: number }[],
   lines: VisualLine[],
@@ -494,8 +588,11 @@ function packTokens(
       }
     }
   }
+  const wordSlots = mid.length ? mid : slots
+  const slotH = wordSlots.map((slot) => slot.h).sort((a, b) => a - b)
+  const med = slotH[slotH.length >> 1] || 12
   place(units, left)
-  place(words, mid.length ? mid : slots)
+  place(words, mergeLeadingNarrow(dropGutterSlots(wordSlots, med), med))
   place(pages, right)
   return out
 }

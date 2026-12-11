@@ -275,7 +275,9 @@ export function PdfPageView({
     // 只用选中的盒子。按字符下标去画会把同一段 OCR 里的页码和 Unit 标签也涂上。
     const rects = lineBandsForSpans(picked, width, height)
     if (rects.length === 0) return
-    const words = wordsInVisualOrder(picked, renderText)
+    // 用盒子上的整词，不用页文本里“中点落在盒子里”的别的词。
+    // 否则高亮已经盖住 burn，词表却从后面的粘连串开始。
+    const words = wordsInVisualOrder(picked)
     const anchor = clientAnchor(rects)
     onSelection({
       page: page.pageNumber,
