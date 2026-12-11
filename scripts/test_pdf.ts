@@ -44,6 +44,7 @@ import {
   updatePdfTranslations,
 } from '../src/domain/learning'
 import { ocrFailureMessage, pendingOcrPages } from '../src/domain/pdfOcr'
+import { alignOcrToVisual, findVisualLines, layoutOcrSpans, ocrBlockNeedsSplit } from '../src/domain/pdfOcrLayout'
 import {
   addPdfAnnotation,
   deletePdfAnnotation,
@@ -349,6 +350,104 @@ assert(
   Math.abs(stretchedBands[0]!.y * 792 * 1.3 - stretchedBands[1]!.y * 792 * 1.3) > 30,
   '相邻两行的横带上下分开',
 )
+
+console.log('扫描页 OCR 块按视觉行拆开，字符偏移仍落在原字符串上')
+assert(!ocrBlockNeedsSplit({ text: 'TABLE OF CONTENTS', height: 0.056 }), '单行标题不拆')
+assert(ocrBlockNeedsSplit({ text: 'Unit 1\nUnit 2', height: 0.04 }), '带换行的目录块要拆')
+assert(ocrBlockNeedsSplit({ text: 'a paragraph without newlines', height: 0.2 }), '比一行更高的块要拆')
+
+const twoRows: { words: { x: number; y: number; w: number; h: number }[] }[] = [
+  { words: [{ x: 10, y: 20, w: 40, h: 12 }] },
+  { words: [{ x: 10, y: 48, w: 40, h: 12 }] },
+]
+const splitLines = alignOcrToVisual('ab\ncd', twoRows)
+assert(splitLines !== null && splitLines.length === 2, '两行 OCR 对上两条视觉行')
+eq(splitLines?.[0]?.text, 'ab', '第一行仍是 ab')
+eq(splitLines?.[0]?.start, 0, '第一行偏移从 0 开始')
+eq(splitLines?.[1]?.text, 'cd', '第二行仍是 cd')
+eq(splitLines?.[1]?.start, 3, '换行没有被删掉，cd 仍从原下标 3 开始')
+assert(
+  splitLines!.every((piece) => 'ab\ncd'.slice(piece.start, piece.end) === piece.text),
+  '每一段都是原字符串的切片',
+)
+const oneLine = alignOcrToVisual('abcdef', twoRows)
+eq(oneLine?.map((piece) => piece.text).join(''), 'abcdef', '一行 OCR 按宽度分到多条视觉行，不改字')
+eq(oneLine?.[0]?.start, 0, '这一行的第一段仍从 0 开始')
+eq(oneLine?.[1]?.start, 3, '下一段紧接着，不另起一套下标')
+const crowded = alignOcrToVisual('ab\ncd', [{ words: [{ x: 0, y: 0, w: 40, h: 10 }, { x: 50, y: 0, w: 40, h: 10 }] }])
+assert(
+  crowded !== null && crowded.every((piece) => 'ab\ncd'.slice(piece.start, piece.end) === piece.text),
+  '视觉行比 OCR 行少时也不改写原文',
+)
+assert(crowded!.some((piece) => piece.start === 3 && piece.text.includes('cd')), 'cd 的原下标还在')
+
+function paintWords(width: number, height: number, glyphs: { x: number; y: number; w: number; h: number }[]): Uint8ClampedArray {
+  const data = new Uint8ClampedArray(width * height * 4)
+  data.fill(255)
+  for (const glyph of glyphs) {
+    for (let y = glyph.y; y < glyph.y + glyph.h; y += 1) {
+      for (let x = glyph.x; x < glyph.x + glyph.w; x += 1) {
+        const i = (y * width + x) * 4
+        data[i] = 0
+        data[i + 1] = 0
+        data[i + 2] = 0
+        data[i + 3] = 255
+      }
+    }
+  }
+  return data
+}
+const glyphs: { x: number; y: number; w: number; h: number }[] = []
+for (const rowY of [80, 140]) {
+  for (const wordX of [40, 130, 220]) {
+    for (let letter = 0; letter < 3; letter += 1) {
+      glyphs.push({ x: wordX + letter * 8, y: rowY, w: 5, h: 9 })
+    }
+  }
+}
+const inkW = 480
+const inkH = 900
+const inkPage = paintWords(inkW, inkH, glyphs)
+const visual = findVisualLines(inkPage, inkW, inkH)
+eq(visual.length, 2, '两行墨迹分成两条视觉行')
+assert(
+  visual.length === 2 &&
+    visual.every((line) => line.words.length === 3 && line.words.every((word) => word.w > word.h && word.h < 30)),
+  '每一行切成三个横词，不是竖条',
+)
+assert(
+  visual.length === 2 && Math.abs(visual[0]!.words[0]!.y - visual[1]!.words[0]!.y) > 20,
+  '上下两行没有并成一块',
+)
+const ocrPage = layoutOcrSpans(
+  inkPage,
+  inkW,
+  inkH,
+  [
+    { text: 'TABLE', x: 0.05, y: 0.01, width: 0.2, height: 0.04 },
+    { text: 'one two three\nfour five six', x: 0.02, y: 0.06, width: 0.9, height: 0.2 },
+  ],
+  inkW,
+  inkH,
+)
+eq(ocrPage[0]?.text, 'TABLE', '单行标题保持整块')
+eq(ocrPage[0]?.height, inkH * 0.04, '标题高度仍是原来的 OCR 框')
+const body = ocrPage.slice(1)
+assert(body.length > 1, '高块拆成多个词盒子')
+assert(body.every((span) => span.height < 40), '拆开后的盒子是一行高，不是整页高')
+assert(body.every((span) => span.width < 120), '拆开后的盒子是词宽，不是整栏宽')
+const bodySource = 'one two three\nfour five six'
+const secondBlockStart = 'TABLE'.length + 1
+assert(
+  body.every((span) => bodySource.slice(span.start - secondBlockStart, span.end - secondBlockStart) === span.text),
+  '词盒子的文本是原 OCR 的切片',
+)
+assert(body.every((span) => span.start >= secondBlockStart), '第二块的偏移接在第一块和间隔之后')
+const clicked = body.find((span) => span.y < 160)
+assert(clicked !== undefined, '第一视觉行上有词')
+const clickBand = lineBandsForRanges(ocrPage, [{ start: clicked!.start, end: clicked!.end }], inkW, inkH)
+eq(clickBand.length, 1, '点一个词只有一条选区')
+assert(clickBand[0]!.h * inkH < 40 && clickBand[0]!.w * inkW < 120, '这个词的选区是横的小盒子')
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

@@ -9,6 +9,7 @@ import {
   type PdfSelectionPoint,
   type PdfTextSpan,
 } from '@/domain/pdf'
+import { layoutOcrSpans, ocrBlockNeedsSplit } from '@/domain/pdfOcrLayout'
 import {
   markerWash,
   mixMarkerRgb,
@@ -85,6 +86,7 @@ export function PdfPageView({
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [spans, setSpans] = useState<PdfTextSpan[]>([])
   const [pageText, setPageText] = useState('')
+  const [ocrLayout, setOcrLayout] = useState<PdfTextSpan[] | null>(null)
   const [renderError, setRenderError] = useState('')
   const [visible, setVisible] = useState(false)
   const pointerCommit = useRef(0)
@@ -109,12 +111,17 @@ export function PdfPageView({
   /** 有原生文本层就用原生的；扫描页用 OCR 文本框生成同构的透明文本层 */
   const renderSpans = useMemo<PdfTextSpan[]>(() => {
     if (spans.length > 0) return spans
+    if (ocrLayout && ocrLayout.length > 0) return ocrLayout
     if (!ocrSpans?.length) return []
     let cursor = 0
-    return ocrSpans.map((s) => {
+    return ocrSpans.flatMap((s) => {
+      const next = cursor + s.text.length
+      const own = cursor
+      cursor = next + 1
+      if (ocrBlockNeedsSplit(s)) return []
       const span: PdfTextSpan = {
-        start: cursor,
-        end: cursor + s.text.length,
+        start: own,
+        end: next,
         text: s.text,
         x: s.x * width,
         y: s.y * height,
@@ -124,10 +131,9 @@ export function PdfPageView({
         advances: advancesFor(s.text),
         originY: 1,
       }
-      cursor += s.text.length + 1
-      return span
+      return [span]
     })
-  }, [spans, ocrSpans, width, height])
+  }, [spans, ocrSpans, ocrLayout, width, height])
 
   const renderText = spans.length > 0 ? pageText : textFromSpans(renderSpans)
 
@@ -146,10 +152,23 @@ export function PdfPageView({
     if (!visible) return
     let cancelled = false
     setRenderError('')
+    setOcrLayout(null)
     const canvas = canvasRef.current
     if (!canvas) return
     page
       .render(canvas, scale)
+      .then(() => {
+        if (cancelled) return
+        if (!ocrSpans?.some(ocrBlockNeedsSplit)) {
+          setOcrLayout(null)
+          return
+        }
+        const ctx = canvas.getContext('2d')
+        if (!ctx || canvas.width < 8 || canvas.height < 8) return
+        const image = ctx.getImageData(0, 0, canvas.width, canvas.height)
+        const laid = layoutOcrSpans(image.data, canvas.width, canvas.height, ocrSpans, width, height)
+        if (!cancelled) setOcrLayout(laid)
+      })
       .catch((err: unknown) => {
         if (!cancelled) setRenderError(err instanceof Error ? err.message : '页面渲染失败')
       })
@@ -171,7 +190,7 @@ export function PdfPageView({
       cancelled = true
       page.cancelRender()
     }
-  }, [page, scale, visible])
+  }, [page, scale, visible, ocrSpans, width, height])
 
   const pageAnns = useMemo(
     () => annotations.filter((a) => a.page === page.pageNumber && (a.pdf_rects?.length || a.end > a.start)),
