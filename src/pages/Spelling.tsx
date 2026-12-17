@@ -704,8 +704,7 @@ export function Spelling() {
       {word ? (
         <>
           <div className="flex-1">
-            <Card>
-              <CardBody className="space-y-3">
+            <div className="space-y-3 py-1">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-muted-foreground">
                     第 {doneCount + 1} 个 · {MODE_LABEL[session.selection_mode]}
@@ -720,45 +719,44 @@ export function Spelling() {
                   {word.definition_zh || '（这个词没有中文释义）'}
                 </div>
 
-                {/* V2 逐字母进度：只显示「用户已输对的字母」，不泄露未输入部分 */}
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="font-mono tracking-widest" data-testid="letter-progress">
-                    {(word.typed_prefix ?? '') ||
-                      Array.from({ length: Math.max(0, word.word.length) })
-                        .map(() => '_')
-                        .join('')}
-                    {(word.typed_prefix ?? '') &&
-                      Array.from({ length: Math.max(0, word.word.length - (word.typed_prefix ?? '').length) })
-                        .map(() => ' _')
-                        .join('')}
-                  </span>
-                  <span>· {word.word.length} 个字母 · 第 {(word.typed_prefix ?? '').length + 1} 个</span>
-                </div>
-
+                {/* V2 逐字母进度：只显示「用户已输对的字母」，不泄露未输入部分。
+                    进度与输入项同一行；长度由进度条下划线数量表达，不另写文字。 */}
                 <div>
                   <label htmlFor="spelling-input" className="mb-1 block text-sm font-medium">
                     逐字母拼写
                   </label>
-                  <input
-                    id="spelling-input"
-                    ref={inputRef}
-                    value={input}
-                    onChange={(e) => onLetterInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      // V2 无「整词提交」：回车不作为答题提交，避免误触把错误字母算成一次完整提交
-                      if (e.key === 'Enter') e.preventDefault()
-                    }}
-                    // 逐字母输入：关掉自动更正/首字母大写/拼写检查，避免浏览器改掉用户输入
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    maxLength={1}
-                    inputMode="text"
-                    enterKeyHint="done"
-                    disabled={!inputEnabled}
-                    placeholder={inputEnabled ? '逐字母输入，输错立即从头开始' : '正在取得本会话的写入权…'}
-                    className="w-full rounded-lg border border-border bg-card px-3 py-2.5 text-base outline-none focus:border-primary disabled:opacity-50"
-                  />
+                  <div className="flex items-center gap-3">
+                    <span className="shrink-0 font-mono tracking-widest text-muted-foreground" data-testid="letter-progress">
+                      {(word.typed_prefix ?? '') ||
+                        Array.from({ length: Math.max(0, word.word.length) })
+                          .map(() => '_')
+                          .join('')}
+                      {(word.typed_prefix ?? '') &&
+                        Array.from({ length: Math.max(0, word.word.length - (word.typed_prefix ?? '').length) })
+                          .map(() => ' _')
+                          .join('')}
+                    </span>
+                    <input
+                      id="spelling-input"
+                      ref={inputRef}
+                      value={input}
+                      onChange={(e) => onLetterInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        // V2 无「整词提交」：回车不作为答题提交，避免误触把错误字母算成一次完整提交
+                        if (e.key === 'Enter') e.preventDefault()
+                      }}
+                      // 逐字母输入：关掉自动更正/首字母大写/拼写检查，避免浏览器改掉用户输入
+                      autoCapitalize="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      maxLength={1}
+                      inputMode="text"
+                      enterKeyHint="done"
+                      disabled={!inputEnabled}
+                      placeholder={inputEnabled ? '逐字母输入，输错立即从头开始' : '正在取得本会话的写入权…'}
+                      className="min-w-0 flex-1 rounded-lg border border-border bg-card px-3 py-2.5 text-base outline-none focus:border-primary disabled:opacity-50"
+                    />
+                  </div>
                 </div>
 
                 {/* V2 逐字母反馈：错误时明确提示「进度清零 + 连对归零」 */}
@@ -805,8 +803,7 @@ export function Spelling() {
                     已跳过该词
                   </p>
                 )}
-              </CardBody>
-            </Card>
+            </div>
           </div>
 
           <div className="mt-4 flex gap-2">
