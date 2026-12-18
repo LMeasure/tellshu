@@ -585,7 +585,7 @@ const hovering = lineBandsForSpans(
   [
     placedSpan('stage unique', 0, 200, 40, 160),
     placedSpan('ghost', 14, 200, 70, 180),
-    placedSpan('electricity fact fold key', 20, 200, 88, 420),
+    placedSpan('electricity fact fold key', 20, 200, 93, 420),
     placedSpan('case exam happen', 48, 200, 130, 420),
   ],
   900,
@@ -600,7 +600,7 @@ const stressLine = lineBandsForSpans(
   [
     placedSpan('wise audience college', 0, 200, 40, 420),
     placedSpan('stress suddenly topic', 24, 200, 64, 180),
-    placedSpan('add blind button create', 48, 200, 96, 420),
+    placedSpan('add blind button create', 48, 200, 91, 420),
   ],
   900,
   400,
@@ -658,6 +658,20 @@ const gluedPick = pickSpansForDrag(
 const gluedTop = gluedPick.find((span) => span.y < 70)
 assert(gluedTop !== undefined && gluedTop.x >= 327, '同一个盒子吃进 exchange 时，横带仍从 introduce 起笔')
 assert(gluedTop !== undefined && gluedTop.text.startsWith('introduce'), '盒子左缘的 nge 不留在词里')
+const geLine = [
+  placedSpan('ge', 0, 250, 40, 28),
+  placedSpan('introduce', 2, 290, 40, 90),
+  placedSpan('offer', 12, 390, 40, 50),
+  placedSpan('active', 20, 200, 90, 80),
+]
+const gePick = pickSpansForDrag(geLine, 320, 48, 320, 140, 900)
+assert(!gePick.some((span) => span.text === 'ge'), 'exchange 末尾的 ge 不并进 introduce 那一行')
+const geBand = lineBandsForSpans(
+  gePick.filter((span) => span.y < 70),
+  900,
+  400,
+)
+assert(geBand.length === 1 && geBand[0]!.x * 900 >= 289, '第一行左缘停在 introduce，不从 ge 开始')
 const airSpans = [
   placedSpan('Unit5', 0, 30, 80, 46),
   placedSpan('burn', 6, 220, 40, 200),

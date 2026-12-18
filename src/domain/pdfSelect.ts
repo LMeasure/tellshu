@@ -353,13 +353,18 @@ function isGapMark(
     (line) => line !== box && line.w >= medH * 4 && line.h >= medH * 0.55 && line.h <= medH * 2.4,
   )
   if (lines.length === 0) return false
-  // 画出来贴在更宽文字行上方或下方、间隙不到一行的窄带。
-  // 阈值停在大约 0.22 行高：electricity 上方那条空带更近，stress 这种短行更远，不能一起丢掉。
+  // 贴着更宽行的窄带不画。上方那条用这一页量到的空隙：大约 0.4 行高，
+  // 比 stress, suddenly, topic 到下一行的空隙（大约 0.7 行高）更近。
   const stick = Math.max(2, medH * 0.22)
+  const above = Math.max(stick, medH * 0.55)
   for (const line of lines) {
     if (line.w < box.w * 1.7) continue
     const overlap = Math.min(box.right, line.right) - Math.max(box.x, line.x)
     if (overlap < box.w * 0.6) continue
+    if (box.bottom <= line.top + 1) {
+      const gap = line.top - box.bottom
+      if (gap >= 0 && gap <= above) return true
+    }
     const gap = box.top >= line.bottom ? box.top - line.bottom : line.top >= box.bottom ? line.top - box.bottom : -1
     if (gap >= 0 && gap <= stick) return true
   }
@@ -581,7 +586,13 @@ export function pickSpansForDrag(
     }
   }
   const medH = medSpanHeight(selected)
-  const grown = absorbAdjacentWords(absorbLeadingLetters(selected, spans, medH), spans, medH, upper.x, upper.y)
+  const grown = absorbAdjacentWords(
+    absorbLeadingLetters(selected, spans, medH, upper.x, upper.y),
+    spans,
+    medH,
+    upper.x,
+    upper.y,
+  )
   return clipPastUnitLabels(clipFirstLineToAnchor(grown, upper.x, upper.y), spans, medH)
 }
 
@@ -676,8 +687,8 @@ function absorbAdjacentWords(
         const underBand = center >= left - 2 && center <= right + 2
         const leading = before >= -2 && before <= reach && (fence === -Infinity || spanRight > fence + medH * 0.15)
         const trailing = after >= -2 && after <= reach
-        // 拖动起点那一行不再向左并进起点前面的词。exchange 的后半截不能涂上。
-        if (anchorLine && spanRight < anchorX - 1) continue
+        // 起点那一行，左边伸过指针的盒子也不并。exchange 的盒子往往盖住 introduce。
+        if (anchorLine && span.x < anchorX - 1) continue
         if (!underBand && !leading && !trailing) continue
         have.add(span)
         added = true
@@ -706,7 +717,13 @@ function clipPastUnitLabels(
 }
 
 /** case 的「ca」、odd 的「o」常常单独成一个窄盒子，落在单词栏左缘外面。把它并回来。Unit 标签更远，不并。 */
-function absorbLeadingLetters(selected: PdfTextSpan[], all: readonly PdfTextSpan[], medH: number): PdfTextSpan[] {
+function absorbLeadingLetters(
+  selected: PdfTextSpan[],
+  all: readonly PdfTextSpan[],
+  medH: number,
+  anchorX = -Infinity,
+  anchorY = -Infinity,
+): PdfTextSpan[] {
   if (selected.length === 0) return selected
   const reach = Math.max(14, medH * 1.5)
   const maxFrag = Math.max(16, medH * 2)
@@ -717,6 +734,8 @@ function absorbLeadingLetters(selected: PdfTextSpan[], all: readonly PdfTextSpan
     const left = Math.min(...line.map((span) => span.x))
     const top = Math.min(...line.map((span) => span.y))
     const bottom = Math.max(...line.map((span) => span.y + span.height))
+    const anchorLine = anchorY >= top - 4 && anchorY <= bottom + 4
+    const nextText = [...line].sort((a, b) => a.x - b.x)[0]?.text ?? ''
     for (const span of all) {
       if (have.has(span)) continue
       if (isPageNumberText(span.text) || isUnitLabelText(span.text)) continue
@@ -726,11 +745,22 @@ function absorbLeadingLetters(selected: PdfTextSpan[], all: readonly PdfTextSpan
       if (overlap < Math.min(span.height, bottom - top) * 0.45) continue
       const hole = left - (span.x + span.width)
       if (hole < -2 || hole > reach) continue
+      // ca 接到 se 上仍是 case。ge 接到 introduce 上不是一个词，不能涂进第一行。
+      if (anchorLine && span.x + span.width < anchorX - 1 && !fragmentStartsWord(span.text, nextText)) continue
       extra.push(span)
       have.add(span)
     }
   }
   return extra.length ? [...selected, ...extra] : selected
+}
+
+function fragmentStartsWord(fragment: string, next: string): boolean {
+  const head = fragment.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const tail = next.toLowerCase().replace(/^[^a-z0-9]+/, '').replace(/[^a-z0-9].*$/, '')
+  if (!head || !tail) return false
+  const joined = head + tail
+  if (BREAK_WORDS.has(joined) || CONTENTS_WORDS.includes(joined)) return true
+  return closeWord(joined, 1) === joined
 }
 
 function medSpanHeight(spans: readonly PdfTextSpan[]): number {
