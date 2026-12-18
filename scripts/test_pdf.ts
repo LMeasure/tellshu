@@ -522,6 +522,65 @@ const below = lineBandsForSpans(
 )
 eq(below.length, 1, '130% 时最后一行下面的小方块不画出来')
 assert(below[0]!.y * 400 < 120, '小方块没有把横带拉到文字下面')
+const wideStub = lineBandsForSpans(
+  [placedSpan('list taste', 0, 200, 100, 280), placedSpan('stub', 10, 188, 124, 48)],
+  900,
+  400,
+)
+eq(wideStub.length, 1, '行下比一个字母宽的方块也不画')
+const overlapStub = lineBandsForSpans(
+  [placedSpan('list main mark taste', 0, 200, 100, 420), placedSpan('dot', 20, 188, 114, 36)],
+  900,
+  400,
+)
+eq(overlapStub.length, 1, '顶边压进最后一行、中心在行下的方块不画')
+assert(overlapStub[0]!.y * 400 < 110, '压进的方块没有把横带拉低')
+const gapFrag = lineBandsForSpans(
+  [
+    placedSpan('shy bell', 0, 200, 40, 180),
+    placedSpan('speck', 8, 360, 64, 36),
+    placedSpan('active believe', 14, 200, 96, 180),
+    placedSpan('case exam', 28, 200, 150, 180),
+  ],
+  900,
+  400,
+)
+eq(gapFrag.length, 3, '行距里的碎块不画成横带')
+assert(
+  gapFrag.every((band) => {
+    const y = band.y * 400
+    return y < 55 || (y > 85 && y < 110) || y > 140
+  }),
+  'active 和 electricity 上方的空隙不再铺一条蓝带',
+)
+const stuck = lineBandsForSpans(
+  [
+    placedSpan('shy bell block borrow', 0, 200, 20, 420),
+    placedSpan('ghost', 24, 200, 37, 188),
+    placedSpan('active believe environment', 30, 200, 70, 420),
+    placedSpan('case exam happen lazy', 60, 200, 120, 420),
+  ],
+  900,
+  400,
+)
+eq(stuck.length, 3, '贴在下一行上面的空带不画')
+assert(
+  stuck.every((band) => {
+    const y = band.y * 400
+    return y < 30 || (y > 60 && y < 90) || y > 110
+  }),
+  'active 上方那一块不在行距里',
+)
+const shortLine = lineBandsForSpans(
+  [
+    placedSpan('special cheer contest', 0, 200, 20, 420),
+    placedSpan('stage unique', 24, 200, 52, 150),
+    placedSpan('electricity fact fold', 40, 200, 100, 420),
+  ],
+  900,
+  400,
+)
+eq(shortLine.length, 3, '行距正常的短行 stage, unique 仍要画')
 const aligned = lineBandsForSpans(
   [
     placedSpan('burn', 0, 200, 40, 160),

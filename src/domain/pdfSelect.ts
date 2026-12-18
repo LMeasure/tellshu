@@ -296,12 +296,14 @@ export function lineBandsForSpans(
   }
   const heights = pending.map((frag) => frag.h).sort((a, b) => a - b)
   const medH = heights[heights.length >> 1] ?? 14
-  const kept = groups.filter((group) => !isDetachedSliver(group, groups, medH))
+  const bounds = groups.map(groupBounds)
+  const kept = groups.filter((group, index) => !isGapMark(bounds[index]!, bounds, medH))
   const rowLeft = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.x))
   const rowTop = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.y))
-  const lefts = kept.map(rowLeft).sort((a, b) => a - b)
+  const textGroups = kept.filter((group) => isTextLineBox(groupBounds(group), medH))
+  const lefts = textGroups.map(rowLeft).sort((a, b) => a - b)
   const columnLeft = lefts[lefts.length >> 1] ?? 0
-  const topMost = kept.reduce((min, group) => Math.min(min, rowTop(group)), Infinity)
+  const topMost = textGroups.reduce((min, group) => Math.min(min, rowTop(group)), Infinity)
   const alignTol = Math.max(6, medH * 0.35)
   return kept.map((group) => {
     const hs = group.map((frag) => frag.h).sort((a, b) => a - b)
@@ -309,32 +311,62 @@ export function lineBandsForSpans(
     const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
     const y = ys[ys.length >> 1] ?? group[0]!.y
     let x = rowLeft(group)
-    const isTopLine = Math.abs(rowTop(group) - topMost) <= Math.max(4, medH * 0.6)
-    // 100% 时 airplane 的盒子偏左，没进选区，但这行高亮从 airport 才开始。
-    // 其它整行已经从单词栏左缘画起，把中间行补到同一条左缘。不改最上面那一行，避免把拖动起点前面的词涂上。
-    if (!isTopLine && kept.length >= 3 && x > columnLeft + alignTol) x = columnLeft
+    const box = groupBounds(group)
+    const isTopLine = Number.isFinite(topMost) && Math.abs(rowTop(group) - topMost) <= Math.max(4, medH * 0.6)
+    // 只把真正的文字行补到单词栏左缘，盖住 100% 时从 airport 才开始的 airplane。
+    // 行与行之间的碎块不补，否则会在 active、electricity 上方拉出一条空带。
+    if (
+      textGroups.length >= 3 &&
+      isTextLineBox(box, medH) &&
+      !isTopLine &&
+      x > columnLeft + alignTol
+    ) {
+      x = columnLeft
+    }
     const right = Math.max(...group.map((frag) => frag.x + frag.w))
     return toPdfRect({ x, y, w: Math.max(0, right - x), h, angle: 0, originY: 1 }, pageWidth, pageHeight)
   })
 }
 
-/** 贴在文字行上方或下方、又细又碎的盒子。不并进横带，也不单独画出来。 */
-function isDetachedSliver(group: readonly GlyphFrag[], groups: readonly GlyphFrag[][], medH: number): boolean {
-  const width = Math.max(...group.map((frag) => frag.x + frag.w)) - Math.min(...group.map((frag) => frag.x))
-  const height = group.reduce((sum, frag) => sum + frag.h, 0) / group.length
-  const small = width < medH * 1.15 && height < medH * 1.15
-  if (!small) return false
+function groupBounds(group: readonly GlyphFrag[]): { x: number; right: number; top: number; bottom: number; w: number; h: number } {
+  const x = Math.min(...group.map((frag) => frag.x))
+  const right = Math.max(...group.map((frag) => frag.x + frag.w))
   const top = Math.min(...group.map((frag) => frag.y))
   const bottom = Math.max(...group.map((frag) => frag.y + frag.h))
-  return groups.some((other) => {
-    if (other === group) return false
-    const otherW = Math.max(...other.map((frag) => frag.x + frag.w)) - Math.min(...other.map((frag) => frag.x))
-    if (otherW < Math.max(24, medH * 1.4)) return false
-    const otherTop = Math.min(...other.map((frag) => frag.y))
-    const otherBottom = Math.max(...other.map((frag) => frag.y + frag.h))
-    const gap = top >= otherBottom ? top - otherBottom : otherTop >= bottom ? otherTop - bottom : 0
-    return gap < medH * 2
-  })
+  const hs = group.map((frag) => frag.h).sort((a, b) => a - b)
+  return { x, right, top, bottom, w: right - x, h: hs[hs.length >> 1] ?? bottom - top }
+}
+
+function isTextLineBox(box: { w: number; h: number }, medH: number): boolean {
+  return box.w >= medH * 3 && box.h >= medH * 0.55 && box.h <= medH * 2
+}
+
+/** 贴在更宽的文字行上、或落在行距和最后一行下面的盒子。不单独画出来。 */
+function isGapMark(
+  box: { x: number; right: number; top: number; bottom: number; w: number; h: number },
+  boxes: readonly { x: number; right: number; top: number; bottom: number; w: number; h: number }[],
+  medH: number,
+): boolean {
+  const lines = boxes.filter(
+    (line) => line !== box && line.w >= medH * 4 && line.h >= medH * 0.55 && line.h <= medH * 2.4,
+  )
+  if (lines.length === 0) return false
+  // active / electricity 上方那条，和最后一行下面的小方块，都贴着更宽的文字行，中间几乎没有行距。
+  const stick = Math.max(2, medH * 0.22)
+  for (const line of lines) {
+    if (line.w < box.w * 1.7) continue
+    const overlap = Math.min(box.right, line.right) - Math.max(box.x, line.x)
+    if (overlap < box.w * 0.6) continue
+    const gap = box.top >= line.bottom ? box.top - line.bottom : line.top >= box.bottom ? line.top - box.bottom : -1
+    if (gap >= 0 && gap <= stick) return true
+  }
+  const cy = (box.top + box.bottom) / 2
+  const onLine = lines.some((line) => cy >= line.top && cy <= line.bottom)
+  const lowestLine = lines.reduce((a, b) => (a.bottom > b.bottom ? a : b))
+  // 中心已经落到最后一行文字的下面，而且比那一行窄。包括贴着行底、顶边还压进一点的小方块。
+  if (cy > lowestLine.bottom && box.w < lowestLine.w * 0.55) return true
+  if (isTextLineBox(box, medH) && box.w >= medH * 4) return false
+  return !onLine
 }
 
 interface SpanRun {
