@@ -713,7 +713,7 @@ function page3Bands(zoom: 'zoom130' | 'zoom100', ax: number, ay: number, bx: num
 }
 const intro130 = page3Bands('zoom130', 249.6, 182.14, 283.92, 632.67)
 const introFirst = intro130.find((band) => Math.abs(band.y - 176.07) < 1)
-assert(introFirst !== undefined && introFirst.x > 210 && introFirst.x < 216, '130% 第一行从 introduce 词首起笔，不从 209 开始')
+assert(introFirst !== undefined && introFirst.x > 217 && introFirst.x < 221, '130% 第一行从 introduce 的 i 起笔，不留在 exchange 的 ge 上')
 const burn100 = page3Bands('zoom100', 120, 140.11, 432, 669.36)
 assert(!burn100.some((band) => Math.abs(band.y - 243) < 1), '100% electricity 上方那条空隙横带不画')
 assert(burn100.some((band) => Math.abs(band.y - 232) < 1), '100% 的 stage, unique 短行仍画')

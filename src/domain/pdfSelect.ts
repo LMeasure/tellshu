@@ -653,7 +653,7 @@ function isSpanWordChar(ch: string): boolean {
 
 /**
  * 起点落在粘连盒子里时，OCR 串往往没有空格。按印出的词和字宽把左缘收到该词词首。
- * 字宽用这一页的行高来估：10px 高时大约 4.6px，introduce 从约 212 起，而不是盒子左缘 209。
+ * 字宽按放大图上的字母：10px 行高时 g 在 211 附近，逗号之后的 i 大约从 219 起。
  */
 function clipAnchorLineToPrintedWord(
   selected: PdfTextSpan[],
@@ -663,11 +663,14 @@ function clipAnchorLineToPrintedWord(
   medH: number,
 ): PdfTextSpan[] {
   const onLine = (span: PdfTextSpan) => anchorY >= span.y - 4 && anchorY <= span.y + span.height + 4
+  const anchorSpan = all.find((span) => onLine(span) && anchorX >= span.x && anchorX <= span.x + span.width)
+  // 只有粘在一起、字符串里没有逗号或空格的盒子才按印出的词裁。ca 和 se 这种切开的词仍靠原样拼接。
+  if (!anchorSpan || anchorSpan.text.length < 8 || /[\s,]/.test(anchorSpan.text)) return selected
   const line = all.filter((span) => onLine(span) && !isMarginNoise(span.text) && span.text.trim()).sort((a, b) => a.x - b.x)
   if (line.length === 0) return selected
   const printed = recoverContentsWords(line.map((span) => span.text)) ?? line.flatMap((span) => splitGluedToken(span.text))
   if (printed.length === 0) return selected
-  const letter = Math.max(3.2, medH * 0.46)
+  const letter = Math.max(3.2, medH * 0.514)
   let cursor = line[0]!.x
   let wordStart = cursor
   let hitWord = ''
