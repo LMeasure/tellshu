@@ -581,6 +581,24 @@ const shortLine = lineBandsForSpans(
   400,
 )
 eq(shortLine.length, 3, '行距正常的短行 stage, unique 仍要画')
+const hovering = lineBandsForSpans(
+  [
+    placedSpan('stage unique', 0, 200, 40, 160),
+    placedSpan('ghost', 14, 200, 78, 200),
+    placedSpan('electricity fact fold key', 20, 200, 110, 420),
+    placedSpan('case exam happen', 48, 200, 150, 420),
+  ],
+  900,
+  400,
+)
+eq(hovering.length, 3, 'electricity 上方空带不画')
+assert(
+  hovering.every((band) => {
+    const y = band.y * 400
+    return y < 60 || y > 100
+  }),
+  '空带不留在虚线和 electricity 之间',
+)
 const aligned = lineBandsForSpans(
   [
     placedSpan('burn', 0, 200, 40, 160),
@@ -603,6 +621,23 @@ const partialTop = lineBandsForSpans(
 )
 const topBand = partialTop.find((band) => Math.abs(band.y * 400 - 40) < 8)
 assert(topBand !== undefined && Math.abs(topBand.x * 900 - 300) < 1, '拖动起点那一行不向左补出未选的词')
+const introSpans = [
+  placedSpan('burn', 0, 200, 40, 70),
+  placedSpan('nge', 4, 278, 40, 42),
+  placedSpan('introduce', 8, 330, 40, 90),
+  placedSpan('offer', 18, 430, 40, 50),
+  placedSpan('active', 24, 200, 90, 80),
+  placedSpan('case', 30, 200, 140, 80),
+]
+const introPick = pickSpansForDrag(introSpans, 360, 48, 360, 150, 900)
+assert(introPick.some((span) => span.text === 'introduce'), '从 introduce 起拖要选中 introduce')
+assert(!introPick.some((span) => span.text === 'nge' || span.text === 'burn'), '起点前面的 exchange 和 burn 不进选区')
+const introBand = lineBandsForSpans(
+  introPick.filter((span) => span.y < 70),
+  900,
+  400,
+)
+assert(introBand.length === 1 && introBand[0]!.x * 900 >= 329, '第一行高亮从 introduce 开始，不涂到 exchange')
 const airSpans = [
   placedSpan('Unit5', 0, 30, 80, 46),
   placedSpan('burn', 6, 220, 40, 200),

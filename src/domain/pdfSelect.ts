@@ -351,14 +351,20 @@ function isGapMark(
     (line) => line !== box && line.w >= medH * 4 && line.h >= medH * 0.55 && line.h <= medH * 2.4,
   )
   if (lines.length === 0) return false
-  // active / electricity 上方那条，和最后一行下面的小方块，都贴着更宽的文字行，中间几乎没有行距。
+  // 贴着更宽行的碎块，以及悬在下一行文字上方、还没挨到字的空带。
+  // 短行在更宽的行下面，间隙是正常行距，不在这里丢掉。
   const stick = Math.max(2, medH * 0.22)
+  const hover = Math.max(stick, medH * 1.05)
   for (const line of lines) {
-    if (line.w < box.w * 1.7) continue
+    if (line.w < box.w * 1.45) continue
     const overlap = Math.min(box.right, line.right) - Math.max(box.x, line.x)
-    if (overlap < box.w * 0.6) continue
+    if (overlap < box.w * 0.5) continue
+    if (box.bottom <= line.top + 1) {
+      const gap = line.top - box.bottom
+      if (gap >= 0 && gap <= hover) return true
+    }
     const gap = box.top >= line.bottom ? box.top - line.bottom : line.top >= box.bottom ? line.top - box.bottom : -1
-    if (gap >= 0 && gap <= stick) return true
+    if (gap >= 0 && gap <= stick && line.w >= box.w * 1.7) return true
   }
   const cy = (box.top + box.bottom) / 2
   const onLine = lines.some((line) => cy >= line.top && cy <= line.bottom)
@@ -578,7 +584,7 @@ export function pickSpansForDrag(
     }
   }
   const medH = medSpanHeight(selected)
-  const grown = absorbAdjacentWords(absorbLeadingLetters(selected, spans, medH), spans, medH)
+  const grown = absorbAdjacentWords(absorbLeadingLetters(selected, spans, medH), spans, medH, upper.x, upper.y)
   return clipPastUnitLabels(grown, spans, medH)
 }
 
@@ -605,7 +611,13 @@ function sameInkLine(span: PdfTextSpan, top: number, bottom: number): boolean {
  * 行首 airplane、行尾 price 到 taste 和已选词在同一行，只是中心落在栏外。
  * 并进单词栏。Unit 标签留在栏的左边，不并。
  */
-function absorbAdjacentWords(selected: PdfTextSpan[], all: readonly PdfTextSpan[], medH: number): PdfTextSpan[] {
+function absorbAdjacentWords(
+  selected: PdfTextSpan[],
+  all: readonly PdfTextSpan[],
+  medH: number,
+  anchorX = -Infinity,
+  anchorY = -Infinity,
+): PdfTextSpan[] {
   if (selected.length === 0) return selected
   const reach = Math.max(18, medH * 4)
   const have = new Set(selected)
@@ -619,6 +631,7 @@ function absorbAdjacentWords(selected: PdfTextSpan[], all: readonly PdfTextSpan[
       const top = Math.min(...line.map((span) => span.y))
       const bottom = Math.max(...line.map((span) => span.y + span.height))
       const fence = pageUnitFence(all)
+      const anchorLine = anchorY >= top - 4 && anchorY <= bottom + 4
       for (const span of all) {
         if (have.has(span) || isMarginNoise(span.text)) continue
         if (!sameInkLine(span, top, bottom)) continue
@@ -629,6 +642,8 @@ function absorbAdjacentWords(selected: PdfTextSpan[], all: readonly PdfTextSpan[
         const underBand = center >= left - 2 && center <= right + 2
         const leading = before >= -2 && before <= reach && (fence === -Infinity || spanRight > fence + medH * 0.15)
         const trailing = after >= -2 && after <= reach
+        // 拖动起点那一行不再向左并进起点前面的词。exchange 的后半截不能涂上。
+        if (anchorLine && spanRight < anchorX - 1) continue
         if (!underBand && !leading && !trailing) continue
         have.add(span)
         added = true
