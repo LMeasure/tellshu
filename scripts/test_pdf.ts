@@ -520,8 +520,50 @@ eq(
   '缺了字母但能对上词库的粘连串按印出的词拆开',
 )
 eq(wordsInVisualOrder([placedSpan('rpare', 0, 0, 0, 40)]).join('|'), 'prepare', 'rpare 补成 prepare')
-eq(wordsInVisualOrder([placedSpan('keymid', 0, 0, 0, 40)]).join('|'), 'key|mid', 'keymid 拆成 key 和 mid')
-eq(wordsInVisualOrder([placedSpan('ak', 0, 0, 0, 20)]).join('|'), 'ak', '太短的碎片不猜成别的词')
+eq(wordsInVisualOrder([placedSpan('keymid', 0, 0, 0, 40)]).join('|'), 'key|mind', 'keymid 拆成印出来的 key 和 mind')
+eq(wordsInVisualOrder([placedSpan('ak', 0, 0, 0, 20)]).join('|'), 'ak', '单独一个太短的碎片不猜成别的词')
+const gapText = 'burn,bowlconfuse,knock'
+eq(
+  wordsInVisualOrder(
+    [placedSpan('burn', 0, 210, 100, 40), placedSpan('knock', 'burn,bowlconfuse,'.length, 210, 140, 40)],
+    gapText,
+  ).join('|'),
+  'burn|bowl|confuse|knock',
+  '落在单词栏外面的词仍按原文顺序补进词表',
+)
+const contentsOcr = `Unit1burn,echaneitroduceofeardonopular,rpare,reason,ak shy;bell,blockborrow,bowlconfuse,kock,resul,em,mart,sujct 6
+Unit2active, believe,environment,forest, human, hunt, path, safe, service,wild; area, choice, enter,important, lie,mad, nature, protect, shout, usually 12
+amazing, attend, event, express, grade, part, save, set, space,
+Unit3special; cheer, contest, gift, magazine, perform, public, scene, secret,18
+stage, unique
+Unit4electricity,fact,old,keymid,ower,ock,olve,tick,trafic;advice,case, exam, happen, lazy, message, stupid, succeed,terrible, upset 24
+airplane, airportculture,decide,leave,modern,order, sand,spot,
+Unit5strange;bill,blow,century,custom,experienceinternational,slad 30
+journey, meal, return
+Unit6actually, camp,collect,form, kick, reach, review,simple, soccer,symbol; allowba,eerci,forceleaf,member,al,sintp,at 36
+afraid,fair,ocus,forein,habit,inventlanguagenation,l,
+Unit7wise; audience,college,comfortable,honest, imagine,level, sentnce,42
+stress, suddenly, topic
+add,blind, buton,create, memory, prince, string,thick,tight,
+Unit8tradition; board, brain,celebrate, especially, hole, item,match,princess,48
+social, tear
+Unit9cross, finally,follow, heat,rainbow,spread,tired,tower, unit,vote;climb,describe,energy,engine,field,include,perfect, rise, shape, soe 54
+bake, communicate,deliver,direct, goal, history,inform,mail, march,
+Unit 10whole; appearcommunitystivalinterviwillionwspaper,or,60
+sport, support, uniform
+Unit 11brave, goat,hang,ice,insect,raise,roll,sore,tent,village; accident,66
+adventure,corn,develop,medicine, own, product, quite, roof, rope
+Unit12carrot,cause,eximntrygroundil,ix,ossibleot,roud;l 72
+list, main, mark,mistake,price,several, share, soil,taste`
+const contentsSpans = contentsOcr.split('\n').map((line, index) => placedSpan(line, 0, 220, 280 + index * 20, 500))
+const contentsWords = wordsInVisualOrder(contentsSpans)
+const contentsExpected = `burn exchange introduce offer pardon popular prepare reason shake shy bell block borrow bowl confuse knock result seem smart subject active believe environment forest human hunt path safe service wild area choice enter important lie mad nature protect shout usually amazing attend event express grade part save set space special cheer contest gift magazine perform public scene secret stage unique electricity fact fold key mind power sock solve stick traffic advice case exam happen lazy message stupid succeed terrible upset airplane airport culture decide leave modern order sand spot strange bill blow century custom experience international island journey meal return actually camp collect form kick reach review simple soccer symbol allow bat exercise force leaf member real sign step treat afraid fair focus foreign habit invent language nation still wise audience college comfortable honest imagine level sentence stress suddenly topic add blind button create memory prince string thick tight tradition board brain celebrate especially hole item match princess social tear cross finally follow heat rainbow spread tired tower unit vote climb describe energy engine field include perfect rise shape stone bake communicate deliver direct goal history inform mail march whole appear community festival interview million newspaper report sport support uniform brave goat hang ice insect raise roll sore tent village accident adventure corn develop medicine own product quite roof rope carrot cause experiment fry ground kill mix possible pot proud lay list main mark mistake price several share soil taste`.split(' ')
+eq(contentsWords.join(' '), contentsExpected.join(' '), '目录页 OCR 按印出的词表还原，unit 保留，keymid 是 key mind')
+eq(
+  wordsInVisualOrder([placedSpan('the reason is simple today', 0, 0, 0, 200)]).join('|'),
+  'the|reason|is|simple|today',
+  '普通句子不对齐到目录词表',
+)
 const caseLine = [
   placedSpan('ca', 0, 195, 100, 18),
   placedSpan('se, exam', 2, 233, 100, 80),

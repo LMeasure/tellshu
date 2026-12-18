@@ -52,7 +52,20 @@ function normalizeBase(raw: string): string {
   return base.endsWith('/') ? base : `${base}/`
 }
 
+function pageHostname(): string {
+  const loc = (globalThis as { location?: { hostname?: string } }).location
+  return typeof loc?.hostname === 'string' ? loc.hostname : ''
+}
+
+/** 本机页面走同源 /data，交给 dev / preview 代理。5174 不在词库 CORS 允许列表里。 */
+function pageIsLocalhost(): boolean {
+  const host = pageHostname()
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]'
+}
+
 function resolveBase(): string {
+  // 生产站点不是 localhost，仍用构建期的 VITE_DATA_BASE_URL。
+  if (pageIsLocalhost()) return SAME_ORIGIN_BASE
   const runtime = (globalThis as unknown as RuntimeOverride).__SHUSHU_DATA_BASE__
   if (runtime) return normalizeBase(runtime)
   const env = import.meta.env?.VITE_DATA_BASE_URL
@@ -159,6 +172,13 @@ export type FetchJsonResult<T> = FetchJsonOk<T> | FetchJsonErr
 const inflight = new Map<string, Promise<FetchJsonResult<unknown>>>()
 
 /**
+ * 本会话词库主机已经网络失败（CORS、断网、超时）。
+ * 选区里每个词都会再拉索引；不记住的话，一个词要等一轮超时。
+ * 404 不走这里，索引文件稍后出现仍然能读到。
+ */
+let dataNetworkDown = false
+
+/**
  * 有界 LRU 缓存。**只缓存成功结果**——网络抖动导致的空结果如果被缓存，
  * 用户刷新前就再也拿不到数据了。
  */
@@ -206,6 +226,7 @@ const cache = new LruPromiseCache(48)
 export function clearDataCache(): void {
   cache.clear()
   inflight.clear()
+  dataNetworkDown = false
 }
 
 /** 当前缓存条目数（调试用）。 */
@@ -296,6 +317,7 @@ export async function fetchJson<T>(
     const pending = inflight.get(rel)
     if (pending) return pending as Promise<FetchJsonResult<T>>
   }
+  if (dataNetworkDown) return { ok: false, reason: 'network' }
 
   const task = loadJson<T>(rel, opts).then(
     (result) => {
@@ -333,6 +355,7 @@ async function runFetchJson<T>(
   const retries = opts.retries ?? DEFAULT_RETRIES
   const external = opts.signal
   let lastStatus: number | undefined
+  let sawNetwork = false
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     if (attempt > 0) await sleep(400 * attempt)
     const { signal, dispose } = createTimeoutSignal(timeoutMs, external)
@@ -372,8 +395,10 @@ async function runFetchJson<T>(
       if (external?.aborted) return { ok: false, reason: 'aborted' }
       if (!isRetryable(error)) {
         console.error(`[dataClient] 读取失败 ${url}`, error)
+        dataNetworkDown = true
         return { ok: false, reason: 'network' }
       }
+      sawNetwork = true
       lastStatus = undefined
       if (attempt === retries) {
         console.error(`[dataClient] 拉取失败（已重试 ${retries} 次）${url}`, error)
@@ -381,6 +406,11 @@ async function runFetchJson<T>(
     } finally {
       dispose()
     }
+  }
+  if (sawNetwork) {
+    dataNetworkDown = true
+    console.warn(`[dataClient] 数据网络不可用 ${url}，本会话不再逐词重试`)
+    return { ok: false, reason: 'network' }
   }
   console.warn(`[dataClient] 数据不可用 ${url}${lastStatus ? ` (HTTP ${lastStatus})` : ''}`)
   return { ok: false, reason: 'http', status: lastStatus }

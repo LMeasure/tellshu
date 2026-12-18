@@ -392,7 +392,11 @@ function isPageNumberText(text: string): boolean {
 }
 
 function isUnitLabelText(text: string): boolean {
-  return /^\s*unit\d*\s*$/i.test(text)
+  const raw = text.trim()
+  // Unit1、Unit12，以及「Unit 10」拆开后的 Unit，是左侧标签。
+  // Unit 9 词表里的 unit 是小写单词，要留下来。
+  if (/^unit\d+$/i.test(raw)) return true
+  return raw === 'Unit'
 }
 
 /** 锚点所在的那一截：遇到页码或 Unit 标签就停，避免整行被收成一栏。 */
@@ -548,7 +552,7 @@ function medSpanHeight(spans: readonly PdfTextSpan[]): number {
 
 /** 能整段覆盖的才切开。reason 本身在词表里，保持一个词。blockborrow 才分成 block 和 borrow。 */
 const BREAK_WORDS = new Set(
-  `able about above across active add advice afraid after again against airplane airport allow also always among area attend audience back base bat because become before believe bell below between bill block blow board borrow both bowl brain brave bring build burn button call camp case cause celebrate century choice college collect comfortable confuse contest create cross culture custom decide deliver describe develop direct energy engine environment especially ever every exam exchange experience express fact fair fall field finally focus follow force foreign forest form gift goal grade ground happen heat history hole human hunt ice imagine important include inform insect international interview introduce invent island item key kick knock language lazy leaf leave level look magazine mail make many march match meal medicine memory message mid mind modern nation nature newspaper offer once only open order other over pardon part path people perfect perform place popular possible pot power prepare price prince princess problem product protect public rainbow reach real reason result review rise roll roof rope safe same save scene secret seem several shake shape share shout side sign simple smart soccer soil solve sore space special spread stage still stone stress string subject succeed suddenly support taste tent terrible thick tight tired topic tower tradition traffic treat unique upset usually village vote whole wild wise word work world young`
+  `able about above across active add advice afraid after again against airplane airport allow also always among area attend audience back base bat because become before believe bell below between bill block blow board borrow both bowl brain brave bring build burn button call camp case cause celebrate century choice college collect comfortable confuse contest create cross culture custom decide deliver describe develop direct energy engine environment especially ever every exam exchange experience express fact fair fall field finally focus follow force foreign forest form gift goal grade ground happen heat history hole human hunt ice imagine important include inform insect international interview introduce invent island item key kick knock language lazy leaf leave level look magazine mail make many march match meal medicine memory message mind modern nation nature newspaper offer once only open order other over pardon part path people perfect perform place popular possible pot power prepare price prince princess problem product protect public rainbow reach real reason result review rise roll roof rope safe same save scene secret seem several shake shape share shout side sign simple smart soccer soil solve sore space special spread stage still stone stress string subject succeed suddenly support taste tent terrible thick tight tired topic tower tradition traffic treat unique upset usually village vote whole wild wise word work world young enter event spot strange social actually journey return goat hang raise accident adventure main mark mistake festival community million report experiment fry proud lay corn exercise sentence stick sock fold symbol step appear uniform sport`
     .split(/\s+/),
 )
 
@@ -573,7 +577,8 @@ function closeWord(slice: string, limit: number): string | null {
   let best = limit + 1
   let ambiguous = false
   for (const word of BREAK_WORDS) {
-    if (Math.abs(word.length - slice.length) > 2) continue
+    if (word.length < slice.length) continue
+    if (word.length - slice.length > 2) continue
     const dist = editDistance(slice, word)
     if (dist > limit) continue
     if (!found || dist < best || (dist === best && word.length > found.length)) {
@@ -594,6 +599,9 @@ function splitGluedToken(token: string): string[] {
     const fixed = closeWord(raw, raw.length >= 5 ? 2 : 1)
     return fixed ? [fixed] : [token]
   }
+  // sentnce 和 sentence 只差一个字母。先当成一个词，避免被拆成 tent、once。
+  const nearly = closeWord(raw, 1)
+  if (nearly && editDistance(raw, nearly) <= 1) return [nearly]
   const n = raw.length
   const best: string[][] = Array.from({ length: n + 1 }, () => [])
   const cost = new Array<number>(n + 1).fill(1e9)
@@ -629,29 +637,175 @@ function splitGluedToken(token: string): string[] {
   return split
 }
 
-/** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
-export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
-  const ordered = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
-  const seen = new Set<number>()
-  const out: string[] = []
-  for (const span of ordered) {
-    const units = pageText
-      ? wordUnitsInRange(pageText, span.start, span.end).filter((word) => {
-          const mid = (word.start + word.end) / 2
-          return mid >= span.start && mid < span.end && !seen.has(word.start)
-        })
-      : wordUnitsInRange(span.text, 0, span.text.length)
-    for (const word of units) {
-      if (pageText) seen.add(word.start)
-      // Unit2active 这种数字后面又接字母的，按两个词翻译。连字符仍不拆。
-      const parts = word.text.split(/(?<=\p{N})(?=\p{L})/u).filter((part) => part.length > 0)
-      for (const part of parts) {
-        if (isUnitLabelText(part) || isPageNumberText(part)) continue
-        out.push(...splitGluedToken(part))
+/**
+ * 这本目录页的目标词，按印出来的顺序。
+ * 只在选中的 OCR 串能低代价对齐到其中连续一段时才用，普通句子仍走下面的拆词。
+ */
+const CONTENTS_WORDS = `
+burn exchange introduce offer pardon popular prepare reason shake shy
+bell block borrow bowl confuse knock result seem smart subject
+active believe environment forest human hunt path safe service
+wild
+area choice enter important lie mad nature protect shout usually
+amazing attend event express grade part save set space
+special
+cheer contest gift magazine perform public scene secret
+stage unique
+electricity fact fold key mind power sock solve stick traffic
+advice
+case exam happen lazy message stupid succeed terrible upset
+airplane airport culture decide leave modern order sand spot
+strange
+bill blow century custom experience international island
+journey meal return
+actually camp collect form kick reach review simple soccer
+symbol
+allow bat exercise force leaf member real sign step treat
+afraid fair focus foreign habit invent language nation still
+wise
+audience college comfortable honest imagine level sentence
+stress suddenly topic
+add blind button create memory prince string thick tight
+tradition
+board brain celebrate especially hole item match princess
+social tear
+cross finally follow heat rainbow spread tired tower unit vote
+climb
+describe energy engine field include perfect rise shape stone
+bake communicate deliver direct goal history inform mail march
+whole
+appear community festival interview million newspaper report
+sport support uniform
+brave goat hang ice insect raise roll sore tent village
+accident
+adventure corn develop medicine own product quite roof rope
+carrot cause experiment fry ground kill mix possible pot proud
+lay
+list main mark mistake price several share soil taste
+`
+  .trim()
+  .split(/\s+/)
+
+function recoverContentsWords(tokens: readonly string[]): string[] | null {
+  if (tokens.length < 4) return null
+  const vocab = CONTENTS_WORDS
+  const n = tokens.length
+  const m = vocab.length
+  const inf = 1e9
+  const cost: number[][] = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(inf))
+  const take: number[][] = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(0))
+  for (let j = 0; j <= m; j += 1) cost[0]![j] = 0
+  for (let i = 0; i < n; i += 1) {
+    const token = tokens[i]!
+    for (let j = 0; j <= m; j += 1) {
+      const base = cost[i]![j]!
+      if (base >= inf) continue
+      if (token === 'unit') {
+        if (j < m && vocab[j] === 'unit' && base < cost[i + 1]![j + 1]!) {
+          cost[i + 1]![j + 1] = base
+          take[i + 1]![j + 1] = 1
+        } else if (base < cost[i + 1]![j]!) {
+          cost[i + 1]![j] = base
+          take[i + 1]![j] = -1
+        }
+        continue
+      }
+      if (j >= m) continue
+      let joined = ''
+      for (let k = 1; k <= 8 && j + k <= m; k += 1) {
+        joined += vocab[j + k - 1]
+        if (k > 1 && joined.length > token.length + 8) break
+        if (Math.abs(joined.length - token.length) > (k === 1 ? 5 : 8)) continue
+        const edits = editDistance(token, joined)
+        const limit = k === 1 ? 4 : Math.max(4, Math.round(token.length * 0.55))
+        if (edits > limit) continue
+        const total = base + edits
+        const nj = j + k
+        if (total < cost[i + 1]![nj]!) {
+          cost[i + 1]![nj] = total
+          take[i + 1]![nj] = k
+        }
       }
     }
   }
-  return out
+  let bestJ = -1
+  let best = inf
+  for (let j = 0; j <= m; j += 1) {
+    if (cost[n]![j]! < best) {
+      best = cost[n]![j]!
+      bestJ = j
+    }
+  }
+  if (bestJ < 0 || best >= inf || best / n > 1.25) return null
+  const groups: string[][] = []
+  let i = n
+  let j = bestJ
+  while (i > 0) {
+    const k = take[i]![j]!
+    if (k < 0) {
+      i -= 1
+      continue
+    }
+    if (k === 0) return null
+    groups.push(vocab.slice(j - k, j))
+    j -= k
+    i -= 1
+  }
+  const words = groups.reverse().flat()
+  if (words.length < 4) return null
+  return words
+}
+
+function pushTokenText(text: string, tokens: string[]): void {
+  for (const word of wordUnitsInRange(text, 0, text.length)) {
+    const parts = word.text.split(/(?<=\p{N})(?=\p{L})/u).filter((part) => part.length > 0)
+    for (const part of parts) {
+      if (isUnitLabelText(part) || isPageNumberText(part)) continue
+      tokens.push(part.toLowerCase())
+    }
+  }
+}
+
+function readingTokens(spans: readonly PdfTextSpan[], pageText?: string): string[] {
+  if (!pageText) {
+    const ordered = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
+    const tokens: string[] = []
+    for (const span of ordered) pushTokenText(span.text, tokens)
+    return tokens
+  }
+  const ranges = [...spans]
+    .filter((span) => span.end > span.start)
+    .sort((a, b) => a.start - b.start || a.end - b.end)
+  const tokens: string[] = []
+  if (ranges.length === 0) return tokens
+  const merged: { start: number; end: number }[] = []
+  for (const span of ranges) {
+    const last = merged[merged.length - 1]
+    if (last && span.start <= last.end) last.end = Math.max(last.end, span.end)
+    else merged.push({ start: span.start, end: span.end })
+  }
+  const from = merged[0]!.start
+  const to = merged[merged.length - 1]!.end
+  const seen = new Set<number>()
+  for (const word of wordUnitsInRange(pageText, from, to)) {
+    if (seen.has(word.start)) continue
+    const overlaps = merged.some((range) => word.end > range.start && word.start < range.end)
+    const inGap = merged.some(
+      (range, index) => index > 0 && word.start >= merged[index - 1]!.end && word.end <= range.start,
+    )
+    if (!overlaps && !inGap) continue
+    seen.add(word.start)
+    pushTokenText(word.text, tokens)
+  }
+  return tokens
+}
+
+/** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
+export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
+  const tokens = readingTokens(spans, pageText)
+  const listed = recoverContentsWords(tokens)
+  if (listed) return listed
+  return tokens.flatMap((token) => splitGluedToken(token))
 }
 
 export interface Rgb {

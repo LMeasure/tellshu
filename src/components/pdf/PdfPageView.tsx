@@ -284,7 +284,9 @@ export function PdfPageView({
     if (rects.length === 0) return
     // 用盒子上的整词，不用页文本里“中点落在盒子里”的别的词。
     // 否则高亮已经盖住 burn，词表却从后面的粘连串开始。
-    const words = wordsInVisualOrder(picked)
+    // 扫描页的词有时被排进 Unit 栏，选区盒子碰不到。用原来的 OCR 字符串把两段选区之间的词补上。
+    const ocrSource = ocrSpans?.length ? ocrSpans.map((block) => block.text).join('\n') : undefined
+    const words = wordsInVisualOrder(picked, ocrMode ? ocrSource : undefined)
     const anchor = clientAnchor(rects)
     onSelection({
       page: page.pageNumber,

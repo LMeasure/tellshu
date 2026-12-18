@@ -102,6 +102,19 @@ async function main() {
   delete (globalThis as unknown as { __SHUSHU_DATA_BASE__?: string }).__SHUSHU_DATA_BASE__
   resetDataBaseUrl()
 
+  ;(globalThis as unknown as { location?: { hostname: string } }).location = { hostname: 'localhost' }
+  ;(globalThis as unknown as { __SHUSHU_DATA_BASE__?: string }).__SHUSHU_DATA_BASE__ =
+    'https://data.tallshu.com/linguabase/v1/'
+  resetDataBaseUrl()
+  const localPage = dataBaseUrl()
+  assert(
+    localPage === `/data/linguabase/${DATA_VERSION}/`,
+    `localhost 页面不直连 data.tallshu.com（实际 ${localPage}）`,
+  )
+  delete (globalThis as unknown as { location?: { hostname: string } }).location
+  delete (globalThis as unknown as { __SHUSHU_DATA_BASE__?: string }).__SHUSHU_DATA_BASE__
+  resetDataBaseUrl()
+
   console.log('[dataClient] 路径拼接与安全防护')
   assert(
     DATA_VERSION === 'v1',
@@ -150,6 +163,18 @@ async function main() {
   const c1 = await fetchData<string[]>('bank/L2.json', [])
   assert(c1.length === 0, '5xx 重试耗尽后返回 fallback')
   assert(calls.length === 2, `5xx 共发 2 次（首试 + 1 次重试，实际 ${calls.length}）`)
+
+  resetScenario()
+  responder = () => {
+    throw new TypeError('Failed to fetch')
+  }
+  const net1 = await fetchData<string[]>('words/index.json', [])
+  const afterFail = calls.length
+  const net2 = await fetchData<string[]>('words/boo.json', [])
+  assert(net1.length === 0 && net2.length === 0, '网络失败返回 fallback')
+  assert(afterFail === 2, `网络失败会重试一次（实际 ${afterFail}）`)
+  assert(calls.length === afterFail, `同一次失败之后不再为下一个词发请求（实际 ${calls.length}）`)
+  clearDataCache()
 
   console.log('[dataClient] LRU 有界')
   resetScenario()
