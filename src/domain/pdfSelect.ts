@@ -297,14 +297,24 @@ export function lineBandsForSpans(
   const heights = pending.map((frag) => frag.h).sort((a, b) => a - b)
   const medH = heights[heights.length >> 1] ?? 14
   const kept = groups.filter((group) => !isDetachedSliver(group, groups, medH))
+  const rowLeft = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.x))
+  const rowTop = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.y))
+  const lefts = kept.map(rowLeft).sort((a, b) => a - b)
+  const columnLeft = lefts[lefts.length >> 1] ?? 0
+  const topMost = kept.reduce((min, group) => Math.min(min, rowTop(group)), Infinity)
+  const alignTol = Math.max(6, medH * 0.35)
   return kept.map((group) => {
     const hs = group.map((frag) => frag.h).sort((a, b) => a - b)
     const h = hs[hs.length >> 1] ?? group[0]!.h
     const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
     const y = ys[ys.length >> 1] ?? group[0]!.y
-    const x = Math.min(...group.map((frag) => frag.x))
+    let x = rowLeft(group)
+    const isTopLine = Math.abs(rowTop(group) - topMost) <= Math.max(4, medH * 0.6)
+    // 100% 时 airplane 的盒子偏左，没进选区，但这行高亮从 airport 才开始。
+    // 其它整行已经从单词栏左缘画起，把中间行补到同一条左缘。不改最上面那一行，避免把拖动起点前面的词涂上。
+    if (!isTopLine && kept.length >= 3 && x > columnLeft + alignTol) x = columnLeft
     const right = Math.max(...group.map((frag) => frag.x + frag.w))
-    return toPdfRect({ x, y, w: right - x, h, angle: 0, originY: 1 }, pageWidth, pageHeight)
+    return toPdfRect({ x, y, w: Math.max(0, right - x), h, angle: 0, originY: 1 }, pageWidth, pageHeight)
   })
 }
 
@@ -312,10 +322,8 @@ export function lineBandsForSpans(
 function isDetachedSliver(group: readonly GlyphFrag[], groups: readonly GlyphFrag[][], medH: number): boolean {
   const width = Math.max(...group.map((frag) => frag.x + frag.w)) - Math.min(...group.map((frag) => frag.x))
   const height = group.reduce((sum, frag) => sum + frag.h, 0) / group.length
-  const thin =
-    (width < Math.max(4, medH * 0.35) && height < medH * 1.35) ||
-    (width < medH * 0.9 && height < medH * 0.9)
-  if (!thin) return false
+  const small = width < medH * 1.15 && height < medH * 1.15
+  if (!small) return false
   const top = Math.min(...group.map((frag) => frag.y))
   const bottom = Math.max(...group.map((frag) => frag.y + frag.h))
   return groups.some((other) => {

@@ -515,6 +515,35 @@ const sliverBands = lineBandsForSpans(
   400,
 )
 eq(sliverBands.length, 1, '行外的细条和小方块不单独画出来')
+const below = lineBandsForSpans(
+  [placedSpan('list taste', 0, 200, 100, 280), placedSpan('dot', 10, 188, 126, 12)],
+  900,
+  400,
+)
+eq(below.length, 1, '130% 时最后一行下面的小方块不画出来')
+assert(below[0]!.y * 400 < 120, '小方块没有把横带拉到文字下面')
+const aligned = lineBandsForSpans(
+  [
+    placedSpan('burn', 0, 200, 40, 160),
+    placedSpan('airport', 6, 280, 80, 80),
+    placedSpan('case', 14, 200, 120, 80),
+  ],
+  900,
+  400,
+)
+const airportBand = aligned.find((band) => Math.abs(band.y * 400 - 80) < 8)
+assert(airportBand !== undefined && airportBand.x * 900 <= 200, '100% 时这一行从单词栏左缘画起，盖住 airplane')
+const partialTop = lineBandsForSpans(
+  [
+    placedSpan('introduce', 0, 300, 40, 80),
+    placedSpan('active', 10, 200, 80, 80),
+    placedSpan('case', 16, 200, 120, 80),
+  ],
+  900,
+  400,
+)
+const topBand = partialTop.find((band) => Math.abs(band.y * 400 - 40) < 8)
+assert(topBand !== undefined && Math.abs(topBand.x * 900 - 300) < 1, '拖动起点那一行不向左补出未选的词')
 const airSpans = [
   placedSpan('Unit5', 0, 30, 80, 46),
   placedSpan('burn', 6, 220, 40, 200),
