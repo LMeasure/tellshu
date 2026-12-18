@@ -377,7 +377,8 @@ function isGapMark(
       if (gap >= 0 && gap <= above) return true
     }
     const gap = box.top >= line.bottom ? box.top - line.bottom : line.top >= box.bottom ? line.top - box.bottom : -1
-    if (gap >= 0 && gap <= stick) return true
+    // 贴在上一行底下、墨迹是满的短行是 social, tear，不是空隙碎块。
+    if (gap >= 0 && gap <= stick && !isTextLineBox(box, medH)) return true
   }
   const cy = (box.top + box.bottom) / 2
   const onLine = lines.some((line) => cy >= line.top && cy <= line.bottom)

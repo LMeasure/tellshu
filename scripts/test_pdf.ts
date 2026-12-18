@@ -559,7 +559,7 @@ assert(
 const stuck = lineBandsForSpans(
   [
     placedSpan('shy bell block borrow', 0, 200, 20, 420),
-    placedSpan('ghost', 24, 200, 37, 188),
+    placedSpan('ghost', 24, 200, 52, 188),
     placedSpan('active believe environment', 30, 200, 70, 420),
     placedSpan('case exam happen lazy', 60, 200, 120, 420),
   ],
@@ -718,6 +718,7 @@ const burn100 = page3Bands('zoom100', 120, 140.11, 432, 669.36)
 assert(!burn100.some((band) => Math.abs(band.y - 243) < 1), '100% electricity 上方那条空隙横带不画')
 assert(burn100.some((band) => Math.abs(band.y - 232) < 1), '100% 的 stage, unique 短行仍画')
 assert(burn100.some((band) => Math.abs(band.y - 252) < 1), '100% electricity 行仍画')
+assert(burn100.some((band) => Math.abs(band.y - 425) < 1), '100% 的 social, tear 短行要画出来')
 const burn130 = page3Bands('zoom130', 156, 182.14, 561.6, 748.67)
 const burnFirst = burn130.find((band) => Math.abs(band.y - 176.07) < 1)
 assert(burnFirst !== undefined && Math.abs(burnFirst.x - 147.04) < 1, '130% 从 burn 起拖，第一行仍从 burn 的盒子开始')
