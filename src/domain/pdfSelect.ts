@@ -296,11 +296,12 @@ export function lineBandsForSpans(
   }
   const heights = pending.map((frag) => frag.h).sort((a, b) => a - b)
   const medH = heights[heights.length >> 1] ?? 14
-  const bounds = groups.map(groupBounds)
+  // 用实际画出来的横带（中位 y、中位高），不用碎片外接矩形。外接矩形会压进下一行，空带就漏过去。
+  const bounds = groups.map(drawnBounds)
   const kept = groups.filter((group, index) => !isGapMark(bounds[index]!, bounds, medH))
   const rowLeft = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.x))
   const rowTop = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.y))
-  const textGroups = kept.filter((group) => isTextLineBox(groupBounds(group), medH))
+  const textGroups = kept.filter((group) => isTextLineBox(drawnBounds(group), medH))
   const lefts = textGroups.map(rowLeft).sort((a, b) => a - b)
   const columnLeft = lefts[lefts.length >> 1] ?? 0
   const topMost = textGroups.reduce((min, group) => Math.min(min, rowTop(group)), Infinity)
@@ -311,7 +312,7 @@ export function lineBandsForSpans(
     const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
     const y = ys[ys.length >> 1] ?? group[0]!.y
     let x = rowLeft(group)
-    const box = groupBounds(group)
+    const box = drawnBounds(group)
     const isTopLine = Number.isFinite(topMost) && Math.abs(rowTop(group) - topMost) <= Math.max(4, medH * 0.6)
     // 只把真正的文字行补到单词栏左缘，盖住 100% 时从 airport 才开始的 airplane。
     // 行与行之间的碎块不补，否则会在 active、electricity 上方拉出一条空带。
@@ -328,13 +329,14 @@ export function lineBandsForSpans(
   })
 }
 
-function groupBounds(group: readonly GlyphFrag[]): { x: number; right: number; top: number; bottom: number; w: number; h: number } {
+function drawnBounds(group: readonly GlyphFrag[]): { x: number; right: number; top: number; bottom: number; w: number; h: number } {
+  const hs = group.map((frag) => frag.h).sort((a, b) => a - b)
+  const h = hs[hs.length >> 1] ?? group[0]!.h
+  const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
+  const top = ys[ys.length >> 1] ?? group[0]!.y
   const x = Math.min(...group.map((frag) => frag.x))
   const right = Math.max(...group.map((frag) => frag.x + frag.w))
-  const top = Math.min(...group.map((frag) => frag.y))
-  const bottom = Math.max(...group.map((frag) => frag.y + frag.h))
-  const hs = group.map((frag) => frag.h).sort((a, b) => a - b)
-  return { x, right, top, bottom, w: right - x, h: hs[hs.length >> 1] ?? bottom - top }
+  return { x, right, top, bottom: top + h, w: right - x, h }
 }
 
 function isTextLineBox(box: { w: number; h: number }, medH: number): boolean {
@@ -351,20 +353,15 @@ function isGapMark(
     (line) => line !== box && line.w >= medH * 4 && line.h >= medH * 0.55 && line.h <= medH * 2.4,
   )
   if (lines.length === 0) return false
-  // 贴着更宽行的碎块，以及悬在下一行文字上方、还没挨到字的空带。
-  // 短行在更宽的行下面，间隙是正常行距，不在这里丢掉。
+  // 画出来贴在更宽文字行上方或下方、间隙不到一行的窄带。
+  // 阈值停在大约 0.22 行高：electricity 上方那条空带更近，stress 这种短行更远，不能一起丢掉。
   const stick = Math.max(2, medH * 0.22)
-  const hover = Math.max(stick, medH * 1.05)
   for (const line of lines) {
-    if (line.w < box.w * 1.45) continue
+    if (line.w < box.w * 1.7) continue
     const overlap = Math.min(box.right, line.right) - Math.max(box.x, line.x)
-    if (overlap < box.w * 0.5) continue
-    if (box.bottom <= line.top + 1) {
-      const gap = line.top - box.bottom
-      if (gap >= 0 && gap <= hover) return true
-    }
+    if (overlap < box.w * 0.6) continue
     const gap = box.top >= line.bottom ? box.top - line.bottom : line.top >= box.bottom ? line.top - box.bottom : -1
-    if (gap >= 0 && gap <= stick && line.w >= box.w * 1.7) return true
+    if (gap >= 0 && gap <= stick) return true
   }
   const cy = (box.top + box.bottom) / 2
   const onLine = lines.some((line) => cy >= line.top && cy <= line.bottom)
@@ -585,7 +582,44 @@ export function pickSpansForDrag(
   }
   const medH = medSpanHeight(selected)
   const grown = absorbAdjacentWords(absorbLeadingLetters(selected, spans, medH), spans, medH, upper.x, upper.y)
-  return clipPastUnitLabels(grown, spans, medH)
+  return clipPastUnitLabels(clipFirstLineToAnchor(grown, upper.x, upper.y), spans, medH)
+}
+
+/** 起点落在盒子中段时，横带从该词的词首开始，不把盒子左缘已经吃进的上一个词涂上。 */
+function clipFirstLineToAnchor(selected: PdfTextSpan[], anchorX: number, anchorY: number): PdfTextSpan[] {
+  return selected.map((span) => {
+    if (anchorY < span.y - 4 || anchorY > span.y + span.height + 4) return span
+    if (anchorX <= span.x + 1 || anchorX >= span.x + span.width - 1) return span
+    const rel = (anchorX - span.x) / span.width
+    let idx = span.text.length - 1
+    for (let i = 0; i < span.text.length; i += 1) {
+      const right = span.advances[i + 1] ?? 1
+      if (rel < right) {
+        idx = i
+        break
+      }
+    }
+    let start = idx
+    while (start > 0 && isSpanWordChar(span.text[start - 1]!)) start -= 1
+    while (start < span.text.length && !isSpanWordChar(span.text[start]!)) start += 1
+    if (start <= 0 || start >= span.text.length) return span
+    const cut = span.advances[start] ?? start / span.text.length
+    if (cut <= 0.02 || cut >= 0.98) return span
+    const scale = 1 - cut
+    return {
+      ...span,
+      text: span.text.slice(start),
+      start: span.start + start,
+      end: span.end,
+      x: span.x + span.width * cut,
+      width: span.width * scale,
+      advances: span.advances.slice(start).map((value) => (value - cut) / scale),
+    }
+  })
+}
+
+function isSpanWordChar(ch: string): boolean {
+  return /[A-Za-z0-9'’-]/u.test(ch)
 }
 
 function isMarginNoise(text: string): boolean {

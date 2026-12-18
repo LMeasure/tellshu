@@ -584,21 +584,28 @@ eq(shortLine.length, 3, '行距正常的短行 stage, unique 仍要画')
 const hovering = lineBandsForSpans(
   [
     placedSpan('stage unique', 0, 200, 40, 160),
-    placedSpan('ghost', 14, 200, 78, 200),
-    placedSpan('electricity fact fold key', 20, 200, 110, 420),
-    placedSpan('case exam happen', 48, 200, 150, 420),
+    placedSpan('ghost', 14, 200, 70, 180),
+    placedSpan('electricity fact fold key', 20, 200, 88, 420),
+    placedSpan('case exam happen', 48, 200, 130, 420),
   ],
   900,
   400,
 )
 eq(hovering.length, 3, 'electricity 上方空带不画')
 assert(
-  hovering.every((band) => {
-    const y = band.y * 400
-    return y < 60 || y > 100
-  }),
+  hovering.every((band) => Math.abs(band.y * 400 - 70) > 8),
   '空带不留在虚线和 electricity 之间',
 )
+const stressLine = lineBandsForSpans(
+  [
+    placedSpan('wise audience college', 0, 200, 40, 420),
+    placedSpan('stress suddenly topic', 24, 200, 64, 180),
+    placedSpan('add blind button create', 48, 200, 96, 420),
+  ],
+  900,
+  400,
+)
+eq(stressLine.length, 3, '130% 的短行 stress, suddenly, topic 仍要画')
 const aligned = lineBandsForSpans(
   [
     placedSpan('burn', 0, 200, 40, 160),
@@ -638,6 +645,19 @@ const introBand = lineBandsForSpans(
   400,
 )
 assert(introBand.length === 1 && introBand[0]!.x * 900 >= 329, '第一行高亮从 introduce 开始，不涂到 exchange')
+const gluedText = 'nge, introduce, offer'
+const glued = placedSpan(gluedText, 0, 278, 40, 210)
+const gluedPick = pickSpansForDrag(
+  [glued, placedSpan('active', 40, 200, 90, 80), placedSpan('case', 50, 200, 140, 80)],
+  363,
+  48,
+  363,
+  150,
+  900,
+)
+const gluedTop = gluedPick.find((span) => span.y < 70)
+assert(gluedTop !== undefined && gluedTop.x >= 327, '同一个盒子吃进 exchange 时，横带仍从 introduce 起笔')
+assert(gluedTop !== undefined && gluedTop.text.startsWith('introduce'), '盒子左缘的 nge 不留在词里')
 const airSpans = [
   placedSpan('Unit5', 0, 30, 80, 46),
   placedSpan('burn', 6, 220, 40, 200),
