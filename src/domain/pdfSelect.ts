@@ -329,18 +329,29 @@ export function lineBandsForSpans(
   })
 }
 
-function drawnBounds(group: readonly GlyphFrag[]): { x: number; right: number; top: number; bottom: number; w: number; h: number } {
+function drawnBounds(group: readonly GlyphFrag[]): {
+  x: number
+  right: number
+  top: number
+  bottom: number
+  w: number
+  h: number
+  ink: number
+} {
   const hs = group.map((frag) => frag.h).sort((a, b) => a - b)
   const h = hs[hs.length >> 1] ?? group[0]!.h
   const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
   const top = ys[ys.length >> 1] ?? group[0]!.y
   const x = Math.min(...group.map((frag) => frag.x))
   const right = Math.max(...group.map((frag) => frag.x + frag.w))
-  return { x, right, top, bottom: top + h, w: right - x, h }
+  const ink = group.reduce((sum, frag) => sum + frag.w, 0)
+  return { x, right, top, bottom: top + h, w: right - x, h, ink }
 }
 
-function isTextLineBox(box: { w: number; h: number }, medH: number): boolean {
-  return box.w >= medH * 3 && box.h >= medH * 0.55 && box.h <= medH * 2
+function isTextLineBox(box: { w: number; h: number; ink?: number }, medH: number): boolean {
+  const ink = box.ink ?? box.w
+  // 空隙里 stage/unique 那种小点，外接宽度很大，但墨迹只占一成。不能当成文字行再向左补齐。
+  return box.w >= medH * 3 && ink >= box.w * 0.45 && box.h >= medH * 0.55 && box.h <= medH * 2
 }
 
 /** 贴在更宽的文字行上、或落在行距和最后一行下面的盒子。不单独画出来。 */
@@ -593,7 +604,14 @@ export function pickSpansForDrag(
     upper.x,
     upper.y,
   )
-  return clipPastUnitLabels(clipFirstLineToAnchor(grown, upper.x, upper.y), spans, medH)
+  const clipped = clipAnchorLineToPrintedWord(
+    clipFirstLineToAnchor(grown, upper.x, upper.y),
+    spans,
+    upper.x,
+    upper.y,
+    medH,
+  )
+  return clipPastUnitLabels(clipped, spans, medH)
 }
 
 /** 起点落在盒子中段时，横带从该词的词首开始，不把盒子左缘已经吃进的上一个词涂上。 */
@@ -631,6 +649,78 @@ function clipFirstLineToAnchor(selected: PdfTextSpan[], anchorX: number, anchorY
 
 function isSpanWordChar(ch: string): boolean {
   return /[A-Za-z0-9'’-]/u.test(ch)
+}
+
+/**
+ * 起点落在粘连盒子里时，OCR 串往往没有空格。按印出的词和字宽把左缘收到该词词首。
+ * 字宽用这一页的行高来估：10px 高时大约 4.6px，introduce 从约 212 起，而不是盒子左缘 209。
+ */
+function clipAnchorLineToPrintedWord(
+  selected: PdfTextSpan[],
+  all: readonly PdfTextSpan[],
+  anchorX: number,
+  anchorY: number,
+  medH: number,
+): PdfTextSpan[] {
+  const onLine = (span: PdfTextSpan) => anchorY >= span.y - 4 && anchorY <= span.y + span.height + 4
+  const line = all.filter((span) => onLine(span) && !isMarginNoise(span.text) && span.text.trim()).sort((a, b) => a.x - b.x)
+  if (line.length === 0) return selected
+  const printed = recoverContentsWords(line.map((span) => span.text)) ?? line.flatMap((span) => splitGluedToken(span.text))
+  if (printed.length === 0) return selected
+  const letter = Math.max(3.2, medH * 0.46)
+  let cursor = line[0]!.x
+  let wordStart = cursor
+  let hitWord = ''
+  for (const word of printed) {
+    const width = Math.max(letter, word.length * letter)
+    const right = cursor + width
+    if (anchorX >= cursor - letter * 0.35 && anchorX <= right + letter * 0.35) {
+      wordStart = cursor
+      hitWord = word
+      break
+    }
+    cursor = right + letter
+  }
+  if (!hitWord || wordStart <= line[0]!.x + 0.5) return selected
+  return selected.flatMap((span) => {
+    if (!onLine(span) || isMarginNoise(span.text)) return [span]
+    const right = span.x + span.width
+    if (right <= wordStart + 0.5) return []
+    if (span.x >= wordStart - 0.5) return [span]
+    const kept = right - wordStart
+    if (kept < 1) return []
+    const text = trimGluedToWord(span.text, hitWord)
+    const cut = text === span.text ? 0 : span.text.length - text.length
+    const adv = cut === 0 ? span.advances : span.advances.slice(cut).map((value, index, all) => {
+      const base = span.advances[cut] ?? 0
+      const scale = 1 - base || 1
+      return index === all.length - 1 ? 1 : (value - base) / scale
+    })
+    return [{ ...span, text, start: span.start + cut, x: wordStart, width: kept, advances: adv.length ? adv : span.advances }]
+  })
+}
+
+function trimGluedToWord(text: string, word: string): string {
+  const parts = splitGluedToken(text)
+  const at = parts.indexOf(word)
+  if (at <= 0) return text
+  const raw = text.toLowerCase()
+  let from = 0
+  for (let i = 0; i < at; i += 1) {
+    const target = parts[i]!
+    let bestAt = from
+    let best = 1e9
+    const maxLen = Math.min(raw.length - from, target.length + 3)
+    for (let len = Math.max(2, target.length - 3); len <= maxLen; len += 1) {
+      const dist = editDistance(raw.slice(from, from + len), target)
+      if (dist < best) {
+        best = dist
+        bestAt = from + len
+      }
+    }
+    from = bestAt
+  }
+  return from > 0 && from < text.length ? text.slice(from) : text
 }
 
 function isMarginNoise(text: string): boolean {

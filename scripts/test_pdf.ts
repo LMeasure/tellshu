@@ -9,6 +9,9 @@
  * 运行：npx tsx scripts/test_pdf.ts
  */
 import 'fake-indexeddb/auto'
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   advancesFor,
   buildPageText,
@@ -672,6 +675,52 @@ const geBand = lineBandsForSpans(
   400,
 )
 assert(geBand.length === 1 && geBand[0]!.x * 900 >= 289, '第一行左缘停在 introduce，不从 ge 开始')
+const page3 = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'fixtures/toc-page3-spans.json'), 'utf8'),
+) as {
+  zoom130: { canvas: { width: number; height: number }; spans: { text: string; page: { left: number; top: number; width: number; height: number } }[] }
+  zoom100: { canvas: { width: number; height: number }; spans: { text: string; page: { left: number; top: number; width: number; height: number } }[] }
+}
+function page3Spans(zoom: 'zoom130' | 'zoom100'): PdfTextSpan[] {
+  let cursor = 0
+  return page3[zoom].spans.map((item) => {
+    const text = item.text || ''
+    const span: PdfTextSpan = {
+      text,
+      start: cursor,
+      end: cursor + text.length,
+      x: item.page.left,
+      y: item.page.top,
+      width: item.page.width,
+      height: item.page.height,
+      angle: 0,
+      advances: advancesFor(text),
+      originY: 1,
+    }
+    cursor += text.length + 1
+    return span
+  })
+}
+function page3Bands(zoom: 'zoom130' | 'zoom100', ax: number, ay: number, bx: number, by: number) {
+  const page = page3[zoom]
+  const picked = pickSpansForDrag(page3Spans(zoom), ax, ay, bx, by, page.canvas.width)
+  return lineBandsForSpans(picked, page.canvas.width, page.canvas.height).map((rect) => ({
+    x: rect.x * page.canvas.width,
+    y: rect.y * page.canvas.height,
+    w: rect.w * page.canvas.width,
+    h: rect.h * page.canvas.height,
+  }))
+}
+const intro130 = page3Bands('zoom130', 249.6, 182.14, 283.92, 632.67)
+const introFirst = intro130.find((band) => Math.abs(band.y - 176.07) < 1)
+assert(introFirst !== undefined && introFirst.x > 210 && introFirst.x < 216, '130% 第一行从 introduce 词首起笔，不从 209 开始')
+const burn100 = page3Bands('zoom100', 120, 140.11, 432, 669.36)
+assert(!burn100.some((band) => Math.abs(band.y - 243) < 1), '100% electricity 上方那条空隙横带不画')
+assert(burn100.some((band) => Math.abs(band.y - 232) < 1), '100% 的 stage, unique 短行仍画')
+assert(burn100.some((band) => Math.abs(band.y - 252) < 1), '100% electricity 行仍画')
+const burn130 = page3Bands('zoom130', 156, 182.14, 561.6, 748.67)
+const burnFirst = burn130.find((band) => Math.abs(band.y - 176.07) < 1)
+assert(burnFirst !== undefined && Math.abs(burnFirst.x - 147.04) < 1, '130% 从 burn 起拖，第一行仍从 burn 的盒子开始')
 const airSpans = [
   placedSpan('Unit5', 0, 30, 80, 46),
   placedSpan('burn', 6, 220, 40, 200),
