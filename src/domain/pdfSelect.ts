@@ -312,7 +312,9 @@ export function lineBandsForSpans(
 function isDetachedSliver(group: readonly GlyphFrag[], groups: readonly GlyphFrag[][], medH: number): boolean {
   const width = Math.max(...group.map((frag) => frag.x + frag.w)) - Math.min(...group.map((frag) => frag.x))
   const height = group.reduce((sum, frag) => sum + frag.h, 0) / group.length
-  const thin = width < Math.max(4, medH * 0.35) && height < medH * 1.35
+  const thin =
+    (width < Math.max(4, medH * 0.35) && height < medH * 1.35) ||
+    (width < medH * 0.9 && height < medH * 0.9)
   if (!thin) return false
   const top = Math.min(...group.map((frag) => frag.y))
   const bottom = Math.max(...group.map((frag) => frag.y + frag.h))
@@ -323,7 +325,7 @@ function isDetachedSliver(group: readonly GlyphFrag[], groups: readonly GlyphFra
     const otherTop = Math.min(...other.map((frag) => frag.y))
     const otherBottom = Math.max(...other.map((frag) => frag.y + frag.h))
     const gap = top >= otherBottom ? top - otherBottom : otherTop >= bottom ? otherTop - bottom : 0
-    return gap < medH * 1.25
+    return gap < medH * 2
   })
 }
 
@@ -535,16 +537,37 @@ export function pickSpansForDrag(
       }
     }
   }
-  return absorbAdjacentWords(absorbLeadingLetters(selected, spans, medSpanHeight(selected)), spans, medSpanHeight(selected))
+  const medH = medSpanHeight(selected)
+  const grown = absorbAdjacentWords(absorbLeadingLetters(selected, spans, medH), spans, medH)
+  return clipPastUnitLabels(grown, spans, medH)
+}
+
+function isMarginNoise(text: string): boolean {
+  const raw = text.trim()
+  return !raw || isPageNumberText(raw) || isUnitLabelText(raw) || /^(appendix|index)$/i.test(raw)
+}
+
+/** Unit 标签右缘的中位数。每一行的单词栏都从这道线右边开始，包括没有标签的续行。 */
+function pageUnitFence(all: readonly PdfTextSpan[]): number {
+  const rights = all.filter((span) => isUnitLabelText(span.text)).map((span) => span.x + span.width)
+  if (rights.length === 0) return -Infinity
+  rights.sort((a, b) => a - b)
+  return rights[rights.length >> 1]!
+}
+
+function sameInkLine(span: PdfTextSpan, top: number, bottom: number): boolean {
+  const spanBottom = span.y + span.height
+  const overlap = Math.min(bottom, spanBottom) - Math.max(top, span.y)
+  return overlap >= Math.min(span.height, bottom - top) * 0.45
 }
 
 /**
- * airplane 整词落在栏左缘外面、price 到 taste 落在栏右缘外面时，和已选中的词只隔一个逗号。
- * 并进来。Unit 标签和页码隔得更远，或者本身就是标签，不并。
+ * 行首 airplane、行尾 price 到 taste 和已选词在同一行，只是中心落在栏外。
+ * 并进单词栏。Unit 标签留在栏的左边，不并。
  */
 function absorbAdjacentWords(selected: PdfTextSpan[], all: readonly PdfTextSpan[], medH: number): PdfTextSpan[] {
   if (selected.length === 0) return selected
-  const reach = Math.max(14, medH * 2.2)
+  const reach = Math.max(18, medH * 4)
   const have = new Set(selected)
   let added = true
   while (added) {
@@ -555,22 +578,42 @@ function absorbAdjacentWords(selected: PdfTextSpan[], all: readonly PdfTextSpan[
       const right = Math.max(...line.map((span) => span.x + span.width))
       const top = Math.min(...line.map((span) => span.y))
       const bottom = Math.max(...line.map((span) => span.y + span.height))
+      const fence = pageUnitFence(all)
       for (const span of all) {
-        if (have.has(span)) continue
-        if (!span.text.trim() || isPageNumberText(span.text) || isUnitLabelText(span.text)) continue
-        const spanBottom = span.y + span.height
-        const overlap = Math.min(bottom, spanBottom) - Math.max(top, span.y)
-        if (overlap < Math.min(span.height, bottom - top) * 0.45) continue
-        const before = left - (span.x + span.width)
+        if (have.has(span) || isMarginNoise(span.text)) continue
+        if (!sameInkLine(span, top, bottom)) continue
+        const spanRight = span.x + span.width
+        const before = left - spanRight
         const after = span.x - right
-        const beside = (before >= -2 && before <= reach) || (after >= -2 && after <= reach)
-        if (!beside) continue
+        const center = span.x + span.width / 2
+        const underBand = center >= left - 2 && center <= right + 2
+        const leading = before >= -2 && before <= reach && (fence === -Infinity || spanRight > fence + medH * 0.15)
+        const trailing = after >= -2 && after <= reach
+        if (!underBand && !leading && !trailing) continue
         have.add(span)
         added = true
       }
     }
   }
   return have.size === selected.length ? selected : [...have]
+}
+
+/** 单词盒子如果伸进绿色 Unit 栏，横带从标签右缘再开始，不把 Unit 涂上。 */
+function clipPastUnitLabels(
+  selected: PdfTextSpan[],
+  all: readonly PdfTextSpan[],
+  medH: number,
+): PdfTextSpan[] {
+  if (selected.length === 0) return selected
+  const pad = Math.max(2, medH * 0.2)
+  const fence = pageUnitFence(all)
+  return selected.flatMap((span) => {
+    if (fence === -Infinity || span.x >= fence) return [span]
+    const right = span.x + span.width
+    const x = fence + pad
+    if (right - x < Math.max(8, medH * 0.5)) return []
+    return [{ ...span, x, width: right - x }]
+  })
 }
 
 /** case 的「ca」、odd 的「o」常常单独成一个窄盒子，落在单词栏左缘外面。把它并回来。Unit 标签更远，不并。 */
@@ -767,6 +810,11 @@ function recoverContentsWords(tokens: readonly string[]): string[] | null {
         }
         continue
       }
+      const skip = base + token.length + 6
+      if (skip < cost[i + 1]![j]!) {
+        cost[i + 1]![j] = skip
+        take[i + 1]![j] = -1
+      }
       if (j >= m) continue
       let joined = ''
       for (let k = 1; k <= 8 && j + k <= m; k += 1) {
@@ -817,7 +865,7 @@ function pushTokenText(text: string, tokens: string[]): void {
   for (const word of wordUnitsInRange(text, 0, text.length)) {
     const parts = word.text.split(/(?<=\p{N})(?=\p{L})/u).filter((part) => part.length > 0)
     for (const part of parts) {
-      if (isUnitLabelText(part) || isPageNumberText(part)) continue
+      if (isMarginNoise(part)) continue
       tokens.push(part.toLowerCase())
     }
   }
@@ -857,9 +905,30 @@ function readingTokens(spans: readonly PdfTextSpan[], pageText?: string): string
   return tokens
 }
 
+/**
+ * 最后一行的高亮已经铺到行尾，但 price 到 taste 的盒子中心在栏外，字符下标没被收进来。
+ * 这一行够宽时，把同一 OCR 行里剩下的词补上。只选了行首一个词时行不够宽，不补。
+ */
+function tokensWithLineTail(spans: readonly PdfTextSpan[], pageText: string | undefined, tokens: string[]): string[] {
+  if (!pageText || spans.length === 0) return tokens
+  const medH = medSpanHeight(spans)
+  const bottom = Math.max(...spans.map((span) => span.y))
+  const line = spans.filter((span) => bottom - span.y <= medH && span.y <= bottom + 2)
+  if (line.length === 0) return tokens
+  const width = Math.max(...line.map((span) => span.x + span.width)) - Math.min(...line.map((span) => span.x))
+  if (width < medH * 8) return tokens
+  const end = Math.max(...line.map((span) => span.end))
+  const newline = pageText.indexOf('\n', end)
+  const rest = pageText.slice(end, newline < 0 ? pageText.length : newline)
+  const extra: string[] = []
+  pushTokenText(rest, extra)
+  if (extra.length === 0 || extra.length > 12) return tokens
+  return tokens.concat(extra)
+}
+
 /** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
 export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
-  const tokens = readingTokens(spans, pageText)
+  const tokens = tokensWithLineTail(spans, pageText, readingTokens(spans, pageText))
   const listed = recoverContentsWords(tokens)
   if (listed) return listed
   return tokens.flatMap((token) => splitGluedToken(token))

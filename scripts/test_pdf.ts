@@ -547,6 +547,18 @@ eq(
   'burn|bowl|confuse|knock',
   '落在单词栏外面的词仍按原文顺序补进词表',
 )
+const tailText = 'list,mistake,price,several,share,soil,taste\nAPPENDIX'
+const tailSpan = placedSpan('list,mistake', 0, 200, 400, 220)
+eq(
+  wordsInVisualOrder([tailSpan], tailText).slice(-6).join('|'),
+  'mistake|price|several|share|soil|taste',
+  '行尾高亮已经铺到 taste 时，词表不停在 mistake',
+)
+eq(
+  wordsInVisualOrder([tailSpan, placedSpan('APPENDIX', tailText.indexOf('APPENDIX'), 80, 440, 80)], tailText).includes('appendix'),
+  false,
+  '行下面的 APPENDIX 不进词表',
+)
 const contentsOcr = `Unit1burn,echaneitroduceofeardonopular,rpare,reason,ak shy;bell,blockborrow,bowlconfuse,kock,resul,em,mart,sujct 6
 Unit2active, believe,environment,forest, human, hunt, path, safe, service,wild; area, choice, enter,important, lie,mad, nature, protect, shout, usually 12
 amazing, attend, event, express, grade, part, save, set, space,

@@ -625,6 +625,10 @@ export async function lookupWordVariants(
       const hit = lexicon.get(c.trim().toLowerCase())
       if (hit) return hit
     }
+    const shard = await readWordShard(candidates[0] ?? '')
+    if (shard.state === 'hit' && (shard.word.definition_zh || shard.word.definition_en)) return shard.word
+    if (shard.state === 'unavailable') throw new Error('词库请求没有完成')
+    return null
   }
   let unavailable = false
   for (const c of candidates) {
