@@ -172,13 +172,6 @@ export type FetchJsonResult<T> = FetchJsonOk<T> | FetchJsonErr
 const inflight = new Map<string, Promise<FetchJsonResult<unknown>>>()
 
 /**
- * 本会话词库主机已经网络失败（CORS、断网、超时）。
- * 选区里每个词都会再拉索引；不记住的话，一个词要等一轮超时。
- * 404 不走这里，索引文件稍后出现仍然能读到。
- */
-let dataNetworkDown = false
-
-/**
  * 有界 LRU 缓存。**只缓存成功结果**——网络抖动导致的空结果如果被缓存，
  * 用户刷新前就再也拿不到数据了。
  */
@@ -226,7 +219,6 @@ const cache = new LruPromiseCache(48)
 export function clearDataCache(): void {
   cache.clear()
   inflight.clear()
-  dataNetworkDown = false
 }
 
 /** 当前缓存条目数（调试用）。 */
@@ -317,7 +309,6 @@ export async function fetchJson<T>(
     const pending = inflight.get(rel)
     if (pending) return pending as Promise<FetchJsonResult<T>>
   }
-  if (dataNetworkDown) return { ok: false, reason: 'network' }
 
   const task = loadJson<T>(rel, opts).then(
     (result) => {
@@ -395,7 +386,6 @@ async function runFetchJson<T>(
       if (external?.aborted) return { ok: false, reason: 'aborted' }
       if (!isRetryable(error)) {
         console.error(`[dataClient] 读取失败 ${url}`, error)
-        dataNetworkDown = true
         return { ok: false, reason: 'network' }
       }
       sawNetwork = true
@@ -408,8 +398,7 @@ async function runFetchJson<T>(
     }
   }
   if (sawNetwork) {
-    dataNetworkDown = true
-    console.warn(`[dataClient] 数据网络不可用 ${url}，本会话不再逐词重试`)
+    console.warn(`[dataClient] 数据网络不可用 ${url}`)
     return { ok: false, reason: 'network' }
   }
   console.warn(`[dataClient] 数据不可用 ${url}${lastStatus ? ` (HTTP ${lastStatus})` : ''}`)

@@ -509,6 +509,22 @@ const gapped = lineBandsForSpans(
   200,
 )
 eq(gapped.length, 1, '一行中间缺了盒子仍然连成一条横带')
+const sliverBands = lineBandsForSpans(
+  [placedSpan('believe', 0, 200, 100, 70), placedSpan('i', 8, 230, 78, 2), placedSpan('sq', 10, 190, 128, 4)],
+  900,
+  400,
+)
+eq(sliverBands.length, 1, '行外的细条和小方块不单独画出来')
+const airSpans = [
+  placedSpan('Unit5', 0, 30, 80, 46),
+  placedSpan('burn', 6, 220, 40, 200),
+  placedSpan('airplane', 12, 140, 80, 70),
+  placedSpan('airport', 21, 230, 80, 55),
+  placedSpan('culture', 29, 300, 80, 50),
+]
+const airPick = pickSpansForDrag(airSpans, 260, 48, 280, 88, 900)
+assert(airPick.some((span) => span.text === 'airplane'), '行首 airplane 和 airport 只隔一个小缝，要画进横带')
+assert(!airPick.some((span) => span.text === 'Unit2'), '更远的 Unit 标签不因为补行首词被选中')
 assert((gapped[0]!.x + gapped[0]!.w) * 900 - gapped[0]!.x * 900 > 140, '横带补上 solve 和 stick 之间的空洞')
 const burnSlices = [placedSpan('bu', 0, 10, 10, 16), placedSpan('rn', 2, 30, 10, 16)]
 eq(wordsInVisualOrder(burnSlices, 'burn').join('|'), 'burn', '跨在两个盒子上的 burn 仍是一个词，不拆成字母')

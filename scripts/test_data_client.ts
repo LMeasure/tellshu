@@ -173,7 +173,7 @@ async function main() {
   const net2 = await fetchData<string[]>('words/boo.json', [])
   assert(net1.length === 0 && net2.length === 0, '网络失败返回 fallback')
   assert(afterFail === 2, `网络失败会重试一次（实际 ${afterFail}）`)
-  assert(calls.length === afterFail, `同一次失败之后不再为下一个词发请求（实际 ${calls.length}）`)
+  assert(calls.length > afterFail, `这次失败不代表下一个词也没有，仍会再请求（实际 ${calls.length}）`)
   clearDataCache()
 
   console.log('[dataClient] LRU 有界')

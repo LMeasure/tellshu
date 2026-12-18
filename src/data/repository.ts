@@ -520,6 +520,7 @@ export function resetContentCaches(): void {
   searchIndexCache = null
   searchIndexReady = false
   wordMapCache = null
+  readerLexiconPromise = null
   resetWordShardCache()
   resetSearchSliceCache()
 }
@@ -578,24 +579,70 @@ export async function loadWordDetail(
 }
 
 /**
+ * 选区翻译会按词顺序各查一次。第一次把带中文释义的搜索索引读进内存，
+ * 后面的词不再各下一份微词分片。索引没读到时才退回分片。
+ * 分片请求中断或超时不算「未收录」。
+ */
+let readerLexiconPromise: Promise<Map<string, ContentWord>> | null = null
+
+function readerLexicon(): Promise<Map<string, ContentWord>> {
+  if (!readerLexiconPromise) {
+    const pending = loadSearchIndex().then((words) => {
+      const map = new Map<string, ContentWord>()
+      for (const row of words) {
+        const key = row.word.trim().toLowerCase()
+        const zh = row.zh?.trim()
+        if (!key || !zh || map.has(key)) continue
+        map.set(key, {
+          id: row.id,
+          word: row.word,
+          ipa: row.ipa ?? undefined,
+          pos: row.pos ?? undefined,
+          definition_zh: zh,
+          book: row.book,
+          difficulty_level: row.dl,
+          topic_id: row.tid,
+        })
+      }
+      return map
+    })
+    readerLexiconPromise = pending
+  }
+  return readerLexiconPromise
+}
+
+/**
  * 依次尝试一组候选词形（例句中点击的常是 books / went 这类屈折形式）。
- * 先走微词分片（或分片未发布时的单本索引）。分片清单已就绪就到此为止，
- * 未收录不再全量建 Map。只有分片根本没发布时，才做一次五本全量兜底。
- * 查不到就返回 null，由 UI 如实显示「词库未收录」——不猜释义。
+ * 先走已经带中文释义的搜索索引。索引里没有释义时再看微词分片。
+ * 分片请求失败不当成词库未收录。
  */
 export async function lookupWordVariants(
   candidates: readonly string[],
 ): Promise<ContentWord | null> {
+  const lexicon = await readerLexicon().catch(() => new Map<string, ContentWord>())
+  if (lexicon.size > 0) {
+    for (const c of candidates) {
+      const hit = lexicon.get(c.trim().toLowerCase())
+      if (hit) return hit
+    }
+  }
+  let unavailable = false
   for (const c of candidates) {
     const hit = await loadWordDetail(c, { fullScan: false })
-    if (hit) return hit
+    if (hit && (hit.definition_zh || hit.definition_en)) return hit
+    if (!hit) {
+      const shard = await readWordShard(c)
+      if (shard.state === 'unavailable') unavailable = true
+    }
   }
+  if (unavailable) throw new Error('词库请求没有完成')
+  if (lexicon.size > 0) return null
   if ((await loadWordShardManifest()) === 'ready') return null
   const m = await getWordMap().catch(() => null)
   if (!m) return null
   for (const c of candidates) {
     const hit = m.get(c.toLowerCase())
-    if (hit) return hit
+    if (hit && (hit.definition_zh || hit.definition_en)) return hit
   }
   return null
 }

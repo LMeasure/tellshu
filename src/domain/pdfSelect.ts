@@ -294,14 +294,36 @@ export function lineBandsForSpans(
     if (group) group.push(frag)
     else groups.push([frag])
   }
-  return groups.map((group) => {
-    const heights = group.map((frag) => frag.h).sort((a, b) => a - b)
-    const h = heights[heights.length >> 1] ?? group[0]!.h
+  const heights = pending.map((frag) => frag.h).sort((a, b) => a - b)
+  const medH = heights[heights.length >> 1] ?? 14
+  const kept = groups.filter((group) => !isDetachedSliver(group, groups, medH))
+  return kept.map((group) => {
+    const hs = group.map((frag) => frag.h).sort((a, b) => a - b)
+    const h = hs[hs.length >> 1] ?? group[0]!.h
     const ys = group.map((frag) => frag.y).sort((a, b) => a - b)
     const y = ys[ys.length >> 1] ?? group[0]!.y
     const x = Math.min(...group.map((frag) => frag.x))
     const right = Math.max(...group.map((frag) => frag.x + frag.w))
     return toPdfRect({ x, y, w: right - x, h, angle: 0, originY: 1 }, pageWidth, pageHeight)
+  })
+}
+
+/** 贴在文字行上方或下方、又细又碎的盒子。不并进横带，也不单独画出来。 */
+function isDetachedSliver(group: readonly GlyphFrag[], groups: readonly GlyphFrag[][], medH: number): boolean {
+  const width = Math.max(...group.map((frag) => frag.x + frag.w)) - Math.min(...group.map((frag) => frag.x))
+  const height = group.reduce((sum, frag) => sum + frag.h, 0) / group.length
+  const thin = width < Math.max(4, medH * 0.35) && height < medH * 1.35
+  if (!thin) return false
+  const top = Math.min(...group.map((frag) => frag.y))
+  const bottom = Math.max(...group.map((frag) => frag.y + frag.h))
+  return groups.some((other) => {
+    if (other === group) return false
+    const otherW = Math.max(...other.map((frag) => frag.x + frag.w)) - Math.min(...other.map((frag) => frag.x))
+    if (otherW < Math.max(24, medH * 1.4)) return false
+    const otherTop = Math.min(...other.map((frag) => frag.y))
+    const otherBottom = Math.max(...other.map((frag) => frag.y + frag.h))
+    const gap = top >= otherBottom ? top - otherBottom : otherTop >= bottom ? otherTop - bottom : 0
+    return gap < medH * 1.25
   })
 }
 
@@ -513,7 +535,42 @@ export function pickSpansForDrag(
       }
     }
   }
-  return absorbLeadingLetters(selected, spans, medSpanHeight(selected))
+  return absorbAdjacentWords(absorbLeadingLetters(selected, spans, medSpanHeight(selected)), spans, medSpanHeight(selected))
+}
+
+/**
+ * airplane 整词落在栏左缘外面、price 到 taste 落在栏右缘外面时，和已选中的词只隔一个逗号。
+ * 并进来。Unit 标签和页码隔得更远，或者本身就是标签，不并。
+ */
+function absorbAdjacentWords(selected: PdfTextSpan[], all: readonly PdfTextSpan[], medH: number): PdfTextSpan[] {
+  if (selected.length === 0) return selected
+  const reach = Math.max(14, medH * 2.2)
+  const have = new Set(selected)
+  let added = true
+  while (added) {
+    added = false
+    const lines = groupSpanLines([...have])
+    for (const line of lines) {
+      const left = Math.min(...line.map((span) => span.x))
+      const right = Math.max(...line.map((span) => span.x + span.width))
+      const top = Math.min(...line.map((span) => span.y))
+      const bottom = Math.max(...line.map((span) => span.y + span.height))
+      for (const span of all) {
+        if (have.has(span)) continue
+        if (!span.text.trim() || isPageNumberText(span.text) || isUnitLabelText(span.text)) continue
+        const spanBottom = span.y + span.height
+        const overlap = Math.min(bottom, spanBottom) - Math.max(top, span.y)
+        if (overlap < Math.min(span.height, bottom - top) * 0.45) continue
+        const before = left - (span.x + span.width)
+        const after = span.x - right
+        const beside = (before >= -2 && before <= reach) || (after >= -2 && after <= reach)
+        if (!beside) continue
+        have.add(span)
+        added = true
+      }
+    }
+  }
+  return have.size === selected.length ? selected : [...have]
 }
 
 /** case 的「ca」、odd 的「o」常常单独成一个窄盒子，落在单词栏左缘外面。把它并回来。Unit 标签更远，不并。 */
