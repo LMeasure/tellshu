@@ -1,0 +1,399 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>述树 · 苹果树下</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#213e34;background:#f8f7ed;font:15px/1.55 "Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;border:0;border-radius:40px;padding:10px 17px;background:#eff1e6}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #ce783d}button.on,.primary{background:#185b46;color:white}h1,h2,h3,p{margin:0}h1,h2,.logo{font-family:STSong,SimSun,serif;font-weight:bold}header,.row,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:13px 4%;background:#fffef6}.logo{font-size:25px;letter-spacing:3px;display:flex;align-items:center;gap:9px}.logo b{background:#195844;color:#fff;border-radius:50% 50% 50% 8px;font:24px/39px Georgia;text-align:center;width:39px}nav{gap:5px}nav button{background:none;font-size:14px;padding:8px 15px}small{color:#637366}.scene{position:relative;height:clamp(530px,70vh,900px);isolation:isolate;overflow:hidden;background:#bde5ee}.land,.light,.sky{position:absolute;inset:0;pointer-events:none}.land{background:center 70%/cover no-repeat url(land.png);z-index:-3}.light{z-index:-1;background:var(--light);mix-blend-mode:multiply}.sky{z-index:1;overflow:hidden}.sky i{position:absolute;top:-10%;width:3px;height:16px;background:#fffc;animation:rain 1.7s linear infinite}.sky.snow i{width:7px;height:7px;border-radius:50%;animation-duration:9s}.sky.night i{width:3px;height:3px;border-radius:50%;animation:pulse 2s infinite alternate}
+@keyframes rain{to{transform:translate(-90px,1050px)}}@keyframes pulse{to{opacity:.12}}
+.treebox{position:absolute;z-index:-2;width:min(54vw,65vh,750px);aspect-ratio:1;bottom:10%;left:62%;transform:translateX(-50%)}.plant,.crown,.stem{position:absolute;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:1;width:100%}.crown{background:center/contain no-repeat url(tree.png);filter:var(--leaf)}.shadow{position:absolute;bottom:-2%;left:47%;transform:translateX(-50%);background:radial-gradient(ellipse,#284325a8,transparent 70%);height:15%;width:95%}.soil{position:absolute;width:35%;height:7%;bottom:-2%;left:32%;background:radial-gradient(ellipse,#6c401d,#ad753c 55%,transparent 70%)}
+.fruit,.flower{position:absolute;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(1px 2px 2px #3b241459)}.flower{color:#fff7ec;text-shadow:1px 1px #e59495;font-size:clamp(13px,2vw,29px)}.flower.bud{font-size:16px;color:#ffbdb7}.intro{position:absolute;z-index:3;left:5%;top:48%;transform:translateY(-50%);background:#fffdf2ed;backdrop-filter:blur(13px);border:1px solid #fff;border-radius:28px;padding:clamp(22px,2.6vw,44px);width:clamp(310px,30vw,435px);box-shadow:0 18px 55px #1e482a22}.eyebrow{letter-spacing:2px;font-size:13px;color:#597045}.intro h1{font-size:clamp(28px,3vw,44px);line-height:1.24;margin:14px 0}.intro p{margin:10px 0 22px;line-height:1.9}.intro button{font-weight:600}.tools{position:absolute;top:18px;right:3%;z-index:4;display:flex;gap:6px}.tools select{background:#fffef0eb;font-size:13px;padding:8px 10px}.drop{position:absolute;bottom:4%;left:62%;transform:translateX(-50%);background:#fffcefda;border:1px dashed #397553;z-index:2}.seed{display:inline-block;width:17px;height:24px;vertical-align:middle;margin-right:9px;border-radius:90% 10% 70% 45%;background:radial-gradient(ellipse at 32% 38%,#d4914e,#723319 53%,#40271b);transform:rotate(15deg);touch-action:none}
+footer{max-width:1360px;padding:22px 4%;margin:auto;justify-content:space-between}footer .range{flex:1;min-width:200px;margin:0 15px}input[type=range]{width:100%;accent-color:#22674a;cursor:pointer}.labels{display:flex;justify-content:space-between;font-size:12px;color:#5f725d}.detail{max-width:1280px;margin:auto;padding:32px 4% 70px}.detail h2{font-size:30px;margin-bottom:6px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.tile{background:#fffdf6;border:1px solid #e2e5d9;border-radius:21px;text-align:center;padding:15px;overflow:hidden}.tile h3{font-size:16px}.tile .treebox{position:relative;width:95%;bottom:auto;left:50%;margin:0 auto 18px 0;z-index:0}.tile .flower{font-size:10px}.tile>svg{width:82%;max-width:200px}.tile p{font-size:14px;color:#687863;margin-top:6px}.tile.on{background:#e7efdb;color:#225137;border-color:#78996e}.triptych{grid-template-columns:repeat(3,1fr)}.mini{height:175px;position:relative;isolation:isolate;border-radius:14px;margin-bottom:12px;overflow:hidden}.mini .treebox{position:absolute;width:135px;bottom:10%;z-index:-2}.mini .flower{font-size:9px}
+.buddy{position:absolute;bottom:5%;left:71%;width:min(14vw,172px);background:none;padding:0;z-index:2}.buddy svg{width:100%;display:block;filter:drop-shadow(0 5px 5px #52321955)}.fall{position:absolute;left:72%;bottom:12%;width:min(6vw,84px);animation:fall 1.6s both;z-index:2}
+@keyframes fall{0%{transform:translateY(-35vh) rotate(-13deg)}48%{transform:translateY(0) rotate(15deg)}69%{transform:translateY(-7vh)}85%{transform:translateY(0)}95%{transform:translateY(-1vh)}100%{transform:translateY(0)}}
+input[type=text]{background:#fffef7;border:1px solid #b8c7a9;padding:12px;border-radius:14px;width:100%;margin-bottom:15px}.hint{font-size:12px;color:#60725a;padding:0 4% 14px;text-align:center}.notice{display:flex;gap:8px;align-items:center;font-size:13px}.notice:before{content:"";width:8px;height:8px;border-radius:50%;background:#d58542}
+@media(max-width:900px){.notice{display:none}.intro{width:300px;left:3%}.treebox{left:69%}.drop{left:69%}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){header{padding:10px 14px;gap:6px}.logo{font-size:21px}.logo b{font-size:20px;line-height:30px;width:30px}nav{width:100%;overflow:auto;flex-wrap:nowrap;gap:0}nav button{font-size:13px;white-space:nowrap;padding:7px 11px}.notice{display:flex;position:absolute;right:14px;top:17px}.scene{height:clamp(560px,76svh,740px)}.treebox{left:50%;width:min(83vw,37vh,340px);bottom:42%}.intro{width:94%;left:3%;top:auto;bottom:12px;transform:none;padding:16px 19px;border-radius:20px}.intro h1{font-size:25px;margin:5px 0}.intro p{font-size:14px;line-height:1.6;margin:6px 0 12px}.intro button{padding:9px 14px;font-size:14px}.tools{top:10px}.drop{left:50%;bottom:39%}.buddy{bottom:39%;left:65%;width:90px}.fall{bottom:43%;width:42px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.tile{padding:10px 5px}.mini{height:125px}.mini .treebox{width:92px}.tile .flower{font-size:7px}footer{padding:14px;gap:7px}footer .range{order:3;flex-basis:100%;margin:0}footer button{font-size:13px;padding:8px 11px}.land{background-position:60% center}.detail{padding-top:18px}.detail h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@media(max-width:720px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+nav button{padding:5px}
+.scene{height:clamp(595px,74svh,740px)}
+.intro{padding:14px 17px}
+.intro h1{overflow-wrap:anywhere}
+.treebox{bottom:43%}
+}
+.intro h1{overflow-wrap:anywhere}
+#world .treebox>.seed{display:none}
+.scene:has(#plant) .soil{height:10%;background:radial-gradient(ellipse,#593821 15%,#986038 32%,#af7f44 54%,transparent 70%)}
+.drop{bottom:2%}
+@media(max-width:720px){.drop{bottom:37%}}
+#plant{position:relative;z-index:20}
+.buddy:hover svg{transform:rotate(-5deg)}
+.buddy svg{transition:transform .3s}
+@media(prefers-reduced-motion:no-preference){
+.flower{animation:flower 3s alternate infinite ease-in-out}
+@keyframes flower{to{opacity:.78}}
+}
+.haze,.air,.accents{position:absolute;inset:0;pointer-events:none}
+.haze{z-index:-3;background:linear-gradient(transparent 40%,var(--ground) 80%),var(--cloud)}
+.air{overflow:hidden}.air i{position:absolute;border-radius:50%;background:#fff9;animation:drift 5s linear infinite}
+.air .rain{height:13px;width:2px;animation-duration:1.1s}.air .flake{height:6px;width:6px;background:#fff}
+.air .star{height:3px;width:3px;animation:pulse 1.9s alternate infinite}
+.air .loose{height:5px;width:11px;background:#e9852a;border-radius:100% 0;animation-duration:8s}
+@keyframes drift{from{transform:translate(7vw,-100vh)}to{transform:translate(-7vw,100vh)}}
+.accents{width:100%;height:100%;overflow:visible}.plant .stem{filter:var(--leaf);transform:translateX(-50%) rotate(var(--tilt));transform-origin:50% 98%}
+.plant:has(.stem) .accents{transform:rotate(var(--tilt));transform-origin:50% 98%}
+.shadow{margin-left:var(--shadow)}.light{mix-blend-mode:normal;pointer-events:none}
+.fruit,.flower{z-index:1;filter:drop-shadow(0 1px 2px #402b1f) drop-shadow(0 0 4px var(--night)) drop-shadow(0 1px 1px var(--dew))}
+#world .treebox:has(.soil):not(:has(.plant)) .soil{opacity:.5}
+.detail .panel,.detail .compare,.explain{grid-column:1/-1}.panel select{border:1px solid #d5ddce;background:#fffef8}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:13px}.compare .mini{height:clamp(190px,20vw,295px)}.compare .mini .treebox{width:min(19vw,253px);left:55%;bottom:6%}
+.compare .tile{padding:8px 8px 12px}.compare .flower{font-size:12px}.explain{font-size:14px;color:#5c715a}
+@media(max-width:720px){.compare{grid-template-columns:1fr}.compare .mini .treebox{width:165px}.panel{gap:5px}.panel select{font-size:13px;padding:8px}.compare .mini{height:195px}}
+@media(prefers-reduced-motion:reduce){.air i{transform:rotate(9deg)}}
+.land {container-type:size;overflow:hidden}
+.land::before {content:'';position:absolute;top:63%;left:50%;transform:translate(-50%,-63%);width:max(100.1cqw,178cqh);aspect-ratio:1672/940;background-image:var(--valley);background-size:201% 201%;background-position:var(--quadrant)}
+.crown {background-size:200% 200%;background-position:var(--quadrant);filter:none;clip-path:inset(0 1.7% 5% 1.7%);bottom:-7%}
+.season0{--quadrant:0 0}.season1{--quadrant:100% 0}.season2{--quadrant:0 100%}.season3{--quadrant:100% 100%}
+.scene,.mini{--quadrant:0 0}
+.flower,.fruit{filter:drop-shadow(0 1px 1.2px #53190863);animation:none;height:auto;z-index:1}
+.plant .stem{filter:drop-shadow(0 2px 2px #38380e44);overflow:visible}
+.shadow{height:10%;bottom:-3%;opacity:.88}
+.sky-light{position:absolute;top:14%;left:18%;width:clamp(24px,4vw,70px);aspect-ratio:1;border-radius:50%;background:#fffce1;box-shadow:0 0 17px #fffac4,0 0 67px 18px #ffebb582;z-index:-2}
+.mini .sky-light{width:8%;top:13%;left:14%}
+.sky-light.moon{background:radial-gradient(circle at 36% 40%,white,#fff8ce 56%,#e8ecff);box-shadow:0 0 16px 3px #fffbd664}
+.air .loose{background:#e3912f;border-radius:85% 10%}
+.air .petal{width:8px;height:5px;border-radius:80% 25%;background:#fff3f7;box-shadow:0 1px #ec939a}
+.air .petal,.air .loose,.air .flake{animation-name:arc}
+.air .firefly{background:#feff88;height:3px;width:3px;box-shadow:0 0 7px 3px #fff89785;animation:pulse 2s alternate infinite}
+.air .rain{transform:rotate(14deg);width:1px;background:linear-gradient(transparent,#e8faff);animation-name:shower}
+@keyframes shower{from{transform:translate(13vw,-110vh) rotate(13deg)}to{transform:translate(-12vw,110vh) rotate(13deg)}}
+@keyframes arc{0%{transform:translate(7vw,-110vh) rotate(0deg)}45%{transform:translate(-5vw,-8vh) rotate(175deg)}70%{transform:translate(-2vw,40vh) rotate(260deg)}100%{transform:translate(-8vw,110vh) rotate(380deg)}}
+@media(max-width:720px){.sky-light{left:12%;top:11%}.land::before{left:50%}.scene .treebox{width:min(79vw,36vh,335px)}}
+@media(prefers-reduced-motion:reduce){.air i{animation:none!important}}
+
+.compare .mini .treebox{width: min(17vw,229px);bottom:10%}
+.mini .season3 .flower{filter:drop-shadow(0 1px 1px #5a203566)}
+.treebox:has(.season3) .flower{filter:drop-shadow(0 1px 1px #88203c77)}
+@media(max-width:720px){.compare .mini .treebox{width:158px}}
+@media(min-width:721px){.scene .treebox{width:min(50vw,59vh,695px);bottom:11%}}
+@media(max-width:720px) and (max-height:700px){.scene .treebox{width: min(72vw,244px)}}
+
+.earth{position:absolute;bottom:-4.4%;width:40%;left:30%;overflow:visible}
+.plant svg.flower,.treebox:has(.season3) .plant svg.flower,.plant svg.fruit{filter:brightness(var(--petals,1)) drop-shadow(0 1px 1px #40281980)}
+#world .treebox .seed{display:none}
+.scene:has(#plant) #world .treebox .seed{display:block}
+
+.haze{background:linear-gradient(var(--cloud),var(--cloud)),var(--ground)}
+.land{background-size:0!important;background-repeat:no-repeat!important}
+.land:before{background-image:inherit}
+.air{pointer-events:none}.plant{filter:brightness(var(--shine,1))}
+.mini .treebox{bottom:9%}.compare .mini{margin-bottom:7px}
+.compare .tile{border-radius:18px}
+.mini .air .petal,.mini .air .loose{width:4px;height:3px}
+.mini .air .flake{height:3px;width:3px}
+.mini .air .rain{height:9px}
+.mini .air .star{width:2px;height:2px}
+.artpage{grid-column:1/-1;background:#fffdf5;border-radius:20px;overflow:hidden}
+.artpage img{display:block;width:100%;height:auto}
+.artpage summary{cursor:pointer;padding:16px 22px;font-weight:bold}
+
+.strip{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:15px;font-size:14px}
+progress{accent-color:#33805f;width:min(30vw,340px)}
+.typing{position:relative;margin:12px 0;background:#fffef6;border-radius:14px}
+.typing #model,.typing #answer{display:block;text-align:left;padding:12px 14px;font:600 26px/36px monospace;letter-spacing:2px;height:60px;width:100%;border:none;background:transparent;color:#bec9be}
+.typing #answer{position:absolute;inset:0;color:#217557}
+.typing #answer.bad{color:#cc3929;background:#ffeded}
+.lesson .intro{width:min(375px,94%);padding:20px}
+.lesson button,.strip button{min-height:44px}
+@media(max-width:720px){.lesson .intro{left:50%;transform:translateX(-50%);bottom:12px;padding:14px}.lesson .row{gap:4px}.lesson button{padding:6px 9px;font-size:13px}.strip{gap:9px;padding:10px}.lesson .treebox{bottom:45%}}
+</style>
+<header><div class="logo"><b>♧</b>述树</div><nav id="tabs"></nav><span class="notice">交互原型 · 独立体验</span></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s), times=[0,1,5,15,30,60,100,140,180,220,260,300], names='种子 萌芽 幼苗 小树苗 幼树 成长树 茂盛期 花蕾期 开花期 结果期 转红期 成熟期'.split(' ')
+const pages=['苹果树下','成长图鉴','伙伴设定','表情动作','四季光影','相遇分镜']
+const poses=['初次见面','侧身走路','背影','开心','思考','鼓励','困倦','惊喜','阅读','奔跑','安静陪伴','伸懒腰']
+let page=0, mins=0, state='seed', nickname='', season=0,light=1,weather=0,timer,mood=0
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function apple(p=-1,fill='#d83e2a',attr=''){
+const back=p===2,side=p===1, closed=[3,6,11].includes(p),jump=[3,5,7,11].includes(p)
+return `<svg viewBox="0 0 180 190" ${attr} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<ellipse cx="90" cy="177" rx="51" ry="6" fill="#334427" opacity=".16"/>
+<g transform="translate(0 ${jump?-8:0})">
+${p<0?'':`<g stroke="#673721" stroke-width="9" fill="none" stroke-linecap="round"><path d="M68 140l${p===9?-23:0} 26h-10M111 140l${p===9?21:0} ${jump?20:26}h10"/></g>`}
+<path d="M91 60Q87 32 102 17" fill="none" stroke="#653824" stroke-width="9" stroke-linecap="round"/>
+<g transform="rotate(${p===6?-27:p===7?18:0} 95 38)"><path d="M94 36Q83 0 38 14Q57 50 94 36" fill="#65933a" stroke="#365631" stroke-width="3"/><path d="M93 36Q76 26 52 19" fill="none" stroke="#d2de73" stroke-width="3"/></g>
+<path d="M90 49C46 26 14 63 25 105S58 161 89 151C130 164 151 131 156 96S130 28 90 49Z" fill="${fill}" stroke="#792f23" stroke-width="3"/>
+<path d="M29 94Q60 169 130 128Q148 115 156 89Q149 166 89 151Q39 163 29 94" fill="#6e211f" opacity=".22"/>
+<path d="M39 83Q43 63 63 59" fill="none" stroke="#ffdb9c" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+${p<0||back?'':`<g transform="${side?'translate(75 0) scale(.5 1)':''}" fill="#382523" stroke="#382523" stroke-width="4" stroke-linecap="round">
+${[64,116].map(x=>`<ellipse cx="${x}" cy="114" rx="11" ry="5" stroke="none" fill="#ff9273"/>`+(closed?`<path d="M${x-7} 99q7 ${p===6?7:-12} 14 0" fill="none"/>`:`<ellipse cx="${x}" cy="98" rx="3.6" ry="${p===8?3:6}"/><circle cx="${x-1}" cy="95" r="1.7" fill="white" stroke="none"/>`)).join('')}
+${p===7||p===6?'<circle cx="90" cy="114" r="5"/>':p===4?'<path d="M84 115l10 -2"/>':'<path d="M80 110q10 13 20 0" fill="none"/>'}</g>`}
+${p<0?'':`<path d="M32 111Q6 119 14 ${jump?86:136}M148 111Q174 119 166 ${jump?86:136}" fill="none" stroke="#763122" stroke-width="9" stroke-linecap="round"/><g fill="#fff1cf" stroke="#773828" stroke-width="3"><circle cx="14" cy="${jump?86:136}" r="9"/><circle cx="166" cy="${jump?86:136}" r="9"/></g>`}
+${p===8?'<path d="M40 120L90 132L140 120V152L90 165L40 152Z" fill="#21594e" stroke="#f8dea2" stroke-width="4"/><path d="M90 132v32" stroke="#fae6bb" stroke-width="2"/>':''}
+${p===4?'<text x="141" y="46" font-size="38" fill="#18573e">?</text>':p===6?'<text x="141" y="46" font-size="28" fill="#18573e">Zz</text>':''}
+</g></svg>`
+}
+
+function stage(){return times.reduce((p,t,i)=>mins>=t?i:p,0)}
+const spots=[
+[[17,30],[29,18],[43,26],[55,15],[68,23],[81,31],[11,48],[27,46],[41,54],[53,38],[68,48],[83,54],[74,62],[18,60],[38,36],[62,31],[90,42],[35,11]],
+[[17,33],[33,20],[45,26],[57,13],[69,21],[80,35],[11,48],[25,43],[38,51],[52,38],[68,50],[86,55],[74,62],[18,60],[36,36],[63,32],[91,43],[42,10]],
+[[18,30],[31,19],[45,27],[58,15],[69,23],[82,32],[11,46],[24,44],[37,54],[51,39],[67,51],[84,55],[71,62],[18,60],[36,37],[62,32],[90,43],[43,11]],
+[[17,24],[28,14],[41,23],[56,13],[68,22],[83,24],[10,47],[23,42],[37,52],[53,38],[66,44],[83,54],[72,60],[18,58],[34,33],[63,32],[90,42],[45,13]]
+]
+function blossom(x,y,j,bud,w,s){
+ const r=(a)=>Math.abs(Math.sin(j*76.39+a*47.7))
+ const size=bud?2.35+r(1)*1.6:3.1+r(2)*2.6
+ const petal=['#fff8f2','#fffdf0','#ffecd6','#ff78a9'][s]
+ const rotate=j*137.5
+ const shape=bud?'<path fill="#6b8a41" d="M0 6L-6 -1L0 1L5 -2Z"/><ellipse rx="3.8" ry="5.3" cy="-2" fill="#e7778b"/><ellipse rx="1.8" ry="3" cx="-1" cy="-3" fill="#ffd4d1"/>':
+ Array.from({length:5},(_,k)=>'<path transform="rotate('+k*72+')" fill="'+(k%2?petal:s===3?'#ffbfda':'#fff3e9')+'" d="M0 0C-6 -3 -4 -10 0 -8C4 -10 6 -3 0 0" stroke="#ffbac5" stroke-width=".32"/>').join('')+
+ '<circle r="3.1" fill="#eb98a6" opacity=".62"/><circle r="1.6" fill="#ffc43a"/><circle cx="-1" cy="-1" r=".7" fill="#fffbdc"/>'
+ return '<svg class="flower" style="left:'+x+'%;top:'+y+'%;width:'+size+'%" viewBox="-11 -11 22 22"><g transform="rotate('+rotate+') scale(1 '+(.6+r(3)*.4)+')">'+shape+'</g>'+(w===1?'<circle cx="1" cy="6" r="1.6" fill="#defcff" stroke="white" stroke-width=".4"/>':'')+'</svg>'
+}
+function crop(i,s,w){
+ if(i<7)return ''
+ let out=''
+ spots[s].forEach(([x,y],j)=>{
+  if(i<9){
+   const count=i===7?3:4+j%3
+   for(let k=0;k<count;k++){
+    const a=k*2.4+j, d=1.92*Math.sqrt(k)
+    out+=blossom(x+d*Math.cos(a),y+d*Math.sin(a),j*7+k,i===7||k===5,w,s)
+   }
+  }else{
+   if(i===11&&j===7&&page===0&&['fall','name','friend'].includes(state))return
+   const size=[4.6,5.9,7.1][i-9]*(.83+.25*Math.abs(Math.sin(j*2.5)))
+   const fill=[['#a3cb41','#b3d23b'],['#ed9632','#ffb83e'],['#dc2e20','#f04824']][i-9][j%2]
+   out+='<svg class="fruit" style="left:'+x+'%;top:'+y+'%;width:'+size+'%;transform:translate(-50%,-14%) rotate('+(Math.sin(j)*16)+'deg)" viewBox="0 0 48 55">'+
+    '<path d="M24 18Q22 6 28 1" stroke="#542e19" stroke-width="3" fill="none"/><path fill="#648628" d="M25 11Q12 12 8 2Q22 0 25 11"/>'+
+    '<path fill="'+fill+'" stroke="#813711" stroke-width=".8" d="M24 15C-5 3 -1 43 15 49Q20 51 24 49Q35 55 43 36C51 14 35 9 24 15"/>'+
+    '<path fill="#731f155c" d="M42 19Q39 45 9 39Q14 52 24 49Q33 54 41 40Q49 25 42 19"/>'+
+    '<path fill="#ffdc8c88" d="M7 29Q7 12 23 17Q16 27 7 29"/><ellipse cx="12" cy="22" rx="3" ry="2" fill="#fff4c4"/>'+
+    (w===2||s===3?'<path fill="#fffefd" d="M6 19Q10 9 23 14Q38 7 42 18L29 16L21 19L14 16Z"/>':'')+
+    (w===1?'<ellipse cx="20" cy="50" rx="2" ry="3" fill="#e1f8ff"/>':'')+'</svg>'
+  }
+ })
+ return out
+}
+function sapling(i,s,l,w){
+ const colors=[['#a4d531','#479443'],['#73b632','#15663a'],['#ffbe33','#ad4a21'],['#82ae8e','#266161']][s]
+ const stem=i<4?'#567f28':'#80502b'
+ const path=['','M101 194Q77 54 113 63Q129 66 121 85','M101 194Q115 119 99 70','M101 194Q80 124 109 41','M101 194Q112 146 97 114T106 23'][i]
+ let svg='<path d="'+path+'" stroke="'+stem+'" stroke-linecap="round" stroke-width="'+(i===4?8:5)+'" fill="none"/>'
+ const blades=[[],[[119,81,1,65,.48]],[[99,73,-1,16,1.13],[100,73,1,-11,1.06]],[[104,53,1,9,.88],[106,46,-1,-19,.65],[94,92,-1,7,1],[94,112,1,5,1.16],[96,144,-1,21,.65]],[[105,29,1,-11,.7],[102,39,-1,9,.84],[97,74,1,15,1.24],[94,92,-1,1,1.13],[99,115,1,22,1],[105,148,-1,32,1.3],[105,148,1,15,.96],[59,134,-1,-27,.6],[139,74,1,-34,.6],[59,77,-1,-34,.58]]][i]
+ blades.forEach(([x,y,d,a,k],j)=>{
+  svg+='<g transform="translate('+x+' '+y+') scale('+d*k+' '+k+') rotate('+(a+(w===1?9:0))+')">'+
+  '<path d="M0 0Q17 -33 61 -26Q49 7 0 0" fill="'+colors[1]+'"/><path d="M0 0Q17 -33 61 -26Q27 -9 0 0" fill="'+colors[0]+'"/>'+
+  '<path d="M0 0L56 -24M13 -6L16 -14M23 -10L27 -19M34 -15L39 -22M25 -11L37 -8M39 -17L47 -15" stroke="#ffe8a4" stroke-width=".9" opacity=".8" fill="none"/>'+
+  (s===3||w===2?'<path d="M7 -9Q24 -32 60 -26Q39 -24 31 -18T7 -9" fill="#f8fcff"/>':'')+
+  (w===1||l===0?'<ellipse cx="44" cy="-13" rx="3" ry="4" fill="#bae3ef" stroke="#fff" stroke-width="1.4"/>':'')+'</g>'
+ })
+ return '<svg class="stem" viewBox="0 0 200 200">'+svg+'</svg>'
+}
+function earth(s,w){
+ const cold=s===3||w===2
+ const colors=w===1?['#382920','#59402e','#745139','#926c48']:['#56331e','#976037','#b88146','#774423']
+ let pieces=''
+ for(let j=0;j<132;j++){
+   const a=j*2.4,dist=Math.sqrt((j+1)/132)
+   const x=50+Math.cos(a)*dist*44,y=14+Math.sin(a)*dist*7-dist*2
+   const fill=cold&&dist>.8&&j%4?'#e8f6ff':colors[j%4]
+   pieces+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(1.5+j%7*.5)+'" ry="'+(1.1+j%4*.53)+'" fill="'+fill+'"/>'
+ }
+ for(let j=0;j<16;j++){
+  const x=(j%2?14:78)+Math.sin(j*3.1)*10+j%6
+  pieces+='<path d="M'+x+' 14q-1 -5 -4 -9q5 2 5 8q1 -5 5 -7l-4 9" fill="'+(cold?'#b4cbd6':s===2?'#d98126':j%3?'#73952b':'#acc148')+'"/>'
+ }
+ return '<svg class="earth" viewBox="0 0 100 26" aria-hidden="true"><ellipse cx="50" cy="15" rx="46" ry="7" fill="#38231344"/><ellipse cx="50" cy="13" rx="41" ry="7" fill="'+colors[1]+'"/>'+pieces+'</svg>'
+}
+function tree(i,s=0,l=1,w=0){
+ const size=[0,32,44,51,60,69,83,90,96,98,99,100][i]
+ const dirt=i<5?earth(s,w):''
+ const cover=i===0?accents(i,s,l,w)+'<span class="seed" style="position:absolute;left:48%;bottom:2%"></span>':'<div class="plant" style="width:'+size+'%">'+(i<5?sapling(i,s,l,w):'<div class="crown season'+s+'"></div>'+crop(i,s,w))+accents(i,s,l,w)+'</div>'
+ return '<div class="treebox" data-stage="'+i+'"><div class="shadow" style="width:'+Math.max(28,size)+'%"></div>'+dirt+cover+'</div>'
+}
+
+
+const seasons=['春日','盛夏','金秋','冬日'], lights=['清晨','白昼','黄昏','夜晚'], skies=['晴朗','细雨','飘雪']
+// The environment decorates growth. It never writes to the learning clock.
+const foliage=['#98cc48','#286e42','#dc7627','#70928d']
+function accents(i,s,l,w){
+ const snowy=w===2, wet=w===1, winter=s===3
+ let a=''
+ const ellipse=(x,y,rx,ry,c,r=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" transform="rotate('+r+' '+x+' '+y+')"/>'
+ const sparkle=(x,y,k)=>ellipse(x,y,k,k*1.3,'#b4e2f7bc')+ellipse(x-k*.26,y-k*.6,k*.4,k*.36,'white')
+ if(i===0){
+   a+=ellipse(100,189,33,6,wet?'#55321f':winter?'#6b5848':'#86502e')
+   for(let j=0;j<14;j++)a+=ellipse(71+j*4,187+Math.sin(j)*1.4,3,1.6,snowy?'#f1f8ff':wet?'#a68c70':'#bb834a')
+   if(wet)a+=ellipse(97,191,14,1.5,'#8fbccd')
+   if(s===2)a+=ellipse(127,189,8,3,'#ed9d39',-23)
+ }else if(i>4){
+  for(const [x,y] of spots[s]){
+   if(wet||l===0)a+=sparkle(x*2+3,y*2+16,1.15)
+   if(snowy&&s!==3)a+=ellipse(x*2,y*2+7,6,1.65,'#fffef5d9',-13)
+  }
+ }
+ return '<svg class="accents" viewBox="0 0 200 200">'+a+'</svg>'
+}
+function landscape(i,s,l,w){
+ const night=l===3, rain=w===1, snow=w===2
+ const fx=[]
+ function particles(type,count,duration){
+ for(let j=1;j<=count;j++){
+  const y=type==='firefly'?67+j*31%29:type==='star'?j*17%37:j*71%100
+  const d=duration*(.7+Math.abs(Math.sin(j*101.4))*.85)
+  fx.push('<i class="'+type+'" style="left:'+j*37%101+'%;top:'+y+'%;animation-duration:'+d.toFixed(2)+'s;animation-delay:-'+(j*1.153%d).toFixed(2)+'s;opacity:'+(.38+(j%6)/10)+'"></i>')
+ }}
+ if(w)particles(rain?'rain':'flake',rain?102:78,rain?1.22:8)
+ if(!w&&night){particles('star',36,2.3);if(s===1)particles('firefly',18,1.7)}
+ if(!w&&s===2)particles('loose',13,10)
+ if(!w&&s===0)particles('petal',11,12)
+ const sky=(!w&&l!==1)?'<div class="sky-light '+(night?'moon':'')+'"></div>':''
+ return '<div class="land season'+s+'"></div><div class="haze"></div>'+sky+tree(i,s,l,w)+'<div class="light"></div><div class="air">'+fx.join('')+'</div>'
+}
+function atmosphere(s,l,w){
+ const glow=['linear-gradient(120deg,#ffd39f62,transparent 65%)','transparent','linear-gradient(#ee796a48,#ffaa4633 50%,#4e27312b)','linear-gradient(#08215164,#1737773d)'][l]
+ const sky=['linear-gradient(#fb9ca666,transparent 34%,#fff7e2a1 46%,transparent 67%)','transparent','linear-gradient(#622a6688,#fa753097 34%,#ffd985aa 50%,#863e314f)','linear-gradient(#030d34fa,#1238769c 52%,#16275499)'][l]
+ return '--light:'+glow+';--ground:'+sky+';--cloud:'+(w===1?'#273f5750':w===2?'#ccdaee39':'transparent')+';--tilt:'+(w===1?7:w===2?4:[-4,1,3,5][s])+'deg;--shadow:'+['12%','0%','14%','0%'][l]+';--petals:'+(l===3?'1.32':'1')+';--shine:'+(l===3?'.95':'1')
+}
+
+
+function picker(list,v,key){
+ return '<select aria-label="'+key+'" onchange="compare.'+key+'=Number(this.value);render()">'+list.map((x,j)=>'<option value="'+j+'" '+(j===v?'selected':'')+'>'+x+'</option>').join('')+'</select>'
+}
+let compare={stage:8,time:1,sky:0}
+function comparison(){
+ const {stage:i,time:l,sky:w}=compare
+ return '<div class="panel row">'+picker(names.map((x,j)=>x+' · '+times[j]+' 分钟'),i,'stage')+picker(lights,l,'time')+picker(skies,w,'sky')+'</div><div class="compare">'+seasons.map((x,s)=>'<button class="tile" onclick="season='+s+';weather=compare.sky;light=compare.time;jump(times[compare.stage])"><div class="mini" style="'+atmosphere(s,l,w)+'">'+landscape(i,s,l,w)+'</div><h3>'+x+' · '+names[i]+'</h3></button>').join('')+'</div><p class="explain">这里预览的是第 '+times[i]+' 分钟。点击场景只应用环境，首页仍保留你的 '+mins+' 分钟进度。</p>'
+}
+
+function go(n){if(active){active=false;pause();restore()}if(n===4) compare={stage:stage(),time:light,sky:weather};window.scrollTo(0,0);clearTimeout(timer);page=n;render()}
+function step(v){state=v;render()}
+function jump(t){if(local&&state==='water'&&Number(t)===0){book.planted=true;saveBook()}else local=false;window.scrollTo(0,0);clearTimeout(timer);mins=Number(t);page=0;state=mins===300?(nickname?'friend':'fall'):'grow';render()}
+function tool(list,val,variable){return '<select aria-label="'+list.join('、')+'" onchange="'+variable+'=+this.value;updateEnv()">'+list.map((v,i)=>'<option value="'+i+'" '+(val===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'}
+function updateEnv(){let a=$('.scene');a.style.cssText=atmosphere(season,light,weather);$('#world').innerHTML=landscape(stage(),season,light,weather)}
+function home(){
+let i=stage(),head='',msg='',action='',buddy='',label='有效学习 · '+mins+' 分钟'
+const btn=(name,code,cl='primary')=>'<button class="'+cl+'" onclick="'+code+'">'+name+'</button>'
+if(state==='seed'){label='初次相遇';head='种下一颗苹果种子';msg='每一棵大树，都曾是一颗小小的种子。把它拖进泥土，或轻点下方的种子。';action='<button id="plant" class="primary" onclick="step(\'water\')"><i class="seed"></i>种下种子</button>';buddy='<button class="drop" onclick="step(\'water\')">放进泥土</button>'}
+if(state==='water'){label='第一滴水';head='给种子浇点水吧';msg='你已经迈出了第一步。以后，每一分钟的学习都会滋养它。';action=btn('浇水','water()')}
+if(state==='grow'){head=names[i];msg=['不必急着长大。先学一分钟，看看泥土里有什么变化。','看，第一片绿意冒出来了。','两片叶子，正努力接住阳光。','嫩叶舒展开了。','第一根枝条长出来了。','树冠开始为你撑起一片阴凉。','新叶已经连成一片。','枝头藏着小小的花苞。','你读过的每一页，都在这里开花。','青苹果挂上枝头了。','有一颗苹果，好像在偷偷看你。'][i];action=btn('模拟学习 '+(times[i+1]-mins)+' 分钟','jump('+times[i+1]+')')+btn('直接看成熟','jump(300)','')}
+if(state==='fall'){head='听，树上有动静';msg='你已经学习了五个小时。一颗苹果正从枝头落下。';buddy=apple(-1,'#dc4932','class="fall"');action=btn('跳过动画',"step('name')");clearTimeout(timer);timer=setTimeout(()=>step('name'),1900)}
+if(state==='name'){head='原来是你呀！';msg='是你一点一点把我养大的。给我取个名字吧。';action='<form onsubmit="event.preventDefault();nameMe()"><input type="text" aria-label="伙伴名字" maxlength="12" required placeholder="写下伙伴的名字"><button class="primary">以后一起学习</button></form>';buddy='<div class="buddy">'+apple(7)+'</div>'}
+if(state==='friend'){head='你好，我是'+escapeText(nickname);msg=['今天想读一页书，还是复习几个单词？','刚才那道题有点难。我们一起找找线索吧。','慢慢来，我就在这里看书。'][mood];action=btn('换一句','mood=(mood+1)%3;render()')+btn('回看相遇','go(5)','');buddy='<button class="buddy" aria-label="和伙伴互动" onclick="mood=(mood+1)%3;render()">'+apple([3,4,8][mood])+'</button>'}
+return `<section class="scene" style="${atmosphere(season,light,weather)}"><div id="world">${landscape(i,season,light,weather)}</div><div class="tools">${tool(seasons,season,'season')+tool(lights,light,'light')+tool(skies,weather,'weather')}</div>${buddy}<div class="intro"><div class="eyebrow">${label}</div><h1>${head}</h1><p>${msg}</p><div class="row">${action}</div></div></section>
+<footer><b id="current">${names[i]} · ${mins} 分钟</b><div class="range"><input type="range" aria-label="预览学习分钟数" min="0" max="300" value="${mins}" oninput="preview(+this.value)" onchange="jump(this.value);document.querySelector('input[type=range]').focus({preventScroll:true})"><div class="labels"><span>种植</span><span>花蕾</span><span>成熟 · 5 小时</span></div></div>${btn('查看 12 阶段','go(1)','')+btn('从头体验',"nickname='';mins=0;step('seed')",'')}</footer><div class="hint">滑动时间轴预览成长。模拟学习不会计入正式记录，伙伴对话为示例，返回即可退出预览。</div>`
+}
+function preview(v){clearTimeout(timer);let i=times.filter(t=>t<=v).length-1;$('#world').innerHTML=landscape(i,season,light,weather);$('#current').textContent=names[i]+' · '+v+' 分钟'}
+function nameMe(){let inp=$('input[type=text]');nickname=inp.value.trim();if(nickname){if(local){readBook();book.name=book.name||nickname;nickname=book.name;saveBook()}step('friend')}else{inp.value='';inp.reportValidity()}}
+function water(){let a=$('.scene');a.insertAdjacentHTML('beforeend','<div class="sky">'+Array.from({length:48},(_,j)=>'<i style="left:'+((j*17)%100)+'%;animation-delay:-'+j*.13+'s"></i>').join('')+'</div>');$('.intro button').disabled=true;timer=setTimeout(()=>jump(0),950)}
+const pictures=["growth.png","light.png","friend.png","story.png"]
+function render(){
+$('#tabs').innerHTML=pages.map((v,i)=>'<button class="'+(i===page?'on':'')+'" onclick="go('+i+')">'+v+'</button>').join('')
+let cards=''
+if(page===1)cards=names.map((v,i)=>'<button class="tile '+(stage()===i?'on':'')+'" onclick="jump('+times[i]+')">'+tree(i,season,light,weather)+'<h3>'+v+'</h3><small>'+times[i]+' 分钟</small></button>').join('')
+if(page===2||page===3)cards=poses.map((v,i)=>(page===2?i<3:i>=3)?'<div class="tile">'+apple(i)+'<h3>'+v+'</h3></div>':'').join('')
+if(page===4)cards=comparison()
+if(page===5)cards=['枝头成熟','随风落下','草地回弹','慢慢醒来','初次对望','取个名字'].map((v,i)=>'<div class="tile"><div class="mini" style="'+atmosphere(0,1,0)+'"><div class="land"></div>'+ (i===0?tree(11):apple([-1,-1,-1,6,7,3][i],'#df4128','style="position:absolute;left:30%;width:40%;height:60%;bottom:'+([0,36,15,3,3,3][i])+'%"'))+'</div><h3>0'+(i+1)+' · '+v+'</h3></div>').join('')
+const panel=(n,title,open=false)=>pictures[n]?'<details class="artpage" '+(open?'open':'')+'><summary>'+title+'</summary><img alt="'+title+'" src="'+pictures[n]+'"></details>':''
+if(page===4)cards+=panel(0,'四季图鉴 · 幼苗、开花与成熟')+panel(1,'光影特写 · 晨露、雨滴、夕阳与月色')
+if(page===2&&pictures[2])cards=panel(2,'苹果伙伴 · 三视图与动作设定',true)
+if(page===5&&pictures[3])cards=panel(3,'从枝头到草地 · 初次相遇',true)+'<button class="primary" onclick="nickname=String();jump(300)">重新体验命名</button>'
+document.querySelector('nav').scrollLeft=0;$('#app').innerHTML=page?'<section class="detail"><h2>'+pages[page]+'</h2><p>'+['','选择一个阶段，查看它在草地上的样子。','一片叶子、一双小手，和一颗好奇的心。','专注时安静陪读，遇到困难时温和鼓励。','同一棵树，同一个生长阶段。选择时间和天气，比较四季的变化。','第一次累计有效学习满五小时后，在返回首页时相遇。'][page]+'</p><div class="grid '+([2,3,5].includes(page)?'triptych':'')+'">'+cards+'</div><br><button class="primary" onclick="go(0)">回到苹果树下</button></section>':local?learnHome():'<div class="strip"><b>演示模式</b><button class="primary" onclick="mode(true)">返回我的苹果树</button></div>'+home()
+if(local&&page===5)document.querySelector('.grid .primary')?.remove()
+let b=$('#plant')
+if(b){b.style.touchAction='none';b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY;b.onpointermove=t=>{b.style.transform='translate('+(t.clientX-x)+'px,'+(t.clientY-y)+'px)'};b.onpointerup=t=>{b.style.transform='';b.onpointermove=null;let r=$('.drop').getBoundingClientRect();if(t.clientX>=r.left-20&&t.clientX<=r.right+20&&t.clientY>=r.top-40&&t.clientY<=r.bottom+25)step('water');else if(Math.hypot(t.clientX-x,t.clientY-y)>12){b.onclick=null;setTimeout(()=>b.onclick=()=>step('water'),80)}};b.onpointercancel=()=>{b.style.transform='';b.onpointermove=null}}}
+}
+const key='tellshu.orchard.practice.v1'
+let local=true, saved=true, last=0, active=false, revealed=true, streak=0, wrong=false, round=0
+const words='apple 苹果|seed 种子|tree 树|leaf 叶子|rain 雨|sun 太阳|bird 鸟|water 水|spring 春天|summer 夏天|autumn 秋天|winter 冬天|flower 花|fruit 水果|garden 花园|moon 月亮|star 星星|snow 雪|wind 风|cloud 云'.split('|').map(x=>x.split(' '))
+let book={planted:false,ms:0,name:'',index:0,errors:[]}
+function readBook(){
+ try{const b=JSON.parse(localStorage.getItem(key));if(b&&Number.isFinite(b.ms)&&b.ms>=book.ms)book=b}catch{saved=false}
+}
+function saveBook(){try{localStorage.setItem(key,JSON.stringify(book))}catch{saved=false}}
+function clock(){
+ const d=new Date(),h=d.getHours()
+ season=Math.floor(((d.getMonth()+10)%12)/3)
+ light=h<5||h>=19?3:h<8?0:h<17?1:2
+}
+function restore(){
+ readBook();nickname=book.name;mins=Math.min(300,Math.floor(book.ms/60000))
+ state=!book.planted?'seed':mins<300?'grow':nickname?'friend':'fall'
+}
+function mode(real){
+ local=real;mood=0
+ if(real)restore()
+ else {mins=0;nickname='';state='seed'}
+ go(0)
+}
+const fmt=()=>Math.floor(book.ms/60000)+' 分 '+String(Math.floor(book.ms/1000)%60).padStart(2,'0')+' 秒'
+function learnHome(){
+ let html=home()
+ const footer=html.indexOf('<footer>')
+ html=html.slice(0,footer)
+ if(state==='grow'||state==='friend'){
+ const box=document.createElement('div');box.innerHTML=html
+ box.querySelector('.eyebrow').textContent='拼写学习 · '+fmt()
+ box.querySelector('.row').innerHTML='<button class="primary" onclick="startPractice()">练习单词</button>'+(state==='friend'?'<button onclick="go(5)">回看相遇</button>':'')
+ html=box.innerHTML
+ }
+ const next=times[stage()+1]
+ return html+'<div class="strip"><b>'+names[stage()]+'</b><progress max="18000000" value="'+book.ms+'"></progress><span>'+(next?'距'+names[stage()+1]+'还有 '+Math.ceil((next*60000-book.ms)/1000)+' 秒':'已成熟')+'</span><button onclick="mode(false)">预览成长</button></div><div class="hint">'+(saved?'进度仅保存在本浏览器。':'浏览器无法保存，进度仅本次有效。')+'图鉴与四季对比为演示，伙伴对话为示例。</div>'
+}
+function startPractice(){
+ clearTimeout(timer);active=true;last=0;round=0;streak=0;wrong=false;exercise()
+}
+function exercise(){
+ const [word,cn]=words[book.index%words.length]
+ $('#app').innerHTML='<section class="scene lesson" style="'+atmosphere(season,light,weather)+'"><div id="world">'+landscape(stage(),season,light,weather)+'</div><div class="intro"><div class="eyebrow">树下拼写 · '+(round+1)+' / 5</div><h1>'+cn+'</h1><div class="typing"><span id="model"></span><input id="answer" aria-label="拼写英文单词" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="'+word.length+'"></div><p role="status" id="note">连续拼对 3 次 · '+streak+' / 3</p><div class="row"><button id="hear">听发音</button><button id="show"></button><button onclick="finish()">结束练习</button></div></div></section><div class="strip"><b id="elapsed">'+fmt()+'</b><progress max="18000000" value="'+book.ms+'"></progress><span>已练习 '+book.index+' 词次 · 错词 '+book.errors.length+'</span></div><div class="hint">空格 + G 发音　空格 + H 显隐　仅累计相邻字母输入间隔（最多 10 秒，离开即暂停）。</div>'
+ const input=$('#answer'),note=$('#note')
+ function paint(){
+ $('#model').textContent=revealed?word:''
+ $('#show').textContent=revealed?'隐藏单词':'显示单词'
+ input.focus({preventScroll:true})
+ }
+ paint()
+ $('#show').onclick=()=>{revealed=!revealed;paint()}
+ $('#hear').onclick=()=>{
+ if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(word);u.lang='en-US';speechSynthesis.speak(u)}
+ else note.textContent='当前浏览器不支持发音'
+ input.focus()
+ }
+ input.onkeydown=e=>{
+ if(e.code==='Space'){e.preventDefault();space=true}
+ else if(space&&['KeyG','KeyH'].includes(e.code)){e.preventDefault();if(!e.repeat)$(e.code==='KeyG'?'#hear':'#show').click()}
+ }
+ input.onbeforeinput=e=>{if(wrong){input.value='';input.classList.remove('bad');wrong=false}}
+ input.onpaste=e=>e.preventDefault()
+ input.oninput=e=>{
+ if(e.isComposing||!e.isTrusted||!e.data||!/^[a-z]$/i.test(e.data))return
+ const now=Date.now()
+ readBook()
+ if(last&&now>last&&now-last<=10000&&document.hasFocus()&&!document.hidden){
+ book.ms+=Math.max(0,now-Math.max(last,book.end||0))
+ }
+ book.end=Math.max(book.end||0,now);last=now
+ $('#elapsed').textContent=fmt();$('progress').value=book.ms
+ if(!word.startsWith(input.value.toLowerCase())){
+ wrong=true;streak=0;input.classList.add('bad');note.textContent='再试一次 · 0 / 3'
+ if(!book.errors.includes(word))book.errors.push(word)
+ try{const c=window.beepCtx??=new AudioContext(),o=c.createOscillator(),g=c.createGain();g.gain.value=.06;o.frequency.value=220;o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.13)}catch{}
+ }else if(input.value.toLowerCase()===word){
+ input.value='';streak++;note.textContent='拼对了 · '+streak+' / 3'
+ if(streak===3){book.index++;round++;streak=0;saveBook();if(round===5)finish();else exercise();return}
+ }
+ saveBook()
+ }
+}
+let space=false
+function pause(){last=0;space=false}
+window.addEventListener('blur',pause)
+document.addEventListener('visibilitychange',pause)
+window.addEventListener('keyup',e=>{if(e.code==='Space')space=false})
+function finish(){active=false;pause();restore();go(0)}
+clock();restore()
+
+render()
+</script></html>
