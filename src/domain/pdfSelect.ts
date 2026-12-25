@@ -301,8 +301,8 @@ export function lineBandsForSpans(
   const topBound = bounds.reduce((min, box) => Math.min(min, box.top), Infinity)
   const kept = groups.filter((group, index) => {
     const box = bounds[index]!
-    // 往下拖时第一行可能只选到指针附近，比后面的行窄。最上面这一行仍要画。
-    if (Math.abs(box.top - topBound) <= 1 && isTextLineBox(box, medH)) return true
+    // 起点那一行即使只选到一个词也要画，不能因为下一行更宽就丢掉。
+    if (Math.abs(box.top - topBound) <= 1 && box.w >= Math.max(8, medH * 0.8)) return true
     return !isGapMark(box, bounds, medH)
   })
   const rowLeft = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.x))
@@ -680,10 +680,8 @@ export function pickSpansForDrag(
   const chosen = runs.filter((run) => {
     if (!columns.has(run.col)) return false
     if (horiz) {
-      if (run === anchor || run === focus) return true
-      const cy = runCenterY(run)
-      const reach = Math.max(8, (run.bottom - run.top) * 0.85)
-      return Math.abs(cy - ay) <= reach || Math.abs(cy - by) <= reach
+      const lineTop = anchor.top
+      return columns.has(run.col) && Math.abs(run.top - lineTop) < Math.max(4, medAll * 0.45)
     }
     if (run === anchor || run === focus) return true
     const cy = runCenterY(run)
@@ -1316,7 +1314,7 @@ export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: str
         ? visual
         : fromPage
   const tokens = highlightReachesLineEnd(unique) ? tokensWithLineTail(unique, pageText, base) : base
-  return tokens.flatMap((token) => splitGluedToken(token))
+  return tokens.flatMap((token) => splitGluedToken(token)).filter((token) => token.length > 1 || token.toLowerCase() === 'a')
 }
 
 /** 选中盒子已经铺到这一行的右缘时，盒子里没写全的行尾词才补进词表。 */

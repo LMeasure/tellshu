@@ -298,12 +298,14 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
   for (const group of groups) {
     const rawBand = Math.max(4, Math.round(median(group.map((c) => c.h))))
     const band = Math.min(rawBand, Math.max(8, Math.round(medH * 1.7)))
-    if (band < Math.max(6, medH * 0.55)) continue
+    // 中位字母高度偏矮时，仍按行高取投影带。直接丢掉会让 130% 黄框第一行消失。
+    const use = band < Math.max(6, medH * 0.55) && group.length >= 3 ? Math.max(6, Math.round(medH * 0.95)) : band
+    if (use < Math.max(6, medH * 0.55)) continue
     const cy = median(group.map((c) => c.cy))
-    const y0 = Math.round(cy - band / 2)
+    const y0 = Math.round(cy - use / 2)
     const words = splitWideWords(
       joinShortRuns(
-        extendDarkLeft(wordsFromProjection(ink, width, y0, y0 + band, wordGap), gray, bg, width, medH),
+        extendDarkLeft(wordsFromProjection(ink, width, y0, y0 + use, wordGap), gray, bg, width, medH),
         medH,
       ),
       ink,
