@@ -292,7 +292,8 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
   }
   grouped.sort((a, b) => a.cy - b.cy)
   const groups = grouped.map((line) => line.comps)
-  const wordGap = Math.max(5, Math.round(medH * 0.38))
+  // 220% 上正文词缝大约 7 像素，字母缝 1 到 2 像素。门槛跟着行高走，避免 100% 把词粘住。
+  const wordGap = Math.max(2, Math.round(medH * 0.28))
   const lines: VisualLine[] = []
   for (const group of groups) {
     const rawBand = Math.max(4, Math.round(median(group.map((c) => c.h))))
@@ -300,8 +301,14 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
     if (band < Math.max(6, medH * 0.55)) continue
     const cy = median(group.map((c) => c.cy))
     const y0 = Math.round(cy - band / 2)
-    const words = joinShortRuns(
-      extendDarkLeft(wordsFromProjection(ink, width, y0, y0 + band, wordGap), gray, bg, width, medH),
+    const words = splitWideWords(
+      joinShortRuns(
+        extendDarkLeft(wordsFromProjection(ink, width, y0, y0 + band, wordGap), gray, bg, width, medH),
+        medH,
+      ),
+      ink,
+      width,
+      wordGap,
       medH,
     )
     if (words.length) lines.push({ words })
@@ -359,11 +366,12 @@ function extendDarkLeft(
 ): VisualWord[] {
   const height = (gray.length / width) | 0
   const reach = Math.round(Math.max(12, medH * 2.6))
-  const maxEmpty = Math.round(Math.max(4, medH * 0.45))
-  return words.map((word) => {
+  const maxEmpty = 2
+  return words.map((word, index) => {
+    const prevRight = index > 0 ? words[index - 1]!.x + words[index - 1]!.w : 0
     const y0 = Math.max(0, Math.round(word.y) - 1)
     const y1 = Math.min(height, Math.round(word.y + word.h) + 1)
-    const limit = Math.max(0, word.x - reach)
+    const limit = Math.max(0, word.x - reach, prevRight)
     let x = word.x
     let empty = 0
     for (let col = word.x - 1; col >= limit; col -= 1) {
@@ -387,10 +395,33 @@ function extendDarkLeft(
   })
 }
 
+/** 一行被收成一个宽盒子时，按这一行自己的空隙再切开。 */
+function splitWideWords(
+  words: VisualWord[],
+  ink: Uint8Array,
+  width: number,
+  wordGap: number,
+  medH: number,
+): VisualWord[] {
+  const out: VisualWord[] = []
+  for (const word of words) {
+    if (word.w < Math.max(36, medH * 6.5)) {
+      out.push(word)
+      continue
+    }
+    const parts = wordsFromProjection(ink, width, Math.round(word.y), Math.round(word.y + word.h), Math.max(2, wordGap - 1)).filter(
+      (part) => part.x >= word.x - 1 && part.x + part.w <= word.x + word.w + 2 && part.w >= 4,
+    )
+    if (parts.length > 1) out.push(...parts)
+    else out.push(word)
+  }
+  return out
+}
+
 /** 词首被切下来的一两字母（case 的 ca、odd 的 o）并回后面的词。长条底纹不并。 */
 function joinShortRuns(words: VisualWord[], medH: number): VisualWord[] {
-  const maxFrag = Math.max(16, medH * 2)
-  const maxHole = Math.max(14, medH * 1.8)
+  const maxFrag = Math.max(10, medH * 1.2)
+  const maxHole = Math.max(2, Math.round(medH * 0.3))
   const out: VisualWord[] = []
   for (const word of words) {
     const prev = out[out.length - 1]
@@ -471,7 +502,7 @@ function dropGutterSlots(
   slots: { x: number; y: number; w: number; h: number }[],
   medH: number,
 ): { x: number; y: number; w: number; h: number }[] {
-  const minW = Math.max(26, medH * 2.2)
+  const minW = Math.max(8, medH * 1.05)
   const out: { x: number; y: number; w: number; h: number }[] = []
   let i = 0
   while (i < slots.length) {
@@ -604,16 +635,35 @@ function packTokens(
       }
       return
     }
-    const n = Math.min(group.length, targets.length)
-    for (let i = 0; i < n; i += 1) {
-      const token = group[i]!
-      const slot = targets[i]!
-      out.push({ text: token.text, start: token.start, end: token.end, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
+    const lines: (typeof targets)[] = []
+    for (const slot of targets) {
+      const line = lines.find((items) => Math.abs(items[0]!.y - slot.y) < 4)
+      if (line) line.push(slot)
+      else lines.push([slot])
     }
-    const anchor = group.length ? group[Math.min(group.length, targets.length) - 1]!.end : tokens[0]!.start
-    for (let i = group.length; i < targets.length; i += 1) {
-      const slot = targets[i]!
-      out.push({ text: '', start: anchor, end: anchor, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
+    const wordish = (slot: { w: number; h: number }) => slot.w >= Math.max(8, slot.h * 0.7)
+    let cursor = 0
+    for (let li = 0; li < lines.length; li += 1) {
+      const line = lines[li]!
+      const slots = line.filter(wordish)
+      const remainLines = lines.length - li - 1
+      const remainTokens = group.length - cursor
+      const take = li === lines.length - 1 ? remainTokens : Math.min(remainTokens - remainLines, Math.max(slots.length, 0))
+      const chunk = group.slice(cursor, cursor + Math.max(0, take))
+      cursor += chunk.length
+      let tokenAt = 0
+      for (const slot of line) {
+        if (wordish(slot) && tokenAt < chunk.length) {
+          const token = chunk[tokenAt]!
+          tokenAt += 1
+          out.push({ text: token.text, start: token.start, end: token.end, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
+        } else {
+          const anchor = chunk[Math.max(0, tokenAt - 1)]?.end ?? group[0]?.start ?? 0
+          out.push({ text: '', start: anchor, end: anchor, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
+        }
+      }
+      // 这一行盒子比词少时，剩下的词先留给后面的行，避免整页错开。
+      if (tokenAt < chunk.length) cursor -= chunk.length - tokenAt
     }
   }
   const wordSlots = mid.length ? mid : slots

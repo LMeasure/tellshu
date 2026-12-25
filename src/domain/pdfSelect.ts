@@ -1234,14 +1234,6 @@ function rangesAreCompact(merged: readonly { start: number; end: number }[]): bo
   return span <= covered * 2.4 + 48
 }
 
-function preferVisualTokens(visual: readonly string[], fromPage: readonly string[]): boolean {
-  if (visual.length === 0 || fromPage.length === 0) return false
-  if (visual[0] === fromPage[0]) return false
-  // bu + rn 这种字母碎片仍靠页文本拼回 burn。整词和页文本对不上时，以盒子上的词为准。
-  if (visual.every((token) => token.length <= 2)) return false
-  return true
-}
-
 function readingTokens(spans: readonly PdfTextSpan[], pageText?: string): string[] {
   const unique = dedupeOverlappingSpans(spans)
   if (!pageText) return visualSpanTokens(unique)
@@ -1304,10 +1296,21 @@ export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: str
   const unique = dedupeOverlappingSpans(spans)
   const visual = visualSpanTokens(unique)
   const fromPage = readingTokens(unique, pageText)
-  const useVisual = preferVisualTokens(visual, fromPage)
-  const tokens = useVisual ? visual : tokensWithLineTail(unique, pageText, fromPage)
-  const listed = recoverContentsWords(tokens)
+  const pageTokens = tokensWithLineTail(unique, pageText, fromPage)
+  // 目录页的盒子里经常是 ak、em 这种碎片。页文本能还原成印出来的词时，用还原结果。
+  const listed = recoverContentsWords(visual) ?? recoverContentsWords(pageTokens)
   if (listed) return listed
+  // 说明页按选中盒子上的词列出。页文本只在盒子是字母碎片、或栏外的词夹在选中下标之间时补上。
+  const joinedVisual = visual.join('')
+  const joinedPage = fromPage.join('')
+  const fragments = visual.length > 0 && visual.every((token) => token.length <= 2)
+  const pageCoversVisual = visual.length > 0 && visual.every((token) => fromPage.includes(token))
+  const tokens =
+    pageText && fromPage.length > 0 && (fragments || joinedVisual === joinedPage || (pageCoversVisual && fromPage.length > visual.length))
+      ? pageTokens
+      : visual.length
+        ? visual
+        : pageTokens
   return tokens.flatMap((token) => splitGluedToken(token))
 }
 
