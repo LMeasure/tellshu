@@ -9,7 +9,11 @@
  * 运行：npx tsx scripts/test_pdf.ts
  */
 import 'fake-indexeddb/auto'
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
+  advancesFor,
   buildPageText,
   chunkForTranslation,
   effectivePdfPages,
@@ -29,6 +33,9 @@ import {
   mixMarkerRgb,
   offsetAtPoint,
   lineBandsForRanges,
+  lineBandsForSpans,
+  pickSpansForDrag,
+  wordsInVisualOrder,
   paintMarkerLayers,
   rectsCoveringRanges,
   snapRangeToWords,
@@ -44,6 +51,7 @@ import {
   updatePdfTranslations,
 } from '../src/domain/learning'
 import { ocrFailureMessage, pendingOcrPages } from '../src/domain/pdfOcr'
+import { alignOcrToVisual, findVisualLines, layoutOcrSpans, ocrBlockNeedsSplit } from '../src/domain/pdfOcrLayout'
 import {
   addPdfAnnotation,
   deletePdfAnnotation,
@@ -317,6 +325,590 @@ eq(
   'H|e|l|l|o',
   '字母被空格隔开时翻译仍按词，不并成一个词',
 )
+
+console.log('竖向文本矩阵不再撑成整页竖条')
+// 横向 14、竖向 600：pdf.js 会给出约一词宽、一页高的文本项。
+// 旧算法把每一行画成竖条，再因为容差跟着变高，几行合成一条穿过各行的竖带。
+const stretched = buildPageText(
+  [
+    { str: 'UNIT ONE BURN', transform: [14, 0, 0, 600, 80, 700], width: 110.4 },
+    { str: 'UNIT TWO ACTIVE', transform: [14, 0, 0, 600, 80, 660], width: 123.7 },
+    { str: 'UNIT THREE AMAZING', transform: [14, 0, 0, 600, 80, 620], width: 151.7 },
+  ],
+  [1.3, 0, 0, -1.3, 0, 792 * 1.3],
+)
+eq(stretched.spans.length, 3, '三行仍是三个片段')
+for (const span of stretched.spans) {
+  assert(span.height < 40, `片段高度跟横向字号，不是 600（实际 ${span.height.toFixed(1)}）`)
+  assert(span.width > 100, `片段宽度仍是词宽（实际 ${span.width.toFixed(1)}）`)
+}
+const stretchedBands = lineBandsForRanges(
+  stretched.spans,
+  [{ start: 0, end: stretched.text.length }],
+  612 * 1.3,
+  792 * 1.3,
+)
+eq(stretchedBands.length, 3, '三行各一条横带，不合成一条竖带')
+for (const band of stretchedBands) {
+  assert(band.h * 792 * 1.3 < 40, `横带高度小于一行（实际 ${(band.h * 792 * 1.3).toFixed(1)}）`)
+  assert(band.w * 612 * 1.3 > 100, '横带宽度盖住这一行的词')
+}
+assert(
+  Math.abs(stretchedBands[0]!.y * 792 * 1.3 - stretchedBands[1]!.y * 792 * 1.3) > 30,
+  '相邻两行的横带上下分开',
+)
+
+console.log('扫描页 OCR 块按视觉行拆开，字符偏移仍落在原字符串上')
+assert(!ocrBlockNeedsSplit({ text: 'TABLE OF CONTENTS', height: 0.056 }), '单行标题不拆')
+assert(ocrBlockNeedsSplit({ text: '3.Reading and Writing Practice', height: 0.066 }), '多行说明段要拆成横带')
+assert(ocrBlockNeedsSplit({ text: 'Unit 1\nUnit 2', height: 0.04 }), '带换行的目录块要拆')
+assert(ocrBlockNeedsSplit({ text: 'a paragraph without newlines', height: 0.2 }), '比一行更高的块要拆')
+
+const twoRows: { words: { x: number; y: number; w: number; h: number }[] }[] = [
+  { words: [{ x: 10, y: 20, w: 40, h: 12 }] },
+  { words: [{ x: 10, y: 48, w: 40, h: 12 }] },
+]
+const splitLines = alignOcrToVisual('ab\ncd', twoRows)
+assert(splitLines !== null && splitLines.length === 2, '两行 OCR 对上两条视觉行')
+eq(splitLines?.[0]?.text, 'ab', '第一行仍是 ab')
+eq(splitLines?.[0]?.start, 0, '第一行偏移从 0 开始')
+eq(splitLines?.[1]?.text, 'cd', '第二行仍是 cd')
+eq(splitLines?.[1]?.start, 3, '换行没有被删掉，cd 仍从原下标 3 开始')
+assert(
+  splitLines!.every((piece) => 'ab\ncd'.slice(piece.start, piece.end) === piece.text),
+  '每一段都是原字符串的切片',
+)
+const oneLine = alignOcrToVisual('abcdef', twoRows)
+eq(oneLine?.map((piece) => piece.text).join(''), 'abcdef', '一行 OCR 按宽度分到多条视觉行，不改字')
+eq(oneLine?.[0]?.start, 0, '这一行的第一段仍从 0 开始')
+eq(oneLine?.[1]?.start, 3, '下一段紧接着，不另起一套下标')
+const crowded = alignOcrToVisual('ab\ncd', [{ words: [{ x: 0, y: 0, w: 40, h: 10 }, { x: 50, y: 0, w: 40, h: 10 }] }])
+assert(
+  crowded !== null && crowded.every((piece) => 'ab\ncd'.slice(piece.start, piece.end) === piece.text),
+  '视觉行比 OCR 行少时也不改写原文',
+)
+assert(crowded!.some((piece) => piece.start === 3 && piece.text.includes('cd')), 'cd 的原下标还在')
+
+function paintWords(width: number, height: number, glyphs: { x: number; y: number; w: number; h: number }[]): Uint8ClampedArray {
+  const data = new Uint8ClampedArray(width * height * 4)
+  data.fill(255)
+  for (const glyph of glyphs) {
+    for (let y = glyph.y; y < glyph.y + glyph.h; y += 1) {
+      for (let x = glyph.x; x < glyph.x + glyph.w; x += 1) {
+        const i = (y * width + x) * 4
+        data[i] = 0
+        data[i + 1] = 0
+        data[i + 2] = 0
+        data[i + 3] = 255
+      }
+    }
+  }
+  return data
+}
+const glyphs: { x: number; y: number; w: number; h: number }[] = []
+for (const rowY of [80, 140]) {
+  for (const wordX of [40, 130, 220]) {
+    for (let letter = 0; letter < 3; letter += 1) {
+      glyphs.push({ x: wordX + letter * 8, y: rowY, w: 5, h: 9 })
+    }
+  }
+}
+const inkW = 480
+const inkH = 900
+const inkPage = paintWords(inkW, inkH, glyphs)
+const visual = findVisualLines(inkPage, inkW, inkH)
+eq(visual.length, 2, '两行墨迹分成两条视觉行')
+assert(
+  visual.length === 2 &&
+    visual.every((line) => line.words.length === 3 && line.words.every((word) => word.w > word.h && word.h < 30)),
+  '每一行切成三个横词，不是竖条',
+)
+assert(
+  visual.length === 2 && Math.abs(visual[0]!.words[0]!.y - visual[1]!.words[0]!.y) > 20,
+  '上下两行没有并成一块',
+)
+const ocrPage = layoutOcrSpans(
+  inkPage,
+  inkW,
+  inkH,
+  [
+    { text: 'TABLE', x: 0.05, y: 0.01, width: 0.2, height: 0.04 },
+    { text: 'one two three\nfour five six', x: 0.02, y: 0.06, width: 0.9, height: 0.2 },
+  ],
+  inkW,
+  inkH,
+)
+eq(ocrPage[0]?.text, 'TABLE', '单行标题保持整块')
+eq(ocrPage[0]?.height, inkH * 0.04, '标题高度仍是原来的 OCR 框')
+const body = ocrPage.slice(1)
+assert(body.length > 1, '高块拆成多个词盒子')
+assert(body.every((span) => span.height < 40), '拆开后的盒子是一行高，不是整页高')
+assert(body.every((span) => span.width < 120), '拆开后的盒子是词宽，不是整栏宽')
+const bodySource = 'one two three\nfour five six'
+const secondBlockStart = 'TABLE'.length + 1
+assert(
+  body.every((span) => bodySource.slice(span.start - secondBlockStart, span.end - secondBlockStart) === span.text),
+  '词盒子的文本是原 OCR 的切片',
+)
+assert(body.every((span) => span.start >= secondBlockStart), '第二块的偏移接在第一块和间隔之后')
+const clicked = body.find((span) => span.y < 160)
+assert(clicked !== undefined, '第一视觉行上有词')
+const clickBand = lineBandsForRanges(ocrPage, [{ start: clicked!.start, end: clicked!.end }], inkW, inkH)
+eq(clickBand.length, 1, '点一个词只有一条选区')
+assert(clickBand[0]!.h * inkH < 40 && clickBand[0]!.w * inkW < 120, '这个词的选区是横的小盒子')
+
+const splitGlyphs: { x: number; y: number; w: number; h: number }[] = []
+for (const rowY of [80, 140]) {
+  for (const wordX of [40, 110, 300, 370]) {
+    for (let letter = 0; letter < 3; letter += 1) {
+      splitGlyphs.push({ x: wordX + letter * 8, y: rowY, w: 5, h: 9 })
+    }
+  }
+}
+const splitPage = paintWords(480, 900, splitGlyphs)
+const splitLaid = layoutOcrSpans(
+  splitPage,
+  480,
+  900,
+  [
+    { text: 'lefta leftb\nleftc leftd', x: 0.04, y: 0.06, width: 0.4, height: 0.16 },
+    { text: 'righta rightb\nrightc rightd', x: 0.55, y: 0.06, width: 0.4, height: 0.16 },
+  ],
+  480,
+  900,
+)
+const splitBoxes = new Set(splitLaid.map((span) => `${span.x.toFixed(1)}:${span.y.toFixed(1)}:${span.width.toFixed(1)}`))
+assert(splitLaid.length > 2, '两栏高块拆成词盒子')
+eq(splitBoxes.size, splitLaid.length, '左右两栏重叠识别时，同一个词盒子只铺一次')
+assert(
+  splitLaid.some((span) => /left/.test(span.text)) && splitLaid.some((span) => /right/.test(span.text)),
+  '左栏和右栏各自用自己的识别文字',
+)
+assert(
+  splitLaid.filter((span) => /left/.test(span.text)).every((span) => span.x < 240) &&
+    splitLaid.filter((span) => /right/.test(span.text)).every((span) => span.x > 240),
+  '左栏文字落在左边盒子，右栏文字落在右边盒子',
+)
+
+console.log('拖动停在单词栏，不把页码和空档画进去')
+function placedSpan(text: string, start: number, x: number, y: number, w: number): PdfTextSpan {
+  return {
+    text,
+    start,
+    end: start + text.length,
+    x,
+    y,
+    width: w,
+    height: 16,
+    angle: 0,
+    advances: advancesFor(text),
+    originY: 1,
+  }
+}
+const tableSpans = [
+  placedSpan('burn', 0, 210, 100, 70),
+  placedSpan('introduce', 10, 300, 100, 70),
+  placedSpan('offer', 20, 380, 100, 40),
+  placedSpan('6', 30, 700, 100, 18),
+  placedSpan('active', 40, 210, 140, 50),
+  placedSpan('believe', 50, 270, 140, 60),
+  placedSpan('12', 60, 700, 140, 22),
+]
+const dragged = pickSpansForDrag(tableSpans, 320, 108, 340, 148, 900)
+const draggedText = wordsInVisualOrder(dragged)
+assert(draggedText.includes('introduce') && !draggedText.includes('offer'), '第一行停在指针附近，不吸到行尾')
+assert(draggedText.includes('active') && draggedText.includes('believe'), '中间行选中这一栏的词')
+assert(!draggedText.includes('6') && !draggedText.includes('12'), '页码不在单词栏的拖动里')
+const dragBands = lineBandsForSpans(dragged, 900, 400)
+assert(dragBands.every((band) => band.x * 900 + band.w * 900 < 650), '横带停在单词栏，不穿过页码前的空档')
+eq(dragBands.length, 2, '两行各一条横带')
+eq(
+  wordsInVisualOrder([placedSpan('Unit1burn, echaneit, 12', 0, 200, 140, 120)]).join('|'),
+  'burn|echaneit',
+  '译文去掉 Unit 标签和纯页码，保留单词',
+)
+const pageChip = placedSpan('12', 80, 700, 100, 18)
+const unitChip = placedSpan('Unit1', 90, 40, 100, 50)
+const wordOnly = pickSpansForDrag([...tableSpans, pageChip, unitChip], 320, 108, 340, 148, 900)
+assert(
+  wordOnly.every((span) => span.text !== '12' && span.text !== 'Unit1' && span.text !== '6'),
+  '竖拖不选中页码片段和 Unit 标签',
+)
+const wordBand = lineBandsForSpans(
+  wordOnly.filter((span) => span.y < 120),
+  900,
+  400,
+)
+assert(wordBand.every((band) => (band.x + band.w) * 900 < 650), '画出的横带不含页码盒子')
+const gapped = lineBandsForSpans(
+  [placedSpan('sock', 0, 100, 40, 36), placedSpan('stick', 4, 220, 44, 40)],
+  900,
+  200,
+)
+eq(gapped.length, 1, '一行中间缺了盒子仍然连成一条横带')
+const sliverBands = lineBandsForSpans(
+  [placedSpan('believe', 0, 200, 100, 70), placedSpan('i', 8, 230, 78, 2), placedSpan('sq', 10, 190, 128, 4)],
+  900,
+  400,
+)
+eq(sliverBands.length, 1, '行外的细条和小方块不单独画出来')
+const below = lineBandsForSpans(
+  [placedSpan('list taste', 0, 200, 100, 280), placedSpan('dot', 10, 188, 126, 12)],
+  900,
+  400,
+)
+eq(below.length, 1, '130% 时最后一行下面的小方块不画出来')
+assert(below[0]!.y * 400 < 120, '小方块没有把横带拉到文字下面')
+const wideStub = lineBandsForSpans(
+  [placedSpan('list taste', 0, 200, 100, 280), placedSpan('stub', 10, 188, 124, 48)],
+  900,
+  400,
+)
+eq(wideStub.length, 1, '行下比一个字母宽的方块也不画')
+const overlapStub = lineBandsForSpans(
+  [placedSpan('list main mark taste', 0, 200, 100, 420), placedSpan('dot', 20, 188, 114, 36)],
+  900,
+  400,
+)
+eq(overlapStub.length, 1, '顶边压进最后一行、中心在行下的方块不画')
+assert(overlapStub[0]!.y * 400 < 110, '压进的方块没有把横带拉低')
+const gapFrag = lineBandsForSpans(
+  [
+    placedSpan('shy bell', 0, 200, 40, 180),
+    placedSpan('speck', 8, 360, 64, 36),
+    placedSpan('active believe', 14, 200, 96, 180),
+    placedSpan('case exam', 28, 200, 150, 180),
+  ],
+  900,
+  400,
+)
+eq(gapFrag.length, 3, '行距里的碎块不画成横带')
+assert(
+  gapFrag.every((band) => {
+    const y = band.y * 400
+    return y < 55 || (y > 85 && y < 110) || y > 140
+  }),
+  'active 和 electricity 上方的空隙不再铺一条蓝带',
+)
+const stuck = lineBandsForSpans(
+  [
+    placedSpan('shy bell block borrow', 0, 200, 20, 420),
+    placedSpan('ghost', 24, 200, 52, 188),
+    placedSpan('active believe environment', 30, 200, 70, 420),
+    placedSpan('case exam happen lazy', 60, 200, 120, 420),
+  ],
+  900,
+  400,
+)
+eq(stuck.length, 3, '贴在下一行上面的空带不画')
+assert(
+  stuck.every((band) => {
+    const y = band.y * 400
+    return y < 30 || (y > 60 && y < 90) || y > 110
+  }),
+  'active 上方那一块不在行距里',
+)
+const shortLine = lineBandsForSpans(
+  [
+    placedSpan('special cheer contest', 0, 200, 20, 420),
+    placedSpan('stage unique', 24, 200, 52, 150),
+    placedSpan('electricity fact fold', 40, 200, 100, 420),
+  ],
+  900,
+  400,
+)
+eq(shortLine.length, 3, '行距正常的短行 stage, unique 仍要画')
+const hovering = lineBandsForSpans(
+  [
+    placedSpan('stage unique', 0, 200, 40, 160),
+    placedSpan('ghost', 14, 200, 70, 180),
+    placedSpan('electricity fact fold key', 20, 200, 93, 420),
+    placedSpan('case exam happen', 48, 200, 130, 420),
+  ],
+  900,
+  400,
+)
+eq(hovering.length, 3, 'electricity 上方空带不画')
+assert(
+  hovering.every((band) => Math.abs(band.y * 400 - 70) > 8),
+  '空带不留在虚线和 electricity 之间',
+)
+const stressLine = lineBandsForSpans(
+  [
+    placedSpan('wise audience college', 0, 200, 40, 420),
+    placedSpan('stress suddenly topic', 24, 200, 64, 180),
+    placedSpan('add blind button create', 48, 200, 91, 420),
+  ],
+  900,
+  400,
+)
+eq(stressLine.length, 3, '130% 的短行 stress, suddenly, topic 仍要画')
+const aligned = lineBandsForSpans(
+  [
+    placedSpan('burn', 0, 200, 40, 160),
+    placedSpan('airport', 6, 280, 80, 80),
+    placedSpan('case', 14, 200, 120, 80),
+  ],
+  900,
+  400,
+)
+const airportBand = aligned.find((band) => Math.abs(band.y * 400 - 80) < 8)
+assert(airportBand !== undefined && airportBand.x * 900 <= 200, '100% 时这一行从单词栏左缘画起，盖住 airplane')
+const partialTop = lineBandsForSpans(
+  [
+    placedSpan('introduce', 0, 300, 40, 80),
+    placedSpan('active', 10, 200, 80, 80),
+    placedSpan('case', 16, 200, 120, 80),
+  ],
+  900,
+  400,
+)
+const topBand = partialTop.find((band) => Math.abs(band.y * 400 - 40) < 8)
+assert(topBand !== undefined && Math.abs(topBand.x * 900 - 300) < 1, '拖动起点那一行不向左补出未选的词')
+const introSpans = [
+  placedSpan('burn', 0, 200, 40, 70),
+  placedSpan('nge', 4, 278, 40, 42),
+  placedSpan('introduce', 8, 330, 40, 90),
+  placedSpan('offer', 18, 430, 40, 50),
+  placedSpan('active', 24, 200, 90, 80),
+  placedSpan('case', 30, 200, 140, 80),
+]
+const introPick = pickSpansForDrag(introSpans, 360, 48, 360, 150, 900)
+assert(introPick.some((span) => span.text === 'introduce'), '从 introduce 起拖要选中 introduce')
+assert(!introPick.some((span) => span.text === 'nge' || span.text === 'burn'), '起点前面的 exchange 和 burn 不进选区')
+const introBand = lineBandsForSpans(
+  introPick.filter((span) => span.y < 70),
+  900,
+  400,
+)
+assert(introBand.length === 1 && introBand[0]!.x * 900 >= 329, '第一行高亮从 introduce 开始，不涂到 exchange')
+const gluedText = 'nge, introduce, offer'
+const glued = placedSpan(gluedText, 0, 278, 40, 210)
+const gluedPick = pickSpansForDrag(
+  [glued, placedSpan('active', 40, 200, 90, 80), placedSpan('case', 50, 200, 140, 80)],
+  363,
+  48,
+  363,
+  150,
+  900,
+)
+const gluedTop = gluedPick.find((span) => span.y < 70)
+assert(gluedTop !== undefined && gluedTop.x >= 327, '同一个盒子吃进 exchange 时，横带仍从 introduce 起笔')
+assert(gluedTop !== undefined && gluedTop.text.startsWith('introduce'), '盒子左缘的 nge 不留在词里')
+const geLine = [
+  placedSpan('ge', 0, 250, 40, 28),
+  placedSpan('introduce', 2, 290, 40, 90),
+  placedSpan('offer', 12, 390, 40, 50),
+  placedSpan('active', 20, 200, 90, 80),
+]
+const gePick = pickSpansForDrag(geLine, 320, 48, 320, 140, 900)
+assert(!gePick.some((span) => span.text === 'ge'), 'exchange 末尾的 ge 不并进 introduce 那一行')
+const geBand = lineBandsForSpans(
+  gePick.filter((span) => span.y < 70),
+  900,
+  400,
+)
+assert(geBand.length === 1 && geBand[0]!.x * 900 >= 289, '第一行左缘停在 introduce，不从 ge 开始')
+const page3 = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'fixtures/toc-page3-spans.json'), 'utf8'),
+) as {
+  zoom130: { canvas: { width: number; height: number }; spans: { text: string; page: { left: number; top: number; width: number; height: number } }[] }
+  zoom100: { canvas: { width: number; height: number }; spans: { text: string; page: { left: number; top: number; width: number; height: number } }[] }
+}
+function page3Spans(zoom: 'zoom130' | 'zoom100'): PdfTextSpan[] {
+  let cursor = 0
+  return page3[zoom].spans.map((item) => {
+    const text = item.text || ''
+    const span: PdfTextSpan = {
+      text,
+      start: cursor,
+      end: cursor + text.length,
+      x: item.page.left,
+      y: item.page.top,
+      width: item.page.width,
+      height: item.page.height,
+      angle: 0,
+      advances: advancesFor(text),
+      originY: 1,
+    }
+    cursor += text.length + 1
+    return span
+  })
+}
+function page3Bands(zoom: 'zoom130' | 'zoom100', ax: number, ay: number, bx: number, by: number) {
+  const page = page3[zoom]
+  const picked = pickSpansForDrag(page3Spans(zoom), ax, ay, bx, by, page.canvas.width)
+  return lineBandsForSpans(picked, page.canvas.width, page.canvas.height).map((rect) => ({
+    x: rect.x * page.canvas.width,
+    y: rect.y * page.canvas.height,
+    w: rect.w * page.canvas.width,
+    h: rect.h * page.canvas.height,
+  }))
+}
+const intro130 = page3Bands('zoom130', 249.6, 182.14, 283.92, 632.67)
+const introFirst = intro130.find((band) => Math.abs(band.y - 176.07) < 1)
+assert(introFirst !== undefined && introFirst.x > 217 && introFirst.x < 221, '130% 第一行从 introduce 的 i 起笔，不留在 exchange 的 ge 上')
+const burn100 = page3Bands('zoom100', 120, 140.11, 432, 669.36)
+assert(!burn100.some((band) => Math.abs(band.y - 243) < 1), '100% electricity 上方那条空隙横带不画')
+assert(burn100.some((band) => Math.abs(band.y - 232) < 1), '100% 的 stage, unique 短行仍画')
+assert(burn100.some((band) => Math.abs(band.y - 252) < 1), '100% electricity 行仍画')
+assert(burn100.some((band) => Math.abs(band.y - 425) < 1), '100% 的 social, tear 短行要画出来')
+const burn130 = page3Bands('zoom130', 156, 182.14, 561.6, 748.67)
+const burnFirst = burn130.find((band) => Math.abs(band.y - 176.07) < 1)
+assert(burnFirst !== undefined && Math.abs(burnFirst.x - 147.04) < 1, '130% 从 burn 起拖，第一行仍从 burn 的盒子开始')
+const airSpans = [
+  placedSpan('Unit5', 0, 30, 80, 46),
+  placedSpan('burn', 6, 220, 40, 200),
+  placedSpan('airplane', 12, 140, 80, 70),
+  placedSpan('airport', 21, 230, 80, 55),
+  placedSpan('culture', 29, 300, 80, 50),
+]
+const airPick = pickSpansForDrag(airSpans, 260, 48, 280, 88, 900)
+assert(airPick.some((span) => span.text === 'airplane'), '行首 airplane 和 airport 只隔一个小缝，要画进横带')
+assert(!airPick.some((span) => span.text === 'Unit2'), '更远的 Unit 标签不因为补行首词被选中')
+assert((gapped[0]!.x + gapped[0]!.w) * 900 - gapped[0]!.x * 900 > 140, '横带补上 solve 和 stick 之间的空洞')
+const burnSlices = [placedSpan('bu', 0, 10, 10, 16), placedSpan('rn', 2, 30, 10, 16)]
+eq(wordsInVisualOrder(burnSlices, 'burn').join('|'), 'burn', '跨在两个盒子上的 burn 仍是一个词，不拆成字母')
+eq(wordsInVisualOrder([placedSpan('blockborrow', 0, 0, 0, 80)]).join('|'), 'block|borrow', '粘在一起的 blockborrow 拆成两个词')
+eq(wordsInVisualOrder([placedSpan('reason', 0, 0, 0, 40)]).join('|'), 'reason', '本来就是一个词的 reason 不拆开')
+eq(
+  wordsInVisualOrder([placedSpan('echaneitroduceofeardonopular', 0, 0, 0, 120)]).join('|'),
+  'exchange|introduce|offer|pardon|popular',
+  '缺了字母但能对上词库的粘连串按印出的词拆开',
+)
+eq(wordsInVisualOrder([placedSpan('rpare', 0, 0, 0, 40)]).join('|'), 'prepare', 'rpare 补成 prepare')
+eq(wordsInVisualOrder([placedSpan('keymid', 0, 0, 0, 40)]).join('|'), 'key|mind', 'keymid 拆成印出来的 key 和 mind')
+eq(wordsInVisualOrder([placedSpan('ak', 0, 0, 0, 20)]).join('|'), 'ak', '单独一个太短的碎片不猜成别的词')
+const gapText = 'burn,bowlconfuse,knock'
+eq(
+  wordsInVisualOrder(
+    [placedSpan('burn', 0, 210, 100, 40), placedSpan('knock', 'burn,bowlconfuse,'.length, 210, 140, 40)],
+    gapText,
+  ).join('|'),
+  'burn|knock',
+  '词表只列高亮盖住的词，不把没选中的 bowl、confuse 补进来',
+)
+const tailText = 'list,mistake,price,several,share,soil,taste\nAPPENDIX'
+const tailSpan = placedSpan('list,mistake', 0, 200, 400, 220)
+eq(
+  wordsInVisualOrder([tailSpan], tailText).slice(-6).join('|'),
+  'mistake|price|several|share|soil|taste',
+  '行尾高亮已经铺到 taste 时，词表不停在 mistake',
+)
+eq(
+  wordsInVisualOrder([tailSpan, placedSpan('APPENDIX', tailText.indexOf('APPENDIX'), 80, 440, 80)], tailText).includes('appendix'),
+  false,
+  '行下面的 APPENDIX 不进词表',
+)
+const contentsOcr = `Unit1burn,echaneitroduceofeardonopular,rpare,reason,ak shy;bell,blockborrow,bowlconfuse,kock,resul,em,mart,sujct 6
+Unit2active, believe,environment,forest, human, hunt, path, safe, service,wild; area, choice, enter,important, lie,mad, nature, protect, shout, usually 12
+amazing, attend, event, express, grade, part, save, set, space,
+Unit3special; cheer, contest, gift, magazine, perform, public, scene, secret,18
+stage, unique
+Unit4electricity,fact,old,keymid,ower,ock,olve,tick,trafic;advice,case, exam, happen, lazy, message, stupid, succeed,terrible, upset 24
+airplane, airportculture,decide,leave,modern,order, sand,spot,
+Unit5strange;bill,blow,century,custom,experienceinternational,slad 30
+journey, meal, return
+Unit6actually, camp,collect,form, kick, reach, review,simple, soccer,symbol; allowba,eerci,forceleaf,member,al,sintp,at 36
+afraid,fair,ocus,forein,habit,inventlanguagenation,l,
+Unit7wise; audience,college,comfortable,honest, imagine,level, sentnce,42
+stress, suddenly, topic
+add,blind, buton,create, memory, prince, string,thick,tight,
+Unit8tradition; board, brain,celebrate, especially, hole, item,match,princess,48
+social, tear
+Unit9cross, finally,follow, heat,rainbow,spread,tired,tower, unit,vote;climb,describe,energy,engine,field,include,perfect, rise, shape, soe 54
+bake, communicate,deliver,direct, goal, history,inform,mail, march,
+Unit 10whole; appearcommunitystivalinterviwillionwspaper,or,60
+sport, support, uniform
+Unit 11brave, goat,hang,ice,insect,raise,roll,sore,tent,village; accident,66
+adventure,corn,develop,medicine, own, product, quite, roof, rope
+Unit12carrot,cause,eximntrygroundil,ix,ossibleot,roud;l 72
+list, main, mark,mistake,price,several, share, soil,taste`
+const contentsSpans = contentsOcr.split('\n').map((line, index) => placedSpan(line, 0, 220, 280 + index * 20, 500))
+const contentsWords = wordsInVisualOrder(contentsSpans)
+const contentsExpected = `burn exchange introduce offer pardon popular prepare reason shake shy bell block borrow bowl confuse knock result seem smart subject active believe environment forest human hunt path safe service wild area choice enter important lie mad nature protect shout usually amazing attend event express grade part save set space special cheer contest gift magazine perform public scene secret stage unique electricity fact fold key mind power sock solve stick traffic advice case exam happen lazy message stupid succeed terrible upset airplane airport culture decide leave modern order sand spot strange bill blow century custom experience international island journey meal return actually camp collect form kick reach review simple soccer symbol allow bat exercise force leaf member real sign step treat afraid fair focus foreign habit invent language nation still wise audience college comfortable honest imagine level sentence stress suddenly topic add blind button create memory prince string thick tight tradition board brain celebrate especially hole item match princess social tear cross finally follow heat rainbow spread tired tower unit vote climb describe energy engine field include perfect rise shape stone bake communicate deliver direct goal history inform mail march whole appear community festival interview million newspaper report sport support uniform brave goat hang ice insect raise roll sore tent village accident adventure corn develop medicine own product quite roof rope carrot cause experiment fry ground kill mix possible pot proud lay list main mark mistake price several share soil taste`.split(' ')
+eq(contentsWords.join(' '), contentsExpected.join(' '), '目录页 OCR 按印出的词表还原，unit 保留，keymid 是 key mind')
+eq(
+  wordsInVisualOrder([placedSpan('the reason is simple today', 0, 0, 0, 200)]).join('|'),
+  'the|reason|is|simple|today',
+  '普通句子不对齐到目录词表',
+)
+const caseLine = [
+  placedSpan('ca', 0, 195, 100, 18),
+  placedSpan('se, exam', 2, 233, 100, 80),
+  placedSpan('5', 20, 150, 100, 22),
+]
+const casePick = pickSpansForDrag(caseLine, 250, 108, 260, 108, 900)
+assert(casePick.some((span) => span.text === 'ca'), '行首被切开的 ca 并回 case')
+assert(!casePick.some((span) => span.text === '5'), '更远的 Unit 数字不并进单词栏')
+const caseBand = lineBandsForSpans(casePick, 900, 200)
+assert(caseBand.length === 1 && caseBand[0]!.x * 900 <= 195, '横带从 ca 开始，不靠凭空左移')
+const packed = alignOcrToVisual('burn,introduce', [
+  {
+    words: [
+      { x: 10, y: 10, w: 40, h: 14 },
+      { x: 70, y: 10, w: 80, h: 14 },
+    ],
+  },
+])
+eq(packed?.[0]?.text, 'burn', 'burn 落在行首的盒子上')
+eq(packed?.[1]?.text, 'introduce', 'introduce 落在下一个盒子上')
+const introduceOnly = packed?.[1]
+  ? [
+      placedSpan(packed[1].text, packed[1].start, packed[1].x, packed[1].y, packed[1].w),
+    ]
+  : []
+eq(
+  wordsInVisualOrder(introduceOnly, 'burn,introduce').join('|'),
+  'introduce',
+  '高亮从 introduce 开始时，词表不带前面的 burn',
+)
+
+const page5 = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'fixtures/page5-220-spans.json'), 'utf8'),
+) as { pageWidth: number; pageHeight: number; spans: { text: string; x: number; y: number; w: number; h: number }[] }
+function page5Spans(): PdfTextSpan[] {
+  let cursor = 0
+  return page5.spans.map((item) => {
+    const text = item.text || ''
+    const span: PdfTextSpan = {
+      text,
+      start: cursor,
+      end: cursor + text.length,
+      x: item.x,
+      y: item.y,
+      width: item.w,
+      height: item.h,
+      angle: 0,
+      advances: advancesFor(text || ' '),
+      originY: 1,
+    }
+    cursor += Math.max(text.length, 1) + 1
+    return span
+  })
+}
+const p5 = page5Spans()
+const leftEdge = pickSpansForDrag(p5, 441, 281, 470, 281, page5.pageWidth)
+assert(leftEdge.length > 0, '第 5 页从行首左侧一点起拖仍有选区')
+const leftBand = lineBandsForSpans(leftEdge, page5.pageWidth, page5.pageHeight)
+assert(leftBand.length === 1 && Math.abs(leftBand[0]!.x * page5.pageWidth - 446.3) < 1.5, '左缘起拖的横带从这一行第一个词开始')
+const midNear = pickSpansForDrag(p5, 520, 281, 545, 281, page5.pageWidth)
+const midFar = pickSpansForDrag(p5, 520, 281, 560, 281, page5.pageWidth)
+const midNearBand = lineBandsForSpans(midNear, page5.pageWidth, page5.pageHeight)[0]
+const midFarBand = lineBandsForSpans(midFar, page5.pageWidth, page5.pageHeight)[0]
+assert(
+  midNearBand !== undefined && midFarBand !== undefined && midFarBand.w > midNearBand.w + 0.01,
+  '行内拖到更右侧时横带跟着变宽',
+)
+const linePick = pickSpansForDrag(p5, 444, 281, 688, 281, page5.pageWidth)
+const lineWords = wordsInVisualOrder(linePick)
+assert(lineWords.length <= 8, '拖完黄框这一行，词表不再扩成整页 OCR')
+assert(lineWords.includes('provide') && lineWords.includes('context'), '这一行的词按选中盒子列出，provide 和 context 保持原词')
+const downPick = pickSpansForDrag(p5, 450, 281, 470, 303, page5.pageWidth)
+const downBands = lineBandsForSpans(downPick, page5.pageWidth, page5.pageHeight)
+eq(downBands.length, 2, '只拖到下一行时两行各一条横带')
+assert(downBands[1]!.w * page5.pageWidth < 80, '下一行横带停在指针附近，不铺到行尾')
+eq(wordsInVisualOrder([placedSpan('provide', 0, 0, 0, 60), placedSpan('context', 8, 70, 0, 50)]).join('|'), 'provide|context', '普通词 provide、context 不拆成目录词')
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

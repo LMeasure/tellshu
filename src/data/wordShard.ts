@@ -109,7 +109,7 @@ export async function readWordShard(word: string): Promise<WordShardRead> {
 
   const rel = wordShardRel(q)
   if (manifestState === 'ready') {
-    const shard = await fetchJson<unknown>(rel)
+    const shard = await fetchJson<unknown>(rel, { timeoutMs: 8_000 })
     if (!shard.ok) {
       if (shard.reason === 'http' && (shard.status === 404 || shard.status === 403)) return { state: 'absent' }
       return { state: 'unavailable' }
@@ -118,7 +118,10 @@ export async function readWordShard(word: string): Promise<WordShardRead> {
     return hit ? { state: 'hit', word: hit } : { state: 'absent' }
   }
 
-  const [manifest, shard] = await Promise.all([loadWordShardManifest(), fetchJson<unknown>(rel)])
+  const [manifest, shard] = await Promise.all([
+    loadWordShardManifest(),
+    fetchJson<unknown>(rel, { timeoutMs: 8_000 }),
+  ])
   if (manifest !== 'ready') return { state: 'unavailable' }
   if (!shard.ok) {
     if (shard.reason === 'http' && (shard.status === 404 || shard.status === 403)) return { state: 'absent' }

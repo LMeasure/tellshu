@@ -52,7 +52,20 @@ function normalizeBase(raw: string): string {
   return base.endsWith('/') ? base : `${base}/`
 }
 
+function pageHostname(): string {
+  const loc = (globalThis as { location?: { hostname?: string } }).location
+  return typeof loc?.hostname === 'string' ? loc.hostname : ''
+}
+
+/** 本机页面走同源 /data，交给 dev / preview 代理。5174 不在词库 CORS 允许列表里。 */
+function pageIsLocalhost(): boolean {
+  const host = pageHostname()
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]'
+}
+
 function resolveBase(): string {
+  // 生产站点不是 localhost，仍用构建期的 VITE_DATA_BASE_URL。
+  if (pageIsLocalhost()) return SAME_ORIGIN_BASE
   const runtime = (globalThis as unknown as RuntimeOverride).__SHUSHU_DATA_BASE__
   if (runtime) return normalizeBase(runtime)
   const env = import.meta.env?.VITE_DATA_BASE_URL
@@ -333,6 +346,7 @@ async function runFetchJson<T>(
   const retries = opts.retries ?? DEFAULT_RETRIES
   const external = opts.signal
   let lastStatus: number | undefined
+  let sawNetwork = false
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     if (attempt > 0) await sleep(400 * attempt)
     const { signal, dispose } = createTimeoutSignal(timeoutMs, external)
@@ -374,6 +388,7 @@ async function runFetchJson<T>(
         console.error(`[dataClient] 读取失败 ${url}`, error)
         return { ok: false, reason: 'network' }
       }
+      sawNetwork = true
       lastStatus = undefined
       if (attempt === retries) {
         console.error(`[dataClient] 拉取失败（已重试 ${retries} 次）${url}`, error)
@@ -381,6 +396,10 @@ async function runFetchJson<T>(
     } finally {
       dispose()
     }
+  }
+  if (sawNetwork) {
+    console.warn(`[dataClient] 数据网络不可用 ${url}`)
+    return { ok: false, reason: 'network' }
   }
   console.warn(`[dataClient] 数据不可用 ${url}${lastStatus ? ` (HTTP ${lastStatus})` : ''}`)
   return { ok: false, reason: 'http', status: lastStatus }
