@@ -1234,6 +1234,14 @@ function rangesAreCompact(merged: readonly { start: number; end: number }[]): bo
   return span <= covered * 2.4 + 48
 }
 
+function preferVisualTokens(visual: readonly string[], fromPage: readonly string[]): boolean {
+  if (visual.length === 0 || fromPage.length === 0) return false
+  if (visual[0] === fromPage[0]) return false
+  // bu + rn 这种字母碎片仍靠页文本拼回 burn。整词和页文本对不上时，以盒子上的词为准。
+  if (visual.every((token) => token.length <= 2)) return false
+  return true
+}
+
 function readingTokens(spans: readonly PdfTextSpan[], pageText?: string): string[] {
   const unique = dedupeOverlappingSpans(spans)
   if (!pageText) return visualSpanTokens(unique)
@@ -1294,7 +1302,10 @@ function tokensWithLineTail(spans: readonly PdfTextSpan[], pageText: string | un
 /** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
 export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
   const unique = dedupeOverlappingSpans(spans)
-  const tokens = tokensWithLineTail(unique, pageText, readingTokens(unique, pageText))
+  const visual = visualSpanTokens(unique)
+  const fromPage = readingTokens(unique, pageText)
+  const useVisual = preferVisualTokens(visual, fromPage)
+  const tokens = useVisual ? visual : tokensWithLineTail(unique, pageText, fromPage)
   const listed = recoverContentsWords(tokens)
   if (listed) return listed
   return tokens.flatMap((token) => splitGluedToken(token))

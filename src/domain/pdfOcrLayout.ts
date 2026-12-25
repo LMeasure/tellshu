@@ -9,7 +9,8 @@ import type { PdfOcrSpan } from './types'
 /** 比单行标题更高，或文本里有换行，才拆。TABLE OF CONTENTS 这种单行标题保持原样。 */
 export function ocrBlockNeedsSplit(block: { text: string; height: number }): boolean {
   if (block.text.includes('\n')) return true
-  return block.height > 0.08
+  // TABLE OF CONTENTS 这类标题大约 0.056 高，保持整块。0.066 的说明段有好几行，要拆成横带。
+  return block.height > 0.06
 }
 
 export interface VisualWord {
@@ -570,6 +571,39 @@ function packTokens(
   const words = tokens.filter((token) => !used.has(token))
   const out: Piece[] = []
   const place = (group: typeof tokens, targets: typeof slots) => {
+    const lineWidth = targets.reduce((sum, slot) => sum + slot.w, 0)
+    const crowded = targets.some((slot) => slot.w > Math.max(slot.h * 6, lineWidth * 0.42))
+    if (crowded && group.length > targets.length && targets.length > 0) {
+      // 盒子明显少于词时，按行把宽盒子切开。词和盒子数量接近时仍按原来的一对一放。
+      const lines: (typeof targets)[] = []
+      for (const slot of targets) {
+        const line = lines.find((items) => Math.abs(items[0]!.y - slot.y) < 4)
+        if (line) line.push(slot)
+        else lines.push([slot])
+      }
+      let cursor = 0
+      const totalW = targets.reduce((sum, slot) => sum + slot.w, 0) || 1
+      for (let li = 0; li < lines.length; li += 1) {
+        const line = lines[li]!
+        const lineW = line.reduce((sum, slot) => sum + slot.w, 0)
+        const remainLines = lines.length - li
+        const remainTokens = group.length - cursor
+        const take = li === lines.length - 1 ? remainTokens : Math.max(1, Math.min(remainTokens - (remainLines - 1), Math.round((remainTokens * lineW) / totalW)))
+        const chunk = group.slice(cursor, cursor + take)
+        cursor += chunk.length
+        const left = Math.min(...line.map((slot) => slot.x))
+        const right = Math.max(...line.map((slot) => slot.x + slot.w))
+        const weights = chunk.map((token) => Math.max(1, token.text.length))
+        const total = weights.reduce((sum, weight) => sum + weight, 0) || 1
+        let x = left
+        chunk.forEach((token, index) => {
+          const w = index === chunk.length - 1 ? Math.max(2, right - x) : Math.max(2, ((right - left) * weights[index]!) / total)
+          out.push({ text: token.text, start: token.start, end: token.end, x, y: line[0]!.y, w, h: line[0]!.h })
+          x += w
+        })
+      }
+      return
+    }
     const n = Math.min(group.length, targets.length)
     for (let i = 0; i < n; i += 1) {
       const token = group[i]!
@@ -580,12 +614,6 @@ function packTokens(
     for (let i = group.length; i < targets.length; i += 1) {
       const slot = targets[i]!
       out.push({ text: '', start: anchor, end: anchor, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
-    }
-    if (group.length > targets.length && targets.length > 0) {
-      const slot = targets[targets.length - 1]!
-      for (const token of group.slice(targets.length)) {
-        out.push({ text: token.text, start: token.start, end: token.end, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
-      }
     }
   }
   const wordSlots = mid.length ? mid : slots

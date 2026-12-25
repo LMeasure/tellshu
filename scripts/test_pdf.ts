@@ -360,6 +360,7 @@ assert(
 
 console.log('扫描页 OCR 块按视觉行拆开，字符偏移仍落在原字符串上')
 assert(!ocrBlockNeedsSplit({ text: 'TABLE OF CONTENTS', height: 0.056 }), '单行标题不拆')
+assert(ocrBlockNeedsSplit({ text: '3.Reading and Writing Practice', height: 0.066 }), '多行说明段要拆成横带')
 assert(ocrBlockNeedsSplit({ text: 'Unit 1\nUnit 2', height: 0.04 }), '带换行的目录块要拆')
 assert(ocrBlockNeedsSplit({ text: 'a paragraph without newlines', height: 0.2 }), '比一行更高的块要拆')
 
