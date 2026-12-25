@@ -298,7 +298,13 @@ export function lineBandsForSpans(
   const medH = heights[heights.length >> 1] ?? 14
   // 用实际画出来的横带（中位 y、中位高），不用碎片外接矩形。外接矩形会压进下一行，空带就漏过去。
   const bounds = groups.map(drawnBounds)
-  const kept = groups.filter((group, index) => !isGapMark(bounds[index]!, bounds, medH))
+  const topBound = bounds.reduce((min, box) => Math.min(min, box.top), Infinity)
+  const kept = groups.filter((group, index) => {
+    const box = bounds[index]!
+    // 往下拖时第一行可能只选到指针附近，比后面的行窄。最上面这一行仍要画。
+    if (Math.abs(box.top - topBound) <= 1 && isTextLineBox(box, medH)) return true
+    return !isGapMark(box, bounds, medH)
+  })
   const rowLeft = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.x))
   const rowTop = (group: readonly GlyphFrag[]) => Math.min(...group.map((frag) => frag.y))
   const textGroups = kept.filter((group) => isTextLineBox(drawnBounds(group), medH))
@@ -620,18 +626,20 @@ function columnSlice(line: readonly PdfTextSpan[], x: number): PdfTextSpan[] {
 
 function runAtPoint(runs: readonly SpanRun[], x: number, y: number): SpanRun | null {
   const padX = (run: SpanRun) => Math.max(10, (run.bottom - run.top) * 0.9)
-  const padY = (run: SpanRun) => Math.max(4, (run.bottom - run.top) * 0.35)
-  const inside = runs.find(
-    (run) => x >= run.left - padX(run) && x <= run.right + padX(run) && y >= run.top - padY(run) && y <= run.bottom + padY(run),
-  )
+  const leftReach = (run: SpanRun) => Math.max(padX(run), (run.bottom - run.top) * 2.8)
+  const padY = (run: SpanRun) => Math.max(10, (run.bottom - run.top) * 0.7)
+  const hitX = (run: SpanRun) => x >= run.left - (x < run.left ? leftReach(run) : padX(run)) && x <= run.right + padX(run)
+  const boxDy = (run: SpanRun) => (y < run.top ? run.top - y : y > run.bottom ? y - run.bottom : 0)
+  const inside = runs
+    .filter((run) => hitX(run) && y >= run.top - padY(run) && y <= run.bottom + padY(run))
+    .sort((a, b) => boxDy(a) - boxDy(b) || Math.abs(runCenterY(a) - y) - Math.abs(runCenterY(b) - y))[0]
   if (inside) return inside
   let nearest: SpanRun | null = null
   let best = Infinity
   for (const run of runs) {
-    if (x < run.left - padX(run) || x > run.right + padX(run)) continue
-    const cy = (run.top + run.bottom) / 2
-    const dy = Math.abs(y - cy)
-    const limit = Math.max(10, (run.bottom - run.top) * 1.6)
+    if (!hitX(run)) continue
+    const dy = boxDy(run)
+    const limit = Math.max(12, (run.bottom - run.top) * 1.15)
     if (dy <= limit && dy < best) {
       best = dy
       nearest = run
@@ -672,20 +680,23 @@ export function pickSpansForDrag(
   const chosen = runs.filter((run) => {
     if (!columns.has(run.col)) return false
     if (horiz) {
+      if (run === anchor || run === focus) return true
       const cy = runCenterY(run)
-      const reach = Math.max(5, (run.bottom - run.top) * 0.55)
+      const reach = Math.max(8, (run.bottom - run.top) * 0.85)
       return Math.abs(cy - ay) <= reach || Math.abs(cy - by) <= reach
     }
-    return run.bottom >= upper.y - 4 && run.top <= lower.y + 4
+    if (run === anchor || run === focus) return true
+    const cy = runCenterY(run)
+    const slack = Math.max(6, (run.bottom - run.top) * 0.45)
+    return cy >= upper.y - slack && cy <= lower.y + slack
   })
   if (chosen.length === 0) return []
-  const firstTop = Math.min(...chosen.map((run) => run.top))
-  const lastTop = Math.max(...chosen.map((run) => run.top))
+  const focusRun = focus ?? anchor
+  const firstTop = Math.min(anchor.top, focusRun.top)
+  const lastTop = Math.max(anchor.top, focusRun.top)
   const sameLine = horiz || Math.abs(firstTop - lastTop) < Math.max(4, medAll * 0.45)
-  const anchorLine = groupSpanLines(unique).find((line) =>
-    line.some((span) => ay >= span.y - 4 && ay <= span.y + span.height + 4),
-  )
-  const slice = columnSlice(anchorLine ?? anchor.spans, ax)
+  // 用锚点所在的那一行。只按 y 去找会命中同一高度上的左栏，黄框里的词就被栏宽裁掉。
+  const slice = columnSlice(anchor.spans, ax)
   const colLeft = Math.min(...slice.map((span) => span.x))
   const colRight = Math.max(...slice.map((span) => span.x + span.width))
   const selected: PdfTextSpan[] = []
@@ -702,7 +713,9 @@ export function pickSpansForDrag(
         const hi = Math.max(upper.x, lower.x)
         if (right >= lo - 1 && span.x <= hi + 1) selected.push(span)
       } else if (isFirst && !isLast) {
-        if (right >= upper.x - 1) selected.push(span)
+        // 往下拖时第一行停在指针的横向位置，不吸到行尾。
+        const hi = Math.max(upper.x, lower.x)
+        if (right >= upper.x - 1 && span.x <= hi + 1) selected.push(span)
       } else if (isLast && !isFirst) {
         if (span.x <= lower.x + 1) selected.push(span)
       } else {
@@ -729,7 +742,18 @@ export function pickSpansForDrag(
     upper.y,
     medH,
   )
-  return clipPastUnitLabels(clipped, unique, medH)
+  const kept = clipPastUnitLabels(clipped, unique, medH)
+  if (kept.length > 0 || !sameLine) return kept
+  // 从行首左侧空白起拖时，指针还没进第一个词，也要把这个词选上。
+  const line = anchor.spans
+    .filter((span) => !isPageNumberText(span.text) && !isUnitLabelText(span.text) && span.text.trim())
+    .sort((a, b) => a.x - b.x)
+  const first = line[0]
+  if (!first) return kept
+  const hi = Math.max(ax, bx)
+  const reach = Math.max(18, first.height * 2.8)
+  if (hi >= first.x - 1 && Math.min(ax, bx) <= first.x + first.width && Math.min(ax, bx) >= first.x - reach) return [first]
+  return kept
 }
 
 /** 起点落在盒子中段时，横带从该词的词首开始，不把盒子左缘已经吃进的上一个词涂上。 */
@@ -1040,6 +1064,8 @@ const KEEP_WORDS = new Set(
 function splitGluedToken(token: string): string[] {
   const raw = token.toLowerCase()
   if (KEEP_WORDS.has(raw)) return [token]
+  if (raw === 'targetwords') return ['target', 'words']
+  if (/^exercise(?:l|\d+)$/.test(raw)) return ['exercise']
   if (raw.length < 4 || BREAK_WORDS.has(raw)) return [token]
   if (raw.length < 6) {
     const fixed = closeWord(raw, raw.length >= 5 ? 2 : 1)
@@ -1140,7 +1166,8 @@ function recoverContentsWords(tokens: readonly string[]): string[] | null {
   const inf = 1e9
   const cost: number[][] = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(inf))
   const take: number[][] = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(0))
-  for (let j = 0; j <= m; j += 1) cost[0]![j] = 0
+  // 从词表中间起跳的代价要高过对上第一个词，避免 burn 被跳到 reason。
+  for (let j = 0; j <= m; j += 1) cost[0]![j] = j * 2.4
   for (let i = 0; i < n; i += 1) {
     const token = tokens[i]!
     for (let j = 0; j <= m; j += 1) {
@@ -1270,9 +1297,42 @@ function readingTokens(spans: readonly PdfTextSpan[], pageText?: string): string
   return tokens.length ? tokens : visualSpanTokens(unique)
 }
 
+/** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
+export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
+  const unique = dedupeOverlappingSpans(spans)
+  const visual = visualSpanTokens(unique)
+  const fromPage = readingTokens(unique, pageText)
+  // 目录页的盒子里经常是 ak、em 这种碎片。页文本能还原成印出来的词时，用还原结果。
+  const listed = recoverContentsWords(visual) ?? (visual.length === 0 ? recoverContentsWords(fromPage) : null)
+  if (listed && startsWithSelected(listed, visual.length ? visual : fromPage)) return listed
+  // 说明页按选中盒子上的词列出。页文本只在盒子全是字母碎片、或高亮盒子已经铺过这些词时补上。
+  const joinedVisual = visual.join('')
+  const joinedPage = fromPage.join('')
+  const fragments = visual.length > 0 && visual.every((token) => token.length <= 2)
+  const base =
+    pageText && fromPage.length > 0 && (fragments || joinedVisual === joinedPage)
+      ? fromPage
+      : visual.length
+        ? visual
+        : fromPage
+  const tokens = highlightReachesLineEnd(unique) ? tokensWithLineTail(unique, pageText, base) : base
+  return tokens.flatMap((token) => splitGluedToken(token))
+}
+
+/** 选中盒子已经铺到这一行的右缘时，盒子里没写全的行尾词才补进词表。 */
+function highlightReachesLineEnd(spans: readonly PdfTextSpan[]): boolean {
+  if (spans.length === 0) return false
+  const medH = medSpanHeight(spans)
+  const bottom = Math.max(...spans.map((span) => span.y))
+  const line = spans.filter((span) => Math.abs(span.y - bottom) <= medH)
+  if (line.length === 0) return false
+  const width = Math.max(...line.map((span) => span.x + span.width)) - Math.min(...line.map((span) => span.x))
+  return width >= medH * 8
+}
+
 /**
- * 最后一行的高亮已经铺到行尾，但 price 到 taste 的盒子中心在栏外，字符下标没被收进来。
- * 这一行够宽时，把同一 OCR 行里剩下的词补上。只选了行首一个词时行不够宽，不补。
+ * 最后一行的高亮已经铺到行尾，但行尾的词还留在 OCR 字符串里。
+ * 只补这一行剩下的词，不把下一行卷进来。
  */
 function tokensWithLineTail(spans: readonly PdfTextSpan[], pageText: string | undefined, tokens: string[]): string[] {
   if (!pageText || spans.length === 0) return tokens
@@ -1280,8 +1340,6 @@ function tokensWithLineTail(spans: readonly PdfTextSpan[], pageText: string | un
   const bottom = Math.max(...spans.map((span) => span.y))
   const line = spans.filter((span) => bottom - span.y <= medH && span.y <= bottom + 2)
   if (line.length === 0) return tokens
-  const width = Math.max(...line.map((span) => span.x + span.width)) - Math.min(...line.map((span) => span.x))
-  if (width < medH * 8) return tokens
   const end = Math.max(...line.map((span) => span.end))
   const newline = pageText.indexOf('\n', end)
   const rest = pageText.slice(end, newline < 0 ? pageText.length : newline)
@@ -1291,27 +1349,14 @@ function tokensWithLineTail(spans: readonly PdfTextSpan[], pageText: string | un
   return tokens.concat(extra)
 }
 
-/** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
-export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
-  const unique = dedupeOverlappingSpans(spans)
-  const visual = visualSpanTokens(unique)
-  const fromPage = readingTokens(unique, pageText)
-  const pageTokens = tokensWithLineTail(unique, pageText, fromPage)
-  // 目录页的盒子里经常是 ak、em 这种碎片。页文本能还原成印出来的词时，用还原结果。
-  const listed = recoverContentsWords(visual) ?? recoverContentsWords(pageTokens)
-  if (listed) return listed
-  // 说明页按选中盒子上的词列出。页文本只在盒子是字母碎片、或栏外的词夹在选中下标之间时补上。
-  const joinedVisual = visual.join('')
-  const joinedPage = fromPage.join('')
-  const fragments = visual.length > 0 && visual.every((token) => token.length <= 2)
-  const pageCoversVisual = visual.length > 0 && visual.every((token) => fromPage.includes(token))
-  const tokens =
-    pageText && fromPage.length > 0 && (fragments || joinedVisual === joinedPage || (pageCoversVisual && fromPage.length > visual.length))
-      ? pageTokens
-      : visual.length
-        ? visual
-        : pageTokens
-  return tokens.flatMap((token) => splitGluedToken(token))
+function startsWithSelected(listed: readonly string[], tokens: readonly string[]): boolean {
+  const head = tokens.find((token) => token.replace(/[^a-z]/g, '').length >= 3) ?? tokens[0]
+  if (!head || listed.length === 0) return listed.length > 0
+  const raw = head.toLowerCase().replace(/[^a-z]/g, '')
+  const first = listed[0]!.toLowerCase()
+  if (!raw) return true
+  if (first.startsWith(raw) || raw.startsWith(first) || raw.includes(first)) return true
+  return editDistance(raw.slice(0, Math.max(first.length, 3)), first) <= 2
 }
 
 export interface Rgb {

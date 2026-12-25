@@ -516,7 +516,7 @@ const tableSpans = [
 ]
 const dragged = pickSpansForDrag(tableSpans, 320, 108, 340, 148, 900)
 const draggedText = wordsInVisualOrder(dragged)
-assert(draggedText.includes('introduce') && draggedText.includes('offer'), '第一行从起点选到单词栏行尾')
+assert(draggedText.includes('introduce') && !draggedText.includes('offer'), '第一行停在指针附近，不吸到行尾')
 assert(draggedText.includes('active') && draggedText.includes('believe'), '中间行选中这一栏的词')
 assert(!draggedText.includes('6') && !draggedText.includes('12'), '页码不在单词栏的拖动里')
 const dragBands = lineBandsForSpans(dragged, 900, 400)
@@ -785,8 +785,8 @@ eq(
     [placedSpan('burn', 0, 210, 100, 40), placedSpan('knock', 'burn,bowlconfuse,'.length, 210, 140, 40)],
     gapText,
   ).join('|'),
-  'burn|bowl|confuse|knock',
-  '落在单词栏外面的词仍按原文顺序补进词表',
+  'burn|knock',
+  '词表只列高亮盖住的词，不把没选中的 bowl、confuse 补进来',
 )
 const tailText = 'list,mistake,price,several,share,soil,taste\nAPPENDIX'
 const tailSpan = placedSpan('list,mistake', 0, 200, 400, 220)

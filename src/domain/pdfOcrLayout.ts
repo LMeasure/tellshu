@@ -405,7 +405,7 @@ function splitWideWords(
 ): VisualWord[] {
   const out: VisualWord[] = []
   for (const word of words) {
-    if (word.w < Math.max(36, medH * 6.5)) {
+    if (word.w < Math.max(22, medH * 2.4)) {
       out.push(word)
       continue
     }
@@ -491,57 +491,96 @@ function tokensOf(text: string, base: number): { text: string; start: number; en
 function piecesOnLines(text: string, start: number, lines: VisualLine[]): Piece[] {
   const tokens = tokensOf(text, start)
   if (tokens.length > 1) {
-    const packed = packTokens(tokens, lines)
+    const packed = packTokens(tokens, lines, text, start)
     if (packed.length > 0) return packed
   }
   return slicesOnLines(text, start, lines)
 }
 
-/** 每行从第一个够宽的词开始放 OCR 词，行首落在 Unit 栏里的碎片不占词。 */
-function dropGutterSlots(
-  slots: { x: number; y: number; w: number; h: number }[],
-  medH: number,
-): { x: number; y: number; w: number; h: number }[] {
-  const minW = Math.max(8, medH * 1.05)
-  const out: { x: number; y: number; w: number; h: number }[] = []
-  let i = 0
-  while (i < slots.length) {
-    const y = slots[i]!.y
-    const line: { x: number; y: number; w: number; h: number }[] = []
-    while (i < slots.length && Math.abs(slots[i]!.y - y) < 4) line.push(slots[i++]!)
-    const wide = line.find((slot) => slot.w >= minW)
-    const start = wide ? wide.x - medH * 0.35 : 0
-    out.push(...line.filter((slot) => slot.x + slot.w >= start))
-  }
-  return out
-}
-
-/** 只把一行开头的窄碎片并进后面的词，避免整行被收成一个盒子。 */
-function mergeLeadingNarrow(
-  slots: { x: number; y: number; w: number; h: number }[],
-  medH: number,
-): { x: number; y: number; w: number; h: number }[] {
-  const minW = Math.max(8, medH * 0.85)
-  const out: { x: number; y: number; w: number; h: number }[] = []
-  for (let i = 0; i < slots.length; i += 1) {
-    const slot = slots[i]!
-    const next = slots[i + 1]
-    const leading =
-      next &&
-      slot.w < minW &&
-      Math.abs(slot.y - next.y) < 4 &&
-      next.x - (slot.x + slot.w) <= medH * 1.6 &&
-      next.w >= slot.w
-    if (leading && next) {
-      const x = Math.min(slot.x, next.x)
-      const y = Math.min(slot.y, next.y)
-      const right = Math.max(slot.x + slot.w, next.x + next.w)
-      const bottom = Math.max(slot.y + slot.h, next.y + next.h)
-      out.push({ x, y, w: right - x, h: bottom - y })
-      i += 1
+function wordSlotsOf(line: VisualLine): { x: number; y: number; w: number; h: number }[] {
+  const box = lineBox(line)
+  const words = [...line.words].sort((a, b) => a.x - b.x)
+  const medH = box.h || 12
+  const merged: { x: number; y: number; w: number; h: number }[] = []
+  for (const word of words) {
+    const prev = merged[merged.length - 1]
+    const hole = prev ? word.x - (prev.x + prev.w) : Infinity
+    if (prev && hole >= 0 && hole <= Math.max(2, medH * 0.28) && (prev.w < medH * 1.15 || word.w < medH * 1.15)) {
+      const right = Math.max(prev.x + prev.w, word.x + word.w)
+      prev.w = right - prev.x
       continue
     }
-    out.push(slot)
+    merged.push({ x: word.x, y: box.y, w: word.w, h: box.h })
+  }
+  const wide = merged.filter((slot) => slot.w >= Math.max(8, medH * 0.72))
+  return wide.length ? wide : merged.filter((slot) => slot.w >= Math.max(4, medH * 0.35))
+}
+
+/** 把一行的 OCR 词按盒子铺开。数量对不上时，按盒子宽度切开原字符串，切片仍落在原文上。 */
+function placeLine(
+  tokens: { text: string; start: number; end: number }[],
+  slots: { x: number; y: number; w: number; h: number }[],
+  source: string,
+  base: number,
+): Piece[] {
+  if (tokens.length === 0 || slots.length === 0) return []
+  if (tokens.length === slots.length || tokens.length > slots.length) {
+    const out: Piece[] = []
+    const count = Math.min(tokens.length, slots.length)
+    for (let i = 0; i < count; i += 1) {
+      const slot = slots[i]!
+      const token = tokens[i]!
+      const last = i === count - 1 && tokens.length > slots.length
+      const end = last ? tokens[tokens.length - 1]!.end : token.end
+      const text = last ? source.slice(token.start - base, end - base) : token.text
+      out.push({
+        text,
+        start: token.start,
+        end,
+        x: slot.x,
+        y: slot.y,
+        w: slot.w,
+        h: slot.h,
+      })
+    }
+    return out
+  }
+  const glued = tokens.some((token) => token.text.length >= 12)
+  if (!glued) {
+    return slots.slice(0, tokens.length).map((slot, index) => {
+      const token = tokens[index]!
+      return { text: token.text, start: token.start, end: token.end, x: slot.x, y: slot.y, w: slot.w, h: slot.h }
+    })
+  }
+  const from = tokens[0]!.start
+  const to = tokens[tokens.length - 1]!.end
+  const localFrom = Math.max(0, from - base)
+  const localTo = Math.min(source.length, to - base)
+  const slice = source.slice(localFrom, localTo)
+  if (!slice) return []
+  const weights = slots.map((slot) => Math.max(1, slot.w))
+  const total = weights.reduce((sum, weight) => sum + weight, 0) || 1
+  const out: Piece[] = []
+  let cursor = 0
+  let acc = 0
+  for (let i = 0; i < slots.length; i += 1) {
+    const slot = slots[i]!
+    acc += weights[i]!
+    let endAt = i === slots.length - 1 ? slice.length : Math.round((acc / total) * slice.length)
+    if (i < slots.length - 1) endAt = Math.max(cursor + 1, Math.min(slice.length - (slots.length - i - 1), endAt))
+    endAt = Math.max(cursor, Math.min(slice.length, endAt))
+    if (endAt <= cursor) continue
+    const text = slice.slice(cursor, endAt)
+    out.push({
+      text,
+      start: base + localFrom + cursor,
+      end: base + localFrom + endAt,
+      x: slot.x,
+      y: slot.y,
+      w: slot.w,
+      h: slot.h,
+    })
+    cursor = endAt
   }
   return out
 }
@@ -549,36 +588,37 @@ function mergeLeadingNarrow(
 function packTokens(
   tokens: { text: string; start: number; end: number }[],
   lines: VisualLine[],
+  source: string,
+  base: number,
 ): Piece[] {
-  const left: { x: number; y: number; w: number; h: number }[] = []
-  const mid: { x: number; y: number; w: number; h: number }[] = []
-  const right: { x: number; y: number; w: number; h: number }[] = []
+  const left: { x: number; y: number; w: number; h: number }[][] = []
+  const mid: { x: number; y: number; w: number; h: number }[][] = []
+  const right: { x: number; y: number; w: number; h: number }[][] = []
   const widthOf = (run: { w: number }[]) => run.reduce((sum, slot) => sum + slot.w, 0)
   for (const line of lines) {
-    const box = lineBox(line)
-    const words = [...line.words].sort((a, b) => a.x - b.x)
-    if (words.length === 0) continue
-    const medH = box.h || 12
+    const slots = wordSlotsOf(line)
+    if (slots.length === 0) continue
+    if (slots.length === 1 && slots[0]!.w < Math.max(16, slots[0]!.h * 1.6)) continue
+    const medH = slots[0]!.h || 12
     const colGap = Math.max(24, medH * 3)
-    const runs: typeof words[] = []
-    let cur: typeof words = []
-    for (const word of words) {
+    const runs: typeof slots[] = []
+    let cur: typeof slots = []
+    for (const slot of slots) {
       const prev = cur[cur.length - 1]
-      if (prev && word.x - (prev.x + prev.w) > colGap) {
+      if (prev && slot.x - (prev.x + prev.w) > colGap) {
         runs.push(cur)
         cur = []
       }
-      cur.push(word)
+      cur.push(slot)
     }
     if (cur.length) runs.push(cur)
-    const asSlot = (run: typeof words) => run.map((word) => ({ x: word.x, y: box.y, w: word.w, h: box.h }))
     let startRun = 0
     let endRun = runs.length
     if (runs.length >= 2) {
       const first = runs[0]!
       const restW = runs.slice(1).reduce((sum, run) => sum + widthOf(run), 0)
       if (widthOf(first) < medH * 8 && widthOf(first) < restW * 0.45) {
-        left.push(...asSlot(first))
+        left.push(first)
         startRun = 1
       }
     }
@@ -586,14 +626,13 @@ function packTokens(
       const last = runs[endRun - 1]!
       const bodyW = runs.slice(startRun, endRun - 1).reduce((sum, run) => sum + widthOf(run), 0)
       if (widthOf(last) < medH * 5 && widthOf(last) < bodyW * 0.45) {
-        right.push(...asSlot(last))
+        right.push(last)
         endRun -= 1
       }
     }
-    for (const run of runs.slice(startRun, endRun)) mid.push(...asSlot(run))
+    const body = runs.slice(startRun, endRun).flat()
+    if (body.length) mid.push(body)
   }
-  const slots = [...left, ...mid, ...right]
-  if (slots.length === 0) return []
   const isUnit = (token: { text: string }) => /^unit\d*$/i.test(token.text)
   const isPage = (token: { text: string }) => /^\d{1,3}$/.test(token.text)
   const units = left.length ? tokens.filter(isUnit) : []
@@ -601,77 +640,27 @@ function packTokens(
   const used = new Set([...units, ...pages])
   const words = tokens.filter((token) => !used.has(token))
   const out: Piece[] = []
-  const place = (group: typeof tokens, targets: typeof slots) => {
-    const lineWidth = targets.reduce((sum, slot) => sum + slot.w, 0)
-    const crowded = targets.some((slot) => slot.w > Math.max(slot.h * 6, lineWidth * 0.42))
-    if (crowded && group.length > targets.length && targets.length > 0) {
-      // 盒子明显少于词时，按行把宽盒子切开。词和盒子数量接近时仍按原来的一对一放。
-      const lines: (typeof targets)[] = []
-      for (const slot of targets) {
-        const line = lines.find((items) => Math.abs(items[0]!.y - slot.y) < 4)
-        if (line) line.push(slot)
-        else lines.push([slot])
-      }
-      let cursor = 0
-      const totalW = targets.reduce((sum, slot) => sum + slot.w, 0) || 1
-      for (let li = 0; li < lines.length; li += 1) {
-        const line = lines[li]!
-        const lineW = line.reduce((sum, slot) => sum + slot.w, 0)
-        const remainLines = lines.length - li
-        const remainTokens = group.length - cursor
-        const take = li === lines.length - 1 ? remainTokens : Math.max(1, Math.min(remainTokens - (remainLines - 1), Math.round((remainTokens * lineW) / totalW)))
-        const chunk = group.slice(cursor, cursor + take)
-        cursor += chunk.length
-        const left = Math.min(...line.map((slot) => slot.x))
-        const right = Math.max(...line.map((slot) => slot.x + slot.w))
-        const weights = chunk.map((token) => Math.max(1, token.text.length))
-        const total = weights.reduce((sum, weight) => sum + weight, 0) || 1
-        let x = left
-        chunk.forEach((token, index) => {
-          const w = index === chunk.length - 1 ? Math.max(2, right - x) : Math.max(2, ((right - left) * weights[index]!) / total)
-          out.push({ text: token.text, start: token.start, end: token.end, x, y: line[0]!.y, w, h: line[0]!.h })
-          x += w
-        })
-      }
-      return
-    }
-    const lines: (typeof targets)[] = []
-    for (const slot of targets) {
-      const line = lines.find((items) => Math.abs(items[0]!.y - slot.y) < 4)
-      if (line) line.push(slot)
-      else lines.push([slot])
-    }
-    const wordish = (slot: { w: number; h: number }) => slot.w >= Math.max(8, slot.h * 0.7)
+  const placeColumns = (group: typeof tokens, columns: typeof mid) => {
+    if (group.length === 0 || columns.length === 0) return
+    const slotCount = columns.reduce((sum, line) => sum + line.length, 0)
     let cursor = 0
-    for (let li = 0; li < lines.length; li += 1) {
-      const line = lines[li]!
-      const slots = line.filter(wordish)
-      const remainLines = lines.length - li - 1
+    for (let li = 0; li < columns.length; li += 1) {
+      const slots = columns[li]!
+      const remainLines = columns.length - li - 1
       const remainTokens = group.length - cursor
-      const take = li === lines.length - 1 ? remainTokens : Math.min(remainTokens - remainLines, Math.max(slots.length, 0))
-      const chunk = group.slice(cursor, cursor + Math.max(0, take))
+      const remainSlots = columns.slice(li).reduce((sum, line) => sum + line.length, 0)
+      let take: number
+      if (li === columns.length - 1) take = remainTokens
+      else take = Math.min(slots.length, Math.max(0, remainTokens - remainLines))
+      take = Math.max(0, Math.min(remainTokens, take))
+      const chunk = group.slice(cursor, cursor + take)
       cursor += chunk.length
-      let tokenAt = 0
-      for (const slot of line) {
-        if (wordish(slot) && tokenAt < chunk.length) {
-          const token = chunk[tokenAt]!
-          tokenAt += 1
-          out.push({ text: token.text, start: token.start, end: token.end, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
-        } else {
-          const anchor = chunk[Math.max(0, tokenAt - 1)]?.end ?? group[0]?.start ?? 0
-          out.push({ text: '', start: anchor, end: anchor, x: slot.x, y: slot.y, w: slot.w, h: slot.h })
-        }
-      }
-      // 这一行盒子比词少时，剩下的词先留给后面的行，避免整页错开。
-      if (tokenAt < chunk.length) cursor -= chunk.length - tokenAt
+      out.push(...placeLine(chunk, slots, source, base))
     }
   }
-  const wordSlots = mid.length ? mid : slots
-  const slotH = wordSlots.map((slot) => slot.h).sort((a, b) => a - b)
-  const med = slotH[slotH.length >> 1] || 12
-  place(units, left)
-  place(words, mergeLeadingNarrow(dropGutterSlots(wordSlots, med), med))
-  place(pages, right)
+  placeColumns(units, left)
+  placeColumns(words, mid.length ? mid : [...left, ...right])
+  placeColumns(pages, right)
   return out
 }
 
@@ -817,24 +806,54 @@ function bestBlockForWord(
   const pad = Math.max(2, Math.min(width, height) * 0.006)
   let best: PdfOcrSpan | null = null
   let bestArea = Infinity
-  let bestOverlap = 0
   for (const block of blocks) {
-    if (wordCenterInBlock(word, block, width, height, pad)) {
-      const area = blockArea(block)
-      if (area < bestArea) {
-        best = block
-        bestArea = area
-      }
-      continue
-    }
-    if (best && bestArea < Infinity) continue
-    const overlap = wordOverlapArea(word, block, width, height)
-    if (overlap > bestOverlap) {
-      bestOverlap = overlap
+    if (!wordCenterInBlock(word, block, width, height, pad)) continue
+    const area = blockArea(block)
+    if (area < bestArea) {
       best = block
+      bestArea = area
     }
   }
   return best
+}
+
+function blockRight(block: PdfOcrSpan, width: number): number {
+  return (block.x + block.width) * width
+}
+
+function blockBottom(block: PdfOcrSpan, height: number): number {
+  return (block.y + block.height) * height
+}
+
+/** 识别框有时比印出来的段落矮。框底下、下一框之前、并且落在本框左右范围内的行，仍归这一块。 */
+function lineBelongsBelowBlock(
+  line: VisualLine,
+  block: PdfOcrSpan,
+  blocks: readonly PdfOcrSpan[],
+  width: number,
+  height: number,
+): boolean {
+  const words = line.words
+  if (words.length === 0) return false
+  const cy = words.reduce((sum, word) => sum + word.y + word.h / 2, 0) / words.length
+  const bottom = blockBottom(block, height)
+  if (cy < bottom - 2) return false
+  const left = block.x * width
+  const right = blockRight(block, width)
+  const inside = words.filter((word) => {
+    const cx = word.x + word.w / 2
+    return cx >= left - width * 0.01 && cx <= right + width * 0.01
+  })
+  if (inside.length < Math.max(1, words.length * 0.45)) return false
+  const nextTop = blocks
+    .filter((other) => other !== block && other.y * height > bottom - 2)
+    .filter((other) => {
+      const overlap = Math.min(blockRight(other, width), right) - Math.max(other.x * width, left)
+      return overlap > Math.min(block.width, other.width) * width * 0.25
+    })
+    .reduce((min, other) => Math.min(min, other.y * height), Infinity)
+  const limit = Number.isFinite(nextTop) ? nextTop - 1 : bottom + height * 0.04
+  return cy <= limit
 }
 
 function visualLinesForBlock(
@@ -845,11 +864,52 @@ function visualLinesForBlock(
   height: number,
 ): VisualLine[] {
   const lines: VisualLine[] = []
+  const ownedLines: VisualLine[] = []
   for (const line of visuals) {
-    const words = line.words.filter((word) => bestBlockForWord(word, blocks, width, height) === block)
-    if (words.length) lines.push({ words })
+    const owned = line.words.filter((word) => bestBlockForWord(word, blocks, width, height) === block)
+    if (owned.length) {
+      const cy = owned.reduce((sum, word) => sum + word.y + word.h / 2, 0) / owned.length
+      // 框顶上沿的假行不占这一块的词，否则 Word List 会把正文第一行的词吃掉。
+      if (cy >= block.y * height - 1) ownedLines.push({ words: owned })
+      continue
+    }
+    if (line.words.some((word) => bestBlockForWord(word, blocks, width, height))) continue
+    if (!lineBelongsBelowBlock(line, block, blocks, width, height)) continue
+    const left = block.x * width - width * 0.01
+    const right = blockRight(block, width) + width * 0.01
+    const words = line.words.filter((word) => {
+      const cx = word.x + word.w / 2
+      return cx >= left && cx <= right
+    })
+    if (words.length) ownedLines.push({ words })
+  }
+  const heights = ownedLines.map((line) => lineBox(line).h).sort((a, b) => a - b)
+  const tallCut = height * 0.0062
+  const tall = heights.filter((h) => h >= tallCut).length
+  for (const line of ownedLines) {
+    const h = lineBox(line).h
+    const widest = Math.max(...line.words.map((word) => word.w))
+    // 220% 上 Word List 上方会多出一条又矮又窄的假行。正文第一行虽然也矮，但词盒子更宽。
+    if (tall >= 2 && h < height * 0.0052 && widest < width * 0.02 && (heights[heights.length - 1] ?? 0) >= tallCut) continue
+    lines.push(line)
   }
   return lines
+}
+
+/** 一个盒子里若有多个印出来的词，按字宽拆开，避免 provide context 粘成一条。 */
+function splitPhrasePiece(piece: Piece): Piece[] {
+  const tokens = tokensOf(piece.text, piece.start)
+  if (tokens.length <= 1 || piece.w < tokens.length * Math.max(8, piece.h * 0.7)) return [piece]
+  const weights = tokens.map((token) => Math.max(1, token.text.length))
+  const total = weights.reduce((sum, weight) => sum + weight, 0) || 1
+  const out: Piece[] = []
+  let x = piece.x
+  tokens.forEach((token, index) => {
+    const w = index === tokens.length - 1 ? piece.x + piece.w - x : (piece.w * weights[index]!) / total
+    out.push({ text: token.text, start: token.start, end: token.end, x, y: piece.y, w: Math.max(1, w), h: piece.h })
+    x += w
+  })
+  return out
 }
 
 function toSpan(piece: Piece, base: number, pixelW: number, pixelH: number, pageW: number, pageH: number): PdfTextSpan | null {
@@ -892,8 +952,10 @@ export function layoutOcrSpans(
       const pieces = lines.length ? alignOcrToVisual(block.text, lines) : null
       if (pieces && pieces.length > 1) {
         for (const piece of pieces) {
-          const span = toSpan(piece, cursor, pixelWidth, pixelHeight, pageWidth, pageHeight)
-          if (span) out.push(span)
+          for (const part of splitPhrasePiece(piece)) {
+            const span = toSpan(part, cursor, pixelWidth, pixelHeight, pageWidth, pageHeight)
+            if (span) out.push(span)
+          }
         }
         placed = true
       }
