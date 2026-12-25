@@ -456,6 +456,39 @@ const clickBand = lineBandsForRanges(ocrPage, [{ start: clicked!.start, end: cli
 eq(clickBand.length, 1, '点一个词只有一条选区')
 assert(clickBand[0]!.h * inkH < 40 && clickBand[0]!.w * inkW < 120, '这个词的选区是横的小盒子')
 
+const splitGlyphs: { x: number; y: number; w: number; h: number }[] = []
+for (const rowY of [80, 140]) {
+  for (const wordX of [40, 110, 300, 370]) {
+    for (let letter = 0; letter < 3; letter += 1) {
+      splitGlyphs.push({ x: wordX + letter * 8, y: rowY, w: 5, h: 9 })
+    }
+  }
+}
+const splitPage = paintWords(480, 900, splitGlyphs)
+const splitLaid = layoutOcrSpans(
+  splitPage,
+  480,
+  900,
+  [
+    { text: 'lefta leftb\nleftc leftd', x: 0.04, y: 0.06, width: 0.4, height: 0.16 },
+    { text: 'righta rightb\nrightc rightd', x: 0.55, y: 0.06, width: 0.4, height: 0.16 },
+  ],
+  480,
+  900,
+)
+const splitBoxes = new Set(splitLaid.map((span) => `${span.x.toFixed(1)}:${span.y.toFixed(1)}:${span.width.toFixed(1)}`))
+assert(splitLaid.length > 2, '两栏高块拆成词盒子')
+eq(splitBoxes.size, splitLaid.length, '左右两栏重叠识别时，同一个词盒子只铺一次')
+assert(
+  splitLaid.some((span) => /left/.test(span.text)) && splitLaid.some((span) => /right/.test(span.text)),
+  '左栏和右栏各自用自己的识别文字',
+)
+assert(
+  splitLaid.filter((span) => /left/.test(span.text)).every((span) => span.x < 240) &&
+    splitLaid.filter((span) => /right/.test(span.text)).every((span) => span.x > 240),
+  '左栏文字落在左边盒子，右栏文字落在右边盒子',
+)
+
 console.log('拖动停在单词栏，不把页码和空档画进去')
 function placedSpan(text: string, start: number, x: number, y: number, w: number): PdfTextSpan {
   return {
@@ -829,6 +862,52 @@ eq(
   'introduce',
   '高亮从 introduce 开始时，词表不带前面的 burn',
 )
+
+const page5 = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'fixtures/page5-220-spans.json'), 'utf8'),
+) as { pageWidth: number; pageHeight: number; spans: { text: string; x: number; y: number; w: number; h: number }[] }
+function page5Spans(): PdfTextSpan[] {
+  let cursor = 0
+  return page5.spans.map((item) => {
+    const text = item.text || ''
+    const span: PdfTextSpan = {
+      text,
+      start: cursor,
+      end: cursor + text.length,
+      x: item.x,
+      y: item.y,
+      width: item.w,
+      height: item.h,
+      angle: 0,
+      advances: advancesFor(text || ' '),
+      originY: 1,
+    }
+    cursor += Math.max(text.length, 1) + 1
+    return span
+  })
+}
+const p5 = page5Spans()
+const leftEdge = pickSpansForDrag(p5, 441, 281, 470, 281, page5.pageWidth)
+assert(leftEdge.length > 0, '第 5 页从行首左侧一点起拖仍有选区')
+const leftBand = lineBandsForSpans(leftEdge, page5.pageWidth, page5.pageHeight)
+assert(leftBand.length === 1 && Math.abs(leftBand[0]!.x * page5.pageWidth - 446.3) < 1.5, '左缘起拖的横带从这一行第一个词开始')
+const midNear = pickSpansForDrag(p5, 520, 281, 545, 281, page5.pageWidth)
+const midFar = pickSpansForDrag(p5, 520, 281, 560, 281, page5.pageWidth)
+const midNearBand = lineBandsForSpans(midNear, page5.pageWidth, page5.pageHeight)[0]
+const midFarBand = lineBandsForSpans(midFar, page5.pageWidth, page5.pageHeight)[0]
+assert(
+  midNearBand !== undefined && midFarBand !== undefined && midFarBand.w > midNearBand.w + 0.01,
+  '行内拖到更右侧时横带跟着变宽',
+)
+const linePick = pickSpansForDrag(p5, 444, 281, 688, 281, page5.pageWidth)
+const lineWords = wordsInVisualOrder(linePick)
+assert(lineWords.length <= 8, '拖完黄框这一行，词表不再扩成整页 OCR')
+assert(lineWords.includes('provide') && lineWords.includes('context'), '这一行的词按选中盒子列出，provide 和 context 保持原词')
+const downPick = pickSpansForDrag(p5, 450, 281, 470, 303, page5.pageWidth)
+const downBands = lineBandsForSpans(downPick, page5.pageWidth, page5.pageHeight)
+eq(downBands.length, 2, '只拖到下一行时两行各一条横带')
+assert(downBands[1]!.w * page5.pageWidth < 80, '下一行横带停在指针附近，不铺到行尾')
+eq(wordsInVisualOrder([placedSpan('provide', 0, 0, 0, 60), placedSpan('context', 8, 70, 0, 50)]).join('|'), 'provide|context', '普通词 provide、context 不拆成目录词')
 
 console.log('PDF 原件与标注持久化')
 const blob = new Blob([new Uint8Array([1, 2, 3])], { type: 'application/pdf' })

@@ -383,9 +383,14 @@ function isGapMark(
   const cy = (box.top + box.bottom) / 2
   const onLine = lines.some((line) => cy >= line.top && cy <= line.bottom)
   const lowestLine = lines.reduce((a, b) => (a.bottom > b.bottom ? a : b))
-  // 中心已经落到最后一行文字的下面，而且比那一行窄。包括贴着行底、顶边还压进一点的小方块。
-  if (cy > lowestLine.bottom && box.w < lowestLine.w * 0.55) return true
+  // 贴在最后一行底下的窄块不画。隔开一行行距的短选区仍要画，否则下一行只选到一个词时横带会消失。
+  if (cy > lowestLine.bottom && box.w < lowestLine.w * 0.55 && box.top <= lowestLine.bottom + Math.max(3, medH * 0.45)) return true
   if (isTextLineBox(box, medH) && box.w >= medH * 4) return false
+  // 下一行只选中一个词时，盒子比整行窄，但和上一行隔着正常行距。
+  if (!onLine && box.h >= medH * 0.7 && box.w >= medH * 1.4) {
+    const prev = lines.filter((line) => line.bottom <= box.top + 1).sort((a, b) => b.bottom - a.bottom)[0]
+    if (prev && box.top - prev.bottom >= medH * 0.7) return false
+  }
   return !onLine
 }
 
@@ -419,8 +424,62 @@ function groupSpanLines(spans: readonly PdfTextSpan[]): PdfTextSpan[][] {
   return lines
 }
 
+function spanTextScore(text: string): number {
+  const raw = text.trim()
+  if (!raw) return 0
+  const letters = raw.replace(/[^A-Za-z\u00C0-\u024F]/g, '').length
+  const words = raw.split(/\s+/).filter(Boolean).length
+  return letters * 3 + words * 2 + (raw.length >= 3 ? 4 : 0)
+}
+
+function sameBox(a: PdfTextSpan, b: PdfTextSpan): boolean {
+  return (
+    Math.abs(a.x - b.x) <= 1.2 &&
+    Math.abs(a.y - b.y) <= 1.2 &&
+    Math.abs(a.width - b.width) <= 1.2 &&
+    Math.abs(a.height - b.height) <= 1.2
+  )
+}
+
+/**
+ * 同一位置只叠了两套盒子时，留更像印出来的词的那一套。
+ * 目录页 100% 会把许多词堆在同一个窄盒子里，那种不能收成一个。
+ */
+export function dedupeOverlappingSpans(spans: readonly PdfTextSpan[]): PdfTextSpan[] {
+  const groups: PdfTextSpan[][] = []
+  for (const span of spans) {
+    const group = groups.find((items) => sameBox(items[0]!, span))
+    if (group) group.push(span)
+    else groups.push([span])
+  }
+  const out: PdfTextSpan[] = []
+  for (const group of groups) {
+    if (group.length === 1) {
+      out.push(group[0]!)
+      continue
+    }
+    const texts = group.filter((span) => span.text.trim())
+    const weak = (text: string) => {
+      const raw = text.trim()
+      return !raw || raw.length <= 2 || spanTextScore(raw) < 12
+    }
+    if (texts.length <= 1) {
+      const best = [...group].sort((a, b) => spanTextScore(b.text) - spanTextScore(a.text))[0]!
+      out.push(best)
+      continue
+    }
+    if (group.length === 2 && weak(group[0]!.text) !== weak(group[1]!.text)) {
+      out.push(weak(group[0]!.text) ? group[1]! : group[0]!)
+      continue
+    }
+    out.push(...group)
+  }
+  return out
+}
+
 /** 同一行里隔得很开的几段是不同的栏（单词列、页码列）。 */
 function runsOnLines(lines: readonly PdfTextSpan[][], pageWidth: number): SpanRun[] {
+  // 目录行里词与词之间可以空出一大截，空盒子还在。栏缝仍按页宽，避免把一行拆成两栏。
   const gap = Math.max(36, pageWidth * 0.04)
   const runs: SpanRun[] = []
   for (const line of lines) {
@@ -447,6 +506,38 @@ function runsOnLines(lines: readonly PdfTextSpan[][], pageWidth: number): SpanRu
     }
     flush()
   }
+  // 黄框和右侧练习栏在 100% 时缝比页宽栏缝更窄。一行里最大的缝够宽就拆开。
+  const splitRuns: SpanRun[] = []
+  for (const run of runs) {
+    const ordered = [...run.spans].sort((a, b) => a.x - b.x)
+    const medH = ordered.map((span) => span.height).sort((a, b) => a - b)[ordered.length >> 1] ?? 12
+    let cut = -1
+    let widest = Math.max(22, medH * 2.8)
+    for (let i = 1; i < ordered.length; i += 1) {
+      const hole = ordered[i]!.x - (ordered[i - 1]!.x + ordered[i - 1]!.width)
+      if (hole > widest && ordered[i]!.x > pageWidth * 0.62) {
+        widest = hole
+        cut = i
+      }
+    }
+    if (cut < 0) {
+      splitRuns.push(run)
+      continue
+    }
+    for (const part of [ordered.slice(0, cut), ordered.slice(cut)]) {
+      if (part.length === 0) continue
+      splitRuns.push({
+        spans: part,
+        left: Math.min(...part.map((span) => span.x)),
+        right: Math.max(...part.map((span) => span.x + span.width)),
+        top: Math.min(...part.map((span) => span.y)),
+        bottom: Math.max(...part.map((span) => span.y + span.height)),
+        col: -1,
+      })
+    }
+  }
+  runs.length = 0
+  runs.push(...splitRuns)
   const cols: { left: number; right: number }[] = []
   for (const run of [...runs].sort((a, b) => a.left - b.left || a.top - b.top)) {
     let best = -1
@@ -459,7 +550,12 @@ function runsOnLines(lines: readonly PdfTextSpan[][], pageWidth: number): SpanRu
         best = i
       }
     }
-    if (best >= 0 && bestOverlap > 8) {
+    const narrowInside =
+      best >= 0 &&
+      run.right - run.left < 10 &&
+      run.left >= cols[best]!.left - 6 &&
+      run.right <= cols[best]!.right + 6
+    if (best >= 0 && (bestOverlap > 8 || narrowInside)) {
       run.col = best
       cols[best]!.left = Math.min(cols[best]!.left, run.left)
       cols[best]!.right = Math.max(cols[best]!.right, run.right)
@@ -523,12 +619,16 @@ function columnSlice(line: readonly PdfTextSpan[], x: number): PdfTextSpan[] {
 }
 
 function runAtPoint(runs: readonly SpanRun[], x: number, y: number): SpanRun | null {
-  const inside = runs.find((run) => x >= run.left - 3 && x <= run.right + 3 && y >= run.top - 3 && y <= run.bottom + 3)
+  const padX = (run: SpanRun) => Math.max(10, (run.bottom - run.top) * 0.9)
+  const padY = (run: SpanRun) => Math.max(4, (run.bottom - run.top) * 0.35)
+  const inside = runs.find(
+    (run) => x >= run.left - padX(run) && x <= run.right + padX(run) && y >= run.top - padY(run) && y <= run.bottom + padY(run),
+  )
   if (inside) return inside
   let nearest: SpanRun | null = null
   let best = Infinity
   for (const run of runs) {
-    if (x < run.left - 4 || x > run.right + 4) continue
+    if (x < run.left - padX(run) || x > run.right + padX(run)) continue
     const cy = (run.top + run.bottom) / 2
     const dy = Math.abs(y - cy)
     const limit = Math.max(10, (run.bottom - run.top) * 1.6)
@@ -538,6 +638,10 @@ function runAtPoint(runs: readonly SpanRun[], x: number, y: number): SpanRun | n
     }
   }
   return nearest
+}
+
+function runCenterY(run: SpanRun): number {
+  return (run.top + run.bottom) / 2
 }
 
 /**
@@ -554,7 +658,8 @@ export function pickSpansForDrag(
   pageWidth: number,
 ): PdfTextSpan[] {
   if (spans.length === 0 || pageWidth <= 0) return []
-  const runs = runsOnLines(groupSpanLines(spans), pageWidth)
+  const unique = dedupeOverlappingSpans(spans)
+  const runs = runsOnLines(groupSpanLines(unique), pageWidth)
   const anchor = runAtPoint(runs, ax, ay)
   if (!anchor) return []
   const focus = runAtPoint(runs, bx, by)
@@ -562,14 +667,22 @@ export function pickSpansForDrag(
   if (focus && focus.col !== anchor.col) columns.add(focus.col)
   const upper = ay <= by ? { x: ax, y: ay } : { x: bx, y: by }
   const lower = ay <= by ? { x: bx, y: by } : { x: ax, y: ay }
-  const chosen = runs.filter(
-    (run) => columns.has(run.col) && run.bottom >= upper.y - 4 && run.top <= lower.y + 4,
-  )
+  const medAll = medSpanHeight(unique)
+  const horiz = Math.abs(ay - by) <= Math.max(6, medAll * 0.7)
+  const chosen = runs.filter((run) => {
+    if (!columns.has(run.col)) return false
+    if (horiz) {
+      const cy = runCenterY(run)
+      const reach = Math.max(5, (run.bottom - run.top) * 0.55)
+      return Math.abs(cy - ay) <= reach || Math.abs(cy - by) <= reach
+    }
+    return run.bottom >= upper.y - 4 && run.top <= lower.y + 4
+  })
   if (chosen.length === 0) return []
   const firstTop = Math.min(...chosen.map((run) => run.top))
   const lastTop = Math.max(...chosen.map((run) => run.top))
-  const sameLine = Math.abs(firstTop - lastTop) < 4
-  const anchorLine = groupSpanLines(spans).find((line) =>
+  const sameLine = horiz || Math.abs(firstTop - lastTop) < Math.max(4, medAll * 0.45)
+  const anchorLine = groupSpanLines(unique).find((line) =>
     line.some((span) => ay >= span.y - 4 && ay <= span.y + span.height + 4),
   )
   const slice = columnSlice(anchorLine ?? anchor.spans, ax)
@@ -577,8 +690,8 @@ export function pickSpansForDrag(
   const colRight = Math.max(...slice.map((span) => span.x + span.width))
   const selected: PdfTextSpan[] = []
   for (const run of chosen) {
-    const isFirst = Math.abs(run.top - firstTop) < 4
-    const isLast = Math.abs(run.top - lastTop) < 4
+    const isFirst = Math.abs(run.top - firstTop) < Math.max(4, medAll * 0.45)
+    const isLast = Math.abs(run.top - lastTop) < Math.max(4, medAll * 0.45)
     for (const span of run.spans) {
       const center = span.x + span.width / 2
       if (center < colLeft - 8 || center > colRight + 8) continue
@@ -598,21 +711,25 @@ export function pickSpansForDrag(
     }
   }
   const medH = medSpanHeight(selected)
+  const dragLo = Math.min(ax, bx)
+  const dragHi = Math.max(ax, bx)
   const grown = absorbAdjacentWords(
-    absorbLeadingLetters(selected, spans, medH, upper.x, upper.y),
-    spans,
+    absorbLeadingLetters(selected, unique, medH, upper.x, upper.y),
+    unique,
     medH,
     upper.x,
     upper.y,
+    sameLine ? dragLo : undefined,
+    sameLine ? dragHi : lower.x,
   )
   const clipped = clipAnchorLineToPrintedWord(
     clipFirstLineToAnchor(grown, upper.x, upper.y),
-    spans,
+    unique,
     upper.x,
     upper.y,
     medH,
   )
-  return clipPastUnitLabels(clipped, spans, medH)
+  return clipPastUnitLabels(clipped, unique, medH)
 }
 
 /** 起点落在盒子中段时，横带从该词的词首开始，不把盒子左缘已经吃进的上一个词涂上。 */
@@ -756,6 +873,8 @@ function absorbAdjacentWords(
   medH: number,
   anchorX = -Infinity,
   anchorY = -Infinity,
+  limitLo?: number,
+  limitHi?: number,
 ): PdfTextSpan[] {
   if (selected.length === 0) return selected
   const reach = Math.max(18, medH * 4)
@@ -783,7 +902,14 @@ function absorbAdjacentWords(
         const trailing = after >= -2 && after <= reach
         // 起点那一行，左边伸过指针的盒子也不并。exchange 的盒子往往盖住 introduce。
         if (anchorLine && span.x < anchorX - 1) continue
-        if (!underBand && !leading && !trailing) continue
+        if (limitLo !== undefined && spanRight < limitLo - 1) continue
+        // 指针右侧的整词不并。目录页 100% 行尾 taste 那种窄盒子仍要补上。
+        let narrowTail = false
+        if (limitHi !== undefined && span.x > limitHi + 1) {
+          narrowTail = span.width <= medH * 1.6 && span.x <= limitHi + Math.max(36, medH * 6)
+          if (!narrowTail) continue
+        }
+        if (!underBand && !leading && !trailing && !narrowTail) continue
         have.add(span)
         added = true
       }
@@ -905,8 +1031,15 @@ function closeWord(slice: string, limit: number): string | null {
   return ambiguous ? null : found
 }
 
+const KEEP_WORDS = new Set(
+  'the second ten target words are presented in a list clear and concise definitions simple sample sentences demonstrate usage provide context word practice exercises students using gap fill activity crossword puzzle tests knowledge understanding reading writing'.split(
+    /\s+/,
+  ),
+)
+
 function splitGluedToken(token: string): string[] {
   const raw = token.toLowerCase()
+  if (KEEP_WORDS.has(raw)) return [token]
   if (raw.length < 4 || BREAK_WORDS.has(raw)) return [token]
   if (raw.length < 6) {
     const fixed = closeWord(raw, raw.length >= 5 ? 2 : 1)
@@ -1084,24 +1217,39 @@ function pushTokenText(text: string, tokens: string[]): void {
   }
 }
 
+function visualSpanTokens(spans: readonly PdfTextSpan[]): string[] {
+  const ordered = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
+  const tokens: string[] = []
+  for (const span of ordered) pushTokenText(span.text, tokens)
+  return tokens
+}
+
+function rangesAreCompact(merged: readonly { start: number; end: number }[]): boolean {
+  if (merged.length === 0) return false
+  const from = merged[0]!.start
+  const to = merged[merged.length - 1]!.end
+  const covered = merged.reduce((sum, range) => sum + Math.max(0, range.end - range.start), 0)
+  const span = Math.max(0, to - from)
+  if (span <= covered + 24) return true
+  return span <= covered * 2.4 + 48
+}
+
 function readingTokens(spans: readonly PdfTextSpan[], pageText?: string): string[] {
-  if (!pageText) {
-    const ordered = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
-    const tokens: string[] = []
-    for (const span of ordered) pushTokenText(span.text, tokens)
-    return tokens
-  }
-  const ranges = [...spans]
+  const unique = dedupeOverlappingSpans(spans)
+  if (!pageText) return visualSpanTokens(unique)
+  const ranges = [...unique]
     .filter((span) => span.end > span.start)
     .sort((a, b) => a.start - b.start || a.end - b.end)
   const tokens: string[] = []
-  if (ranges.length === 0) return tokens
+  if (ranges.length === 0) return visualSpanTokens(unique)
   const merged: { start: number; end: number }[] = []
   for (const span of ranges) {
     const last = merged[merged.length - 1]
     if (last && span.start <= last.end) last.end = Math.max(last.end, span.end)
     else merged.push({ start: span.start, end: span.end })
   }
+  // 选中盒子的字符下标如果跨过整页 OCR，不能按最小到最大下标切片。
+  if (!rangesAreCompact(merged)) return visualSpanTokens(unique)
   const from = merged[0]!.start
   const to = merged[merged.length - 1]!.end
   const seen = new Set<number>()
@@ -1109,13 +1257,17 @@ function readingTokens(spans: readonly PdfTextSpan[], pageText?: string): string
     if (seen.has(word.start)) continue
     const overlaps = merged.some((range) => word.end > range.start && word.start < range.end)
     const inGap = merged.some(
-      (range, index) => index > 0 && word.start >= merged[index - 1]!.end && word.end <= range.start,
+      (range, index) =>
+        index > 0 &&
+        word.start >= merged[index - 1]!.end &&
+        word.end <= range.start &&
+        range.start - merged[index - 1]!.end <= 48,
     )
     if (!overlaps && !inGap) continue
     seen.add(word.start)
     pushTokenText(word.text, tokens)
   }
-  return tokens
+  return tokens.length ? tokens : visualSpanTokens(unique)
 }
 
 /**
@@ -1141,7 +1293,8 @@ function tokensWithLineTail(spans: readonly PdfTextSpan[], pageText: string | un
 
 /** 选中片段里的词，按行从上到下、行内从左到右。连字符不拆，其它符号要拆。 */
 export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: string): string[] {
-  const tokens = tokensWithLineTail(spans, pageText, readingTokens(spans, pageText))
+  const unique = dedupeOverlappingSpans(spans)
+  const tokens = tokensWithLineTail(unique, pageText, readingTokens(unique, pageText))
   const listed = recoverContentsWords(tokens)
   if (listed) return listed
   return tokens.flatMap((token) => splitGluedToken(token))

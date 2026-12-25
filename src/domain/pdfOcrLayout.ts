@@ -706,6 +706,74 @@ function overlapsBlock(line: VisualLine, block: PdfOcrSpan, width: number, heigh
   return line.words.some((word) => word.y + word.h >= top && word.y <= bottom && word.x <= right && word.x + word.w >= left)
 }
 
+function blockArea(block: PdfOcrSpan): number {
+  return Math.max(0, block.width) * Math.max(0, block.height)
+}
+
+function wordCenterInBlock(word: VisualWord, block: PdfOcrSpan, width: number, height: number, pad: number): boolean {
+  const cx = word.x + word.w / 2
+  const cy = word.y + word.h / 2
+  return (
+    cx >= block.x * width - pad &&
+    cx <= (block.x + block.width) * width + pad &&
+    cy >= block.y * height - pad &&
+    cy <= (block.y + block.height) * height + pad
+  )
+}
+
+function wordOverlapArea(word: VisualWord, block: PdfOcrSpan, width: number, height: number): number {
+  const left = Math.max(word.x, block.x * width)
+  const right = Math.min(word.x + word.w, (block.x + block.width) * width)
+  const top = Math.max(word.y, block.y * height)
+  const bottom = Math.min(word.y + word.h, (block.y + block.height) * height)
+  return Math.max(0, right - left) * Math.max(0, bottom - top)
+}
+
+/** 每个视觉词只归一个 OCR 块。重叠时取面积更小的块，避免左栏和黄框铺出两套盒子。 */
+function bestBlockForWord(
+  word: VisualWord,
+  blocks: readonly PdfOcrSpan[],
+  width: number,
+  height: number,
+): PdfOcrSpan | null {
+  const pad = Math.max(2, Math.min(width, height) * 0.006)
+  let best: PdfOcrSpan | null = null
+  let bestArea = Infinity
+  let bestOverlap = 0
+  for (const block of blocks) {
+    if (wordCenterInBlock(word, block, width, height, pad)) {
+      const area = blockArea(block)
+      if (area < bestArea) {
+        best = block
+        bestArea = area
+      }
+      continue
+    }
+    if (best && bestArea < Infinity) continue
+    const overlap = wordOverlapArea(word, block, width, height)
+    if (overlap > bestOverlap) {
+      bestOverlap = overlap
+      best = block
+    }
+  }
+  return best
+}
+
+function visualLinesForBlock(
+  visuals: readonly VisualLine[],
+  block: PdfOcrSpan,
+  blocks: readonly PdfOcrSpan[],
+  width: number,
+  height: number,
+): VisualLine[] {
+  const lines: VisualLine[] = []
+  for (const line of visuals) {
+    const words = line.words.filter((word) => bestBlockForWord(word, blocks, width, height) === block)
+    if (words.length) lines.push({ words })
+  }
+  return lines
+}
+
 function toSpan(piece: Piece, base: number, pixelW: number, pixelH: number, pageW: number, pageH: number): PdfTextSpan | null {
   if (piece.text == null || piece.w <= 0 || piece.h <= 0) return null
   return {
@@ -741,7 +809,8 @@ export function layoutOcrSpans(
   for (const block of blocks) {
     let placed = false
     if (ocrBlockNeedsSplit(block) && visuals.length > 0) {
-      const lines = visuals.filter((line) => overlapsBlock(line, block, pixelWidth, pixelHeight))
+      const owned = visualLinesForBlock(visuals, block, blocks, pixelWidth, pixelHeight)
+      const lines = owned.length ? owned : visuals.filter((line) => overlapsBlock(line, block, pixelWidth, pixelHeight))
       const pieces = lines.length ? alignOcrToVisual(block.text, lines) : null
       if (pieces && pieces.length > 1) {
         for (const piece of pieces) {

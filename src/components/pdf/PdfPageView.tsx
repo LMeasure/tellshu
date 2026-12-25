@@ -17,6 +17,7 @@ import {
   lineBandsForRanges,
   lineBandsForSpans,
   paintMarkerLayers,
+  dedupeOverlappingSpans,
   pickSpansForDrag,
   snapRangeToWords,
   wordsInVisualOrder,
@@ -119,7 +120,7 @@ export function PdfPageView({
   /** 有原生文本层就用原生的；扫描页用 OCR 文本框生成同构的透明文本层 */
   const renderSpans = useMemo<PdfTextSpan[]>(() => {
     if (spans.length > 0) return spans
-    if (ocrLayout && ocrLayout.length > 0) return ocrLayout
+    if (ocrLayout && ocrLayout.length > 0) return dedupeOverlappingSpans(ocrLayout)
     if (!ocrSpans?.length) return []
     let cursor = 0
     return ocrSpans.flatMap((s) => {
@@ -286,6 +287,7 @@ export function PdfPageView({
     // 否则高亮已经盖住 burn，词表却从后面的粘连串开始。
     // 扫描页的词有时被排进 Unit 栏，选区盒子碰不到。用原来的 OCR 字符串把两段选区之间的词补上。
     const ocrSource = ocrSpans?.length ? ocrSpans.map((block) => block.text).join('\n') : undefined
+    // 先按选中盒子自己的字取词。OCR 原文只在下标紧凑时补同一行漏掉的词。
     const words = wordsInVisualOrder(picked, ocrMode ? ocrSource : undefined)
     const anchor = clientAnchor(rects)
     onSelection({
