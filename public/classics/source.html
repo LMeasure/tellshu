@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>述树 · 原始文本</title>
+<style>body{margin:0 auto;padding:1rem;max-width:80ch;font:1rem/1.55 monospace;background:#fffcf5;color:#202827}pre{font:inherit;overflow-x:auto;white-space:pre;tab-size:8;margin:0}a{color:#09755a}nav{margin-bottom:1rem}button{padding:.6em}</style></head>
+<body><nav><button disabled>适应屏宽</button>　<a>查看原书版本</a></nav><pre lang="en">正在读取原始文本…</pre>
+<script>
+const id=new URLSearchParams(location.search).get('id')
+const pre=document.querySelector('pre'),btn=document.querySelector('button')
+async function openBook(){
+ if(!/^[1-9]\d{0,7}$/.test(id))throw Error()
+ document.querySelector('a').href='https://www.gutenberg.org/ebooks/'+id
+ const res=await fetch('./'+id+'.txt')
+ if(!res.ok||!res.headers.get('content-type')?.includes('text/plain'))throw Error()
+ const body=new TextDecoder('utf-8',{fatal:true}).decode(await res.arrayBuffer())
+ if(/[\uFFFD\x00-\x08\x0E-\x1F\x80-\x9F]|â€|Ã./.test(body))throw Error()
+ pre.textContent=body
+ btn.disabled=false
+ btn.onclick=()=>{
+   const fit=pre.style.whiteSpace!=='pre-wrap'
+   pre.style.whiteSpace=fit?'pre-wrap':'pre'
+   pre.style.overflowWrap=fit?'anywhere':'normal'
+   btn.textContent=fit?'恢复原行宽':'适应屏宽'
+ }
+}
+openBook().catch(()=>{pre.textContent='原文载入或编码检查失败，请查看原书版本。'})
+</script></body></html>
