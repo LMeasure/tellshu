@@ -98,11 +98,11 @@ async function main() {
 
   console.log('[分片键] 与生成脚本一致')
   const samples = ['book', 'a', 'be', 'father-in-law', 'blasé', 'discombobulated[']
-  const py = execFileSync('python3', ['scripts/build_word_shards.py', '--keys', ...samples], {
-    cwd: root,
+  const py = execFileSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['scripts/build_word_shards.py', '--keys', ...samples], {
+    cwd: root, env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
     encoding: 'utf8',
   })
-  for (const line of py.trim().split('\n')) {
+  for (const line of py.trim().split(/\r?\n/)) {
     const [word, key] = line.split('\t')
     assert(wordShardKey(word) === key, `${word} → ${key}（实际 ${wordShardKey(word)}）`)
   }

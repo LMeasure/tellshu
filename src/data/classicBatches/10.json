@@ -1,0 +1,1050 @@
+{
+ "23": {
+  "guide": "主人禁止教读写为何反而点醒了道格拉斯？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "23.txt",
+  "repo": "GITenberg/Narrative-of-the-Life-of-Frederick-Douglass-an-American-Slave_23",
+  "sha": "c47b7d5baa1a64000cefe7060f740d89904d8e82",
+  "unique": 5208,
+  "words": 40948
+ },
+ "205": {
+  "guide": "从建屋账单看梭罗怎样衡量生活成本。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "205.txt",
+  "repo": "GITenberg/Walden-and-On-The-Duty-Of-Civil-Disobedience_205",
+  "sha": "ef740fbc0f9bf70ce68534ff40f151f597ca580b",
+  "unique": 11479,
+  "words": 116045
+ },
+ "3296": {
+  "guide": "奥古斯丁为何反复追问少年偷梨的动机？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3296.txt",
+  "repo": "GITenberg/The-Confessions-of-St.-Augustine_3296",
+  "sha": "d15d99e4c91ea4137e263986a421ccb1e19aa607",
+  "unique": 7434,
+  "words": 111907
+ },
+ "354": {
+  "guide": "肖怎样取得登台演讲的机会？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "354.txt",
+  "repo": "GITenberg/The-Story-of-a-Pioneer_354",
+  "sha": "7d10c3d0b5b516098e06b0ebd946b138cdde2276",
+  "unique": 7952,
+  "words": 86583
+ },
+ "202": {
+  "guide": "对照早期自传，哪些往事有了更细的解释？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "202.txt",
+  "repo": "GITenberg/My-Bondage-and-My-Freedom_202",
+  "sha": "da94f8783da98ac669395b53599e721d5e8cdb96",
+  "unique": 10758,
+  "words": 135662
+ },
+ "446": {
+  "guide": "庭审中的哪项证据最容易被误解？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "446.txt",
+  "repo": "GITenberg/A-Book-of-Remarkable-Criminals_446",
+  "sha": "5b8a68e6cda67c23a995cba87fe46bbac91a068a",
+  "unique": 8623,
+  "words": 93609
+ },
+ "2523": {
+  "guide": "雨果怎样从私人交往记录时代变迁？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2523.txt",
+  "repo": "GITenberg/The-Memoirs-of-Victor-Hugo_2523",
+  "sha": "01532be259f5ed5a3654318903f5b1ef8042fa2c",
+  "unique": 9110,
+  "words": 76574
+ },
+ "148": {
+  "guide": "记录每日过失如何帮助富兰克林培养习惯？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "148.txt",
+  "repo": "GITenberg/The-Autobiography-of-Benjamin-Franklin_148",
+  "sha": "58285968e54a0df4573a8af3445bf2c18c8f8d32",
+  "unique": 6823,
+  "words": 65985
+ },
+ "2376": {
+  "guide": "华盛顿为何把劳动放进学校课程？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2376.txt",
+  "repo": "GITenberg/Up-from-Slavery--An-Autobiography_2376",
+  "sha": "c96481326bee8c5093add36c0ea340e44ae93424",
+  "unique": 5891,
+  "words": 76763
+ },
+ "2010": {
+  "guide": "达尔文怎样回顾自己年轻时的兴趣？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2010.txt",
+  "repo": "GITenberg/The-Autobiography-of-Charles-Darwin_2010",
+  "sha": "c0ba11ecec4d95b16ee0fb1a1eae7558277e4dbd",
+  "unique": 3568,
+  "words": 22548
+ },
+ "2394": {
+  "guide": "旅行者从不同高度看见怎样的岩层变化？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of the Project Gutenberg etext of The Grand Canyon of Arizona by James."
+  ],
+  "p": "2394.txt",
+  "repo": "GITenberg/The-Grand-Canyon-of-Arizona-How-to-See-It_2394",
+  "sha": "22287c92dce3760f8cc806bb869c3c6964e939eb",
+  "unique": 8854,
+  "words": 84979
+ },
+ "6982": {
+  "guide": "儿子眼里的父亲和公众形象有何差别？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "6982.txt",
+  "repo": "GITenberg/Hawthorne-and-His-Circle_6982",
+  "sha": "961f6b41d5e746d756296624eb78c32a24955518",
+  "unique": 11734,
+  "words": 100406
+ },
+ "7993": {
+  "guide": "贫困怎样影响作家的谋生方式？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "7993.txt",
+  "repo": "GITenberg/Oliver-Goldsmith--A-Biography_7993",
+  "sha": "57260d0fe0118f07bbd872aeaf794645443ea539",
+  "unique": 10674,
+  "words": 103867
+ },
+ "4232": {
+  "guide": "河流怎样把兄弟同游与历史遐思串起来？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4232-0.txt",
+  "repo": "GITenberg/A-Week-on-the-Concord-and-Merrimack-Rivers_4232",
+  "sha": "91fb7bcafe39efea3ba89a3662edb5dd1ad6584c",
+  "unique": 12480,
+  "words": 115491
+ },
+ "7007": {
+  "guide": "安徒生如何回忆贫寒童年和初次登台？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7007.txt",
+  "repo": "GITenberg/The-True-Story-of-My-Life--A-Sketch_7007",
+  "sha": "470bf3287aa23ce65e2c09459d7ae8b715a7a0a2",
+  "unique": 6423,
+  "words": 65394
+ },
+ "16521": {
+  "guide": "女司机们怎样应付战地运输的意外？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "16521.txt",
+  "repo": "GITenberg/Fanny-Goes-to-War_16521",
+  "sha": "109f1b2d76f5c526624fecf404d696bebdad98c3",
+  "unique": 8041,
+  "words": 75983
+ },
+ "3913": {
+  "guide": "讲述羞愧的往事时，卢梭怎样替自己解释？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3913.txt",
+  "repo": "GITenberg/The-Confessions-of-Jean-Jacques-Rousseau---Complete_3913",
+  "sha": "60a60cac0de0fef5c8a14b0a1574605089ec22bf",
+  "unique": 12375,
+  "words": 275203
+ },
+ "16508": {
+  "guide": "作者用哪些紧要时刻表现人物的行动力？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "16508.txt",
+  "repo": "GITenberg/American-Men-of-Action_16508",
+  "sha": "bfdf9a58b903a02061d58367f0e3e00b1b058676",
+  "unique": 8629,
+  "words": 92806
+ },
+ "16931": {
+  "guide": "四位人物怎样理解公共责任？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "16931.txt",
+  "repo": "GITenberg/Four-American-Leaders_16931",
+  "sha": "d583459ed1de7332fa85e33a0bdc8408ffe2d411",
+  "unique": 3519,
+  "words": 15965
+ },
+ "15644": {
+  "guide": "叙述者怎样解释自己进入军队的经过？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "15644.txt",
+  "repo": "GITenberg/Thirteen-Months-in-the-Rebel-Army--13-Being-a-Narrative-of-Personal-Adventures-in-the-Infantr__15644",
+  "sha": "45762576995e27f766091a36ba32ab83fd2216bd",
+  "unique": 5680,
+  "words": 42141
+ },
+ "14233": {
+  "guide": "福楼拜在旅途中怎样描写普通村落？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "14233.txt",
+  "repo": "GITenberg/Over-Strand-and-Field--A-Record-of-Travel-through-Brittany_14233",
+  "sha": "7e906ab188ba18dc1a00c98e7def3ccbe9004615",
+  "unique": 6057,
+  "words": 33930
+ },
+ "5997": {
+  "guide": "私人见闻如何补充帝国覆亡的历史？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "5997.txt",
+  "repo": "GITenberg/Maximilian-in-Mexico-A-Woman-s-Reminiscences-of-the-French-Intervention-1862-1867_5997",
+  "sha": "ccb2ae2463fe5641bfa4c547dc47f726ad5c07b8",
+  "unique": 7961,
+  "words": 64438
+ },
+ "1337": {
+  "guide": "传记作者怎样把诗歌和诗人的流亡生活联系起来？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1337.txt",
+  "repo": "GITenberg/Shelley_1337",
+  "sha": "5525ed3fb806a838b0a3169f322248f72a9eb966",
+  "unique": 4872,
+  "words": 21290
+ },
+ "326": {
+  "guide": "缪尔怎样从岩石辨认冰川留下的痕迹？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "326.txt",
+  "repo": "GITenberg/Steep-Trails--13-California-Utah-Nevada-Washington-Oregon-the-Grand-Canyon_326",
+  "sha": "67a2e79f6cd0cc94399c023921076528f8ad6c91",
+  "unique": 8741,
+  "words": 81730
+ },
+ "465": {
+  "guide": "上山前的准备如何影响荒野中的生活？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "465.txt",
+  "repo": "GITenberg/The-Mountains_465",
+  "sha": "1876180aece0eb7ae5a51aa2f4d493d839081cac",
+  "unique": 7480,
+  "words": 53489
+ },
+ "1334": {
+  "guide": "自传体小说怎样借童年解释写作的萌芽？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1334.txt",
+  "repo": "GITenberg/Paul-Kelver_1334",
+  "sha": "487098f961ea9e988cda9acfa4a9344f8726585d",
+  "unique": 11227,
+  "words": 136833
+ },
+ "337": {
+  "guide": "长辈怎样通过游戏教孩子观察动物？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "337.txt",
+  "repo": "GITenberg/Indian-Boyhood_337",
+  "sha": "a16b0f59a89ca510ce01a69e6be21ce7eefba5f0",
+  "unique": 5974,
+  "words": 54827
+ },
+ "1224": {
+  "guide": "音乐训练怎样影响诗人的创作？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of this Etext of \"Sidney Lanier\", by Edwin Mims"
+  ],
+  "p": "1224.txt",
+  "repo": "GITenberg/A-Biography-of-Sidney-Lanier_1224",
+  "sha": "59d6cd8388c3e2821c6f59035f8e4cfb47addc5d",
+  "unique": 9651,
+  "words": 85082
+ },
+ "412": {
+  "guide": "传记如何解释财富积累的起点？",
+  "level": 1,
+  "digest": "3630d678cbb4c140ad1906de7062f824ba61e7a63a826fdcff941ec3977a91d0",
+  "enc": "utf-8",
+  "local": true,
+  "p": "412.txt",
+  "repo": "GITenberg/John-Jacob-Astor_412",
+  "sha": "0e7ecbd2505f52bc260cbbf327e2a59939a471d9",
+  "unique": 1870,
+  "words": 6556
+ },
+ "1265": {
+  "guide": "家庭关系怎样影响女王的政治判断？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1265.txt",
+  "repo": "GITenberg/Queen-Victoria_1265",
+  "sha": "c2569f04174e3fb50f8323e05c0892a9ea909e40",
+  "unique": 9625,
+  "words": 88461
+ },
+ "415": {
+  "guide": "旅行者在传播书籍时需要哪些地方向导？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "415-0.txt",
+  "repo": "GITenberg/The-Bible-in-Spain--13-Or-the-Journeys-Adventures-and-Imprisonments-of-an-Englishman-in-an-Atte__415",
+  "sha": "31ce394a04ad4fad2f75e7f3e327fe5f2f0b325e",
+  "unique": 13986,
+  "words": 222262
+ },
+ "488": {
+  "guide": "叙述如何区分对女性的传闻和证据？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "488.txt",
+  "repo": "GITenberg/She-Stands-Accused_488",
+  "sha": "1e51f9cb230bedbe1d8779bdf12f66e0ffb89dcb",
+  "unique": 8098,
+  "words": 71312
+ },
+ "2822": {
+  "guide": "沿街道和市场重建伦敦人的一天。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2822-0.txt",
+  "repo": "GITenberg/London-in-1731_2822",
+  "sha": "aa1f20eef1d7fd749492a1515393f939f39db8c3",
+  "unique": 5595,
+  "words": 39920
+ },
+ "333": {
+  "guide": "旅行怎样进入这位作家的叙事风格？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "333.txt",
+  "repo": "GITenberg/Robert-Louis-Stevenson_333",
+  "sha": "2f90c8191d8c45f89ec7da6f1d967215fcb957ff",
+  "unique": 2905,
+  "words": 10675
+ },
+ "886": {
+  "guide": "写信人如何比较当地生活与英国家乡？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "886-0.txt",
+  "repo": "GITenberg/Letters-from-the-Cape_886",
+  "sha": "4c009ef39ccc62146952dbcdbf80370bcd2426d3",
+  "unique": 5963,
+  "words": 39339
+ },
+ "1066": {
+  "guide": "传记怎样解释威廉对英格兰王位的要求？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1066-0.txt",
+  "repo": "GITenberg/William-the-Conqueror_1066",
+  "sha": "5ca425aedd812aecf74889fe1525dcc647f091aa",
+  "unique": 4883,
+  "words": 57205
+ },
+ "1085": {
+  "guide": "私人友谊让卡莱尔看到了传主的哪一面？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1085.txt",
+  "repo": "GITenberg/Life-of-John-Sterling_1085",
+  "sha": "62cab0e2fd2450de1e21af2913fa532ef539eeeb",
+  "unique": 10381,
+  "words": 88511
+ },
+ "365": {
+  "guide": "沙漠里的动植物怎样围绕水源安排生活？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "365.txt",
+  "repo": "GITenberg/The-Land-of-Little-Rain_365",
+  "sha": "aaa0d2dae6d312f310368f4858d7c87ee1497fcb",
+  "unique": 6031,
+  "words": 35486
+ },
+ "1632": {
+  "guide": "作者在哪里流露出对骗子才智的欣赏？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1632.txt",
+  "repo": "GITenberg/A-Book-of-Scoundrels_1632",
+  "sha": "dcf618d8e3fd51a17021203b80f9a3d687466c3c",
+  "unique": 8292,
+  "words": 55780
+ },
+ "2447": {
+  "guide": "斯特雷奇用哪个细节打破了名人的光环？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2447.txt",
+  "repo": "GITenberg/Eminent-Victorians_2447",
+  "sha": "f90e65def76d5dcd527ab345c67a6d716eb2afd4",
+  "unique": 10405,
+  "words": 98879
+ },
+ "656": {
+  "guide": "诗人的婚姻怎样改变他的居住和写作环境？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of this etext of Life of Browning by William Sharp"
+  ],
+  "p": "656.txt",
+  "repo": "GITenberg/Life-of-Robert-Browning_656",
+  "sha": "50af7ffbad7f3bdd14fba82be969e4319cf93e67",
+  "unique": 9000,
+  "words": 65068
+ },
+ "1436": {
+  "guide": "旅行者如何区分亲眼所见与当地传说？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1436.txt",
+  "repo": "GITenberg/A-Voyage-to-Abyssinia_1436",
+  "sha": "97eebd2ccb7ed7ef0f07ef5c283fe20e1f9546dd",
+  "unique": 5067,
+  "words": 41226
+ },
+ "2067": {
+  "guide": "穿越动荡地区时，谁能为旅行者提供保护？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2067.txt",
+  "repo": "GITenberg/Beasts-Men-and-Gods_2067",
+  "sha": "39d836b528c32f7948e42a65c72edc77570979c0",
+  "unique": 7733,
+  "words": 81160
+ },
+ "1378": {
+  "guide": "猎人如何根据足迹判断动物去向？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1378.txt",
+  "repo": "GITenberg/The-Land-of-Footprints_1378",
+  "sha": "69e028d2f6d21f257df41aa34758695ce2633d54",
+  "unique": 9749,
+  "words": 96307
+ },
+ "1037": {
+  "guide": "监禁的经历怎样进入班扬的写作？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1037.txt",
+  "repo": "GITenberg/The-Life-of-John-Bunyan_1037",
+  "sha": "70e956bd671a1c4186d2e934c1151c4810f10574",
+  "unique": 6876,
+  "words": 50275
+ },
+ "1225": {
+  "guide": "廷德尔怎样重建一次发现的实验过程？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1225.txt",
+  "repo": "GITenberg/Faraday-as-a-Discoverer_1225",
+  "sha": "4733e361845c25db5ae2b2acef1784ce02808ba2",
+  "unique": 4801,
+  "words": 39148
+ },
+ "497": {
+  "guide": "作者怎样从一段旅途跳到另一段人生？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "497-0.txt",
+  "repo": "GITenberg/Tracks-of-a-Rolling-Stone_497",
+  "sha": "60fd27418a51f71cf5d9600040a4d05c363bbb25",
+  "unique": 13067,
+  "words": 105216
+ },
+ "2397": {
+  "guide": "海伦在水泵边如何理解手指拼写与实物的关系？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*** START OF THIS PROJECT GUTENBERG EBOOK STORY OF MY LIFE ***",
+   "*** END OF THIS PROJECT GUTENBERG EBOOK STORY OF MY LIFE ***"
+  ],
+  "p": "2397.txt",
+  "repo": "GITenberg/The-Story-of-My-Life--13-With-her-letters--1887-1901--and-a-supplementary-account-of-her-educa__2397",
+  "sha": "b07d283a39df2cf0070107b6bd0439cf9946d3de",
+  "unique": 9553,
+  "words": 134728
+ },
+ "2024": {
+  "guide": "理想中的朝圣如何被旅途琐事打断？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2024.txt",
+  "repo": "GITenberg/Diary-of-a-Pilgrimage_2024",
+  "sha": "bc1282f1bf1026a64d58cef0c21fd505843349a9",
+  "unique": 5761,
+  "words": 41890
+ },
+ "1092": {
+  "guide": "中世纪作者眼中的家乡有哪些值得自豪的习俗？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1092-0.txt",
+  "repo": "GITenberg/The-Description-of-Wales_1092",
+  "sha": "3a5013d524116321a71ef6218bd91db4f6365f52",
+  "unique": 3944,
+  "words": 17772
+ },
+ "1491": {
+  "guide": "安德鲁·朗怎样模仿收信人的文风？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1491-0.txt",
+  "repo": "GITenberg/Letters-to-Dead-Authors_1491",
+  "sha": "6cdd1f2183c79bf9e02437f4a7cc4b40ccffdf74",
+  "unique": 6964,
+  "words": 35006
+ },
+ "1868": {
+  "guide": "旅行者用哪些小插曲补充正式游记？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1868-0.txt",
+  "repo": "GITenberg/Penelope-s-Postscripts_1868",
+  "sha": "b9f1a1c268f2ca8016d469ae9bee830993830d55",
+  "unique": 6105,
+  "words": 30325
+ },
+ "377": {
+  "guide": "比较两位作者各自如何获得写作机会。",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "377.txt",
+  "repo": "GITenberg/Kansas-Women-in-Literature_377",
+  "sha": "7647bf7e7d7a2e1b76b4e605a725e4bfa65f6e1f",
+  "unique": 1903,
+  "words": 6869
+ },
+ "1082": {
+  "guide": "轻便的纸舟遇到风浪时有什么得失？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg's Etext of Voyage of The Paper Canoe, by Bishop"
+  ],
+  "p": "1082.txt",
+  "repo": "GITenberg/Voyage-of-the-Paper-Canoe--a-geographical-journey-of-2500-miles-from-Quebec-to-the-Gulf-of-Mex__1082",
+  "sha": "a7dc10ff4f9cc2cfce1618c9d64041e0584096a6",
+  "unique": 9294,
+  "words": 83626
+ },
+ "1838": {
+  "guide": "殖民者的目的如何影响对土地的描述？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1838.txt",
+  "repo": "GITenberg/A-New-Voyage-to-Carolina--13-Containing-the-exact-description-and-natural-history-of-that-coun__1838",
+  "sha": "96c7e3047c89e3c6b4a33e50e146c58c81cc0bec",
+  "unique": 9890,
+  "words": 108129
+ },
+ "1564": {
+  "guide": "鲍斯韦尔怎样借谈话保存约翰逊的个性？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1564.txt",
+  "repo": "GITenberg/Boswell-s-Life-of-Johnson--13-Abridged-and-edited-with-an-introduction-by-Charles-Grosvenor-Os__1564",
+  "sha": "95973a3fa67419fb404cc4b2c6504658e35a486f",
+  "unique": 12599,
+  "words": 217174
+ },
+ "1236": {
+  "guide": "刘易斯和克拉克的旅程依靠哪些当地知识？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1236.txt",
+  "repo": "GITenberg/First-Across-the-Continent--13-The-Story-of-the-Exploring-Expedition-of-Lewis-and-Clark-in-180__1236",
+  "sha": "88a385ba9d8cac23d6d723ac3eb10083858e73c4",
+  "unique": 7955,
+  "words": 108942
+ },
+ "2184": {
+  "guide": "离开常规路线后，伯德怎样安排食宿？",
+  "level": 0,
+  "reason": "error"
+ },
+ "725": {
+  "guide": "一项发明从原型到实用经历了哪些改进？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "725.txt",
+  "repo": "GITenberg/Men-of-Invention-and-Industry_725",
+  "sha": "870190b6c1c7a8ed763fcdbe4f4034a5f40416a7",
+  "unique": 10510,
+  "words": 113959
+ },
+ "2993": {
+  "guide": "熟人笔下的巴特勒有哪些出人意料的习惯？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2993.txt",
+  "repo": "GITenberg/Samuel-Butler--A-Sketch_2993",
+  "sha": "cf400f2325038fd76a259fd98b3236c7f4aae411",
+  "unique": 2751,
+  "words": 13222
+ },
+ "2045": {
+  "guide": "回忆中的政坛和商业圈如何交叠？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2045.txt",
+  "repo": "GITenberg/My-Memories-of-Eighty-Years_2045",
+  "sha": "593537ddf0b1fcf4b2db00ab8b68b93d3c9f7e4e",
+  "unique": 8647,
+  "words": 115340
+ },
+ "820": {
+  "guide": "实验室里哪些工作由助手共同完成？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "820.txt",
+  "repo": "GITenberg/Edison--His-Life-and-Inventions_820",
+  "sha": "a6ca55d79457f4d1cab9f3920f1bb47305114d32",
+  "unique": 14737,
+  "words": 257215
+ },
+ "1273": {
+  "guide": "谣言亲自讲述时，每次转述如何给它添枝加叶？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1273.txt",
+  "repo": "GITenberg/The-Autobiography-of-a-Slander_1273",
+  "sha": "6f71f2ce72b24edff00d675d51cb65afb638a68f",
+  "unique": 2690,
+  "words": 14122
+ },
+ "2792": {
+  "guide": "佩利科用什么办法划分监狱里的漫长时间？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2792-0.txt",
+  "repo": "GITenberg/My-Ten-Years-Imprisonment_2792",
+  "sha": "a1532cc1a01528b03153f7fe6252b84c1dff126f",
+  "unique": 6680,
+  "words": 64983
+ },
+ "2044": {
+  "guide": "作者为什么用第三人称反思自己的教育？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2044.txt",
+  "repo": "GITenberg/The-Education-of-Henry-Adams_2044",
+  "sha": "7873c847cee851be962081559619bbfb0697bf1b",
+  "unique": 12755,
+  "words": 176229
+ },
+ "435": {
+  "guide": "胡迪尼怎样区分舞台技巧与超自然说法？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "435.txt",
+  "repo": "GITenberg/Miracle-Mongers-and-Their-Methods--13-A-Complete-Expos--of-the-Modus-Operandi-of-Fire-Eaters-He__435",
+  "sha": "0b08310a106bb94b35e621b80b14a4282bec0728",
+  "unique": 5972,
+  "words": 39108
+ },
+ "947": {
+  "guide": "在海上无法及时通信时，指挥官怎样决策？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "947.txt",
+  "repo": "GITenberg/The-Life-of-Horatio-Lord-Nelson_947",
+  "sha": "cd0f55011ac4190648a7cc34e55b79e49444d5d0",
+  "unique": 8034,
+  "words": 96618
+ },
+ "1408": {
+  "guide": "连续几年观察同一种鸟会发现什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of The Natural History of Selborne"
+  ],
+  "p": "1408.txt",
+  "repo": "GITenberg/The-Natural-History-of-Selborne_1408",
+  "sha": "475e346380a7d50e442a69c44a09f3996e8febaf",
+  "unique": 9886,
+  "words": 84584
+ },
+ "336": {
+  "guide": "讲述者如何衡量领袖对部族的贡献？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "336.txt",
+  "repo": "GITenberg/Indian-Heroes-and-Great-Chieftains_336",
+  "sha": "4b4fff38b2c89d4c03f6dc72b1c3416dea8379e1",
+  "unique": 4994,
+  "words": 39672
+ },
+ "2846": {
+  "guide": "作者在哪些地方为自己的战时选择辩护？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2846.txt",
+  "repo": "GITenberg/The-Life-of-Flavius-Josephus_2846",
+  "sha": "722bc9576e8f166e93156efbde93fd41db02c0b5",
+  "unique": 2658,
+  "words": 27057
+ },
+ "1146": {
+  "guide": "疾病如何改变旅行者对时间的感觉？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1146.txt",
+  "repo": "GITenberg/The-Journal-of-a-Voyage-to-Lisbon_1146",
+  "sha": "b52c9538c66de71376efc807424ef912721b3a33",
+  "unique": 5705,
+  "words": 45219
+ },
+ "782": {
+  "guide": "哪些奇观让你想核对故事的来源？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "782-0.txt",
+  "repo": "GITenberg/The-Travels-of-Sir-John-Mandeville_782",
+  "sha": "db814450ba6f0deef2cc6d3e818a5999a022dfa5",
+  "unique": 5835,
+  "words": 84039
+ },
+ "1936": {
+  "guide": "私人书信如何记录外交场合的礼仪？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1936-0.txt",
+  "repo": "GITenberg/Letters-from-England-1846-1849_1936",
+  "sha": "f557ec36c85e86910429d3eb7f278cdfe6284c8e",
+  "unique": 4420,
+  "words": 31893
+ },
+ "909": {
+  "guide": "边疆故事中的第一人称由谁整理成文？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "909.txt",
+  "repo": "GITenberg/The-Adventures-of-Col.-Daniel-Boon--13-Containing-a-Narrative-of-the-Wars-of-Kentucke_909",
+  "sha": "4151f1b814ec3b23f21aabbea1ab4c21977f4a96",
+  "unique": 1724,
+  "words": 7111
+ },
+ "1674": {
+  "guide": "如何分辨讲述者的声音与记录者的补充？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of The Narrative of Sojourner Truth"
+  ],
+  "p": "1674.txt",
+  "repo": "GITenberg/The-Narrative-of-Sojourner-Truth_1674",
+  "sha": "c549b377760a8058021248974100ee8cf11d7974",
+  "unique": 4934,
+  "words": 35356
+ },
+ "2124": {
+  "guide": "沿法显的路线标出求取戒律的关键地点。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2124.txt",
+  "repo": "GITenberg/A-Record-of-Buddhistic-Kingdoms--13-Being-an-account-by-the-Chinese-monk-Fa-hsien-of-travels-i__2124",
+  "sha": "2e1d13c0432c95e8e6d456241b5b649c7966501d",
+  "unique": 5739,
+  "words": 48872
+ },
+ "262": {
+  "guide": "家乡的景象怎样进入战时诗篇？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "262.txt",
+  "repo": "GITenberg/The-Collected-Poems-of-Rupert-Brooke_262",
+  "sha": "916cd022d54f0b08a967bbb9874c8f3b26fa1662",
+  "unique": 4520,
+  "words": 24869
+ },
+ "2528": {
+  "guide": "女主人如何决定一场谈话的参与者和话题？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2528.txt",
+  "repo": "GITenberg/The-Women-of-the-French-Salons_2528",
+  "sha": "51a67a693c76281185198d34b4c3c8e2c26f0691",
+  "unique": 8204,
+  "words": 92170
+ },
+ "1864": {
+  "guide": "哪些个人选择被编者写成国家记忆？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1864.txt",
+  "repo": "GITenberg/Hero-Tales-from-American-History_1864",
+  "sha": "84c8c2eef6fce082c2d6f927129245b3d78f7686",
+  "unique": 6326,
+  "words": 52360
+ },
+ "490": {
+  "guide": "她怎样讲述自己获得绰号的经过？",
+  "level": 1,
+  "digest": "ad0b2066c2506d0702e3f6ddc4f4742197fc67a58e107af866574a5f90b8a1b3",
+  "enc": "utf-8",
+  "local": true,
+  "p": "490.txt",
+  "repo": "GITenberg/Life-and-Adventures-of-Calamity-Jane_490",
+  "sha": "7de528192649331a125d31259a9f67904cff13b0",
+  "unique": 681,
+  "words": 2047
+ },
+ "585": {
+  "guide": "夫妻如何利用旁人对身份的成见逃离奴役？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "585.txt",
+  "repo": "GITenberg/Running-a-Thousand-Miles-for-Freedom--13-Or-The-Escape-of-William-and-Ellen-Craft-from-Slavery_585",
+  "sha": "760aea7428531d78bc375b9f56dc4e984f630c9f",
+  "unique": 3811,
+  "words": 25309
+ },
+ "1815": {
+  "guide": "传记选了哪些童年经历来解释成年后的决定？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1815.txt",
+  "repo": "GITenberg/The-Boys-Life-of-Abraham-Lincoln_1815",
+  "sha": "1dea03820494fb10acaee045c92f3c205408194c",
+  "unique": 6254,
+  "words": 56335
+ },
+ "712": {
+  "guide": "哪些轶事被用来支持作者的性格判断？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "712.txt",
+  "repo": "GITenberg/Thomas-Jefferson-a-Character-Sketch_712",
+  "sha": "8f4d8541b8bb2d76f9f50f63adbf02da094915ff",
+  "unique": 6191,
+  "words": 43128
+ },
+ "755": {
+  "guide": "伯德在信里怎样描述独自骑行的风险？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "755.txt",
+  "repo": "GITenberg/A-Lady-s-Life-in-the-Rocky-Mountains_755",
+  "sha": "3eae77a08dd1b93c4956d0b0919a456d5fa7effc",
+  "unique": 8201,
+  "words": 73805
+ },
+ "2311": {
+  "guide": "作者的健康状况怎样影响他评价沿途城市？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2311.txt",
+  "repo": "GITenberg/Travels-through-France-and-Italy_2311",
+  "sha": "dcb19bf2aebca8a531ecb88db324b2d0cbced09d",
+  "unique": 15034,
+  "words": 142041
+ },
+ "813": {
+  "guide": "家庭里的父亲和公开谈论的思想家有何差别？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "813.txt",
+  "repo": "GITenberg/Reminiscences-of-Tolstoy-by-His-Son_813",
+  "sha": "7f1a438226a4b4704f5adcba37ed3bf56e631c07",
+  "unique": 3649,
+  "words": 24828
+ },
+ "838": {
+  "guide": "一间理发店怎样与地方诗歌联系起来？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "838.txt",
+  "repo": "GITenberg/Jasmin-Barber-Poet-Philanthropist_838",
+  "sha": "e16fad59d9668613d78c0ece08a141e652753db2",
+  "unique": 9240,
+  "words": 81591
+ },
+ "2036": {
+  "guide": "阅读野外经历时辨别殖民时代的观察视角。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2036.txt",
+  "repo": "GITenberg/Eight-Years-Wanderings-in-Ceylon_2036",
+  "sha": "cbf945ed452c3e66bb88cd189436dcc658b4fc90",
+  "unique": 8838,
+  "words": 88637
+ },
+ "2049": {
+  "guide": "一个真实人物怎样被写成想象中的恋人？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2049.txt",
+  "repo": "GITenberg/Liber-Amoris-Or-The-New-Pygmalion_2049",
+  "sha": "1b9a7ac61d0f07ee37db61d14882dba0357cf8c0",
+  "unique": 3808,
+  "words": 30923
+ },
+ "654": {
+  "guide": "班扬如何叙述怀疑和信念的反复？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "654-0.txt",
+  "repo": "GITenberg/Grace-Abounding-to-the-Chief-of-Sinners_654",
+  "sha": "4cc2cfd915b2a91c0b0b6a667084cba9cc4c8319",
+  "unique": 4478,
+  "words": 57613
+ },
+ "2988": {
+  "guide": "传记作者怎样处理吐温本人讲过的趣事？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2988.txt",
+  "repo": "GITenberg/Mark-Twain--A-Biography.-Complete_2988",
+  "sha": "ca0cf6953168d79b61e955f8fab80f93b81e5106",
+  "unique": 23805,
+  "words": 509770
+ },
+ "2440": {
+  "guide": "贝茨怎样从昆虫的相似外表推测生存优势？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext The Naturalist on the River Amazons"
+  ],
+  "p": "2440-8.txt",
+  "repo": "GITenberg/The-Naturalist-on-the-River-Amazons_2440",
+  "sha": "26bbf9116523e9e82060c71e9b59589351584176",
+  "unique": 13098,
+  "words": 174956
+ },
+ "2605": {
+  "guide": "偏离常规路线后，洛威尔如何描述日本乡村？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Noto, by Percival Lowell"
+  ],
+  "p": "2605.txt",
+  "repo": "GITenberg/Noto-An-Unexplored-Corner-of-Japan_2605",
+  "sha": "340c78cc885e24ae0327ddd0b31533e38a835c8c",
+  "unique": 6666,
+  "words": 43530
+ },
+ "476": {
+  "guide": "一次工场观察如何启发新的设计？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg's Etext of James Nasmyth's Autobiography"
+  ],
+  "p": "476.txt",
+  "repo": "GITenberg/James-Nasmyth-Engineer-An-Autobiography_476",
+  "sha": "42b076118f95ecf8b79d4ea2fafee9f59dffcca0",
+  "unique": 11088,
+  "words": 144799
+ },
+ "2040": {
+  "guide": "作者怎样把短暂的愉悦和长期的痛苦分开叙述？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2040.txt",
+  "repo": "GITenberg/Confessions-of-an-English-Opium-Eater_2040",
+  "sha": "fed6d01c0677db46c148c264c4afb548edd19ca4",
+  "unique": 5906,
+  "words": 38602
+ },
+ "2843": {
+  "guide": "萨克雷在哪些场景里也拿自己开玩笑？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2843.txt",
+  "repo": "GITenberg/Little-Travels-and-Roadside-Sketches_2843",
+  "sha": "b0aa7a2e1fc2e5969221cc850c787d327d2f0e2c",
+  "unique": 3543,
+  "words": 15036
+ },
+ "2401": {
+  "guide": "战场亲历与事后判断在何处交错？",
+  "level": 3,
+  "enc": "cp437",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of the Project Gutenberg etext of The Memoirs of the General"
+  ],
+  "p": "2401.txt",
+  "repo": "GITenberg/The-Memoirs-of-General-Baron-de-Marbot_2401",
+  "sha": "59631f0b13638c584b0335f7dbeff62e14e68c5c",
+  "unique": 11286,
+  "words": 210293
+ },
+ "939": {
+  "guide": "石匠的经验怎样进入桥梁和道路设计？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of this Project Gutenberg Etext of The Life of Thomas Telford by Smiles"
+  ],
+  "p": "939.txt",
+  "repo": "GITenberg/The-Life-of-Thomas-Telford-Civil-Engineer-With-an-Introductory-History-of-Roads-and-Travelling-__939",
+  "sha": "6ad581da2bbe9af65f650110f60982ab7782dc9a",
+  "unique": 10071,
+  "words": 103333
+ },
+ "2317": {
+  "guide": "杰弗里斯怎样用自然体验代替生平年表？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2317.txt",
+  "repo": "GITenberg/The-Story-of-My-Heart--An-Autobiography_2317",
+  "sha": "4f0c9bfd29c58c09948080fee69891eacdbc84b1",
+  "unique": 4264,
+  "words": 32180
+ },
+ "648": {
+  "guide": "博罗会说威尔士语怎样改变了与当地人的交谈？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "648.txt",
+  "repo": "GITenberg/Wild-Wales-Its-People-Language-and-Scenery_648",
+  "sha": "b3f12928d4eafd9ba9cdb53c3f08ad6ec1602f41",
+  "unique": 13535,
+  "words": 234118
+ }
+}

@@ -1,0 +1,10 @@
+import b2 from './2.json'
+import b3 from './3.json'
+import b4 from './4.json'
+import b5 from './5.json'
+import b6 from './6.json'
+import b7 from './7.json'
+import b8 from './8.json'
+import b9 from './9.json'
+import b10 from './10.json'
+export default [b2, b3, b4, b5, b6, b7, b8, b9, b10]

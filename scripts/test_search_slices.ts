@@ -11,9 +11,10 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { clearDataCache, dataPreconnectHref, resetDataBaseUrl, shouldPersistLookup } from '../src/data/dataClient'
-import { resetContentCaches, repository } from '../src/data/repository'
+import { resetContentCaches, repository, lookupWordVariants } from '../src/data/repository'
 import { latinLetters, searchSliceKey, sliceRelsForLetters } from '../src/data/searchSlice'
 
+const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const fixtureDir = join(root, 'scripts', 'fixtures', 'search-slices')
 const source = JSON.parse(readFileSync(join(fixtureDir, 'source.json'), 'utf8')) as {
@@ -80,8 +81,8 @@ function isBooksIndex(url: string): boolean {
 async function main() {
   console.log('[键] 与生成脚本一致')
   const samples = ['book', 'a', 'be', 'father-in-law', 'blasé', '书']
-  const py = execFileSync('python3', ['scripts/build_search_slices.py', '--keys', ...samples], {
-    cwd: root,
+  const py = execFileSync(python, ['scripts/build_search_slices.py', '--keys', ...samples], {
+    cwd: root, env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
     encoding: 'utf8',
   })
   const expected: Record<string, string> = {
@@ -92,7 +93,7 @@ async function main() {
     blasé: 'bl',
     书: '__',
   }
-  for (const line of py.trim().split('\n')) {
+  for (const line of py.trim().split(/\r?\n/)) {
     const [word, key] = line.split('\t')
     assert(searchSliceKey(word) === key, `${word} → ${key}（实际 ${searchSliceKey(word)}）`)
     assert(expected[word] === key, `${word} 的预期键是 ${expected[word]}`)
@@ -113,9 +114,9 @@ async function main() {
   console.log('[构建] 只复制已有索引记录')
   const out = mkdtempSync(join(tmpdir(), 'search-slices-'))
   execFileSync(
-    'python3',
+    python,
     ['scripts/build_search_slices.py', '--search-index', join(fixtureDir, 'source.json'), '--out', out],
-    { cwd: root, encoding: 'utf8' },
+    { cwd: root, env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, encoding: 'utf8' },
   )
   const builtSlice = JSON.parse(readFileSync(join(out, 'bo.json'), 'utf8')) as { words: unknown[] }
   const builtManifest = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8')) as {
@@ -144,7 +145,7 @@ async function main() {
 
   console.log('[上传] search-slices 走 gzip，清单短缓存')
   const gzipReport = execFileSync(
-    'python3',
+    python,
     [
       '-c',
       `
@@ -164,12 +165,12 @@ checks = {
 print("\\n".join(f"{k}={str(v).lower()}" for k, v in checks.items()))
 `,
     ],
-    { cwd: root, encoding: 'utf8' },
+    { cwd: root, env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, encoding: 'utf8' },
   )
   const gzip = Object.fromEntries(
     gzipReport
       .trim()
-      .split('\n')
+      .split(/\r?\n/)
       .map((line) => {
         const [k, v] = line.split('=')
         return [k, v === 'true']
@@ -313,6 +314,26 @@ print("\\n".join(f"{k}={str(v).lower()}" for k, v in checks.items()))
   assert(manifestCalls === 1 && manifestCallsAfter === 1, `清单 404 在本会话只请求一次（${manifestCallsAfter}）`)
   const widened = await repository.completeSearchIndex('boot', 5, 'ranked')
   assert(widened === null, '已经走了全量索引时，补全返回 null')
+
+  const ranked = await repository.searchRanked('book', 2)
+  assert(ranked[0]?.word === 'book', '全量索引的精确结果排在首位')
+  ranked[0]?.bookNames.push('mutated')
+  const again = await repository.searchRanked(' BOOK ', 2)
+  assert(!again[0]?.bookNames.includes('mutated'), '重复查询不共享可变词本标签')
+  resetAll()
+  let available = false
+  globalThis.fetch = (async (input: unknown) => {
+    const url = String(input)
+    if (available && url.endsWith('/search-index.json')) return jsonResponse(source)
+    return jsonResponse(null, 404)
+  }) as typeof fetch
+  await lookupWordVariants(['book']).catch(() => null)
+  available = true
+  const recovered = await lookupWordVariants(['books', 'book'])
+  assert(recovered?.word === 'book', '断网后自动重建阅读词典并命中候选词形')
+  resetAll()
+  globalThis.fetch = (async () => jsonResponse({ words: [] })) as typeof fetch
+  assert(!(await repository.searchRanked('book', 2)).length, '重置后不复用旧词库结果')
 
   globalThis.fetch = realFetch
   console.log('')

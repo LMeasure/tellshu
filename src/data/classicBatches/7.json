@@ -1,0 +1,1016 @@
+{
+ "2814": {
+  "guide": "在一次没能成行的出走中找出犹豫的根源。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2814.txt",
+  "repo": "GITenberg/Dubliners_2814",
+  "sha": "0b872c236e31e105c3cd6df645c5a72208ad7f05",
+  "unique": 7531,
+  "words": 67623
+ },
+ "1081": {
+  "guide": "乞乞科夫购买亡故农奴的名字有何用处？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1081.txt",
+  "repo": "GITenberg/Dead-Souls_1081",
+  "sha": "e3de0793cdb7eed7a239b8f4ec5205d26e89aabc",
+  "unique": 11955,
+  "words": 142595
+ },
+ "119": {
+  "guide": "吐温在哪些名胜前故意拒绝赞叹？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "119.txt",
+  "repo": "GITenberg/A-Tramp-Abroad_119",
+  "sha": "e4d56587d65abe273ae31bee18be8b3caf977d49",
+  "unique": 13759,
+  "words": 158025
+ },
+ "877": {
+  "guide": "小街居民为何把邻里的名人看得如此重要？",
+  "level": 2,
+  "digest": "00cbf027b3fc8395857219c8d7bff134fb872085d29501fac36472fda4a4cc56",
+  "enc": "utf-8",
+  "local": true,
+  "p": "877.txt",
+  "repo": "GITenberg/Little-Britain_877",
+  "sha": "53368aad45917fdfe3f6e5a2f13c5e646a103056",
+  "unique": 1708,
+  "words": 5110
+ },
+ "1999": {
+  "guide": "庄园宾客的长篇议论怎样暴露自己？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1999.txt",
+  "repo": "GITenberg/Crome-Yellow_1999",
+  "sha": "9175b4011fcd29dfa2a21ffb1d1f99cd1a42ee2d",
+  "unique": 8048,
+  "words": 57199
+ },
+ "1850": {
+  "guide": "主人如何在节庆中重现旧习俗？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1850.txt",
+  "repo": "GITenberg/Old-Christmas_1850",
+  "sha": "54289b218f7bab1a5089028b07d21b6e3a292d4b",
+  "unique": 4207,
+  "words": 18495
+ },
+ "2569": {
+  "guide": "一项工作背后藏着哪些看不见的协作？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2569.txt",
+  "repo": "GITenberg/The-Day-s-Work---Volume-1_2569",
+  "sha": "9a8cf35c2c2134697ec1ec59f6775eb9ea9e0a31",
+  "unique": 11534,
+  "words": 105455
+ },
+ "1197": {
+  "guide": "父子对忠诚的理解何时发生冲突？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1197.txt",
+  "repo": "GITenberg/Taras-Bulba-and-Other-Tales_1197",
+  "sha": "86fc349ee141b5e90991f088360b58aa768bff02",
+  "unique": 9820,
+  "words": 109151
+ },
+ "1466": {
+  "guide": "失去住处和工作后，人还可靠什么保持尊严？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Creatures That Once Were Men, by Gorky"
+  ],
+  "p": "1466.txt",
+  "repo": "GITenberg/Creatures-That-Once-Were-Men_1466",
+  "sha": "0e926da71f34ad738a4b48bac1f17ee5ceba5509",
+  "unique": 6732,
+  "words": 63633
+ },
+ "1883": {
+  "guide": "夫妻为何连如何救济饥民也无法达成一致？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1883.txt",
+  "repo": "GITenberg/The-Wife-and-Other-Stories_1883",
+  "sha": "7ae2788e73b43d1844caafaef40faa88336626bc",
+  "unique": 7266,
+  "words": 76797
+ },
+ "1338": {
+  "guide": "找一句看似矛盾的话，试着倒过来读。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1338.txt",
+  "repo": "GITenberg/Selected-Prose-of-Oscar-Wilde_1338",
+  "sha": "96725766916a01c6b4273e8bd5e70e98643301f9",
+  "unique": 5571,
+  "words": 32463
+ },
+ "1944": {
+  "guide": "暴风雪中的来客怎样放大丈夫的猜疑？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1944.txt",
+  "repo": "GITenberg/The-Witch-and-Other-Stories_1944",
+  "sha": "6b92060c6d72fabd713a292d3992710d30421f9f",
+  "unique": 6710,
+  "words": 74028
+ },
+ "243": {
+  "guide": "追踪一张假票怎样伤及陌生人。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "243.txt",
+  "repo": "GITenberg/The-Forged-Coupon-and-Other-Stories_243",
+  "sha": "9247987a4bf67ce40e30ad2277a8b627c40f4599",
+  "unique": 6947,
+  "words": 57850
+ },
+ "2639": {
+  "guide": "艺术家的出现怎样扰动一家人的秩序？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2639.txt",
+  "repo": "GITenberg/Villa-Rubein-and-Other-Stories_2639",
+  "sha": "6350d1ddde4deb7af059739b9f16a7efebf31635",
+  "unique": 8446,
+  "words": 95833
+ },
+ "689": {
+  "guide": "火车乘客怎样讲述音乐引发的嫉妒？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "689.txt",
+  "repo": "GITenberg/The-Kreutzer-Sonata-and-Other-Stories_689",
+  "sha": "75f9e51012cfaa72c74a8d8873aa78f48d9c39db",
+  "unique": 6042,
+  "words": 64160
+ },
+ "1732": {
+  "guide": "返乡的路怎样唤醒教师遗忘的往事？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1732.txt",
+  "repo": "GITenberg/The-Schoolmistress-and-Other-Stories_1732",
+  "sha": "7401e42990d565b72d37783d3f9ab3ff04b440b0",
+  "unique": 6519,
+  "words": 63452
+ },
+ "2903": {
+  "guide": "作者从哪些日常细节谈社会不公？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2903.txt",
+  "repo": "GITenberg/Studies-and-Essays--The-Inn-of-Tranquility-and-Others_2903",
+  "sha": "a587cff41d4297f54d6baa550dd899323086391f",
+  "unique": 3324,
+  "words": 17014
+ },
+ "773": {
+  "guide": "一次手相预言为何让人主动犯罪？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "773-0.txt",
+  "repo": "GITenberg/Lord-Arthur-Savile-s-Crime--The-Portrait-of-Mr.-W.H.-and-Other-Stories_773",
+  "sha": "6088564e95691ac0e9ddc268e305dfd159701516",
+  "unique": 5387,
+  "words": 39546
+ },
+ "3056": {
+  "guide": "乡间传闻怎样左右人们对巧合的解释？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3056.txt",
+  "repo": "GITenberg/Wessex-Tales_3056",
+  "sha": "e7e3ff36a25cf1e6f133dc2172af2126cf1e2973",
+  "unique": 8256,
+  "words": 81127
+ },
+ "4788": {
+  "guide": "酒宴中的挑衅为何引出意外的反抗？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4788-8.txt",
+  "repo": "GITenberg/Mademoiselle-Fifi_4788",
+  "sha": "85ee7a2d16e229b56faa0e568fb706ea7f1435a3",
+  "unique": 4245,
+  "words": 20349
+ },
+ "4514": {
+  "guide": "鬼影何时像人物不愿面对的记忆？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4514.txt",
+  "repo": "GITenberg/Tales-of-Men-and-Ghosts_4514",
+  "sha": "5911cd6c9ae927748cbbee51acee4898cd2a6fe5",
+  "unique": 9539,
+  "words": 95309
+ },
+ "5265": {
+  "guide": "两个决斗者为何比旁观者更理解彼此？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "5265.txt",
+  "repo": "GITenberg/The-Ball-and-the-Cross_5265",
+  "sha": "20879c149a68d2b5d6cd76f0ed3f714d7153c4d2",
+  "unique": 8128,
+  "words": 79788
+ },
+ "5982": {
+  "guide": "两位观察者为何难把陌生人归类？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "5982.txt",
+  "repo": "GITenberg/Eeldrop-and-Appleplex_5982",
+  "sha": "dd03a17fa49d8a518afb606d1935f09ad4e15be2",
+  "unique": 1045,
+  "words": 2910
+ },
+ "7516": {
+  "guide": "谁的一个选择改变了对整件往事的理解？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7516.txt",
+  "repo": "GITenberg/Crucial-Instances_7516",
+  "sha": "4bb3b69aec81c923ade839141d1e1338194333a9",
+  "unique": 7108,
+  "words": 52193
+ },
+ "6447": {
+  "guide": "母女离散和点金愿望分别失去了什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "6447.txt",
+  "repo": "GITenberg/Proserpine-and-Midas_6447",
+  "sha": "1dc7aef08843cad92de1dffc40e45ad47bdd391a",
+  "unique": 3925,
+  "words": 17349
+ },
+ "4223": {
+  "guide": "车夫在哪个时刻可能认错了乘客？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4223.txt",
+  "repo": "GITenberg/The-Mystery-of-a-Hansom-Cab_4223",
+  "sha": "38126aac41b700cfd6cd2b3cc23068b087d44eb0",
+  "unique": 7322,
+  "words": 88394
+ },
+ "5872": {
+  "guide": "拳击手为何要隐瞒自己的职业？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "5872.txt",
+  "repo": "GITenberg/Cashel-Byron-s-Profession_5872",
+  "sha": "80c623b1c699a497d7d7f1e52d15cd51402f76aa",
+  "unique": 8187,
+  "words": 83752
+ },
+ "8893": {
+  "guide": "比较诗和短篇中重复声音的效果。",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "8893-0.txt",
+  "repo": "GITenberg/Selections-from-Poe_8893",
+  "sha": "bd3d5fa869240d51a75a7c68931470d0d15470c4",
+  "unique": 9025,
+  "words": 67763
+ },
+ "4519": {
+  "guide": "教授写的讽刺作品为何被当成正经学问？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4519.txt",
+  "repo": "GITenberg/The-Descent-of-Man-and-Other-Stories_4519",
+  "sha": "8b6ae0dce1a5721395c561a4a99c8239530e79db",
+  "unique": 7980,
+  "words": 69879
+ },
+ "8696": {
+  "guide": "战时叙述者的族群偏见如何影响判断？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "8696.txt",
+  "repo": "GITenberg/The-Jew-and-Other-Stories_8696",
+  "sha": "b3e44c6b8033cbcb48135bb132db1e3574cf1c96",
+  "unique": 7377,
+  "words": 68103
+ },
+ "6157": {
+  "guide": "鞋匠收留陌生人后给出了怎样的答案？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "6157.txt",
+  "repo": "GITenberg/What-Men-Live-By-and-Other-Tales_6157",
+  "sha": "cc3b93b341c1e3a920b3d6b197e42ed93ec590f8",
+  "unique": 2433,
+  "words": 18827
+ },
+ "15356": {
+  "guide": "追踪金钱怎样在命案嫌疑人之间流转。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "15356.txt",
+  "repo": "GITenberg/Red-Money_15356",
+  "sha": "a2249ca1f0e19c80defe0e2c2e7eea6ac7b692a3",
+  "unique": 7169,
+  "words": 88324
+ },
+ "13372": {
+  "guide": "窗外出现的手暗示谁能进入现场？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13372.txt",
+  "repo": "GITenberg/The-Gloved-Hand_13372",
+  "sha": "719dec23cc5114b733415dcbd2aee9ddda406b15",
+  "unique": 5584,
+  "words": 70236
+ },
+ "8935": {
+  "guide": "梦与清醒之间哪一处转折最难辨认？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "8935.txt",
+  "repo": "GITenberg/Dream-Tales-and-Prose-Poems_8935",
+  "sha": "1dd23d318adc96cff8c23cd1c8329f5c15509a66",
+  "unique": 6913,
+  "words": 62525
+ },
+ "8486": {
+  "guide": "学者翻开旧书时忽视了哪些警告？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "8486.txt",
+  "repo": "GITenberg/Ghost-Stories-of-an-Antiquary_8486",
+  "sha": "e67454343c194b193df141d37aa7ea5d13122e5a",
+  "unique": 5973,
+  "words": 45739
+ },
+ "8141": {
+  "guide": "发明者哪里低估了机器的危险？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "8141.txt",
+  "repo": "GITenberg/Mr.-Hawkins-Humorous-Adventures_8141",
+  "sha": "f770899cb6438205d9134bd9a66eeac1e5690cad",
+  "unique": 5295,
+  "words": 38587
+ },
+ "8571": {
+  "guide": "旧屋如何把地方史变成口头故事？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "8571.txt",
+  "repo": "GITenberg/Wolfert-s-Roost-and-Miscellanies_8571",
+  "sha": "d9f15769d9d71721e9e9a1755b68ed9560141e08",
+  "unique": 9067,
+  "words": 64244
+ },
+ "7120": {
+  "guide": "一阵敲击声为何被听成命运的预告？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7120.txt",
+  "repo": "GITenberg/Knock-Knock-Knock-and-Other-Stories_7120",
+  "sha": "93b1e689fc39d64c3a903642f803ec8c8a9ef72d",
+  "unique": 6062,
+  "words": 62747
+ },
+ "13514": {
+  "guide": "旅途中谁把自己的故事转交别人来讲？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "13514.txt",
+  "repo": "GITenberg/Tales-of-a-Traveller_13514",
+  "sha": "ef291973eabc03b4f2c878cd033946840dbd86ce",
+  "unique": 11394,
+  "words": 114896
+ },
+ "15859": {
+  "guide": "从门廊望去的远景与亲临其地有何差别？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "15859.txt",
+  "repo": "GITenberg/The-Piazza-Tales_15859",
+  "sha": "b64f6d0e0400159b848f2a78c1f955e40bb3593e",
+  "unique": 10944,
+  "words": 79689
+ },
+ "13414": {
+  "guide": "求爱者怎样从信件中揣测对方？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13414.txt",
+  "repo": "GITenberg/Love-and-Other-Stories_13414",
+  "sha": "d626c13978a0b1914f200d0e1acc3c697836da94",
+  "unique": 6624,
+  "words": 62999
+ },
+ "4533": {
+  "guide": "隐士如何解释陌生女子的信仰？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4533.txt",
+  "repo": "GITenberg/The-Hermit-and-the-Wild-Woman-and-Other-Stories_4533",
+  "sha": "1f32d44690de8a3086f54f4c287f664c804b35f9",
+  "unique": 7864,
+  "words": 63036
+ },
+ "3090": {
+  "guide": "选两篇，比较结尾怎样改变开头的含义。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3090.txt",
+  "repo": "GITenberg/Complete-Original-Short-Stories-of-Guy-De-Maupassant_3090",
+  "sha": "0cd6e3e26e650ba4ddb00172b874586dc3c0b4bc",
+  "unique": 19124,
+  "words": 491887
+ },
+ "13725": {
+  "guide": "英雄在归途中靠什么计策逃脱独眼巨人？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "13725.txt",
+  "repo": "GITenberg/Stories-from-the-Odyssey_13725",
+  "sha": "cf93456cb1a0870424b1ef3092524b2615d69c8a",
+  "unique": 6728,
+  "words": 68628
+ },
+ "13505": {
+  "guide": "两人争论生活方式为何走到决斗？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13505.txt",
+  "repo": "GITenberg/The-Duel-and-Other-Stories_13505",
+  "sha": "6d3a2f0fb7d1055742f92ce8d3445fbcf7847382",
+  "unique": 7084,
+  "words": 72324
+ },
+ "8871": {
+  "guide": "什么行为让旁人把一个人称为亡命之徒？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "8871.txt",
+  "repo": "GITenberg/A-Desperate-Character-and-Other-Stories_8871",
+  "sha": "b3723983ff5bb845241e9a1815a8d3ce5f84f184",
+  "unique": 7317,
+  "words": 71366
+ },
+ "13413": {
+  "guide": "女主人迎送宾客时压下了哪些不满？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13413.txt",
+  "repo": "GITenberg/The-Party-and-Other-Stories_13413",
+  "sha": "37b5cb5457a1f94295fccf00f667e1eb1b105097",
+  "unique": 6733,
+  "words": 69641
+ },
+ "7114": {
+  "guide": "捡起一截绳子为何害人无法自证清白？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7114.txt",
+  "repo": "GITenberg/Une-Vie-a-Piece-of-String-and-Other-Stories_7114",
+  "sha": "afa940396c562605610314ec7b4386bdaaef38c9",
+  "unique": 8066,
+  "words": 85340
+ },
+ "13419": {
+  "guide": "主教想和母亲像从前一样说话有多难？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13419.txt",
+  "repo": "GITenberg/The-Bishop-and-Other-Stories_13419",
+  "sha": "ec70be7e7c08cbb4196f4d9f041381b6d2b4fd40",
+  "unique": 6918,
+  "words": 77012
+ },
+ "13416": {
+  "guide": "女主人公的意见如何跟着爱人改变？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13416.txt",
+  "repo": "GITenberg/The-Darling-and-Other-Stories_13416",
+  "sha": "146c5bed33131ed32eae8ee74bec4340d6aa0282",
+  "unique": 6841,
+  "words": 71857
+ },
+ "7057": {
+  "guide": "失踪者留下的空白由谁来解释？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7057.txt",
+  "repo": "GITenberg/David-Poindexter-s-Disappearance-and-Other-Tales_7057",
+  "sha": "5290edf0d685b571cbe8139f1a9c7da0460e0388",
+  "unique": 5591,
+  "words": 41799
+ },
+ "13418": {
+  "guide": "来访的太太为何向歌女索要首饰？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13418.txt",
+  "repo": "GITenberg/The-Chorus-Girl-and-Other-Stories_13418",
+  "sha": "503b8694f1fecdfb837835309bfd6c70d2f2a221",
+  "unique": 7205,
+  "words": 73091
+ },
+ "13412": {
+  "guide": "众人的客套话掩盖了教师怎样的处境？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13412.txt",
+  "repo": "GITenberg/The-Schoolmaster-and-Other-Stories_13412",
+  "sha": "141aab7b00944836b17454c4251c56066bcbb6dc",
+  "unique": 6416,
+  "words": 56481
+ },
+ "13409": {
+  "guide": "外来者如何看待偷马贼的自由？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "13409.txt",
+  "repo": "GITenberg/The-Horse-Stealers-and-Other-Stories_13409",
+  "sha": "01869ea6483e7523ac0f363622e9ae02993f7aec",
+  "unique": 6916,
+  "words": 66546
+ },
+ "9615": {
+  "guide": "日记作者为什么用多余形容自己？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "9615.txt",
+  "repo": "GITenberg/The-Diary-of-a-Superfluous-Man-and-Other-Stories_9615",
+  "sha": "36cc57ca5f0ce72d6b9bb8b791e29c57ccb4d657",
+  "unique": 6654,
+  "words": 66327
+ },
+ "7549": {
+  "guide": "哪些摘句离开上下文后容易被误读？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "7549.txt",
+  "repo": "GITenberg/Quotes-and-Images-From-The-Short-Stories-of-Maupassant_7549",
+  "sha": "9d0a996efadb91ab0640e3d15779c4037751a62e",
+  "unique": 1156,
+  "words": 2872
+ },
+ "14480": {
+  "guide": "面包工人为何把希望寄托在一个女孩身上？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "14480.txt",
+  "repo": "GITenberg/Twenty-six-and-One-and-Other-Stories_14480",
+  "sha": "15d27792b012a20ab62cae1988de2b9d11ab79c0",
+  "unique": 4090,
+  "words": 28803
+ },
+ "10067": {
+  "guide": "古柜的机关怎样改变警方的推断？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "10067.txt",
+  "repo": "GITenberg/The-Mystery-of-the-Boule-Cabinet--A-Detective-Story_10067",
+  "sha": "697555148d6809ea280041039662a1004db695cf",
+  "unique": 5490,
+  "words": 68609
+ },
+ "15994": {
+  "guide": "谁为主人公的冒险付出了代价？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "15994.txt",
+  "repo": "GITenberg/A-Reckless-Character-and-Other-Stories_15994",
+  "sha": "b6cac4e6c96e3c67eb149cfbdfca88819956ce00",
+  "unique": 8176,
+  "words": 80221
+ },
+ "402": {
+  "guide": "孩子的英雄幻想怎样撞上大人的规矩？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "402.txt",
+  "repo": "GITenberg/Penrod_402",
+  "sha": "d9ddd8158e3718272a0391657c6a2dfdd0495438",
+  "unique": 8210,
+  "words": 57728
+ },
+ "1182": {
+  "guide": "社交场合怎样掩盖成瘾和交易？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1182.txt",
+  "repo": "GITenberg/Dope_1182",
+  "sha": "0893e4afb1947e3120f3bb6ed3de0fd98935f38c",
+  "unique": 8966,
+  "words": 88204
+ },
+ "228": {
+  "guide": "英雄怎样在个人爱情和建国使命间取舍？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "228.txt",
+  "repo": "GITenberg/The-Aeneid_228",
+  "sha": "03c2fff13c91ac449b31b83e0f8ad926856a82fc",
+  "unique": 8876,
+  "words": 106472
+ },
+ "242": {
+  "guide": "吉姆的回忆如何改变草原的颜色？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "242.txt",
+  "repo": "GITenberg/My-Antonia_242",
+  "sha": "8cfbd78dc24e1c1ca25cf3c034e3d02ac51bad64",
+  "unique": 7741,
+  "words": 81542
+ },
+ "2287": {
+  "guide": "一份情报为何牵动不同国家的利益？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2287.txt",
+  "repo": "GITenberg/Havoc_2287",
+  "sha": "d49ad88ccb5f9c965e868032f0254281084c7283",
+  "unique": 5915,
+  "words": 85047
+ },
+ "1583": {
+  "guide": "人物怎样在穷途末路看见新的选项？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1583.txt",
+  "repo": "GITenberg/Options_1583",
+  "sha": "2657cae59d440975d6cb235b196d2974f787bf4a",
+  "unique": 9134,
+  "words": 64029
+ },
+ "860": {
+  "guide": "一次假装有孩子的谎言怎样越闹越大？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "860.txt",
+  "repo": "GITenberg/Baby-Mine_860",
+  "sha": "c58f882f0e5d7b7005cc85c99543840b82b95b3e",
+  "unique": 4860,
+  "words": 47407
+ },
+ "489": {
+  "guide": "普通女性在工作和家务中做了什么决定？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "489.txt",
+  "repo": "GITenberg/One-Basket_489",
+  "sha": "c52271947e152ba62e88c9e08cb0b6028037f251",
+  "unique": 6728,
+  "words": 48144
+ },
+ "2185": {
+  "guide": "家族旧事如何介入加利福尼亚的婚恋？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2185.txt",
+  "repo": "GITenberg/Maruja_2185",
+  "sha": "c301acf37f19c02e8325e6939817c3154d93a09d",
+  "unique": 5856,
+  "words": 42196
+ },
+ "1818": {
+  "guide": "哪个举动使普通旅客看起来像间谍？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1818.txt",
+  "repo": "GITenberg/The-Spy_1818",
+  "sha": "49e6f3a8382de88c53c92c48ee60b946a1084f63",
+  "unique": 1745,
+  "words": 7177
+ },
+ "1977": {
+  "guide": "一场错误的死讯如何引发禁忌的告白？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1977.txt",
+  "repo": "GITenberg/Phaedra_1977",
+  "sha": "bd045f2be0aea73dbd2f12670d570c0cdd36de7e",
+  "unique": 2791,
+  "words": 14033
+ },
+ "502": {
+  "guide": "缺水时黄金还值得冒多大风险？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "502.txt",
+  "repo": "GITenberg/Desert-Gold_502",
+  "sha": "501c804485daa9854e121bf84e06365de99ed32f",
+  "unique": 8309,
+  "words": 104549
+ },
+ "2019": {
+  "guide": "宅中众人谁比旁人更熟悉暗道？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2019.txt",
+  "repo": "GITenberg/The-Bat_2019",
+  "sha": "f466a9a412a0c0734881882b79d39a4ffe9443d9",
+  "unique": 5901,
+  "words": 62577
+ },
+ "2802": {
+  "guide": "身世和土地归属为何都难由本人决定？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2802.txt",
+  "repo": "GITenberg/Ramona_2802",
+  "sha": "5174f91495b9c4e487fea3cf929c21e0f89854be",
+  "unique": 9029,
+  "words": 154114
+ },
+ "938": {
+  "guide": "人物如何回应别人强加的族群称呼？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "938.txt",
+  "repo": "GITenberg/Good-Indian_938",
+  "sha": "a606a566ab8734a16cd7d98d4863c36dfb1eca4c",
+  "unique": 7372,
+  "words": 80484
+ },
+ "1385": {
+  "guide": "牛仔进入城镇后碰到哪些新规矩？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1385.txt",
+  "repo": "GITenberg/Lin-McLean_1385",
+  "sha": "2237aad18b5d7bbf903c801333b2e2f8696c6be6",
+  "unique": 7744,
+  "words": 71324
+ },
+ "759": {
+  "guide": "对风险的嗜好怎样从赌桌延伸到家庭？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "759.txt",
+  "repo": "GITenberg/James-Pethel_759",
+  "sha": "22564ebf421ed18f0a7c6e889563ef4f50c8266d",
+  "unique": 1780,
+  "words": 7757
+ },
+ "761": {
+  "guide": "一个人怎样说服听者相信自己的预感？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "761.txt",
+  "repo": "GITenberg/A.-V.-Laider_761",
+  "sha": "6aa4afa6ca2a28c4befa1d3918694b6e5d32808c",
+  "unique": 1695,
+  "words": 8327
+ },
+ "1159": {
+  "guide": "临终说出的词怎样引导调查？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1159.txt",
+  "repo": "GITenberg/Fire-Tongue_1159",
+  "sha": "19132f22302c09fa8692e8cde8d5aec9d3684a3f",
+  "unique": 6522,
+  "words": 63841
+ },
+ "1204": {
+  "guide": "狭小空间怎样放大伴侣之间的争吵？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1204.txt",
+  "repo": "GITenberg/Cabin-Fever_1204",
+  "sha": "c950232b44943d5d41492373a99d269be036743f",
+  "unique": 6565,
+  "words": 56261
+ },
+ "1595": {
+  "guide": "局势突然逆转时，谁先前的话最有讽刺意味？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1595.txt",
+  "repo": "GITenberg/Whirligigs_1595",
+  "sha": "e4efdc083e50d736012d20a4bcbb2e49fc0c4256",
+  "unique": 10681,
+  "words": 75469
+ },
+ "1626": {
+  "guide": "画家遇见的模特如何成为故事来源？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1626.txt",
+  "repo": "GITenberg/After-Dark_1626",
+  "sha": "96cde642e3d91e56783d633a2db0ff9b3a0a137f",
+  "unique": 9504,
+  "words": 136921
+ },
+ "1296": {
+  "guide": "镇长回忆政绩时怎样为自己辩护？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1296.txt",
+  "repo": "GITenberg/The-Provost_1296",
+  "sha": "06923aa60e8c29e94eaf28c034fb043e9e04c40f",
+  "unique": 6512,
+  "words": 55334
+ },
+ "1762": {
+  "guide": "身在异国时，领事的责任到哪里为止？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1762.txt",
+  "repo": "GITenberg/The-Consul_1762",
+  "sha": "fc6f3cf0c5b8489eb33d3ed6b24e3d9b28cc5239",
+  "unique": 1813,
+  "words": 7271
+ },
+ "1231": {
+  "guide": "漂泊者怎样在途中分辨同伴是否可靠？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1231.txt",
+  "repo": "GITenberg/On-the-Track_1231",
+  "sha": "7fd57ab769fed6fb64d75dfa174aa756abcd319a",
+  "unique": 5252,
+  "words": 41064
+ },
+ "1987": {
+  "guide": "牛群的速度由天气还是市场决定？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1987.txt",
+  "repo": "GITenberg/The-Outlet_1987",
+  "sha": "7c17df22a41a18d349e944b4d90a700d0955c633",
+  "unique": 7689,
+  "words": 94261
+ },
+ "2014": {
+  "guide": "房东太太从哪些生活细节开始怀疑房客？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2014.txt",
+  "repo": "GITenberg/The-Lodger_2014",
+  "sha": "0147689a3e26aae4622c4891f9d5f610878a2560",
+  "unique": 5702,
+  "words": 78382
+ },
+ "157": {
+  "guide": "朱蒂写给资助人的信何时开始像朋友间的谈话？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "157.txt",
+  "repo": "GITenberg/Daddy-Long-Legs_157",
+  "sha": "bcb7e95ec5c0982b93af949b82375d58d723f97b",
+  "unique": 4962,
+  "words": 37331
+ },
+ "2830": {
+  "guide": "雷金纳德怎样用一句俏皮话冒犯体面人？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2830.txt",
+  "repo": "GITenberg/Reginald_2830",
+  "sha": "c3fcae89f74c6471720e4b04dfa83f6e8f786528",
+  "unique": 3214,
+  "words": 13914
+ },
+ "1723": {
+  "guide": "外来者如何学会牧区的人情规矩？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1723.txt",
+  "repo": "GITenberg/Cow-Country_1723",
+  "sha": "1224ac61490a11cb4c609e2ff39f76b05929d2b3",
+  "unique": 6831,
+  "words": 69236
+ },
+ "1028": {
+  "guide": "英国青年到布鲁塞尔谋生后怎样理解独立？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1028.txt",
+  "repo": "GITenberg/The-Professor_1028",
+  "sha": "45996ced5c6975f12c10cedf0063e2fa346fec18",
+  "unique": 10003,
+  "words": 88796
+ },
+ "1822": {
+  "guide": "新手的判断在哪一刻出乎行家意料？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1822.txt",
+  "repo": "GITenberg/The-Amateur_1822",
+  "sha": "44ab10261d08e19dae45e76a9644d9df30ffe4a7",
+  "unique": 1740,
+  "words": 7997
+ },
+ "705": {
+  "guide": "路边观察者如何从季节变化谈生命？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "705-0.txt",
+  "repo": "GITenberg/The-Roadmender_705",
+  "sha": "325beebcb13b3d55818b03a58c15cd5650e1bd09",
+  "unique": 4958,
+  "words": 25000
+ },
+ "358": {
+  "guide": "汽车怎样让陌生人的命运发生交叉？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "358.txt",
+  "repo": "GITenberg/The-Scarlet-Car_358",
+  "sha": "7fcbaa5f7d60693e7672b94b82d4311677a66491",
+  "unique": 3425,
+  "words": 21586
+ },
+ "753": {
+  "guide": "营火旁的听众怎样影响西部故事的讲法？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "753.txt",
+  "repo": "GITenberg/Arizona-Nights_753",
+  "sha": "b263d1cb0b22cf72c94891506b2a930e94f62d65",
+  "unique": 7466,
+  "words": 65194
+ },
+ "2642": {
+  "guide": "小镇往昔有哪些令人会心的生活习惯？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2642.txt",
+  "repo": "GITenberg/Back-Home_2642",
+  "sha": "a6fd05e755d373d73d557a70a98e0bcd6777e3da",
+  "unique": 7941,
+  "words": 59902
+ },
+ "428": {
+  "guide": "调情何时从消遣变成认真的承诺？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "428.txt",
+  "repo": "GITenberg/Frivolous-Cupid_428",
+  "sha": "e087d1a90c2ced4ed200ee8739309dd10baaa698",
+  "unique": 4214,
+  "words": 30628
+ },
+ "1613": {
+  "guide": "借来的头衔如何改变旁人的礼遇？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1613.txt",
+  "repo": "GITenberg/Count-Bunker--13-Being-a-Bald-Yet-Veracious-Chronicle-Containing-Some-Further-Particulars-of-T__1613",
+  "sha": "2760b63023a4d110667f6b759664bcd6b776c85d",
+  "unique": 7265,
+  "words": 57159
+ },
+ "2536": {
+  "guide": "神冒用凡人身份后，谁能证明自己是谁？",
+  "level": 1,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2536.txt",
+  "repo": "GITenberg/Amphitryon_2536",
+  "sha": "798f9bd305df77888b06deb85ebccf01d44da726",
+  "unique": 2386,
+  "words": 15512
+ },
+ "1806": {
+  "guide": "谁能从精心布置的罪证中得利？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1806.txt",
+  "repo": "GITenberg/The-Frame-Up_1806",
+  "sha": "464a584d5d00ede2586a4dcfecfd9fcbfc3c2cd6",
+  "unique": 1790,
+  "words": 7806
+ },
+ "1820": {
+  "guide": "忙人的时间表里哪件事最值得花时间？",
+  "level": 1,
+  "digest": "b341f59dcf902cfb395f7d8e2ea91dd6411aa25313d9dd4afd1221c10344f717",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1820.txt",
+  "repo": "GITenberg/A-Wasted-Day_1820",
+  "sha": "715c699437671bf047ce80fa261608f460ca1687",
+  "unique": 1383,
+  "words": 5132
+ }
+}

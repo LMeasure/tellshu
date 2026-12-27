@@ -17,12 +17,13 @@ import { useAppStore } from '@/store/useAppStore'
  *  - 按钮 44×44，符合触摸目标下限。
  * 交互：
  *  - 喇叭：播放这句英文（走 audioBus 抢占，正在听书时先让位；口音跟随设置）；
- *  - 麦克风：跟读评分，逻辑见 hooks/useFollowMic（真实识别优先，降级标注「模拟」）；
+ *  - 麦克风：跟读评分，逻辑见 hooks/useFollowMic（识别不可用时录音回听）；
  *  - 句子里每个单词可点：交给父组件弹释义窗。
  */
 export function ExampleRow({
   en,
   zh,
+  source,
   index,
   score,
   realScore,
@@ -32,6 +33,7 @@ export function ExampleRow({
 }: {
   en: string
   zh?: string
+  source?: string
   index: number
   score: number | null
   /** true = 真实识别分；false = 模拟分（UI 必须标注） */
@@ -42,7 +44,7 @@ export function ExampleRow({
 }) {
   const slow = useAppStore((s) => s.settings.speed === 'slow')
   const accent = useAppStore((s) => s.settings.accent)
-  const { phase, msg, toggle } = useFollowMic(onScore)
+  const { phase, msg, toggle } = useFollowMic(onScore, en)
 
   const canSpeak = isSpeechSupported()
 
@@ -112,7 +114,7 @@ export function ExampleRow({
             )}
             aria-label={
               phase === 'recording'
-                ? '停止录音并评分'
+                ? '停止录音并回听'
                 : phase === 'recognizing'
                   ? '正在识别'
                   : phase === 'replaying'
@@ -121,7 +123,7 @@ export function ExampleRow({
             }
             title={
               phase === 'recording'
-                ? '停止录音并评分'
+                ? '停止录音并回听'
                 : phase === 'recognizing'
                   ? '正在识别'
                   : phase === 'replaying'
@@ -142,6 +144,7 @@ export function ExampleRow({
         </div>
       </div>
 
+      {source && <p className="mt-1 break-words text-[10px] text-muted-foreground">{source}</p>}
       {score !== null ? (
         <div className="mt-1 flex items-center gap-2">
           <span

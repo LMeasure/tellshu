@@ -54,8 +54,15 @@ export interface ContentLetter {
 
 /** 单词卡源数据（Linguabase 字段映射见 04 附录 A） */
 export interface ContentWord {
+  supplement?: boolean
   id: string
   word: string
+  ipa_source?: string
+  ipa_region?: 'uk' | 'us'
+  ipa_us?: string[]
+  ipa_uk?: string[]
+  definition_zh_source?: string
+  derived_from?: string
   ipa?: string
   /** 中文释义（缺失则降级显示英文释义） */
   definition_zh?: string
@@ -76,7 +83,7 @@ export interface ContentWord {
   /** 词源段落（OpenEtymology 真实字段） */
   etymology?: string
   /** 全部双语例句 */
-  examples?: { en: string; zh: string }[]
+  examples?: { en: string; zh: string; source?: string }[]
   /** 所属词本（CET4/CET6/TEM8/TOEFL/GRE8000），用于课程/路径分组 */
   book?: string
   /** Linguabase 关联词（裁剪到 core 内；缺失则隐藏） */

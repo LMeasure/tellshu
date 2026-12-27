@@ -148,6 +148,7 @@ export function shouldPersistLookup(rel: string): boolean {
     return true
   }
   // 与 wordShardKey 的三位键一致：words/boo.json、words/a__.json
+  if (/^foundation\/[0-9a-f]{3}\.json$/.test(rel)) return true
   if (/^words\/[a-z_]{3}\.json$/.test(rel)) return true
   // 与 searchSliceKey 的两位键一致：search-slices/bo.json、search-slices/a_.json
   return /^search-slices\/[a-z_]{2}\.json$/.test(rel)

@@ -71,6 +71,7 @@ export function cancelSpeech(): void {
  */
 export function listen(opts?: {
   lang?: string
+  signal?: AbortSignal
   onPartial?: (text: string) => void
 }): Promise<string> {
   return speechService.listen(opts)

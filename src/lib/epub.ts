@@ -10,6 +10,7 @@
  */
 
 import JSZip from 'jszip'
+import { isMapTitle } from './relationshipTitle'
 
 /** 把一段 XHTML/HTML 剥离标签为纯文本（正则，浏览器/Node 均可） */
 export function htmlToText(html: string): string {
@@ -51,6 +52,7 @@ function resolvePath(base: string, relative: string): string {
 
 /** 章节条目：标题 + 起始段落下标（对应 content 按 /\n+/ 切分后的段序） */
 export interface BookChapter {
+  relationshipImage?: string
   title: string
   /** 该章第一段在全文章节数组中的下标（用于目录跳转，无字符偏移误差） */
   para: number
@@ -76,10 +78,33 @@ export async function extractEpubText(file: File | ArrayBuffer): Promise<string>
  * 章节正文顺序始终以 spine 为准，标题只是附加信息。
  */
 export interface EpubChapterEntry {
+  relationshipImage?: string
   title: string
   text: string
   /** 本条目段落数，供分册后重建 chapters.para */
   paras: number
+}
+
+/** 只保留本书明确标记的关系图，不请求外链，也不执行 SVG 或 HTML。 */
+async function embeddedRelationship(zip: JSZip, file: string, html: string, title: string) {
+  const heading=html.match(/<(?:h[1-4]|title)\b[^>]*>([^<>]+)<\//i)?.[1] ?? ''
+  const named=[title,heading].find(isMapTitle)
+  for(const match of html.matchAll(/<(?:img|image)\b[^>]+>/gi)){
+    const tag=match[0]
+    const alt=tag.match(/\b(?:alt|title)\s*=\s*["']([^"']+)["']/i)?.[1] ?? ''
+    const label=isMapTitle(alt)?alt:named
+    if(!label)continue
+    const href=tag.match(/\b(?:src|href)\s*=\s*["']([^"']+)["']/i)?.[1]
+    if(!href || /^(?:[a-z]+:|\/)/i.test(href))continue
+    try{
+      const entry=zip.file(resolvePath(file,decodeURIComponent(href.split(/[?#]/)[0])))
+      if(!entry)continue
+      const data=await entry.async('base64')
+      const format=data.startsWith('iVBORw0KGgo')?'png':data.startsWith('/9j/')?'jpeg':
+        data.startsWith('R0lGOD')?'gif':data.startsWith('UklGR')&&data.slice(12,16)==='RUJQ'?'webp':null
+      if(format)return {label,src:'data:image/'+format+';base64,'+data}
+    }catch{ /* 单张缺失的插图不能妨碍其余正文导入 */ }
+  }
 }
 
 /** 按 spine 顺序读出每章；大 EPUB 由调用方分册，不在这里拼全文 */
@@ -106,16 +131,17 @@ async function readSpine(file: File | ArrayBuffer): Promise<EpubChapterEntry[]> 
     const full = resolvePath(opfPath, href)
     const xhtml = zip.file(full)
     if (!xhtml) continue
-    const text = htmlToText(await xhtml.async('text'))
-    if (!text) continue
-    const paras = text.split(/\n+/).filter(Boolean).length
-    if (paras === 0) continue
-
-    const title =
+    const html = await xhtml.async('text')
+    const navTitle =
       tocTitles.get(stripFragment(full)) ||
       tocTitles.get(stripFragment(full).split('/').pop() || '') ||
-      `第 ${entries.length + 1} 节`
-    entries.push({ title, text, paras })
+      ''
+    const map = await embeddedRelationship(zip,full,html,navTitle)
+    const text = htmlToText(html) || map?.label
+    if (!text) continue
+    const paras = text.split(/\n+/).filter(Boolean).length
+    const title = navTitle || map?.label || `第 ${entries.length + 1} 节`
+    entries.push({ title, text, paras, ...(map && {relationshipImage:map.src}) })
   }
   return entries
 }
@@ -126,7 +152,7 @@ export async function extractEpubBook(file: File | ArrayBuffer): Promise<ParsedB
   const chapters: BookChapter[] = []
   let paraCursor = 0
   for (const entry of entries) {
-    chapters.push({ title: entry.title, para: paraCursor })
+    chapters.push({ title: entry.title, para: paraCursor, ...(entry.relationshipImage && {relationshipImage:entry.relationshipImage}) })
     paraCursor += entry.paras
   }
   const content = entries
@@ -263,7 +289,7 @@ export function parseTxtBook(text: string): ParsedBook {
   const chapters: BookChapter[] = []
   paragraphs.forEach((p, i) => {
     // 标题行通常很短，避免把正文里恰好以 chapter 开头的长句当标题
-    if (p.length <= 60 && CHAPTER_RE.test(p)) {
+    if ((p.length <= 60 && CHAPTER_RE.test(p)) || isMapTitle(p)) {
       chapters.push({ title: p, para: i })
     }
   })

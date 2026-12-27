@@ -119,9 +119,11 @@ function main() {
   const twoGroups = parseDefinitionZh('n. 银行；vt. 存钱')
   const twoEx = [
     { en: 'I went to the bank.', zh: '我去了银行。' },
-    { en: 'I banked the money.', zh: '我把钱存了。' },
+    { en: 'I banked the money.', zh: '我去存钱了。' },
   ]
-  const paired = bindExamples(twoGroups, twoEx)
+  const paired = bindExamples(twoGroups, [...twoEx].reverse())
+  eq(bindExamples(twoGroups, [twoEx[0], {en:'I saved it.',zh:'我把钱存了。'}]).mode,'pooled','相等数量不能证明义项匹配')
+  eq(bindExamples(twoGroups, [twoEx[0], {en:'I banked it.',zh:'我去银行存钱。'}]).mode,'pooled','一例命中多个义项时不配对')
   eq(paired.mode, 'paired', '2 释义 / 2 例句 → 精确绑定')
   eq(paired.groups[0].senses[0].example?.en, 'I went to the bank.', '第 1 义绑第 1 例')
   eq(paired.groups[1].senses[0].example?.en, 'I banked the money.', '第 2 义绑第 2 例')
@@ -411,7 +413,9 @@ function main() {
     '学习卡不再有生词本按钮（收藏相关死代码已清）',
   )
   assert(
-    fwCard.includes('aria-label="点读"') && fwCard.includes('aria-label="跟读"'),
+    fwCard.includes('<PracticeTools text={word.word}') &&
+      src('components/word/PracticeTools.tsx').includes('speakFocused(text') &&
+      src('components/word/PracticeTools.tsx').includes('toggle(text)'),
     '学习卡保留点读 / 跟读（删收藏不丢原功能）',
   )
   const fw = src('components/fx/FireworkBurst.tsx')

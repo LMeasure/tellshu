@@ -33,6 +33,7 @@ export interface SpeakOptions {
 /** 一次跟读识别。onPartial 用于实时显示中间结果。 */
 export interface ListenOptions {
   lang?: string
+  signal?: AbortSignal
   onPartial?: (text: string) => void
 }
 

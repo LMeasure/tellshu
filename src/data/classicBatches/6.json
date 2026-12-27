@@ -1,0 +1,1020 @@
+{
+ "135": {
+  "guide": "主教赠出的银烛台如何改变冉阿让对他人的选择？",
+  "level": 3,
+  "digest": "f0f53b7203ca81fef9fd7a5c8c3030258e041000d052eed2ebfa0a66725fc1cf",
+  "enc": "utf-8",
+  "local": true,
+  "p": "135.txt",
+  "repo": "GITenberg/Les-Mis-rables_135",
+  "sha": "e83953cd604c5d2ce3c6c68c435b8dd53075f539",
+  "unique": 24611,
+  "words": 565789
+ },
+ "2600": {
+  "guide": "对比战场与客厅里的人怎样谈论英雄。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2600.txt",
+  "repo": "GITenberg/War-and-Peace_2600",
+  "sha": "250c4d9b680f9d14b26900aea0e5fa999b15806a",
+  "unique": 18474,
+  "words": 564653
+ },
+ "73": {
+  "guide": "新兵为何渴望一处看得见的伤？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "73.txt",
+  "repo": "GITenberg/The-Red-Badge-of-Courage_73",
+  "sha": "59755355c7c6c611d26a014d8e6e5237a9cc12ef",
+  "unique": 6265,
+  "words": 46260
+ },
+ "421": {
+  "guide": "少年在逃亡路上凭什么信任艾伦？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "421.txt",
+  "repo": "GITenberg/Kidnapped_421",
+  "sha": "9ac12517fa4c08274a9eff5682d9d3eb65f2533c",
+  "unique": 6864,
+  "words": 82010
+ },
+ "1290": {
+  "guide": "神圣面纱为何成为双方争夺的目标？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1290.txt",
+  "repo": "GITenberg/Salammbo_1290",
+  "sha": "5151d750f5e02608fd967f0ad83b7150b31f6ebc",
+  "unique": 9084,
+  "words": 105785
+ },
+ "1374": {
+  "guide": "科西嘉世仇如何干涉女儿的婚事？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1374.txt",
+  "repo": "GITenberg/Vendetta_1374",
+  "sha": "9657cc2517fa3e473b8136d8fd9e140f346214ef",
+  "unique": 3992,
+  "words": 25074
+ },
+ "2450": {
+  "guide": "少年第一次怎样意识到家里的等级差异？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2450.txt",
+  "repo": "GITenberg/Boyhood_2450",
+  "sha": "36cd9027044d040daae6e7360aac5b76009c56e6",
+  "unique": 4507,
+  "words": 28667
+ },
+ "1606": {
+  "guide": "秘密婚姻为何危及宫廷前程？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1606.txt",
+  "repo": "GITenberg/Kenilworth_1606",
+  "sha": "bb4b40c0b6de0564fb8ab85bb6185c1d2c66a8fc",
+  "unique": 14187,
+  "words": 188216
+ },
+ "2142": {
+  "guide": "成年叙述者怎样回望儿时对母亲的依恋？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2142.txt",
+  "repo": "GITenberg/Childhood_2142",
+  "sha": "66ea239bb9785f6ac000a94a276db79f214c9dc4",
+  "unique": 5028,
+  "words": 38714
+ },
+ "1433": {
+  "guide": "一起旧案为何让听者重新考虑婚事？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1433.txt",
+  "repo": "GITenberg/The-Red-Inn_1433",
+  "sha": "8149c246306212ce65718cd0581027cc5a5a842d",
+  "unique": 2914,
+  "words": 13067
+ },
+ "1377": {
+  "guide": "敌对双方如何在治病时暂时放下身份？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1377.txt",
+  "repo": "GITenberg/The-Talisman_1377",
+  "sha": "0c1b721e2fef252ca7a6aaf82982200e2f480e11",
+  "unique": 11276,
+  "words": 129595
+ },
+ "2638": {
+  "guide": "公爵的坦率为什么被当作愚蠢？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2638.txt",
+  "repo": "GITenberg/The-Idiot_2638",
+  "sha": "b1caba5c2927a831fce78fbe706521105cd5a549",
+  "unique": 10417,
+  "words": 243796
+ },
+ "1237": {
+  "guide": "两个女儿怎样消耗父亲最后的积蓄？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1237.txt",
+  "repo": "GITenberg/Father-Goriot_1237",
+  "sha": "23ce2d8496a5766637296ec6a4c4992d9fd82be7",
+  "unique": 9065,
+  "words": 103866
+ },
+ "508": {
+  "guide": "哪则地方传说让你怀疑讲述者的判断？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "508.txt",
+  "repo": "GITenberg/Twice-Told-Tales_508",
+  "sha": "17763615fe44c644061f2e77214a0415176c3cf6",
+  "unique": 9461,
+  "words": 85116
+ },
+ "965": {
+  "guide": "培育花朵如何成为囚徒的希望？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "965.txt",
+  "repo": "GITenberg/The-Black-Tulip_965",
+  "sha": "cfdb321f79aef43b34eaa5d5b260bcfb7a65b802",
+  "unique": 6461,
+  "words": 73453
+ },
+ "1258": {
+  "guide": "昔日火枪手如何面对年轻国王？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1258.txt",
+  "repo": "GITenberg/Ten-Years-Later_1258",
+  "sha": "5f57ad9ce83101306ca5a68a1c9eb64a642a0221",
+  "unique": 12377,
+  "words": 265650
+ },
+ "1460": {
+  "guide": "隐士为何既怨恨人群又救助他人？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1460.txt",
+  "repo": "GITenberg/The-Black-Dwarf_1460",
+  "sha": "01cf7960f4775621eba49569cfae90e25e6d28c1",
+  "unique": 7797,
+  "words": 58023
+ },
+ "1454": {
+  "guide": "密室里的失窃怎样指向主人自己？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1454.txt",
+  "repo": "GITenberg/Maitre-Cornelius_1454",
+  "sha": "ceefb1076dd9fe836f4ac2d237a30388078cc071",
+  "unique": 3859,
+  "words": 21702
+ },
+ "2590": {
+  "guide": "出生时的预言如何牵动失踪案？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of Guy Mannering, by Sir Walter Scott"
+  ],
+  "p": "2590.txt",
+  "repo": "GITenberg/Guy-Mannering_2590",
+  "sha": "5ec87d4fb46919415ec5c6a37238682c7fe1cf6b",
+  "unique": 14358,
+  "words": 174165
+ },
+ "1259": {
+  "guide": "老朋友站到对立阵营后还守哪些约定？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1259.txt",
+  "repo": "GITenberg/Twenty-Years-After_1259",
+  "sha": "98e37afd7a9e867427e705fa6825a71ec036468f",
+  "unique": 11305,
+  "words": 242387
+ },
+ "1257": {
+  "guide": "达达尼昂如何把三场决斗变成友谊？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1257.txt",
+  "repo": "GITenberg/The-Three-Musketeers_1257",
+  "sha": "ad62b518ef8cb7470031ee2b5a823093c1fe13ba",
+  "unique": 10551,
+  "words": 229790
+ },
+ "1461": {
+  "guide": "雇佣兵怎样用军人眼光看待内战？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1461.txt",
+  "repo": "GITenberg/A-Legend-of-Montrose_1461",
+  "sha": "7b0dd3093dc102b0e970b57827c4c6b6830fcaf3",
+  "unique": 9819,
+  "words": 89381
+ },
+ "2828": {
+  "guide": "殖民地社交圈怎样传播私密消息？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2828.txt",
+  "repo": "GITenberg/Under-the-Deodars_2828",
+  "sha": "f52d3491407ea1f50a7ba0f0c7e2769f7cdcf690",
+  "unique": 6468,
+  "words": 42286
+ },
+ "2480": {
+  "guide": "告密者怎样面对受害人的亲属？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2480.txt",
+  "repo": "GITenberg/Under-Western-Eyes_2480",
+  "sha": "df36f8d8c219495ff869554aa8585a6940fe059e",
+  "unique": 9041,
+  "words": 112799
+ },
+ "2610": {
+  "guide": "钟楼在敲钟人眼里是家还是牢笼？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2610.txt",
+  "repo": "GITenberg/Notre-Dame-de-Paris_2610",
+  "sha": "4381dd52a17429de2bae63bb9e7cfa4726852bbd",
+  "unique": 14235,
+  "words": 184764
+ },
+ "41": {
+  "guide": "无头骑士的故事有哪些现实线索？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "41.txt",
+  "repo": "GITenberg/The-Legend-of-Sleepy-Hollow_41",
+  "sha": "b58baff917e78e3c9560619908b7337e9487fe3c",
+  "unique": 3232,
+  "words": 12256
+ },
+ "600": {
+  "guide": "独白者何时主动推翻自己的话？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "600.txt",
+  "repo": "GITenberg/Notes-from-the-Underground_600",
+  "sha": "c7008c3c15222793051c16ac15ed7013b996d0d7",
+  "unique": 4878,
+  "words": 44167
+ },
+ "376": {
+  "guide": "对照死亡数字与街头传闻的差别。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "376.txt",
+  "repo": "GITenberg/A-Journal-of-the-Plague-Year--13-Written-by-a-Citizen-Who-Continued-All-the-While-in-London_376",
+  "sha": "ecde24b9faf2f5e5ff0c08f1875da1db634a687a",
+  "unique": 5864,
+  "words": 94241
+ },
+ "1837": {
+  "guide": "衣服互换后谁先发现权力的限度？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1837.txt",
+  "repo": "GITenberg/The-Prince-and-the-Pauper_1837",
+  "sha": "45669ae67aa285be28aba78e68ecb5a05294f5a8",
+  "unique": 8020,
+  "words": 70726
+ },
+ "1858": {
+  "guide": "谁在用局外人的口吻评论山城生活？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1858.txt",
+  "repo": "GITenberg/Plain-Tales-from-the-Hills_1858",
+  "sha": "c2cadea10292acc872980a982c09eefa045b0a88",
+  "unique": 8187,
+  "words": 72372
+ },
+ "2759": {
+  "guide": "双胞胎身份如何威胁王位？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2759.txt",
+  "repo": "GITenberg/The-Man-in-the-Iron-Mask_2759",
+  "sha": "62bde465d6334808039e488ec0ffb978e0b133c1",
+  "unique": 10712,
+  "words": 174372
+ },
+ "2034": {
+  "guide": "青年怎样卷入苏格兰起义？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2034.txt",
+  "repo": "GITenberg/Waverley--Or-Tis-Sixty-Years-Since_2034",
+  "sha": "f96e73dc034afba37cc31295aae42b73a161553d",
+  "unique": 15385,
+  "words": 182059
+ },
+ "848": {
+  "guide": "箭上的字怎样动摇少年对监护人的信任？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "848.txt",
+  "repo": "GITenberg/The-Black-Arrow--A-Tale-of-Two-Roses_848",
+  "sha": "ad49b3a4c599225e90b14eaedf36bedd2f11aa52",
+  "unique": 7359,
+  "words": 79876
+ },
+ "513": {
+  "guide": "孩子和大人对雪做的女孩各有什么期待？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "513.txt",
+  "repo": "GITenberg/The-Snow-Image_513",
+  "sha": "e26eb257f8c9997b377c9561daca37efd642c37d",
+  "unique": 5254,
+  "words": 34402
+ },
+ "2516": {
+  "guide": "青年如何发现家族与旧王朝的联系？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2516.txt",
+  "repo": "GITenberg/Redgauntlet--A-Tale-Of-The-Eighteenth-Century_2516",
+  "sha": "3c5516d3d25141d7a2cbac96f9c1fa8af35cd6ff",
+  "unique": 14549,
+  "words": 187878
+ },
+ "1916": {
+  "guide": "村民为什么反复认错预言中的伟人？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1916.txt",
+  "repo": "GITenberg/The-Great-Stone-Face-and-Other-Tales-of-the-White-Mountains_1916",
+  "sha": "92bf6971fb418cbdaf3d399fa45e50958af3ff8a",
+  "unique": 3729,
+  "words": 19482
+ },
+ "6407": {
+  "guide": "侍从在女王身边面临怎样的效忠选择？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "6407.txt",
+  "repo": "GITenberg/The-Abbot_6407",
+  "sha": "0af1149e5a8059795ad0efb9d49e9108c8d81e44",
+  "unique": 13872,
+  "words": 183636
+ },
+ "3780": {
+  "guide": "旅途相遇怎样引出身份疑问？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.07/27/01*END*",
+   "End of the Project Gutenberg Etext of The King's Highway, by G.P.R. James"
+  ],
+  "p": "3780.txt",
+  "repo": "GITenberg/The-King-s-Highway_3780",
+  "sha": "d30c4668fd273fb0f6b7f40d8af8b09391516a59",
+  "unique": 8843,
+  "words": 178889
+ },
+ "6406": {
+  "guide": "宗教变动怎样影响边境人家？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "6406.txt",
+  "repo": "GITenberg/The-Monastery_6406",
+  "sha": "d58d692b939f3f1a41ea1db25778845fdb2b95d9",
+  "unique": 14336,
+  "words": 175733
+ },
+ "9239": {
+  "guide": "从旧报纸找出当时人关心的日常小事。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "9239.txt",
+  "repo": "GITenberg/Old-News-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9239",
+  "sha": "7d12bd5e982723c0466a169ee7ea4cb0ba9f1f14",
+  "unique": 2927,
+  "words": 9594
+ },
+ "8736": {
+  "guide": "一名士兵为何先后被不同阵营怀疑？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "8736.txt",
+  "repo": "GITenberg/Gaspar-Ruiz_8736",
+  "sha": "71b9bf8bc18a4225ce3ebc8725e77c441544b8f0",
+  "unique": 3705,
+  "words": 20437
+ },
+ "9236": {
+  "guide": "看街景如何一幕幕重现小镇历史。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "9236.txt",
+  "repo": "GITenberg/Main-Street-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9236",
+  "sha": "49fa510b9d8b6a79c8797ec9a50cbc5117afa7e6",
+  "unique": 2978,
+  "words": 11306
+ },
+ "7426": {
+  "guide": "弄臣如何借玩笑谈宫廷危险？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "7426.txt",
+  "repo": "GITenberg/Chicot-the-Jester_7426",
+  "sha": "a8b9a0061b8256bdf29272098dd7c079b5c4e5bd",
+  "unique": 7228,
+  "words": 137380
+ },
+ "4537": {
+  "guide": "强征水兵如何拆散一对恋人？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4537.txt",
+  "repo": "GITenberg/Sylvia-s-Lovers---Complete_4537",
+  "sha": "669f3eeb0d560d78ad53725c7f17aba1f22d756a",
+  "unique": 11911,
+  "words": 191154
+ },
+ "9238": {
+  "guide": "想象的爱人和来访者有何差距？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "9238.txt",
+  "repo": "GITenberg/Sylph-Etherege-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9238",
+  "sha": "45383c52278cbbe1faab98e0ce67c6132e260f2b",
+  "unique": 947,
+  "words": 2760
+ },
+ "4761": {
+  "guide": "贵族青年为何羡慕边地生活？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4761.txt",
+  "repo": "GITenberg/The-Cossacks--A-Tale-of-1852_4761",
+  "sha": "691b475e0f27a7c3ba2a78a0eb0355def909c961",
+  "unique": 5724,
+  "words": 62000
+ },
+ "7079": {
+  "guide": "劫夺公款为何被赋予政治意义？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "7079.txt",
+  "repo": "GITenberg/The-Companions-of-Jehu_7079",
+  "sha": "b06d9e14509f3b891bff76afad8a5826c83b2790",
+  "unique": 12052,
+  "words": 186365
+ },
+ "9240": {
+  "guide": "隐居者的身体怎样映出他的内心？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "9240.txt",
+  "repo": "GITenberg/The-Man-of-Adamant-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9240",
+  "sha": "4e294c5367b48354e7c393b9687ad6dd76a255aa",
+  "unique": 1054,
+  "words": 2944
+ },
+ "8525": {
+  "guide": "夏娃给事物命名时怎样理解亚当？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "8525.txt",
+  "repo": "GITenberg/Eve-s-Diary-Complete_8525",
+  "sha": "59849c4e34dbc0954c9590581c4e40c5e283c346",
+  "unique": 1357,
+  "words": 6863
+ },
+ "9243": {
+  "guide": "两位女子为何各自隐瞒深夜的消息？",
+  "level": 2,
+  "digest": "7d67b9023c45859eb6a13229d736d837325a532f3e1df200c0dfcb1fc21f3e31",
+  "enc": "utf-8",
+  "local": true,
+  "p": "9243.txt",
+  "repo": "GITenberg/The-Wives-of-the-Dead-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9243",
+  "sha": "92e3c09ffbcfeb03645ef75a8e93eab7de49fee2",
+  "unique": 953,
+  "words": 2403
+ },
+ "9244": {
+  "guide": "逃学的孩子为什么处处遇到老师？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "9244.txt",
+  "repo": "GITenberg/Little-Daffydowndilly-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9244",
+  "sha": "39e4e8fc29c2c0e1c37577947029444d3a187a7b",
+  "unique": 748,
+  "words": 2584
+ },
+ "12259": {
+  "guide": "亲历者怎样描写战场上的混乱？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "12259.txt",
+  "repo": "GITenberg/Memoirs-of-a-CavalierFrom-the-Year-1632-to-the-Year-1648._12259",
+  "sha": "badb7c67b62d8cdc9fbf2cff7e88c1d36bc67832",
+  "unique": 6424,
+  "words": 107182
+ },
+ "9241": {
+  "guide": "空椅子为何比盛宴更引人注目？",
+  "level": 2,
+  "digest": "49538c1a8a6c3014fcd4519244939892c29787e65c38d441daf7a0d92e6f6536",
+  "enc": "utf-8",
+  "local": true,
+  "p": "9241.txt",
+  "repo": "GITenberg/John-Inglefield-s-Thanksgiving-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9241",
+  "sha": "16850593e261a0dfc18b3e6e6aa364686d10896c",
+  "unique": 680,
+  "words": 1984
+ },
+ "14961": {
+  "guide": "汤米怎样把日常生活演成戏剧？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "14961.txt",
+  "repo": "GITenberg/Sentimental-TommyThe-Story-of-His-Boyhood_14961",
+  "sha": "6962a2a0d757d0e068b5adf4a95531ec9d7422fa",
+  "unique": 9074,
+  "words": 114638
+ },
+ "3733": {
+  "guide": "杜洛瓦怎样借报社和婚姻攀升？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3733.txt",
+  "repo": "GITenberg/Bel-Ami--Or-The-History-of-a-Scoundrel--A-Novel_3733",
+  "sha": "467fba72510e3f47fe0b9ba25d3e10ee97cacfcb",
+  "unique": 5030,
+  "words": 51658
+ },
+ "13626": {
+  "guide": "国王为什么需要一支新卫队？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "13626.txt",
+  "repo": "GITenberg/The-Forty-Five-Guardsmen_13626",
+  "sha": "b51bfce3b8ef32f3dc7152ce1d1c39046d445a91",
+  "unique": 8707,
+  "words": 150931
+ },
+ "17100": {
+  "guide": "骑士的效忠如何牵连爱情？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "17100.txt",
+  "repo": "GITenberg/Beatrix-of-Clare_17100",
+  "sha": "8a9d5a85fb677cc1bf8232e9491166767705ee3a",
+  "unique": 6998,
+  "words": 80538
+ },
+ "5777": {
+  "guide": "哪些人物因出身而受到不同待遇？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "5777.txt",
+  "repo": "GITenberg/Life-s-Handicap--Being-Stories-of-Mine-Own-People_5777",
+  "sha": "1bcb80607e06aee35bf94e0f5fe980b475931ab4",
+  "unique": 11439,
+  "words": 106550
+ },
+ "12587": {
+  "guide": "被迫微笑的脸如何遮住真实痛苦？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "12587.txt",
+  "repo": "GITenberg/The-Man-Who-Laughs--13-A-Romance-of-English-History_12587",
+  "sha": "e63d3c9bd42f01464a6cc9554d529c5bca6784e8",
+  "unique": 16540,
+  "words": 206226
+ },
+ "3190": {
+  "guide": "古雅的语言怎样衬托粗俗笑话？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3190.txt",
+  "repo": "GITenberg/1601--Conversation-as-it-was-by-the-Social-Fireside-in-the-Time-of-the-Tudors_3190",
+  "sha": "9d965e30b84e666880134d25fe1413b104f02979",
+  "unique": 3153,
+  "words": 11564
+ },
+ "10094": {
+  "guide": "年轻军人怎样理解战败的原因？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "10094.txt",
+  "repo": "GITenberg/A-Soldier-of-Virginia--A-Tale-of-Colonel-Washington-and-Braddock-s-Defeat_10094",
+  "sha": "4e4b16787497719cc3c121cb571feba9d4f00016",
+  "unique": 6927,
+  "words": 81503
+ },
+ "491": {
+  "guide": "一场外交使命怎样牵出跨国婚约？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "491.txt",
+  "repo": "GITenberg/Rezanov_491",
+  "sha": "7346ef99d0ba647478694cb4939cc33c8626af98",
+  "unique": 7986,
+  "words": 65692
+ },
+ "24": {
+  "guide": "亚历山德拉为何坚持保有土地？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "24.txt",
+  "repo": "GITenberg/O-Pioneers-_24",
+  "sha": "e9e083b34ec9672045594ce15d8c9fcd46b693fa",
+  "unique": 5703,
+  "words": 55536
+ },
+ "2029": {
+  "guide": "荒野里的女孩从谁那里学习社会规矩？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2029.txt",
+  "repo": "GITenberg/Lahoma_2029",
+  "sha": "dd1205effa3d926af5291b1ec2c16bf679499b05",
+  "unique": 7018,
+  "words": 73704
+ },
+ "559": {
+  "guide": "间谍怎样从零散暗语猜出计划？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "559.txt",
+  "repo": "GITenberg/Greenmantle_559",
+  "sha": "287ae981ab05272a68bcaab2852ed8b54ec6262f",
+  "unique": 9079,
+  "words": 98916
+ },
+ "388": {
+  "guide": "一家人的迁徙如何展开边疆史？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "388.txt",
+  "repo": "GITenberg/The-Crossing_388",
+  "sha": "99024d0b1661c6fab2456013d68a6425c27e3d85",
+  "unique": 12978,
+  "words": 204895
+ },
+ "1261": {
+  "guide": "谁愿意冒险为围困中的人运送火药？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1261.txt",
+  "repo": "GITenberg/Betty-Zane_1261",
+  "sha": "70dee5216abd3108202b7a0063609e1823c015f6",
+  "unique": 8082,
+  "words": 101100
+ },
+ "2708": {
+  "guide": "妹妹怎样让兄长面对复仇传统？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2708.txt",
+  "repo": "GITenberg/Colomba_2708",
+  "sha": "3b945603e53427425ad231be91763e2b11f2e108",
+  "unique": 5633,
+  "words": 49015
+ },
+ "560": {
+  "guide": "潜入和平团体的探员如何维持伪装？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "560.txt",
+  "repo": "GITenberg/Mr-Standfast_560",
+  "sha": "501e990983444c45211f5d6a68000d150940fadf",
+  "unique": 11110,
+  "words": 128640
+ },
+ "1557": {
+  "guide": "学徒怎样在训练中赢得同伴尊重？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1557.txt",
+  "repo": "GITenberg/Men-of-Iron_1557",
+  "sha": "38c0dedd554c2c3a7af3327795625f8f781bf87f",
+  "unique": 6375,
+  "words": 68312
+ },
+ "2472": {
+  "guide": "一次隐瞒为何需要更多谎言维持？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2472.txt",
+  "repo": "GITenberg/White-Lies_2472",
+  "sha": "741edc543710ddfc994f3d1c6070b10a79b60b8c",
+  "unique": 8601,
+  "words": 120203
+ },
+ "2369": {
+  "guide": "农场青年为何期待去战场寻找意义？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2369.txt",
+  "repo": "GITenberg/One-of-Ours_2369",
+  "sha": "ec53dd5110d82ecebbaaf3ab8f655208bae6fb39",
+  "unique": 10358,
+  "words": 125876
+ },
+ "1386": {
+  "guide": "一块蛋糕怎样引出南方旧城风俗？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1386.txt",
+  "repo": "GITenberg/Lady-Baltimore_1386",
+  "sha": "1732d8f190683411bffce3796682c449ad8eeba1",
+  "unique": 8787,
+  "words": 94675
+ },
+ "1631": {
+  "guide": "叙述者如何看待圣女贞德的使命？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1631.txt",
+  "repo": "GITenberg/A-Monk-of-Fife--13-Being-the-Chronicle-Written-by-Norman-Leslie-of-Pitcullo-Concerning-Marvell__1631",
+  "sha": "0b9f6758a1c3c154369972c2ab6cc6b4d2d4982d",
+  "unique": 7737,
+  "words": 106031
+ },
+ "2068": {
+  "guide": "管家在小镇教派纠纷中帮了谁？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2068.txt",
+  "repo": "GITenberg/Keziah-Coffin_2068",
+  "sha": "fc4112157aa01ac773e70f8ae6106bcf277b10c6",
+  "unique": 7715,
+  "words": 102151
+ },
+ "287": {
+  "guide": "战事如何分裂边境家庭的忠诚？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "287.txt",
+  "repo": "GITenberg/Remember-the-Alamo_287",
+  "sha": "625ff39ee03cc95aedbcacfeb4cce0b4f4e34da2",
+  "unique": 7471,
+  "words": 81063
+ },
+ "671": {
+  "guide": "街头卖艺的孩子能保留多少收入？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "671.txt",
+  "repo": "GITenberg/Phil-the-Fiddler_671",
+  "sha": "e2523f4b84d1e3786a419680e91bc5a3caf4809c",
+  "unique": 4363,
+  "words": 42641
+ },
+ "1235": {
+  "guide": "落魄男爵为何加入流浪剧团？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1235.txt",
+  "repo": "GITenberg/Captain-Fracasse_1235",
+  "sha": "5589c304b6712b2ed8e2ea70d43606414a9a7427",
+  "unique": 11225,
+  "words": 160540
+ },
+ "2462": {
+  "guide": "虔诚的姑母怎样阻挠外甥的婚事？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2462.txt",
+  "repo": "GITenberg/Dona-Perfecta_2462",
+  "sha": "1ba2a28fe99453ae48909350f2ad098af8e09d4b",
+  "unique": 7662,
+  "words": 75128
+ },
+ "1033": {
+  "guide": "河上的劳动如何考验一段恋情？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1033.txt",
+  "repo": "GITenberg/Rose-o-the-River_1033",
+  "sha": "25643587a706f23d8d1eb264edfc0e3283de640b",
+  "unique": 4923,
+  "words": 27705
+ },
+ "2766": {
+  "guide": "士兵的日常怎样打破参军前的想象？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2766.txt",
+  "repo": "GITenberg/The-Red-Acorn_2766",
+  "sha": "9c34bfe7d4f9034c68dbd80c539ba018812af823",
+  "unique": 10590,
+  "words": 80927
+ },
+ "913": {
+  "guide": "改按时间排列，毕巧林的形象会变吗？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "913.txt",
+  "repo": "GITenberg/A-Hero-of-Our-Time_913",
+  "sha": "7a38a12d10661946a9fa3937ce75bf74bfb1a09e",
+  "unique": 6295,
+  "words": 59318
+ },
+ "2070": {
+  "guide": "两个牧场家族如何把仇恨传给年轻人？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2070.txt",
+  "repo": "GITenberg/To-the-Last-Man_2070",
+  "sha": "e7667c843cd565b91d0c33312e8fd52420020275",
+  "unique": 7961,
+  "words": 95494
+ },
+ "2573": {
+  "guide": "被囚的国王怎样学习治理他人？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2573.txt",
+  "repo": "GITenberg/The-Caged-Lion_2573",
+  "sha": "6a9d14450fbf4ce519fef98e8150e747e35cb4ce",
+  "unique": 9893,
+  "words": 107175
+ },
+ "2606": {
+  "guide": "内战中的孩子怎样保护藏身者？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2606-0.txt",
+  "repo": "GITenberg/The-Pigeon-Pie_2606",
+  "sha": "d6d90ee07badd1f6b8b007a2b2a12aa0e67e5132",
+  "unique": 3816,
+  "words": 27294
+ },
+ "2735": {
+  "guide": "魁北克的铭文为何会使人联想到复仇？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2735.txt",
+  "repo": "GITenberg/The-Golden-Dog_2735",
+  "sha": "9c1a1dcc00035c18201c3d8897298c91a1ded23e",
+  "unique": 14289,
+  "words": 229782
+ },
+ "2866": {
+  "guide": "王室生活如何与古堡传说交织？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2866.txt",
+  "repo": "GITenberg/Windsor-Castle_2866",
+  "sha": "94e6eecb15bd1c7022926dd3211a460aa541d21f",
+  "unique": 9622,
+  "words": 116033
+ },
+ "2177": {
+  "guide": "战时恋人怎样误解彼此的忠诚？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2177.txt",
+  "repo": "GITenberg/Thankful-Blossom_2177",
+  "sha": "0a243a7ab298c4d7b58344804fddcaf6b91fbf64",
+  "unique": 3599,
+  "words": 18954
+ },
+ "778": {
+  "guide": "愿望为何总在日落前带来麻烦？",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "*Project Gutenberg Etext of Five Children and It, by E. Nesbit*"
+  ],
+  "p": "778.txt",
+  "repo": "GITenberg/Five-Children-and-It_778",
+  "sha": "3aa2521c5b2309ceaba053c8d4bfe57c1066e935",
+  "unique": 5057,
+  "words": 52991
+ },
+ "2702": {
+  "guide": "为复仇设计的身份怎样反过来限制自己？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2702.txt",
+  "repo": "GITenberg/The-Lion-s-Skin_2702",
+  "sha": "d95059f7881f74ecfbe0cc22325810b394a830a8",
+  "unique": 7596,
+  "words": 83936
+ },
+ "293": {
+  "guide": "少年为什么要替父亲偿债？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "293.txt",
+  "repo": "GITenberg/Paul-Prescott-s-Charge_293",
+  "sha": "de2ca64387c85e1ad42372d893519179510ad413",
+  "unique": 5633,
+  "words": 59272
+ },
+ "1896": {
+  "guide": "奉命追捕他人时良知如何改变任务？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1896.txt",
+  "repo": "GITenberg/Under-the-Red-Robe_1896",
+  "sha": "ad2cf549f9403a59fd5eb1040450f44310ee2177",
+  "unique": 5999,
+  "words": 64642
+ },
+ "399": {
+  "guide": "少年失去依靠后怎样判断谁可信？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "399.txt",
+  "repo": "GITenberg/Cast-Upon-the-Breakers_399",
+  "sha": "25a16e2cc61a9e19198f01be3a2a123909d0e084",
+  "unique": 4217,
+  "words": 56047
+ },
+ "467": {
+  "guide": "王妃为何向丈夫坦白自己的爱慕？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "467.txt",
+  "repo": "GITenberg/The-Princess-of-Cleves_467",
+  "sha": "6355936c6cbe4fa531b462dc73253838c197fab1",
+  "unique": 3794,
+  "words": 61565
+ },
+ "2826": {
+  "guide": "两人各怎样理解荣誉和勇敢？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2826.txt",
+  "repo": "GITenberg/The-Two-Captains_2826",
+  "sha": "b43d0933e2efa9202aab961c1797a5a53d80b8e3",
+  "unique": 3065,
+  "words": 16002
+ },
+ "1966": {
+  "guide": "代代相传的物件怎样连接各个时代？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1966.txt",
+  "repo": "GITenberg/The-Path-of-the-King_1966",
+  "sha": "11ccaf3392f25fc00ad3c4319f4a8eebd38cc264",
+  "unique": 9996,
+  "words": 85354
+ },
+ "2399": {
+  "guide": "作者用哪些生活细节虚构艺术家的一生？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2399.txt",
+  "repo": "GITenberg/Imaginary-Portraits_2399",
+  "sha": "dd235b74dc1e04f82995d6db6ac31da5bc2ee194",
+  "unique": 5716,
+  "words": 32769
+ },
+ "2950": {
+  "guide": "瘟疫怎样改变伦敦夜晚的危险？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2950.txt",
+  "repo": "GITenberg/The-Midnight-Queen_2950",
+  "sha": "ef1e7b16e41ae7f213bb05996e3ffbabde033985",
+  "unique": 7423,
+  "words": 86357
+ },
+ "2807": {
+  "guide": "殖民地婚约怎样演变为逃亡？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2807.txt",
+  "repo": "GITenberg/To-Have-and-to-Hold_2807",
+  "sha": "d1a4dbdf25daa270386517fc82620a012d890870",
+  "unique": 8471,
+  "words": 116251
+ },
+ "1036": {
+  "guide": "内陆生活的艰辛怎样进入夫妻的对话？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1036.txt",
+  "repo": "GITenberg/Joe-Wilson-and-His-Mates_1036",
+  "sha": "e01320927789eba84504776c63874060239784d3",
+  "unique": 6719,
+  "words": 83977
+ }
+}

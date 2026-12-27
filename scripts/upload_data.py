@@ -106,6 +106,8 @@ LONG_CACHE_SECONDS = 31536000  # 1 年
 
 
 def content_type_for(name: str) -> str:
+    if name.endswith('.md'):
+        return 'text/plain; charset=utf-8'
     if name.endswith('.json'):
         return 'application/json; charset=utf-8'
     if name.endswith('.png'):
@@ -123,7 +125,7 @@ def should_gzip(rel: str, enabled: bool) -> bool:
         return True
     if name in GZIP_ROOT_NAMES and '/' not in rel:
         return True
-    return rel.startswith('words/') or rel.startswith('search-slices/')
+    return rel.startswith(('words/', 'search-slices/', 'foundation/'))
 
 
 def cache_control_for(rel: str) -> str:

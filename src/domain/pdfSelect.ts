@@ -553,8 +553,26 @@ export function pickSpansForDrag(
   by: number,
   pageWidth: number,
 ): PdfTextSpan[] {
-  if (spans.length === 0 || pageWidth <= 0) return []
-  const runs = runsOnLines(groupSpanLines(spans), pageWidth)
+  return createDragPicker(spans, pageWidth)(ax, ay, bx, by)
+}
+
+/** 一页一次，首次拖动才分行。缩放或 OCR 结果变化时由视图重建。 */
+export function createDragPicker(spans: readonly PdfTextSpan[], pageWidth: number) {
+  let layout: { lines: PdfTextSpan[][]; runs: SpanRun[] } | undefined
+  return (ax: number, ay: number, bx: number, by: number): PdfTextSpan[] => {
+    if (!spans.length || pageWidth <= 0) return []
+    if (!layout) {
+      const lines = groupSpanLines(spans)
+      layout = { lines, runs: runsOnLines(lines, pageWidth) }
+    }
+    return pickFromLayout(spans, layout.lines, layout.runs, ax, ay, bx, by)
+  }
+}
+
+function pickFromLayout(
+  spans: readonly PdfTextSpan[], lines: PdfTextSpan[][], runs: SpanRun[],
+  ax: number, ay: number, bx: number, by: number,
+): PdfTextSpan[] {
   const anchor = runAtPoint(runs, ax, ay)
   if (!anchor) return []
   const focus = runAtPoint(runs, bx, by)
@@ -569,7 +587,7 @@ export function pickSpansForDrag(
   const firstTop = Math.min(...chosen.map((run) => run.top))
   const lastTop = Math.max(...chosen.map((run) => run.top))
   const sameLine = Math.abs(firstTop - lastTop) < 4
-  const anchorLine = groupSpanLines(spans).find((line) =>
+  const anchorLine = lines.find((line) =>
     line.some((span) => ay >= span.y - 4 && ay <= span.y + span.height + 4),
   )
   const slice = columnSlice(anchorLine ?? anchor.spans, ax)

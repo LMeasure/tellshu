@@ -21,6 +21,18 @@ export interface FitPage {
   frags: PageFrag[]
 }
 
+/** 整段可以跨多页。以原文字符为定位依据，结束位置属于下一段片段。 */
+type TextPosition = Pick<PageFrag, 'para' | 'start'>
+
+export function pageContains(pg: FitPage, pos: TextPosition): boolean {
+  return pg.frags.some(f => f.para === pos.para && f.start <= pos.start && pos.start < f.end)
+}
+
+export function pageForPosition(pages: FitPage[], pos: TextPosition, fallback: number): number {
+  const target = pages.findIndex(pg => pageContains(pg, pos))
+  return target >= 0 ? target : Math.max(0, Math.min(fallback, pages.length - 1))
+}
+
 /** 段落之间的垂直间距（与渲染时的 space-y-4 一致，1rem = 16px） */
 export const PARA_GAP = 16
 

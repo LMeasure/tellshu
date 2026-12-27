@@ -17,7 +17,7 @@ import {
   lineBandsForRanges,
   lineBandsForSpans,
   paintMarkerLayers,
-  pickSpansForDrag,
+  createDragPicker,
   snapRangeToWords,
   wordsInVisualOrder,
   type MarkerLayer,
@@ -143,6 +143,7 @@ export function PdfPageView({
     })
   }, [spans, ocrSpans, ocrLayout, width, height])
 
+  const pickDrag = useMemo(() => createDragPicker(renderSpans, width), [renderSpans, width])
   const renderText = spans.length > 0 ? pageText : textFromSpans(renderSpans)
   const ocrRef = useRef(ocrSpans)
   ocrRef.current = ocrSpans
@@ -307,7 +308,7 @@ export function PdfPageView({
       pendingDrag.current = { ax, ay, bx, by }
       return false
     }
-    const picked = pickSpansForDrag(renderSpans, ax, ay, bx, by, width)
+    const picked = pickDrag(ax, ay, bx, by)
     if (picked.length === 0) return false
     pendingDrag.current = null
     const drag = dragRef.current
@@ -432,8 +433,8 @@ export function PdfPageView({
 
   function onPointerUp(event: ReactPointerEvent<HTMLDivElement>) {
     const drag = dragRef.current
-    clearDrag()
     if (!drag || drag.pointerId !== event.pointerId) return
+    clearDrag()
     pointerCommit.current = Date.now()
     if (!drag.moved && !drag.longPressed) {
       const id = markerIdAt(event.clientX, event.clientY)
@@ -515,7 +516,7 @@ export function PdfPageView({
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
-      onPointerCancel={() => clearDrag()}
+      onPointerCancel={(event) => { if (dragRef.current?.pointerId === event.pointerId) clearDrag() }}
     >
       <canvas
         ref={canvasRef}

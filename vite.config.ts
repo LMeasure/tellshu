@@ -290,7 +290,7 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         theme_color: '#45b649',
         background_color: '#ffffff',
         categories: ['education'],
@@ -309,13 +309,35 @@ export default defineConfig({
         // 只预缓存应用外壳（js/css/html/图标），data/ 已不在 public 下
         // mjs：pdf.js 的本地 worker（?url 导入产物为 .mjs），必须进 precache 才能离线打开 PDF
         globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff2}'],
-        globIgnores: ['**/data/**'], // 双保险：万一有数据漏进产物也不进 precache
+        globIgnores: ['**/data/**','**/classics/original/**','**/classics/covers/**'], // 书籍资源按需获取
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: 'index.html',
+        // 书城里的 HTML 是独立原书页，不能用应用入口接管导航。
+        navigateFallbackDenylist: [/^\/classics\/[^?]*\.html(?:\?|$)/],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
         runtimeCaching: [
+          {
+            // 仅缓存实际打开过的同源版本，更新原文时优先使用联网结果。
+            urlPattern: /\/classics\/(?:original\/\d+\.html|source\.html\?id=\d+|\d+\.txt)$/,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'shushu-classic-editions',
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 48, maxAgeSeconds: 30 * 24 * 60 * 60, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            urlPattern: /\/classics\/covers\/\d+\.jpg$/,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'shushu-classic-covers',
+              expiration: { maxEntries: 120, maxAgeSeconds: 30 * 24 * 60 * 60, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             urlPattern: DATA_INDEX_RE,
             handler: 'NetworkFirst',

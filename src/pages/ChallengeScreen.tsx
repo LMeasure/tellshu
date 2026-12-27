@@ -1,13 +1,13 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ChevronLeft, Check, X, Sparkles, Volume2 } from 'lucide-react'
+import { ChevronLeft, Check, X, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { EmptyState } from '@/components/ui/empty-state'
 import { repository } from '@/data/repository'
 import { getDueReviews, recordQuiz, type VocabEntry } from '@/domain/learning'
 import { useAppStore } from '@/store/useAppStore'
-import { speakFocused, isSpeechSupported } from '@/lib/speech'
 import { buildQuizQuestions, type QuizQuestion, type QuizDrop } from '@/lib/reviewQuiz'
 import { OFFLINE_QUIZ_HINT } from '@/lib/offlineCopy'
 
@@ -155,15 +155,7 @@ export function ChallengeScreen() {
               <div className="text-3xl font-bold">{q.word}</div>
               {q.ipa && <div className="mt-1 text-sm text-muted-foreground">/{q.ipa}/</div>}
             </div>
-            {isSpeechSupported() && (
-              <button
-                onClick={() => void speakFocused(q.word, true)}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-primary"
-                aria-label="听发音"
-              >
-                <Volume2 className="h-5 w-5" />
-              </button>
-            )}
+            <PracticeTools text={q.word} />
           </div>
           <p className="mt-3 text-sm text-muted-foreground">听音 / 看词，选出正确中文释义：</p>
           <div className="mt-3 space-y-2">

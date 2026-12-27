@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 import { BottomTabBar } from './BottomTabBar'
 import { SearchDock } from './SearchDock'
 import { SyncIndicator } from '@/components/sync/SyncIndicator'
@@ -41,37 +42,44 @@ export function AppShell({
 }) {
   useKeyboardInset()
   const isDesktop = useIsDesktop()
+  const {pathname, search} = useLocation()
+  const inBookstore = pathname === '/discover' && ['classics','books'].includes(new URLSearchParams(search).get('tab') ?? '')
+  const hasShelf = inBookstore || pathname === '/'
 
   // 桌面档：侧栏 + 顶栏 + 内容区；整体锁高，仅主内容区独立滚动（避免双滚动条）
   if (isDesktop) {
     return (
       <>
-        <div className="flex h-screen overflow-hidden">
+        <div className="flex h-screen overflow-hidden" data-shelf-scroll={hasShelf || undefined}>
           <SideNav />
           <div className="flex min-w-0 flex-1 flex-col">
-            <DesktopTopBar showSearch={showGlobalSearch} />
+            <DesktopTopBar showSearch={showGlobalSearch && !inBookstore} />
             <main className="min-h-0 flex-1 overflow-y-auto">
               <div className="mx-auto w-full max-w-[1200px]">{children}</div>
+              {hasShelf && <SyncIndicator inline />}
             </main>
           </div>
-          <SyncIndicator />
+          {!hasShelf && <SyncIndicator />}
           <SyncNotice />
         </div>
       </>
     )
   }
 
-  // 移动档：改造前结构逐字保留（.app-frame / safe-top / 底部停靠组 / Tab / safe-bottom）
+  // 书城已有书目搜索。同步入口随书单滚动，避免盖住顶栏分类。
   return (
-    <div className="app-frame flex min-h-screen flex-col">
-      <main className="safe-top flex-1 overflow-y-auto">{children}</main>
+    <div className="app-frame flex min-h-screen flex-col" data-bookshelf={inBookstore || undefined} data-shelf-scroll={hasShelf || undefined}>
+      <main className="safe-top flex-1 overflow-y-auto">
+        {children}
+        {hasShelf && <SyncIndicator inline />}
+      </main>
       {/* 底部停靠组：safe-bottom 收敛在容器（无搜索区的页面 Tab 栏也不露安全区）；
           顺序经用户定稿：搜索框在上、Tab 栏在下 */}
       <div className="safe-bottom sticky bottom-[var(--kb-inset,0px)] z-30">
-        {showGlobalSearch && <SearchDock />}
+        {showGlobalSearch && !inBookstore && <SearchDock />}
         <BottomTabBar />
       </div>
-      <SyncIndicator />
+      {!hasShelf && <SyncIndicator />}
       <SyncNotice />
     </div>
   )

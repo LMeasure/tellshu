@@ -25,6 +25,7 @@ export interface SearchIndexWord {
 
 /** 搜索命中（归并后） */
 export interface SearchHit extends SearchIndexWord {
+  en?: string
   bookName: string
   /** 收录该词的全部词本名（去重） */
   bookNames: string[]

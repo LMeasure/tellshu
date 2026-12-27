@@ -28,7 +28,7 @@ import {
 import { loadWordShardManifest, readWordShard, resetWordShardCache } from './wordShard'
 import { buildDiagnostics } from '../lib/diagnostic'
 import { mergeSearchHits, rankSearchMatches } from '../lib/search'
-import { rankByScore } from '../lib/searchRank'
+import { createSearchRanker, rankByScore } from '../lib/searchRank'
 import type { SearchHit, SearchIndexWord } from '../lib/search'
 import type {
   BookMeta,
@@ -230,7 +230,17 @@ export const repository: ContentRepository = {
       if (state !== 'ready' || !prefixSliceSearchReady(q)) return null
     }
     // 词首命中已占满 limit 时，包含 / 中文释义排不进前几条，不必再读 4MB。
-    if (await prefixResultFills(q, limit)) return null
+    if (await prefixResultFills(q, limit)) {
+      // 冷启动时短词的精确命中也可能只存在于扩展词库。
+      if (!searchIndexReady && /^[a-z]{2,}$/i.test(q)) {
+        const prefix = await loadPrefixSlices(q)
+        if (prefix.state === 'prefix' && !prefix.words.some(row => row.word.toLowerCase() === q)) {
+          const exact = await readWordShard(q)
+          if (exact.state === 'hit') return runSearch(q, limit, kind, 'exact')
+        }
+      }
+      return null
+    }
     const hits = await runSearch(q, limit, kind, 'full')
     if (!searchIndexReady) return null
     return hits
@@ -266,6 +276,7 @@ export const repository: ContentRepository = {
 let searchIndexCache: Promise<SearchIndexWord[]> | null = null
 /** 本会话已经成功读到整份 search-index.json。失败的空数组不会把这个标成 true。 */
 let searchIndexReady = false
+const fullRankers = new WeakMap<SearchIndexWord[], ReturnType<typeof createSearchRanker>>()
 
 /**
  * 加载全词搜索索引（约 4MB，gzip 后约 738KB）。
@@ -280,7 +291,11 @@ export function loadSearchIndex(): Promise<SearchIndexWord[]> {
       if (searchIndexCache === pending) searchIndexCache = null
       return []
     }
-    searchIndexReady = true
+    if (searchIndexCache === pending) {
+      searchIndexReady = true
+      const rows = d.words as SearchIndexWord[]
+      fullRankers.set(rows, createSearchRanker(rows))
+    }
     return d.words as SearchIndexWord[]
   })
   searchIndexCache = pending
@@ -321,15 +336,31 @@ async function runSearch(
   query: string,
   limit: number,
   kind: 'tiered' | 'ranked',
-  coverage: 'auto' | 'full',
+  coverage: 'auto' | 'full' | 'exact',
 ): Promise<SearchHit[]> {
   const q = query.trim().toLowerCase()
   if (!q) return []
-  const [idx, words] = await Promise.all([loadIndex(), wordsForQuery(q, coverage)])
+  const [idx, words] = await Promise.all([loadIndex(), wordsForQuery(q, coverage === 'exact' ? 'auto' : coverage)])
   const nameOf = bookNameMap(idx)
-  const candidates =
-    kind === 'tiered' ? rankSearchMatches(words, q, limit * 3) : rankByScore(words, q, limit * 2)
-  return mergeSearchHits(candidates, nameOf, limit)
+  const rank = fullRankers.get(words)
+  const candidates = kind === 'tiered'
+    ? rankSearchMatches(words, q, limit * 3)
+    : rank ? rank(q, limit * 2) : rankByScore(words, q, limit * 2)
+  const hits = mergeSearchHits(candidates, nameOf, limit)
+  // 仅全量补查时检索长尾词，避免每次输入都下载一个额外分片。
+  if ((rank || coverage === 'exact') && limit > 0 && /^[a-z][a-z’' -]{1,79}$/.test(q) &&
+      !hits.some(hit => hit.word.toLowerCase() === q)) {
+    const result = await readWordShard(q)
+    if (result.state === 'hit') {
+      const w = result.word
+      const name = w.book ?? '扩展词库'
+      hits.unshift({ id: w.id, word: w.word, ipa: w.ipa ?? null, pos: w.pos ?? null,
+        zh: w.definition_zh ?? null, en: w.definition_en, book: name, bookName: name,
+        bookNames: [name], dl: w.difficulty_level, tid: w.topic_id ?? '' })
+      hits.length = Math.min(limit, hits.length)
+    }
+  }
+  return hits
 }
 
 let catalogCache: Promise<{ books: CatalogBook[] } | null> | null = null
@@ -604,6 +635,8 @@ function readerLexicon(): Promise<Map<string, ContentWord>> {
           topic_id: row.tid,
         })
       }
+      // 断网得到的空索引不能阻止下一次选词重试。
+      if (!map.size && readerLexiconPromise === pending) readerLexiconPromise = null
       return map
     })
     readerLexiconPromise = pending
@@ -625,10 +658,17 @@ export async function lookupWordVariants(
       const hit = lexicon.get(c.trim().toLowerCase())
       if (hit) return hit
     }
-    const shard = await readWordShard(candidates[0] ?? '')
-    if (shard.state === 'hit' && (shard.word.definition_zh || shard.word.definition_en)) return shard.word
-    if (shard.state === 'unavailable') throw new Error('词库请求没有完成')
-    return null
+    let unavailable = false
+    let fallback: ContentWord | null = null
+    for (const candidate of candidates) {
+      const shard = await readWordShard(candidate)
+      if (shard.state === 'unavailable') unavailable = true
+      if (shard.state !== 'hit') continue
+      if (shard.word.definition_zh || shard.word.definition_en) return shard.word
+      fallback ??= shard.word
+    }
+    if (!fallback && unavailable) throw new Error('词库请求没有完成')
+    return fallback
   }
   let unavailable = false
   for (const c of candidates) {

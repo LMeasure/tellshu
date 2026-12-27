@@ -7,15 +7,11 @@
  *   absorb  → "vt. 吸收（液体、热量、知识等）；vt. 使全神贯注"
  * 所以要展示成「词性斜体灰 + 该词性下逐条释义」，必须先把它切成结构化分组。
  *
- * ⚠️ 关于「每条释义配一条专属例句」（需求 5）：
- *   实测 22,791 条真实词条 —— 例句**固定 3 条**（97.8%），释义平均 3.14 条，
- *   「释义数 == 例句数」只占 22.2%，且 `senses` 字段 100% 缺失。
- *   也就是说**数据里不存在「例句属于哪个释义」的标注**。
- *   因此这里只在「释义数恰好等于例句数」时才按数据顺序一一绑定（此时可证），
- *   否则一律 pooled（集中展示），**绝不硬配**，避免给用户错误示范。
+ * 仅在中文译文与义项能唯一对应时配对，其他例句集中展示。
  */
 
 export interface WordExample {
+  source?: string
   en: string
   zh: string
 }
@@ -40,7 +36,7 @@ export interface PosGroupView {
 
 export interface ExampleBinding {
   /**
-   * paired —— 释义数与例句数相等，按数据顺序一一绑定（可证，非推测）
+   * paired —— 按译文中的唯一释义线索配对
    * pooled —— 数据不足以判定归属，例句集中展示
    */
   mode: 'paired' | 'pooled'
@@ -114,7 +110,7 @@ export function totalSenses(groups: readonly PosGroup[]): number {
 }
 
 /**
- * 例句绑定。规则见文件头说明：只在数量相等时一一绑定，否则 pooled。
+ * 按译文匹配完整的中文义项。重复、歧义或未匹配时保留原例句池。
  */
 export function bindExamples(
   groups: readonly PosGroup[],
@@ -123,14 +119,26 @@ export function bindExamples(
   const ex = examples.filter((e) => e && typeof e.en === 'string' && e.en.trim() !== '')
   const total = totalSenses(groups)
   if (total > 0 && ex.length === total) {
-    let k = 0
-    return {
-      mode: 'paired',
-      pooled: [],
-      groups: groups.map((g) => ({
-        pos: g.pos,
-        senses: g.senses.map((sense) => ({ sense, example: ex[k++] ?? null })),
-      })),
+    const senses = groups.flatMap(g => g.senses)
+    const cues = senses.map(s => s.replace(/（[^）]*）/gu, '').split(/[、，,]/u)
+      .map(t => t.trim()).filter(t => /^[一-龥]{2,12}$/u.test(t)))
+    const bySense = new Map<number, WordExample>()
+    for (const e of ex) {
+      const matches = cues.flatMap((terms, i) =>
+        terms.some(term => e.zh?.includes(term)) ? [i] : [])
+      if (matches.length !== 1 || bySense.has(matches[0])) break
+      bySense.set(matches[0], e)
+    }
+    if (bySense.size === total) {
+      let k = 0
+      return {
+        mode: 'paired',
+        pooled: [],
+        groups: groups.map(g => ({
+          pos: g.pos,
+          senses: g.senses.map(sense => ({ sense, example: bySense.get(k++) ?? null })),
+        })),
+      }
     }
   }
   return {

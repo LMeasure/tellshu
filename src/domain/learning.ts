@@ -410,6 +410,7 @@ export async function saveReading(input: {
     series_id: input.series_id ?? prev?.series_id,
     series_index: input.series_index ?? prev?.series_index,
     last_page: input.last_page ?? prev?.last_page ?? 0,
+    last_position: input.last_page == null && prev?.content === input.content ? prev?.last_position : undefined,
     last_read_at: prev?.last_read_at,
     pinned_at: prev?.pinned_at,
     booklists: prev?.booklists,
@@ -535,34 +536,45 @@ export async function getAllBooklists(): Promise<string[]> {
  * 书签（需求 6：顶部下拉添加，柳条展示，目录中跳转）
  * ------------------------------------------------------------------ */
 
-/** 添加书签（同页已有书签则不重复加）；返回该书签或已存在的那个。 */
+// 书签和进度共用一条记录，必须在同一个事务内读取最新内容并修改对应字段。
+async function changeReading(id: string, change: (doc: ReadingDoc) => ReadingDoc) {
+  const owner = await getCurrentOwner()
+  let result: ReadingDoc | undefined
+  await storage.updateAtomic('readings', id, doc => {
+    if (!doc || (ownerBoundaryEnabled(owner) && !rowOwnedBy(doc, owner))) return { kind: 'skip' }
+    result = change(doc)
+    return result === doc ? { kind: 'skip' } : { kind: 'commit', value: result }
+  })
+  return result
+}
+
+/** 同一个原文位置的书签只添加一次。 */
 export async function addBookmark(
   docId: string,
   page: number,
   para: number,
+  start?: number,
 ): Promise<ReadingBookmark> {
-  const doc = await ownedReading(docId, await getCurrentOwner())
-  if (!doc) throw new Error(`素材不存在：${docId}`)
-  const existing = (doc.bookmarks ?? []).find((b) => b.page === page)
-  if (existing) return existing
-  const bm: ReadingBookmark = {
-    id: `bm_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-    page,
-    para,
-    created_at: Date.now(),
-  }
-  await T.readings.put({ ...doc, bookmarks: [...(doc.bookmarks ?? []), bm] })
-  return bm
+  const matches = (b: ReadingBookmark) =>
+    start === undefined ? b.page === page : b.para === para && (b.start ?? 0) === start
+  const updated = await changeReading(docId, doc => {
+    const bookmarks = doc.bookmarks ?? []
+    if (bookmarks.some(matches)) return doc
+    const bm: ReadingBookmark = {
+      id: 'bm_' + uuid(), page, para, start, created_at: Date.now(),
+    }
+    return { ...doc, bookmarks: [...bookmarks, bm] }
+  })
+  const bookmark = updated?.bookmarks?.find(matches)
+  if (!bookmark) throw new Error('素材不存在：' + docId)
+  return bookmark
 }
 
 /** 移除书签（再次下拉同一个已书签页 = 移除）。 */
 export async function removeBookmark(docId: string, bookmarkId: string): Promise<void> {
-  const doc = await ownedReading(docId, await getCurrentOwner())
-  if (!doc) return
-  await T.readings.put({
-    ...doc,
-    bookmarks: (doc.bookmarks ?? []).filter((b) => b.id !== bookmarkId),
-  })
+  await changeReading(docId, doc => ({
+    ...doc, bookmarks: (doc.bookmarks ?? []).filter(b => b.id !== bookmarkId),
+  }))
 }
 
 /* ------------------------------------------------------------------
@@ -690,11 +702,18 @@ export async function updatePdfTranslations(
   await T.readings.put({ ...doc, pdf_translations: translations })
 }
 
-/** 更新分页阅读进度（页码）：下次打开从该页继续 */
-export async function updateReadingPage(id: string, page: number): Promise<void> {
-  const doc = await ownedReading(id, await getCurrentOwner())
-  if (!doc) return
-  await T.readings.put({ ...doc, last_read_at: Date.now(), last_page: page })
+// 连续翻页或旋转屏幕时只提交最新的位置，防止较慢的旧请求覆盖新进度。
+const latestPageWrite = new Map<string, symbol>()
+export async function updateReadingPage(id: string, page: number, position?: ReadingDoc['last_position']): Promise<void> {
+  const request = Symbol()
+  latestPageWrite.set(id, request)
+  try {
+    await changeReading(id, doc => latestPageWrite.get(id) === request
+      ? { ...doc, last_read_at: Date.now(), last_page: page, last_position: position }
+      : doc)
+  } finally {
+    if (latestPageWrite.get(id) === request) latestPageWrite.delete(id)
+  }
 }
 
 /** 累计当日阅读/听书时长（秒），用于个人中心可视化（06 §7.3） */

@@ -12,7 +12,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
-import { Card, CardBody } from '@/components/ui/card'
+import { TreeShelf, ShelfPager, shelfPageSize } from '@/components/discover/TreeShelf'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { Sheet } from '@/components/ui/sheet'
@@ -40,6 +40,7 @@ import { readingHref } from '@/domain/pdfAnnotations'
 export function Bookshelf() {
   const navigate = useNavigate()
   const [shelf, setShelf] = useState<ReadingDoc[] | null>(null)
+  const [requestedPage, setPage] = useState(0)
   const [selecting, setSelecting] = useState(false)
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [confirmRemove, setConfirmRemove] = useState(false)
@@ -48,6 +49,7 @@ export function Bookshelf() {
   const [newListName, setNewListName] = useState('')
   const [toast, setToast] = useState('')
   const pressTimer = useRef<number | null>(null)
+  const held = useRef(false)
 
   const load = useCallback(() => {
     getShelfBooks().then(setShelf).catch(() => setShelf([]))
@@ -55,6 +57,7 @@ export function Bookshelf() {
 
   useEffect(() => {
     load()
+    return clearPress
   }, [load])
 
   function showToast(msg: string) {
@@ -65,7 +68,9 @@ export function Bookshelf() {
   /* ---------------- 长按进多选 ---------------- */
   function startPress(id: string) {
     clearPress()
+    held.current = false
     pressTimer.current = window.setTimeout(() => {
+      held.current = true
       setSelecting(true)
       setSelected(new Set([id]))
       pressTimer.current = null
@@ -168,8 +173,13 @@ export function Bookshelf() {
     return <div className="p-3 text-sm text-muted-foreground">加载中…</div>
   }
 
+  const pages = Math.ceil(shelf.length / shelfPageSize)
+  const page = Math.max(0, Math.min(requestedPage, pages - 1))
+  const visible = shelf.slice(page * shelfPageSize, (page + 1) * shelfPageSize)
+  const pager = <ShelfPager page={page} pages={pages} onChange={setPage} />
+
   return (
-    <div>
+    <div className="home-books">
       {/* 标题行：多选时显示「已选 N 项 + 取消」；平时显示书名 + 导入入口 */}
       <div className="mb-2 flex items-center justify-between px-1">
         {selecting ? (
@@ -194,19 +204,20 @@ export function Bookshelf() {
             <div className="flex items-center gap-2 text-base font-semibold">
               <BookOpen className="h-5 w-5 text-primary" /> 书架
             </div>
-            <button
-              className="flex items-center gap-1 text-xs text-muted-foreground"
-              onClick={() => navigate('/import?tab=book')}
-            >
-              <Import className="h-4 w-4" /> 导入
-            </button>
+            {pager}
+            {shelf.length > 0 && (
+              <button className="flex items-center gap-1 text-xs text-muted-foreground"
+                onClick={() => navigate('/import?tab=book')}>
+                <Import className="h-4 w-4" /> 导入
+              </button>
+            )}
           </>
         )}
       </div>
 
       {/* 多选工具栏（需求 7：不与标题行重复出现，只在多选态存在） */}
       {selecting && (
-        <div className="mb-2 flex items-center gap-2 rounded-xl bg-secondary/60 p-2">
+        <div className="mb-2 flex flex-wrap items-center gap-2 rounded-xl bg-secondary/60 p-2">
           <ToolbarBtn icon={Share2} label="分享" onClick={shareSelected} />
           <ToolbarBtn icon={Trash2} label="移出" onClick={() => setConfirmRemove(true)} />
           <ToolbarBtn icon={ListPlus} label="书单" onClick={openListSheet} />
@@ -220,90 +231,97 @@ export function Bookshelf() {
                 onClick={() => pinSelected(true)}
               />
             ))}
+          {pager}
         </div>
       )}
 
-      {shelf.length === 0 ? (
-        <Card className="cursor-pointer" onClick={() => navigate('/import?tab=book')}>
-          <CardBody className="text-sm text-muted-foreground">
-            书架还是空的，去「导入 → 书籍」上传 TXT/EPUB/PDF 并加入书架。
-          </CardBody>
-        </Card>
-      ) : (
-        <div className="flex gap-3 overflow-x-auto pb-1">
-          {shelf.map((b) => {
-            const isSelected = selected.has(b.id)
-            const discovered = isDiscoveredBook(b)
-            const discoveredSubtitle =
-              b.author !== undefined && b.author.trim() !== '' ? b.author : '待接入'
-            return (
-              <button
-                key={b.id}
-                onPointerDown={() => !selecting && startPress(b.id)}
-                onPointerUp={clearPress}
-                onPointerLeave={clearPress}
-                onPointerMove={clearPress}
-                onContextMenu={(e) => {
-                  // 桌面端右键等价长按：直接进多选
-                  if (!selecting) {
-                    e.preventDefault()
-                    setSelecting(true)
-                    setSelected(new Set([b.id]))
-                  }
-                }}
-                onClick={() => (selecting ? toggleSelect(b.id) : navigate(readingHref(b)))}
-                className={cn(
-                  'shelf-card w-28 shrink-0 rounded-lg text-left',
-                  isSelected && 'ring-2 ring-primary',
+      <TreeShelf>
+        {shelf.length === 0 && (
+          <div className="empty-branch">
+            <button type="button" onClick={() => navigate('/import?tab=book')}>
+              <Import size={16} /> 导入第一本书
+            </button>
+          </div>
+        )}
+        {visible.map((b) => {
+          const isSelected = selected.has(b.id)
+          const discovered = isDiscoveredBook(b) && !b.content.trim()
+          const original = b.source_site==='gutenberg' && /^\d+$/.test(b.source_id ?? '') && !discovered
+          const title = original ? b.title.split(' · ')[0] : b.title
+          const subtitle = discovered ? b.author?.trim() || '待接入'
+            : b.is_series ? '整套丛书 · '+(b.series_children?.length ?? 0)+' 册'
+            : b.type==='pdf' ? 'PDF · '+(b.pdf_page_count ?? '?')+' 页'
+            : b.booklists?.[0] || b.word_count+' 词'
+          return (
+            <button
+              key={b.id}
+              onPointerDown={e => {
+                held.current = false
+                if (!selecting && e.isPrimary && e.button===0) startPress(b.id)
+              }}
+              onPointerCancel={clearPress}
+              onPointerUp={clearPress}
+              onPointerLeave={clearPress}
+              onPointerMove={clearPress}
+              onContextMenu={(e) => {
+                // 桌面端右键等价长按：直接进多选
+                if (!selecting) {
+                  e.preventDefault()
+                  setSelecting(true)
+                  setSelected(new Set([b.id]))
+                }
+              }}
+              onClick={e => {
+                if (held.current && e.detail) { held.current=false; return }
+                if (selecting) toggleSelect(b.id)
+                else navigate(readingHref(b))
+              }}
+              className="tree-open shelf-card"
+              title={title+' · '+subtitle}
+              aria-label={title+'，'+subtitle}
+              aria-pressed={selecting ? isSelected : undefined}
+            >
+              <div className="tree-cover">
+                {original
+                  ? <img src={(import.meta.env?.BASE_URL ?? '/')+'classics/covers/'+b.source_id+'.jpg'}
+                      alt={title+' 封面'} draggable={false} onError={e=>{e.currentTarget.hidden=true}}/>
+                  : null}
+                <span className="personal-cover">
+                  {b.type === 'pdf' ? <FileText size={22}/> : <BookOpen size={22}/>}
+                </span>
+                {/* 发现书没有本地正文：左上角如实标「待接入」，不编造封面内容 */}
+                {discovered && (
+                  <span className="absolute left-1 top-1 rounded-full bg-foreground/80 px-1.5 py-0.5 text-[10px] text-background">
+                    待接入
+                  </span>
                 )}
-              >
-                <div className="relative mb-2 flex h-20 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 text-primary">
-                  {b.type === 'pdf' ? <FileText className="h-7 w-7" /> : <BookOpen className="h-7 w-7" />}
-                  {/* 发现书没有本地正文：左上角如实标「待接入」，不编造封面内容 */}
-                  {discovered && (
-                    <span className="absolute left-1 top-1 rounded-full bg-foreground/80 px-1.5 py-0.5 text-[10px] text-background">
-                      待接入
-                    </span>
-                  )}
-                  {/* 置顶角标（排在前的原因要可见）；与「待接入」同时存在时下移，避免盖住 */}
-                  {b.pinned_at !== undefined && (
-                    <span
-                      className={cn(
-                        'absolute left-1 flex items-center rounded-full bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground',
-                        discovered ? 'top-6' : 'top-1',
-                      )}
-                    >
-                      <Pin className="h-3 w-3" /> 置顶
-                    </span>
-                  )}
-                  {selecting && (
-                    <span
-                      className={cn(
-                        'absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full border',
-                        isSelected ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card',
-                      )}
-                    >
-                      {isSelected && <Check className="h-3.5 w-3.5" />}
-                    </span>
-                  )}
-                </div>
-                <div className="truncate text-sm font-medium">{b.title}</div>
-                <div className="truncate text-[11px] text-muted-foreground">
-                  {discovered
-                    ? discoveredSubtitle
-                    : b.is_series
-                    ? `整套丛书 · ${b.series_children?.length ?? 0} 册`
-                    : b.type === 'pdf'
-                    ? `PDF · ${b.pdf_page_count ?? '?'} 页`
-                    : b.booklists && b.booklists.length > 0
-                      ? b.booklists[0]
-                      : `${b.word_count} 词`}
-                </div>
-              </button>
-            )
-          })}
-        </div>
-      )}
+                {/* 置顶角标（排在前的原因要可见）；与「待接入」同时存在时下移，避免盖住 */}
+                {b.pinned_at !== undefined && (
+                  <span
+                    className={cn(
+                      'absolute left-1 flex items-center rounded-full bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground',
+                      discovered ? 'top-6' : 'top-1',
+                    )}
+                  >
+                    <Pin className="h-3 w-3" /> 置顶
+                  </span>
+                )}
+                {selecting && (
+                  <span
+                    className={cn(
+                      'absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full border',
+                      isSelected ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card',
+                    )}
+                  >
+                    {isSelected && <Check className="h-3.5 w-3.5" />}
+                  </span>
+                )}
+              </div>
+              <span className="tree-name"><span>{title}</span></span>
+            </button>
+          )
+        })}
+      </TreeShelf>
 
       {selecting && (
         <p className="mt-1 px-1 text-[11px] text-muted-foreground">
@@ -357,7 +375,7 @@ export function Bookshelf() {
               onChange={(e) => setNewListName(e.target.value)}
               placeholder="新书单名称"
               aria-label="新书单名称"
-              className="flex-1 rounded-lg bg-muted px-3 py-2 text-sm outline-none"
+              className="min-w-0 flex-1 rounded-lg border-0 bg-muted px-3 py-2 text-sm outline-none focus:bg-primary/10 focus-visible:ring-0 focus-visible:ring-offset-0"
             />
             <Button size="sm" disabled={!newListName.trim()} onClick={createAndAdd}>
               新建并加入

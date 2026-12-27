@@ -75,6 +75,8 @@ export interface ReadingBookmark {
   page: number
   /** 添加书签时的段落（目录预览文本用） */
   para: number
+  /** 跨页长段落的段内偏移。旧书签默认段首。 */
+  start?: number
   created_at: number
 }
 
@@ -158,6 +160,8 @@ export interface ReadingDoc {
   chapters?: BookChapter[]
   /** 上次读到的页码（分页阅读续读用） */
   last_page?: number
+  /** 页宽、字号变化后，用段落及段内字符恢复位置。 */
+  last_position?: { para: number; start: number }
   /** 默写进度（隐藏方式 + 每页已输入内容），下次进入可继续 */
   dictation?: DictationProgress
   /** 是否加入首页书架（书籍可用） */

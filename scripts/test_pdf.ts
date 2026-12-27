@@ -34,6 +34,7 @@ import {
   offsetAtPoint,
   lineBandsForRanges,
   lineBandsForSpans,
+  createDragPicker,
   pickSpansForDrag,
   wordsInVisualOrder,
   paintMarkerLayers,
@@ -710,6 +711,15 @@ function page3Bands(zoom: 'zoom130' | 'zoom100', ax: number, ay: number, bx: num
     w: rect.w * page.canvas.width,
     h: rect.h * page.canvas.height,
   }))
+}
+for (const zoom of ['zoom100', 'zoom130'] as const) {
+  const spans = page3Spans(zoom)
+  const width = page3[zoom].canvas.width
+  const pick = createDragPicker(spans, width)
+  for (const y of [182, 230, 423, 680, 230, 130]) {
+    const fresh = pickSpansForDrag(spans, 156, 182, 432, y, width)
+    assert(JSON.stringify(pick(156, 182, 432, y)) === JSON.stringify(fresh), zoom + ' 重用分行与重新分行一致 ' + y)
+  }
 }
 const intro130 = page3Bands('zoom130', 249.6, 182.14, 283.92, 632.67)
 const introFirst = intro130.find((band) => Math.abs(band.y - 176.07) < 1)

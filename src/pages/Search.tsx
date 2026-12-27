@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Search as SearchIcon, Sparkles, ArrowLeft, Loader2, ScanLine } from 'lucide-react'
@@ -40,6 +41,7 @@ interface WordCardHit {
   ipa: string | null
   pos: string | null
   zh: string
+  en?: string
   bookName: string
   bookNames: string[]
   /** 收藏（加入生词本）用：主词本 id */
@@ -73,7 +75,7 @@ function fromLocalHit(h: SearchHit): WordCardHit {
     word: h.word,
     ipa: h.ipa,
     pos: h.pos,
-    zh: h.zh ?? '',
+    zh: h.zh ?? '', en: h.en,
     bookName: h.bookName,
     bookNames: h.bookNames,
     book: h.book,
@@ -321,8 +323,9 @@ export function Search() {
                         />
                       </button>
 
-                      <div className="flex items-baseline gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="text-lg font-semibold">{h.word}</span>
+                      <PracticeTools text={h.word} />
                         {h.pos && <span className="text-xs text-muted-foreground">{h.pos}</span>}
                         <span className="ml-auto mr-8 flex shrink-0 items-center gap-1">
                           <Badge>{h.bookName}</Badge>
@@ -330,9 +333,9 @@ export function Search() {
                         </span>
                       </div>
                       {h.ipa && <div className="text-xs text-muted-foreground">/{h.ipa}/</div>}
-                      {h.zh && (
+                      {(h.zh || h.en) && (
                         <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-foreground/90">
-                          {h.zh}
+                          {h.zh || h.en}
                         </p>
                       )}
 
@@ -379,8 +382,9 @@ export function Search() {
                     }}
                     className="w-full cursor-pointer rounded-lg border border-border/60 bg-card p-3 text-left shadow-soft touch-target"
                   >
-                    <div className="flex items-baseline gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-lg font-semibold">{h.word}</span>
+                      <PracticeTools text={h.word} />
                       {h.pos !== '' && (
                         <span className="text-xs text-muted-foreground">{h.pos}</span>
                       )}

@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 /**
  * 词典检索面板（本地 Dexie 三档检索 + 搜索建议 + 词条详情）
  * ------------------------------------------------------------------
@@ -116,8 +117,8 @@ export function DictSearchPanel({ onPickEntry }: { onPickEntry?: (entry: DictEnt
       {hits.length > 0 && (
         <div className="space-y-2">
           {hits.map((hit) => (
+            <div key={hit.entry.key} className="flex items-center gap-1">
             <button
-              key={hit.entry.key}
               type="button"
               onClick={() => onPickEntry?.(hit.entry)}
               className="w-full rounded-2xl border border-border bg-card p-4 text-left transition-colors hover:bg-secondary"
@@ -143,6 +144,8 @@ export function DictSearchPanel({ onPickEntry }: { onPickEntry?: (entry: DictEnt
                 </p>
               )}
             </button>
+            <PracticeTools text={hit.entry.word} />
+            </div>
           ))}
         </div>
       )}

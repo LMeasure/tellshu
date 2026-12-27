@@ -1,0 +1,1036 @@
+{
+ "74": {
+  "guide": "汤姆把粉刷围栏变成朋友争抢的差事。他怎样让劳动看起来像一种特权？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "74.txt",
+  "repo": "GITenberg/The-Adventures-of-Tom-Sawyer_74",
+  "sha": "39e01069b321f74c4245df1a0ee5f82a0c591931",
+  "unique": 7547,
+  "words": 70802
+ },
+ "215": {
+  "guide": "家犬巴克被卖到北方雪地。记下他在拉雪橇时学会的三条生存法则。",
+  "level": 2,
+  "digest": "c02fcdac71bd7aa3baccd9509ddc83412b5366d4147b22b0804df34d8bcc6a8b",
+  "enc": "utf-8",
+  "local": true,
+  "p": "215.txt",
+  "repo": "GITenberg/The-Call-of-the-Wild_215",
+  "sha": "0adde0c2fbe6aa79f50deb7f3579b653aca2742a",
+  "unique": 4867,
+  "words": 31888
+ },
+ "236": {
+  "guide": "狼群抚养的毛克利要学会丛林法则。比较巴鲁和巴希拉各自教他的本领。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "236.txt",
+  "repo": "GITenberg/The-Jungle-Book_236",
+  "sha": "85347561faf313a5c3988cf8928f13fd09cf26da",
+  "unique": 4880,
+  "words": 51158
+ },
+ "521": {
+  "guide": "鲁滨逊把沉船上的物资搬到岛上。按食物、住所和工具整理他为未来做的打算。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "521.txt",
+  "repo": "GITenberg/The-Life-and-Adventures-of-Robinson-Crusoe_521",
+  "sha": "7073499d440f92d5ad287362f5048c9c906f4875",
+  "unique": 6229,
+  "words": 121092
+ },
+ "1184": {
+  "guide": "唐泰斯从囚徒变成神秘的伯爵。为每个化名记下使用场合和知情者。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1184.txt",
+  "repo": "GITenberg/The-Count-of-Monte-Cristo_1184",
+  "sha": "83df4dccfdc069470ca8495f21421078b85e9ab7",
+  "unique": 16707,
+  "words": 461081
+ },
+ "2701": {
+  "guide": "以实玛利随捕鲸船出海。分开记录亚哈船长的私人执念与船员的谋生目标。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2701.txt",
+  "repo": "GITenberg/Moby-Dick--Or-The-Whale_2701",
+  "sha": "1c00afd1a06e84018890e5e021b5551b96328bcd",
+  "unique": 18638,
+  "words": 213514
+ },
+ "2226": {
+  "guide": "少年吉姆在印度陪伴一位喇嘛远行，同时卷入情报活动。两人眼中的目的地有何不同？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2226.txt",
+  "repo": "GITenberg/Kim_2226",
+  "sha": "1f0f125bd9b4beaceecd8255f9cfc9c48dcdf4a2",
+  "unique": 10317,
+  "words": 105916
+ },
+ "589": {
+  "guide": "大卫想为一桩政治案件作证。留意感情与良知如何影响他的选择。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "589-0.txt",
+  "repo": "GITenberg/Catriona_589",
+  "sha": "e2f1f90d0e5a232b0164d1b636442a7b252fe69d",
+  "unique": 7994,
+  "words": 101068
+ },
+ "1142": {
+  "guide": "一艘轮船正面遇上台风。比较船长的简短信件与大副对同一场风暴的描述。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1142.txt",
+  "repo": "GITenberg/Typhoon_1142",
+  "sha": "37bdbfb7a7d36dd5347113bef599dc48d677806d",
+  "unique": 5025,
+  "words": 31109
+ },
+ "910": {
+  "guide": "一只狼犬在荒野和人类社会之间成长。哪一次接触开始改变它对手的理解？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "910.txt",
+  "repo": "GITenberg/White-Fang_910",
+  "sha": "010a450cc9e43fa903d7fc97d5e2b46888c8aca1",
+  "unique": 6905,
+  "words": 72166
+ },
+ "788": {
+  "guide": "探险者循着奇异的声响进入密林。先写出关于声音来源的推测，再读结尾。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "788-0.txt",
+  "repo": "GITenberg/The-Red-One_788",
+  "sha": "9d9edded3950a91fb54fc06451aa82de4b0c1ce6",
+  "unique": 6219,
+  "words": 37832
+ },
+ "1918": {
+  "guide": "夸特梅因回忆一次危险的猎狮经历。找出他明知不利仍然行动的理由。",
+  "level": 1,
+  "digest": "a4bdf11cb76d9f57768d07563ef21d052fc5e577d4be6437a4f281c71c60bef3",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1918.txt",
+  "repo": "GITenberg/Long-Odds_1918",
+  "sha": "53cd44a04b8497caa2dc0d26ed9529491a4abd79",
+  "unique": 1496,
+  "words": 6467
+ },
+ "1074": {
+  "guide": "遇难的书生被捕海豹的船救起。比较他和狼拉森如何看待力量与道德。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1074.txt",
+  "repo": "GITenberg/The-Sea-Wolf_1074",
+  "sha": "36f6b2298e6e7d8ac3d8107aeebdec8d817482af",
+  "unique": 9390,
+  "words": 105919
+ },
+ "1540": {
+  "guide": "普洛斯彼罗用魔法把旧日仇敌带到岛上。谁把自由当作报酬，谁把它当作权利？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of The Tempest by Shakespeare"
+  ],
+  "p": "1540.txt",
+  "repo": "GITenberg/The-Tempest_1540",
+  "sha": "d5dae0ecd6a86427166aefcd52e308732577b006",
+  "unique": 3253,
+  "words": 17518
+ },
+ "2429": {
+  "guide": "求生者试图用一个承诺换取最后的主动权。看看标题里的羞耻最终落在谁身上。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2429.txt",
+  "repo": "GITenberg/Lost-Face_2429",
+  "sha": "9ebd910809249fa38e2b0842e8b5defdd36c8b0c",
+  "unique": 5192,
+  "words": 41137
+ },
+ "91": {
+  "guide": "汤姆、哈克和吉姆乘气球远行。找出哈克用家乡经验解释异国景物的段落。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "91.txt",
+  "repo": "GITenberg/Tom-Sawyer-Abroad_91",
+  "sha": "558b97d18127e534fe4690158d6aec7f4cbee2ca",
+  "unique": 3450,
+  "words": 33841
+ },
+ "220": {
+  "guide": "年轻船长在舱中藏起一名逃亡者。他在甲板上说的话与心里的判断哪里相反？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "220.txt",
+  "repo": "GITenberg/The-Secret-Sharer_220",
+  "sha": "6b1826b680fd6ce1525674c9209a16a3e686d614",
+  "unique": 2827,
+  "words": 16679
+ },
+ "1202": {
+  "guide": "几篇故事把人物推向陌生环境。对读两位叙述者如何看待自己并不了解的地方。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1202.txt",
+  "repo": "GITenberg/Tales-of-Unrest_1202",
+  "sha": "98204a4faf984f2d68e090379e5b846c2d06ee9c",
+  "unique": 7164,
+  "words": 62453
+ },
+ "2247": {
+  "guide": "薇奥拉女扮男装，替公爵传达爱意。画出每个人以为自己爱上的人。",
+  "level": 3,
+  "enc": "utf-8",
+  "keepLast": true,
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "FINIS. Twelfe Night, Or what you will."
+  ],
+  "p": "2247.txt",
+  "repo": "GITenberg/Twelfth-Night_2247",
+  "sha": "4cb53dd041112057c7a755c2e247d79cf0e571b7",
+  "unique": 3550,
+  "words": 21438
+ },
+ "2727": {
+  "guide": "猎人回忆与斯特拉的相遇和婚姻。留意回忆中的预兆怎样改变冒险故事的语气。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2727.txt",
+  "repo": "GITenberg/Allan-s-Wife_2727",
+  "sha": "40e971557a6d5589df07794231ea67d2e4d6659c",
+  "unique": 4887,
+  "words": 50873
+ },
+ "525": {
+  "guide": "老水手回忆第一次向东方航行。找出他把船上的灾难讲成青春勋章的地方。",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "525.txt",
+  "repo": "GITenberg/Youth-a-Narrative_525",
+  "sha": "98cbbc0fadd31ba51efd804ba7d4f62bdc664b3c",
+  "unique": 2689,
+  "words": 13338
+ },
+ "968": {
+  "guide": "围绕遗产的算计把一家人分开。观察去美国的旅程怎样改变年轻马丁的自我评价。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "968.txt",
+  "repo": "GITenberg/Martin-Chuzzlewit_968",
+  "sha": "6d6cfd4b4f2dc1110e2c9bd6a8cf9576fa3066e5",
+  "unique": 16668,
+  "words": 338085
+ },
+ "839": {
+  "guide": "化装出行的王子和同伴卷入都市奇遇。记录一个故事里的小角色何时成为下一篇的主角。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "839-0.txt",
+  "repo": "GITenberg/New-Arabian-Nights_839",
+  "sha": "599582b517ad736b6bc4c56a389cf7dc9845a871",
+  "unique": 9263,
+  "words": 102390
+ },
+ "1539": {
+  "guide": "国王的猜疑拆散了家庭。比较两代人面对爱情时各自得到的信任。",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1539.txt",
+  "repo": "GITenberg/The-Winter-s-Tale_1539",
+  "sha": "fcd4a802401cf05fa29eb73d34d98b5dc5f047cb",
+  "unique": 3982,
+  "words": 26049
+ },
+ "1504": {
+  "guide": "两对同名双胞胎出现在一座城里。按出场顺序标明每一次认错人的后果。",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of The Comedy of Errors by Shakespeare"
+  ],
+  "p": "1504.txt",
+  "repo": "GITenberg/The-Comedy-of-Errors_1504",
+  "sha": "e5ce182a9b415e7403f25250ed6904db81d2dc27",
+  "unique": 2557,
+  "words": 16125
+ },
+ "2377": {
+  "guide": "北方边地的短篇写交易、婚姻和生存。区分故事中人物的判断与叙述者的立场。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2377.txt",
+  "repo": "GITenberg/The-Son-of-the-Wolf_2377",
+  "sha": "6b043bc1e7427d910930c2105e1f3e4c1f0d7926",
+  "unique": 6629,
+  "words": 48895
+ },
+ "1407": {
+  "guide": "一个漂流而来的消息牵出旧事。留意它怎样打破小渔村原有的关系。",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1407.txt",
+  "repo": "GITenberg/A-Message-from-the-Sea_1407",
+  "sha": "d675f22c2841d4806a153d8c1b66d7b648c4dfa5",
+  "unique": 2331,
+  "words": 12343
+ },
+ "944": {
+  "guide": "达尔文沿途记录地貌与生物。给观察事实和由此产生的解释分别做标记。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "944.txt",
+  "repo": "GITenberg/The-Voyage-of-the-Beagle_944",
+  "sha": "a4390b9e21508301231e6ee934c70a5645dce93a",
+  "unique": 12803,
+  "words": 205426
+ },
+ "2710": {
+  "guide": "宫廷中的感情纠葛牵动权力关系。辨认人物何时借恭维表达警告。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2710.txt",
+  "repo": "GITenberg/Louise-de-la-Valliere_2710",
+  "sha": "35a40a685483d8f9018eeef6506a9868a6e050b6",
+  "unique": 9410,
+  "words": 168390
+ },
+ "2876": {
+  "guide": "画家迪克逐渐失去视力。追踪光线和颜色如何从职业语言变成恐惧的来源。",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "  *** START OF THIS PROJECT GUTENBERG EBOOK THE LIGHT THAT FAILED ***",
+   "  *** END OF THIS PROJECT GUTENBERG EBOOK THE LIGHT THAT FAILED ***"
+  ],
+  "p": "2876.txt",
+  "repo": "GITenberg/The-Light-That-Failed_2876",
+  "sha": "8e0cd3c04313a1d57513c3640319484452525344",
+  "unique": 7548,
+  "words": 71620
+ },
+ "1730": {
+  "guide": "一条狗在旅行中被卷入动物表演行业。哪些训练细节揭示了舞台背后的代价？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1730.txt",
+  "repo": "GITenberg/Michael-Brother-of-Jerry_1730",
+  "sha": "0ccf42f55474f663e6ce2ef96f42761efd7eb1df",
+  "unique": 10007,
+  "words": 96453
+ },
+ "2512": {
+  "guide": "伦敦记录造船和南海航行中的意外。把出发前的设想与真正遇到的问题列成两栏。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2512-0.txt",
+  "repo": "GITenberg/The-Cruise-of-the-Snark_2512",
+  "sha": "19cf8ee5efd25a8ced8bccf03cf4aa296c8b1905",
+  "unique": 9068,
+  "words": 79521
+ },
+ "451": {
+  "guide": "新任船长面对疾病和无风的海面。找出他第一次意识到要为全船负责的时刻。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "451.txt",
+  "repo": "GITenberg/The-Shadow-Line--A-Confession_451",
+  "sha": "dda270bf7a47fde8ab39e3d46c51394529f20f33",
+  "unique": 5266,
+  "words": 39728
+ },
+ "1476": {
+  "guide": "弗洛拉的经历由不同人转述。哪些信息经过了不止一位讲述者？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1476.txt",
+  "repo": "GITenberg/Chance--A-Tale-in-Two-Parts_1476",
+  "sha": "970d5d994abf515063647adfaa782151f3f18a1a",
+  "unique": 9939,
+  "words": 137610
+ },
+ "1465": {
+  "guide": "海难幸存者在救生艇上讲故事。留意讲述如何改变等待中的时间感。",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1465.txt",
+  "repo": "GITenberg/The-Wreck-of-the-Golden-Mary_1465",
+  "sha": "32bba562fdefa25dbdafb51750fce7b4acfa6bfa",
+  "unique": 2206,
+  "words": 12843
+ },
+ "2609": {
+  "guide": "昔日火枪手进入新的政治格局。比较个人友谊和效忠对象发生冲突时的抉择。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2609.txt",
+  "repo": "GITenberg/The-Vicomte-De-Bragelonne_2609",
+  "sha": "bd9da84ff32b0f923b67ab171193ba3b534944cd",
+  "unique": 10699,
+  "words": 190304
+ },
+ "487": {
+  "guide": "诗人写远行、道路与归宿。朗读一首短诗，听节奏怎样模拟脚步。",
+  "level": 1,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "487.txt",
+  "repo": "GITenberg/Songs-of-Travel-and-Other-Verses_487",
+  "sha": "d081a7839aa3df1c5e24201e32968cc669ef24c6",
+  "unique": 2305,
+  "words": 8124
+ },
+ "1698": {
+  "guide": "航海日记记录一场逐渐失控的危机。逐日追踪船上食物和淡水的变化。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1698.txt",
+  "repo": "GITenberg/The-Survivors-of-the-Chancellor_1698",
+  "sha": "07ce01467a8afefd9fe8dd9bba4de5c8e5bbbce6",
+  "unique": 5960,
+  "words": 52905
+ },
+ "2021": {
+  "guide": "银矿牵动港口城市的政治。找出同一批白银在不同人眼中分别意味着什么。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2021.txt",
+  "repo": "GITenberg/Nostromo--A-Tale-of-the-Seaboard_2021",
+  "sha": "6701137a958f49cbfde400c48270dd9cbd4d5a05",
+  "unique": 12824,
+  "words": 170969
+ },
+ "1900": {
+  "guide": "一名水手离船进入南太平洋山谷。留心他如何把未知的风俗解释为危险。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1900.txt",
+  "repo": "GITenberg/Typee--A-Romance-of-the-South-Seas_1900",
+  "sha": "dc2664d5a1253b72706f3fbf57f62f700f696f6a",
+  "unique": 10991,
+  "words": 113830
+ },
+ "1712": {
+  "guide": "林加德船长在两群人的安危之间做决定。每次承诺让他少了哪些选择？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1712.txt",
+  "repo": "GITenberg/The-Rescue--A-Romance-of-the-Shallows_1712",
+  "sha": "c10d72ca17afef039cd1f2ced067345e72ea1c45",
+  "unique": 9257,
+  "words": 134256
+ },
+ "1083": {
+  "guide": "一位青年卷入秘密运输与复杂的爱情。辨认记忆中的理想形象和眼前的人物。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1083.txt",
+  "repo": "GITenberg/The-Arrow-of-Gold--A-Story-Between-Two-Notes_1083",
+  "sha": "f8a0667762ddf3f9ff32352c15ba57c9640d33b5",
+  "unique": 8714,
+  "words": 107601
+ },
+ "1044": {
+  "guide": "老船长用航海经验理解天堂。哪些关于距离和等级的笑话颠覆了他的预期？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1044-0.txt",
+  "repo": "GITenberg/Extract-from-Captain-Stormfield-s-Visit-to-Heaven_1044",
+  "sha": "bd58efcd0ac77877fb4a52cb310ba363568a6061",
+  "unique": 2421,
+  "words": 15141
+ },
+ "2186": {
+  "guide": "富家少年落海后登上渔船。比较他第一次谈价钱和后来分担工作的语气。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2186.txt",
+  "repo": "GITenberg/-Captains-Courageous---A-Story-of-the-Grand-Banks_2186",
+  "sha": "bf2d3a08cb4196b4642dff09d6b742f7113c9350",
+  "unique": 7299,
+  "words": 52930
+ },
+ "2895": {
+  "guide": "马克·吐温把旅行见闻与讽刺交织在一起。找出他故意装作天真的提问。",
+  "level": 3,
+  "enc": "windows-1252",
+  "p": "2895.txt",
+  "repo": "GITenberg/Following-the-Equator--A-Journey-Around-the-World_2895",
+  "sha": "2386df8ee112750c9002d2a271fe6ea849ebd1d6",
+  "unique": 15883,
+  "words": 188968
+ },
+ "370": {
+  "guide": "主人公讲述自己在贫困与财富间的起落。看看她怎样用账本般的语言描述婚姻。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "370.txt",
+  "repo": "GITenberg/The-Fortunes-and-Misfortunes-of-the-Famous-Moll-Flanders_370",
+  "sha": "b63f2a85f10e81deafd591ef11c2aad951695250",
+  "unique": 5988,
+  "words": 137926
+ },
+ "2083": {
+  "guide": "残缺的求救信把搜救者引向多个大陆。每次重新解读信件，路线如何改变？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2083.txt",
+  "repo": "GITenberg/In-Search-of-the-Castaways--Or-The-Children-of-Captain-Grant_2083",
+  "sha": "1f294e707cc634cfe1156b6c5738fd90372fb95e",
+  "unique": 11150,
+  "words": 155436
+ },
+ "1371": {
+  "guide": "商人和探险者试图建立毛皮贸易据点。把海路与陆路队伍的阻碍分别标出来。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1371.txt",
+  "repo": "GITenberg/Astoria--Or-Anecdotes-of-an-Enterprise-Beyond-the-Rocky-Mountains_1371",
+  "sha": "0bd8b1d4eb4e5c653b93d1817e6c1e04b1b09601",
+  "unique": 11267,
+  "words": 161730
+ },
+ "4222": {
+  "guide": "追随法国航海家的远征与失踪。区分航行记录、后来发现的遗物和推断。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4222.txt",
+  "repo": "GITenberg/Laperouse_4222",
+  "sha": "fe6c50f9e6a6c8ed1c2337a1431926a4e46e5afb",
+  "unique": 4158,
+  "words": 22068
+ },
+ "3176": {
+  "guide": "一群美国游客踏上旧大陆旅程。比较导游期待他们赞叹的事物与他们实际关心的细节。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3176.txt",
+  "repo": "GITenberg/The-Innocents-Abroad_3176",
+  "sha": "e67e19d076a021c9b2574f1f6551722b9c0c2099",
+  "unique": 15567,
+  "words": 195463
+ },
+ "3490": {
+  "guide": "主仆们流落荒岛后重新分配权力。回到文明社会时，哪些称呼首先变了？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "3490.txt",
+  "repo": "GITenberg/The-Admirable-Crichton_3490",
+  "sha": "a324a81f6995b5766e8905a6515d13a372118b94",
+  "unique": 3572,
+  "words": 24986
+ },
+ "7779": {
+  "guide": "海盗船长试图建立另一种秩序。注意船员如何分配财物和决定规则。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7779.txt",
+  "repo": "GITenberg/Of-Captain-Mission_7779",
+  "sha": "5b83dc611b4890dbd23b56b577a9cc142a827ab3",
+  "unique": 3186,
+  "words": 17167
+ },
+ "5131": {
+  "guide": "旅行者穿越欧洲，沿途触景生情。标出从眼前风景转向历史沉思的诗节。",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5131.txt",
+  "repo": "GITenberg/Childe-Harold-s-Pilgrimage_5131",
+  "sha": "f66285b96a93cfea0b6039c2b9becfa12846ae08",
+  "unique": 6739,
+  "words": 37766
+ },
+ "3418": {
+  "guide": "一场看似危险的旅途变成关于复仇的辩论。谁改变了船长对公正的理解？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "3418.txt",
+  "repo": "GITenberg/Captain-Brassbound-s-Conversion_3418",
+  "sha": "fff2fd997c52b4ae58e5d4f2808097450f0d9803",
+  "unique": 4658,
+  "words": 28521
+ },
+ "9618": {
+  "guide": "极地远征队面对严寒和物资危机。留意探险目标如何影响他们的生存决策。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "9618.txt",
+  "repo": "GITenberg/The-Field-of-IcePart-II-of-the-Adventures-of-Captain-Hatteras_9618",
+  "sha": "e9d8036e055bf48ce6da6cd68f4b86a672c107bf",
+  "unique": 5312,
+  "words": 46574
+ },
+ "4045": {
+  "guide": "水手在南太平洋辗转漂泊。比较船上纪律与岸上社会对自由的不同限制。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4045.txt",
+  "repo": "GITenberg/Omoo--Adventures-in-the-South-Seas_4045",
+  "sha": "7668b113dc38d30f8cc6488ad7f88e0e2d3f7eb1",
+  "unique": 11160,
+  "words": 102262
+ },
+ "8118": {
+  "guide": "少年带着父亲的旧旅行指南到达利物浦。哪些街景让他发现书已经过时？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "8118.txt",
+  "repo": "GITenberg/Redburn.-His-First-Voyage--13-Being-the-Sailor-Boy-Confessions-and-Reminiscences-of-the-Son-Of__8118",
+  "sha": "ac131c42b5bf77378866cf3905eb297123080b37",
+  "unique": 12137,
+  "words": 118784
+ },
+ "3007": {
+  "guide": "一名水手讲述进入地球内部的奇遇。找出叙述者用来增加可信度的细节。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3007.txt",
+  "repo": "GITenberg/The-Smoky-God--Or-A-Voyage-to-the-Inner-World_3007",
+  "sha": "26c2cfbddb64e34e53641c29664fc46050e6c930",
+  "unique": 3528,
+  "words": 18429
+ },
+ "7304": {
+  "guide": "航海家测绘澳大利亚海岸。看看地图、船况与战争怎样左右一次航行。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "7304.txt",
+  "repo": "GITenberg/The-Life-of-Captain-Matthew-Flinders_7304",
+  "sha": "07c9ee4bc4bee6d1327111dd64e4418b86bca7a5",
+  "unique": 11656,
+  "words": 150708
+ },
+ "13518": {
+  "guide": "富兰克林记录北美北部的远征。沿时间线追踪天气、口粮与行进速度。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "13518.txt",
+  "repo": "GITenberg/The-Journey-to-the-Polar-Sea_13518",
+  "sha": "9571ffb54625de85cdd06da28eb9895f75daaa92",
+  "unique": 9702,
+  "words": 174095
+ },
+ "10712": {
+  "guide": "一件醒目的外套让军舰上的水手格外显眼。追踪它带来的便利和危险。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "10712.txt",
+  "repo": "GITenberg/White-Jacket--Or-The-World-on-a-Man-of-War_10712",
+  "sha": "1fefaa02560bde2938f16cdd0614577095332943",
+  "unique": 14767,
+  "words": 140341
+ },
+ "17131": {
+  "guide": "美国军人在异国宫廷面临身份与忠诚的考验。记录人物公开头衔和私下关系。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "17131.txt",
+  "repo": "GITenberg/The-Colonel-of-the-Red-Huzzars_17131",
+  "sha": "772223954aa11330f8b101e673200bdbc510e914",
+  "unique": 5894,
+  "words": 71054
+ },
+ "14436": {
+  "guide": "战争由一名军人的经历串起。比较战前命令与战场上真正能执行的动作。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "14436.txt",
+  "repo": "GITenberg/Military-Memoirs-of-Capt.-George-Carleton_14436",
+  "sha": "35929932db67f2eb3758adcfd01bd38000fb45df",
+  "unique": 7459,
+  "words": 80633
+ },
+ "14442": {
+  "guide": "一名军官回顾跨国经历。辨认他为自己的政治选择辩护时用了哪些说法。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "14442.txt",
+  "repo": "GITenberg/Memoirs-of-Major-Alexander-Ramkins--1718-_14442",
+  "sha": "00455848c06eeeb52504d2bd95a864d21b528846",
+  "unique": 3938,
+  "words": 28345
+ },
+ "6422": {
+  "guide": "航海者回顾大陆穿越与海盗生涯。观察他何时用利润为冒险辩护。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "6422.txt",
+  "repo": "GITenberg/The-Life-Adventures--amp--Piracies-of-the-Famous-Captain-Singleton_6422",
+  "sha": "0c7e0185f6c06a25d1fe3b1b4fb129634d2f6569",
+  "unique": 6236,
+  "words": 113524
+ },
+ "7450": {
+  "guide": "法国人探索澳大利亚的历史牵涉科学与国家竞争。区分地图上的命名和实际控制。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7450.txt",
+  "repo": "GITenberg/Terre-Napole-n--a-History-of-French-Explorations-and-Projects-in-Australia_7450",
+  "sha": "a527d0c7268620eeb9f6c665c4d09dfc3bf0f0ad",
+  "unique": 8743,
+  "words": 81539
+ },
+ "7089": {
+  "guide": "一趟月球之旅成为讽刺地上政治的工具。找出陌生制度与现实社会的对应处。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7089.txt",
+  "repo": "GITenberg/The-Consolidator-or-Memoirs-of-Sundry-Transactions-from-the-World-in-the-Moon_7089",
+  "sha": "929cf4146ab4e64797b4c72293aff0057beea25d",
+  "unique": 6453,
+  "words": 63520
+ },
+ "17731": {
+  "guide": "一名生病的水手改变了全船的关系。留意原题中的历史歧视用语，分析集体叙述中的偏见。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "17731.txt",
+  "repo": "GITenberg/The-Nigger-Of-The--Narcissus---A-Tale-Of-The-Forecastle_17731",
+  "sha": "a22be7a214da79f47fb5aba7cf61de3d2fc4e5e2",
+  "unique": 7205,
+  "words": 54800
+ },
+ "11866": {
+  "guide": "与同批另一版对读沉船后的第一天，比较叙述详略与章节安排。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "11866.txt",
+  "repo": "GITenberg/The-Life-and-Most-Surprising-Adventures-of-Robinson-Crusoe-of-York-Mariner--1801-_11866",
+  "sha": "8fa23de67cb30fd5680f1ead34c99905d7e4d3f2",
+  "unique": 7935,
+  "words": 119772
+ },
+ "1692": {
+  "guide": "航行者回忆哥伦布的远征。哪些观察暴露了叙述者对陌生大陆的先入之见？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1692.txt",
+  "repo": "GITenberg/1492_1692",
+  "sha": "a468a19611dfb6e2bad61e890763a7bf831b3222",
+  "unique": 8042,
+  "words": 102012
+ },
+ "331": {
+  "guide": "芝加哥街头青年因海上劫持踏入另一种生活。追踪他何时开始主动保护他人。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "331.txt",
+  "repo": "GITenberg/The-Mucker_331",
+  "sha": "a793d874a927ae2e9340e2f1607feeebfa0af3b3",
+  "unique": 9496,
+  "words": 123365
+ },
+ "605": {
+  "guide": "探险者重返地心世界。没有熟悉的昼夜变化时，人物怎样判断时间？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "605.txt",
+  "repo": "GITenberg/Pellucidar_605",
+  "sha": "b51f4a11b92442e616dadd06da57216c0fa84ebb",
+  "unique": 6077,
+  "words": 57666
+ },
+ "364": {
+  "guide": "相貌相似让美国旅行者卷入王位争夺。找出旁人认错身份的依据。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "364.txt",
+  "repo": "GITenberg/The-Mad-King_364",
+  "sha": "8db108455cbf386f9a93e1975b1e7c1ae667fbaa",
+  "unique": 7122,
+  "words": 93489
+ },
+ "966": {
+  "guide": "罗宾汉传说在讽刺小说中重现。比较宴席上的正义说辞和实际分配方式。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "966.txt",
+  "repo": "GITenberg/Maid-Marian_966",
+  "sha": "4bfb44b7779280587b2aff4bbe60bd8d613a916f",
+  "unique": 5610,
+  "words": 36050
+ },
+ "611": {
+  "guide": "青年在南非卷入秘密行动。区分叙述中的殖民时代偏见与人物实际说过的话。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "611.txt",
+  "repo": "GITenberg/Prester-John_611",
+  "sha": "a5fb8d59c7f3f47d676983850685e6657c5237d0",
+  "unique": 7330,
+  "words": 76385
+ },
+ "1024": {
+  "guide": "一艘沉船引发异常激烈的竞价。每次价格上涨时，谁掌握了别人不知道的消息？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1024.txt",
+  "repo": "GITenberg/The-Wrecker_1024",
+  "sha": "b9f7d76ff03aef834c31d578b3ccd888c9b3defd",
+  "unique": 12722,
+  "words": 138806
+ },
+ "468": {
+  "guide": "骑士回忆一段爱情如何改变自己的生活。找出他把个人选择归因于命运的句子。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "468.txt",
+  "repo": "GITenberg/Manon-Lescaut_468",
+  "sha": "537da017c76eb331798cf2931ffb94512c973a27",
+  "unique": 5680,
+  "words": 62398
+ },
+ "422": {
+  "guide": "流浪者在英国道路上结识形形色色的人。记录不同职业的人如何谈论金钱。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "422.txt",
+  "repo": "GITenberg/The-Romany-Rye_422",
+  "sha": "0f8a6c76d1d18c2e354f65a1fa8fb6d22196fb6e",
+  "unique": 11085,
+  "words": 162095
+ },
+ "2687": {
+  "guide": "半岛战争中的一桩指控牵动军官和亲属。分辨哪些证据是目击，哪些只是推测。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2687.txt",
+  "repo": "GITenberg/The-Snare_2687",
+  "sha": "1e401e03b9d7af533864baa7491f9924831b671e",
+  "unique": 7579,
+  "words": 81547
+ },
+ "546": {
+  "guide": "兄弟二人在地下世界寻找出路。没有日光时，他们靠什么辨别位置？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "546.txt",
+  "repo": "GITenberg/Under-the-Andes_546",
+  "sha": "3e9b8a95195570191a800726145dc5c93d3b9840",
+  "unique": 6552,
+  "words": 91041
+ },
+ "90": {
+  "guide": "少年跟随猿猴进入非洲丛林。比较他从父亲那里继承的能力和自己学到的本领。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "90.txt",
+  "repo": "GITenberg/The-Son-of-Tarzan_90",
+  "sha": "0a49980c02364afdb132200295b5f4347df7c9e6",
+  "unique": 7673,
+  "words": 95018
+ },
+ "78": {
+  "guide": "在丛林中长大的孩子通过书本接触人类语言。文字和口语为何没有同时到来？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "78.txt",
+  "repo": "GITenberg/Tarzan-of-the-Apes_78",
+  "sha": "c9d83086768d1e0e96d66007dcd24efd9d79fbd5",
+  "unique": 7535,
+  "words": 85865
+ },
+ "1965": {
+  "guide": "医生被判有罪后走上海盗之路。观察医疗技能如何一次次改变他的处境。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1965.txt",
+  "repo": "GITenberg/Captain-Blood_1965",
+  "sha": "008c7b5d77db0866c4a379fde56303b4bbe67c42",
+  "unique": 9680,
+  "words": 113647
+ },
+ "1412": {
+  "guide": "一家人在荒岛上学习生存。把老水手给出的建议写成按优先级排列的清单。",
+  "level": 2,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg's Etext of Masterman Ready, by Captain Marryat"
+  ],
+  "p": "1412.txt",
+  "repo": "GITenberg/Masterman-Ready_1412",
+  "sha": "31eb600ed7c4308b50485b26b145eef5ea465a75",
+  "unique": 5636,
+  "words": 99461
+ },
+ "363": {
+  "guide": "出逃者与一群陌生人的经历交错。整理每个人声称的身份和后来显露的秘密。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "363.txt",
+  "repo": "GITenberg/The-Oakdale-Affair_363",
+  "sha": "12566f086213b446e10168944c380f2ccdc088f2",
+  "unique": 5328,
+  "words": 41793
+ },
+ "123": {
+  "guide": "一台挖掘机器把两个人送入地心。对照他们出发前的科学设想和所见景象。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "123.txt",
+  "repo": "GITenberg/At-the-Earth-s-Core_123",
+  "sha": "7ca2e38044e1c3f1d117a3124e314ec7d38a470d",
+  "unique": 5561,
+  "words": 49804
+ },
+ "1625": {
+  "guide": "极地探险使情敌置身同一场危机。哪一次行动推翻了此前的威胁？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1625.txt",
+  "repo": "GITenberg/The-Frozen-Deep_1625",
+  "sha": "a0da9fe8111dc6ae611018547cdcdfac83f60afc",
+  "unique": 3429,
+  "words": 28388
+ },
+ "1393": {
+  "guide": "书信体长诗把爱情放在动荡的罗马。比较不同寄信人对同一场骚乱的描述。",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1393.txt",
+  "repo": "GITenberg/Amours-De-Voyage_1393",
+  "sha": "d66f7a27b49052fe56a91003bb72e754ba640891",
+  "unique": 3182,
+  "words": 14445
+ },
+ "1457": {
+  "guide": "政治叛乱中的婚姻始于一场交易。辨认感情改变前后人物称谓的差别。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1457.txt",
+  "repo": "GITenberg/Mistress-Wilding_1457",
+  "sha": "99ff56d85314d69df1628ee2b928165837bf641e",
+  "unique": 7877,
+  "words": 89349
+ },
+ "403": {
+  "guide": "工程师在海外矿区卷入权力冲突。地图上的矿藏对当地人和投资者各意味着什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "403.txt",
+  "repo": "GITenberg/Soldiers-of-Fortune_403",
+  "sha": "837fe3c5b13c5e24081529e61549727394e7ef52",
+  "unique": 6704,
+  "words": 78032
+ },
+ "81": {
+  "guide": "泰山离开丛林后进入欧洲社交圈。比较他面对野兽与阴谋时的应对方式。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "81.txt",
+  "repo": "GITenberg/The-Return-of-Tarzan_81",
+  "sha": "fb4277c6769431cc3b6004369470fb0dd10a58bb",
+  "unique": 7413,
+  "words": 89673
+ },
+ "85": {
+  "guide": "泰山回到熟悉的荒野，却要面对新的威胁。追踪动物盟友怎样影响他的行动。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "85.txt",
+  "repo": "GITenberg/The-Beasts-of-Tarzan_85",
+  "sha": "47e6b5c92bf5c7782e0675b42e29f5af32d3d07d",
+  "unique": 6155,
+  "words": 63700
+ },
+ "60": {
+  "guide": "一位神秘人物不断从法国营救贵族。找出不起眼的社交细节如何隐藏身份。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "60.txt",
+  "repo": "GITenberg/The-Scarlet-Pimpernel_60",
+  "sha": "54e44412a98942722550f7ca38466a1531e4b3a3",
+  "unique": 7452,
+  "words": 84587
+ },
+ "95": {
+  "guide": "旅行者被要求代替国王出席加冕礼。列出一次冒名行动必须满足的条件。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "95.txt",
+  "repo": "GITenberg/The-Prisoner-of-Zenda_95",
+  "sha": "b5ee5cc1f349cf467c22648dd9d814fcc2ff01a7",
+  "unique": 5245,
+  "words": 54061
+ },
+ "1401": {
+  "guide": "战争闯入泰山的家园。观察复仇的冲动怎样影响他对消息真假的判断。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1401.txt",
+  "repo": "GITenberg/Tarzan-the-Untamed_1401",
+  "sha": "08a4cfa3a14f07e4079a99b8d353d6ef4ef79e49",
+  "unique": 7892,
+  "words": 109176
+ },
+ "106": {
+  "guide": "短篇拼出泰山早年的成长。挑一篇用他的视角解释人类习以为常的事物。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "106.txt",
+  "repo": "GITenberg/Jungle-Tales-of-Tarzan_106",
+  "sha": "5edb3e1e751dc3dc07875b5a3d1c8b32b2fa7f0a",
+  "unique": 6618,
+  "words": 74407
+ },
+ "2127": {
+  "guide": "两个孩子在海岛上一起长大。比较自然环境和社会等级对他们未来的影响。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2127.txt",
+  "repo": "GITenberg/Paul-and-Virginia_2127",
+  "sha": "4a1056a032cd1c45849b52039064652860a31d22",
+  "unique": 5791,
+  "words": 47023
+ },
+ "1329": {
+  "guide": "旅行者在异星获得陌生的感官。每次身体变化怎样改变他对世界的认识？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1329.txt",
+  "repo": "GITenberg/A-Voyage-to-Arcturus_1329",
+  "sha": "2ef8954e4aa0ba0d8c7e074301e86135421aec6c",
+  "unique": 7579,
+  "words": 93068
+ },
+ "321": {
+  "guide": "一名青年被迫登船，在海上遇见莫兰。留意谁在危急时刻掌握指挥权。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "321.txt",
+  "repo": "GITenberg/Moran-of-the-Lady-Letty_321",
+  "sha": "35b94a2e34d1e96f9e26f2f47d4d0b2e7c5dd670",
+  "unique": 5683,
+  "words": 44195
+ },
+ "1862": {
+  "guide": "夸口的猎人终于踏上猎狮之旅。把出发前的豪言和抵达后的遭遇逐一对照。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1862.txt",
+  "repo": "GITenberg/Tartarin-of-Tarascon_1862",
+  "sha": "6eb8fb2e388f5a4d0faf452c740b8971fa33ad73",
+  "unique": 6087,
+  "words": 28774
+ }
+}

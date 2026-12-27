@@ -1,0 +1,169 @@
+.reader-surface.book-reading {
+  --paper:#fffcf4;
+  background-color:#e7ebdc;
+  background-image:linear-gradient(#fff8de28,#fff8de28),url('./orchard.webp');
+  background-size:100% 100%,100% 100%;background-position:center;
+  padding:clamp(16px,3.4vh,40px) 0;
+}
+.book-reading.reader-theme-green { --paper:#e6efdf }
+.book-reading.reader-theme-sepia { --paper:#f7edd8 }
+.book-reading.reader-theme-dark {
+  --paper:#1b211f;
+  background-image:linear-gradient(#111d20db,#111c20db),url('./orchard.webp')
+}
+.reader-paper { flex:1;min-height:0;display:flex;flex-direction:column;width:100%;margin-inline:auto }
+.book-reading .reader-paper {
+  background:var(--paper);--rbg:var(--paper);border-radius:18px;overflow:hidden;
+  box-shadow:0 5px 36px #45361b12,0 0 0 1px #6f5d3a18
+}
+.book-reading .reader-toolbar {padding:6px 8px;flex-wrap:nowrap}
+.reader-identity {display:grid;grid-template-columns:minmax(0,1fr);justify-content:start;
+  flex:1;min-width:0;column-gap:6px;row-gap:2px;min-height:44px;align-content:center;text-align:left}
+.reader-identity span {grid-column:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.reader-book-name {font:600 19px/1.35 Georgia,"Songti SC",SimSun,serif}
+.reader-book-chapter {font:14px/1.4 Georgia,serif;color:var(--rsecondary)}
+.reader-identity svg {display:inline-block;vertical-align:middle;margin-left:4px}
+.reader-identity:hover .reader-book-name {text-decoration:underline;text-underline-offset:4px}
+.reader-detail-dialog[open] {
+  position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;
+  padding:0;border:0;background:#faf9f4;color:inherit;overscroll-behavior:contain;overflow-y:auto
+}
+.reader-detail-dialog::backdrop { background:#17201bd9 }
+@media(max-width:850px), (max-height:520px) and (max-width:1023px){
+  .reader-surface.book-reading {padding:0;background-size:cover}
+  .book-reading .reader-paper {border-radius:0;max-width:none!important}
+  .book-reading .reader-toolbar {padding:0;gap:2px}
+  .book-reading .reader-paper > header {
+    padding:calc(5px + var(--safe-top)) 6px 5px;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 64%,transparent),color-mix(in srgb,var(--paper) 92%,transparent) 42%,color-mix(in srgb,var(--paper) 68%,transparent)),url('./orchard.webp') left top / 100% auto;
+  }
+  .book-reading .reader-paper:not(.map-open)::after {
+    content:'';position:absolute;inset:auto 0 0;height:calc(56px + var(--safe-bottom));z-index:3;pointer-events:none;
+    background:url('./orchard.webp') center bottom / 100% auto;opacity:.54;
+    mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000)
+  }
+  .reader-book-name {font-size:17px}
+  .reader-book-chapter {font-size:13px}
+}
+@media(max-height:520px){.reader-surface.book-reading {padding-block:0}}
+.reader-paper {position:relative}
+.reader-paper > header {touch-action:none;user-select:none;-webkit-user-select:none}
+.reader-paper > header .reader-identity { -webkit-user-drag:none }
+.reader-paper .reader-toolbar {padding-right:18px}
+.willow-holder {position:absolute;inset:0 0 auto;height:174px;overflow:hidden;z-index:15;pointer-events:none;color:#4e783b}
+.reader-theme-dark .willow-holder {color:#85b667}
+.willow-sprig {position:absolute;top:-1px;right:1px;width:30px;height:118px;transform-origin:top;filter:drop-shadow(1px 2px 1.5px #40551222)}
+.willow-hint {position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:14px;background:var(--rbg);padding:9px 18px;border-radius:24px;box-shadow:0 3px 20px #16190022}
+@media(prefers-reduced-motion:no-preference){
+  .willow-holder[data-pulling=false] .willow-sprig {transition:transform .38s cubic-bezier(.16,.83,.26,1.16)}
+}
+.relationship-toggle {display:flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0}
+.reader-toolbar > button.relationship-toggle[aria-pressed=true] {background:color-mix(in srgb,var(--action-ink) 10%,transparent)}
+.map-open .page-flip-stage,.map-open .willow-holder,.map-open .reader-toolbar > button:not(:first-child):not(.relationship-toggle) {visibility:hidden}
+.map-open .reader-identity {pointer-events:none}
+.map-open .reader-identity svg,.map-open .reader-book-chapter {visibility:hidden}
+.relationship-page {position:absolute;inset:0;overflow:auto;text-align:center;padding:clamp(18px,4vh,46px) 12px;outline:none;overscroll-behavior:contain}
+.relationship-page h2 {font:600 clamp(21px,2.4vw,26px)/1.4 "Songti SC",SimSun,serif;letter-spacing:.08em}
+.relationship-page img {margin:18px auto 0;max-width:100%;height:auto}
+.relationship-page pre {margin:24px auto;white-space:pre;text-align:left;width:max-content;font:16px/1.85 monospace}
+.relationship-page > p {margin-block:20px;font-size:12px;letter-spacing:.16em}
+.cast-chart {
+  --link:color-mix(in srgb,var(--rfg) 25%,transparent);
+  --accent:#366347;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr);
+  margin:clamp(18px,5vh,54px) auto 0;width:min(100%,630px);height:clamp(354px,50vh,480px)
+}
+.reader-theme-dark .cast-chart {--accent:#a3d199}
+.cast-person {background:var(--rbg);border:1px solid var(--link);padding:12px 4px;border-radius:12px;width:68%;min-width:0;align-self:center;justify-self:center}
+.cast-person strong {display:block;font:600 17px/1.45 "Songti SC",SimSun,serif;text-wrap:balance}
+.cast-person span {display:block;font:italic 14px/1.4 Georgia,serif;margin-top:4px;color:var(--rsecondary);overflow-wrap:anywhere}
+.cast-center {grid-area:2/2;z-index:1;background:color-mix(in srgb,var(--accent) 11%,var(--rbg));border-color:var(--accent);color:var(--accent)}
+.cast-tie {position:relative;display:grid}
+.cast-tie .cast-person {position:relative}
+.cast-tie::before {content:"";position:absolute;background:var(--link)}
+.cast-edge {position:absolute;z-index:1;font-size:13px;color:var(--rsecondary);background:var(--rbg);padding:3px;white-space:nowrap}
+.cast-north {grid-area:1/2}
+.cast-south {grid-area:3/2}
+.cast-west {grid-area:2/1}
+.cast-east {grid-area:2/3}
+.cast-north::before,.cast-south::before {width:1px;height:100%;left:50%}
+.cast-north::before {top:50%}.cast-south::before {bottom:50%}
+.cast-west::before,.cast-east::before {height:1px;width:100%;top:50%}
+.cast-west::before {left:50%}.cast-east::before {right:50%}
+.cast-north .cast-edge,.cast-south .cast-edge {top:100%;left:50%;transform:translate(-50%,-50%)}
+.cast-south .cast-edge {top:0}
+.cast-west .cast-edge,.cast-east .cast-edge {top:50%;left:100%;transform:translate(-50%,-50%)}
+.cast-east .cast-edge {left:0}
+@media(max-width:650px){
+  .reader-paper .reader-toolbar {padding-right:8px}
+  .book-reading .reader-toolbar > button {min-width:44px;min-height:44px;display:grid;place-items:center}
+  /* 听书面板已有全部控制。播放期间保留一键暂停。 */
+  .book-reading .reader-toolbar > .reader-audio-extra {display:none}
+  .reader-toolbar .reader-identity {padding:0}
+  .reader-identity .reader-book-chapter {
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere
+  }
+  .willow-sprig {width:21px;height:78px;right:0}
+  .willow-holder[data-marked=false][data-pulling=true] .willow-sprig {height:110px}
+  .cast-chart {
+    grid-template-columns:1fr 1fr;height:clamp(328px,57dvh,480px);max-width:440px;
+    margin-top:clamp(10px,3dvh,28px);position:relative
+  }
+  .cast-chart::before {content:'';position:absolute;top:50%;left:25%;width:50%;height:1px;background:var(--link)}
+  .cast-center {grid-area:2/1/3/3;width:44%}
+  .cast-north {grid-area:1/1}
+  .cast-west {grid-area:1/2}
+  .cast-east {grid-area:3/1}
+  .cast-south {grid-area:3/2}
+  .cast-tie::before {left:50%;top:50%;width:1px;height:100%}
+  .cast-east::before,.cast-south::before {top:-50%}
+  .cast-tie .cast-edge {left:50%;top:100%;font-size:13px;padding:1px 5px}
+  .cast-east .cast-edge,.cast-south .cast-edge {top:0}
+  .cast-tie .cast-person {width:90%}
+  .cast-person {padding:10px 3px}
+  .cast-person strong {font-size:15px}
+  .cast-person span {font-size:13px}
+  .relationship-page {padding:clamp(12px,3dvh,32px) 10px 12px}
+  .relationship-page > p {margin:8px 0}
+}
+@media (min-width:651px) and (max-height:540px) {
+  .relationship-page {padding-block:8px}
+  .relationship-page h2 {font-size:18px}
+  .cast-chart {height:clamp(238px,65dvh,326px);margin-top:0}
+  .cast-person {padding-block:4px}
+  .cast-person strong {font-size:15px}
+  .cast-person span {font-size:13px;margin-top:1px}
+  .relationship-page > p {margin:0}
+}
+
+/* 同一组安全区用于正文实测和浮动工具栏，底栏仍有完整的 56px 操作区。 */
+.reader-surface {
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --safe-right:env(safe-area-inset-right,0px)
+}
+.reader-paper {
+  padding-inline:var(--safe-left) var(--safe-right);
+  padding-bottom:var(--safe-bottom)
+}
+.reader-surface .reader-controls {
+  height:calc(56px + var(--safe-bottom));
+  padding:0 var(--safe-right) var(--safe-bottom) var(--safe-left)
+}
+.reader-surface .reader-controls-panel {
+  bottom:calc(56px + var(--safe-bottom));
+  max-height:min(76dvh,calc(100dvh - 56px - var(--safe-top) - var(--safe-bottom)));
+  padding-inline:var(--safe-left) var(--safe-right);
+  overscroll-behavior:contain
+}
+.willow-holder {top:var(--safe-top);right:var(--safe-right)}
+.reader-identity {-webkit-touch-callout:none}
+.reader-detail-dialog[open] {touch-action:pan-y}
+.book-reading.reader-theme-dark .reader-paper::after {opacity:.16}
+@media (max-height:520px) and (max-width:1023px){
+  .book-reading .reader-paper > header {padding-block:var(--safe-top) 0}
+  .reader-toolbar .reader-identity {padding-block:1px}
+  .reader-book-name {font-size:16px}
+  .reader-identity .reader-book-chapter {white-space:nowrap;display:block;font-size:12px}
+}

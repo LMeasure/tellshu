@@ -1,0 +1,63 @@
+// Isolated browser import. The fixture embeds a real screenshot from the app, never a user's book.
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+const Zip=require('jszip')
+async function run(){
+ const {preview}=await import('vite')
+ const server=await preview({build:{outDir:path.resolve(process.argv[2]||'data/book-audit/preview-willow')},preview:{host:'127.0.0.1',port:4198,open:false,strictPort:false}})
+ const base=server.resolvedUrls.local[0]
+ const browser=await chromium.launch({executablePath:process.env.CLASSIC_CHROMIUM||undefined,headless:true})
+ const page=await browser.newPage({viewport:{width:390,height:850},serviceWorkers:'block'})
+ await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort())
+ page.setDefaultTimeout(9000)
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ try{
+  await page.goto(base+'discover/classics/201')
+  await page.locator('.profile-cover').click()
+  await page.locator('.relationship-toggle').click()
+  const bytes=await page.locator('.cast-chart').screenshot()
+  const zip=new Zip()
+  zip.file('mimetype','application/epub+zip')
+  zip.file('META-INF/container.xml','<container><rootfiles><rootfile full-path="Book/main.opf"/></rootfiles></container>')
+  zip.file('Book/main.opf','<package><manifest><item id="n" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="m" href="text/map.xhtml" media-type="application/xhtml+xml"/><item id="b" href="text/body.xhtml" media-type="application/xhtml+xml"/><item id="pic" href="img/chart.png" media-type="image/png"/></manifest><spine><itemref idref="m"/><itemref idref="b"/></spine></package>')
+  zip.file('Book/nav.xhtml','<nav><a href="text/map.xhtml">人物关系图</a><a href="text/body.xhtml">第一章</a></nav>')
+  zip.file('Book/text/map.xhtml','<html><body><img src="../img/chart.png"/></body></html>')
+  zip.file('Book/img/chart.png',bytes)
+  const body='甲住在江边。乙是甲的老师。'.repeat(400)
+  zip.file('Book/text/body.xhtml','<html><body><h1>第一章</h1><p>'+body+'</p></body></html>')
+  const upload=async(name,ext,buffer)=>{
+    await page.goto(base+'import')
+    await page.getByText('上传书籍',{exact:true}).click()
+    await page.locator('input[accept*=".epub"]').setInputFiles({name:name+'.'+ext,mimeType:ext==='txt'?'text/plain':'application/epub+zip',buffer})
+    await page.getByText(name,{exact:true}).click()
+    await page.locator('.reader-identity').waitFor()
+    for(let i=0;i<3;i++)await page.keyboard.press('ArrowRight')
+  }
+  const here=()=>page.locator('.pf-track-page:nth-child(2) article').evaluate(el=>[el.firstChild.dataset.para,el.firstChild.dataset.paraStart])
+  await upload('含原图的电子书','epub',await zip.generateAsync({type:'nodebuffer'}))
+  const at=await here()
+  await page.locator('.relationship-toggle').click()
+  const img=page.locator('.relationship-page img')
+  await img.evaluate(el=>el.decode())
+  assert.equal(await img.getAttribute('src'),'data:image/png;base64,'+bytes.toString('base64'))
+  assert(await img.evaluate(el=>el.naturalWidth>240&&el.getBoundingClientRect().right<=innerWidth))
+  await page.locator('.relationship-toggle').click()
+  assert.deepEqual(await here(),at)
+  await upload('含关系图的文本','txt',Buffer.from('人物关系图\n甲 ── 师生 ── 乙\n第一章\n'+body))
+  const pos=await here()
+  await page.locator('.relationship-toggle').click()
+  assert.equal(await page.locator('.relationship-page pre').innerText(),'甲 ── 师生 ── 乙')
+  await page.goBack()
+  assert.deepEqual(await here(),pos)
+  await upload('仅提及关系图','txt',Buffer.from('第一章\n有人说这本书没有人物关系图。\n'+body))
+  assert.equal(await page.locator('.relationship-toggle').count(),0)
+  assert.deepEqual(errors,[])
+  console.log('PASS isolated EPUB image bytes, TXT chapter boundaries, exact position, no false positive')
+ }catch(e){
+  console.error((await page.locator('body').innerText()).slice(0,210),errors.slice(0,2))
+  throw e
+ }finally{await browser.close();server.httpServer.close()}
+}
+run().catch(e=>{console.error(e.stack.slice(0,600));process.exitCode=1})

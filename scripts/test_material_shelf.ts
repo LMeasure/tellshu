@@ -183,8 +183,14 @@ async function main(): Promise<void> {
   check('BookImport 不传 on_shelf', bookImport !== '' && !bookImport.includes('on_shelf'))
 
   const readerSrc = readFileSync(new URL('../src/pages/Reader.tsx', import.meta.url), 'utf8')
-  check('阅读器复用同一个书架按钮', readerSrc.includes('<MaterialShelfButton'))
-  check('阅读器不直接调用 setOnShelf', !readerSrc.includes('setOnShelf'))
+  const titleSrc = readFileSync(new URL('../src/components/reader/ReaderBookTitle.tsx', import.meta.url), 'utf8')
+  const detailSrc = readFileSync(new URL('../src/components/discover/ClassicGuide.tsx', import.meta.url), 'utf8')
+  check('阅读器从书名打开详情并复用书架按钮',
+    /<ReaderBookTitle\b[^]*?onShelfChanged=/.test(readerSrc) &&
+    titleSrc.includes('@/components/discover/ClassicGuide') &&
+    titleSrc.includes('<Details reading={doc}') && titleSrc.includes('onShelfChanged={onShelfChanged}') &&
+    detailSrc.includes('<MaterialShelfButton doc={reading} onChanged={onShelfChanged}'))
+  check('阅读器不直接调用 setOnShelf', [readerSrc, titleSrc, detailSrc].every(src => !src.includes('setOnShelf')))
 
   const probe = document.createElement('div')
   document.body.appendChild(probe)
@@ -281,7 +287,9 @@ async function main(): Promise<void> {
     await waitFor(() => !(shelfHost.textContent ?? '').includes('加载中'), '首页书架加载完成')
   }
   await renderShelf()
-  check('加入前首页书架为空', (shelfHost.textContent ?? '').includes('书架还是空的'))
+  const emptyShelf = () => shelfHost.querySelector('.empty-branch button')?.textContent?.trim() === '导入第一本书'
+    && shelfHost.querySelector('.tree-open') === null
+  check('加入前首页书架为空', emptyShelf())
   check('加入前首页看不到这本书', !(shelfHost.textContent ?? '').includes(ROW_TITLE))
 
   const addBtn = row?.querySelector('button[aria-label="加入书架"]')
@@ -312,7 +320,7 @@ async function main(): Promise<void> {
 
   await renderShelf()
   check('首页书架出现这本书', (shelfHost.textContent ?? '').includes(ROW_TITLE))
-  check('首页书架不再是空态', !(shelfHost.textContent ?? '').includes('书架还是空的'))
+  check('首页书架不再是空态', !shelfHost.querySelector('.empty-branch') && !!shelfHost.querySelector('.tree-open'))
 
   const removeBtn = shelvedRow?.querySelector('button[aria-label="移出书架"]')
   await act(async () => {
@@ -325,7 +333,7 @@ async function main(): Promise<void> {
   const afterRemove = await getReading(rowBook.id)
   check('移出后书籍还在素材库', afterRemove?.title === ROW_TITLE && afterRemove.on_shelf === false)
   await renderShelf()
-  check('首页书架再次为空', (shelfHost.textContent ?? '').includes('书架还是空的'))
+  check('首页书架再次为空', emptyShelf())
   check('首页不再显示这本书', !(shelfHost.textContent ?? '').includes(ROW_TITLE))
 
   console.log('\n▶ 5. 移出后仍可用公开 API 再加入、再移出')

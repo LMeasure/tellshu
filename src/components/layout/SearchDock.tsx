@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -101,6 +102,7 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
   // 防抖后的查询执行（空查询清空结果并放行同一词再次搜索）
   useEffect(() => {
     if (!q) {
+      reqRef.current++
       lastQueryRef.current = ''
       setHits([])
       setLoading(false)
@@ -173,6 +175,7 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
     setRaw('')
     setHits([])
     setLoading(false)
+    reqRef.current++
     lastQueryRef.current = ''
     inputRef.current?.focus()
   }
@@ -239,7 +242,7 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
                     )}
                     {!loading &&
                       shown.map((h) => (
-                        <li key={h.word.toLowerCase()}>
+                        <li className="flex items-center pr-2" key={h.word.toLowerCase()}>
                           <button
                             onClick={() => {
                               // 历史唯一写入点：真跳详情了才记一次访问
@@ -247,9 +250,9 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
                               closeOverlay()
                               navigate(`/word/${encodeURIComponent(h.word)}`)
                             }}
-                            className="flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-secondary/60 active:bg-secondary"
+                            className="flex min-w-0 flex-1 items-center gap-2 px-3 py-3 text-left transition-colors hover:bg-secondary/60 active:bg-secondary"
                           >
-                            <span className="shrink-0 text-[15px] font-semibold text-foreground">
+                            <span className="truncate text-[15px] font-semibold text-foreground">
                               {h.word}
                             </span>
                             {h.pos && (
@@ -258,9 +261,10 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
                               </span>
                             )}
                             <span className="ml-auto line-clamp-1 max-w-[52%] text-right text-xs text-muted-foreground">
-                              {h.zh ?? h.bookName}
+                              {h.zh ?? h.en ?? h.bookName}
                             </span>
                           </button>
+                          <PracticeTools text={h.word} />
                         </li>
                       ))}
                   </ul>

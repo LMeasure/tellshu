@@ -1,0 +1,810 @@
+{
+ "45": {
+  "level": 2,
+  "guide": "安妮被意外送到一对想收养男孩的兄妹家。留意她给湖泊和小路取的名字，想象力如何改变她与新家的关系？",
+  "words": 103180,
+  "unique": 7746,
+  "repo": "GITenberg/Anne-of-Green-Gables_45",
+  "p": "45.txt",
+  "local": true
+ },
+ "16": {
+  "level": 2,
+  "guide": "温迪和弟弟们飞往永无岛。比较彼得与温迪对回家的态度，想想永远不长大要放弃什么。"
+ },
+ "21": {
+  "level": 1,
+  "guide": "狐狸、乌鸦和狮子把人的弱点演给你看。先遮住每篇末尾的寓意，用一句英文说出转折。",
+  "words": 40823,
+  "unique": 5450,
+  "repo": "GITenberg/Aesop-s-Fables--13-Translated-by-George-Fyler-Townsend_21",
+  "p": "21.txt",
+  "local": true
+ },
+ "55": {
+  "level": 1,
+  "guide": "多萝茜沿黄砖路寻找回家之路。记录稻草人、铁皮人和狮子在得到奖赏前已经表现出的品质。",
+  "words": 39579,
+  "unique": 2946,
+  "repo": "GITenberg/The-Wonderful-Wizard-of-Oz_55",
+  "p": "55.txt",
+  "local": true
+ },
+ "120": {
+  "level": 2,
+  "guide": "一张地图把吉姆带上海盗船。跟着他听到的密谈，判断西尔弗何时值得相信。",
+  "words": 68596,
+  "unique": 6191,
+  "repo": "GITenberg/Treasure-Island_120",
+  "p": "120.txt",
+  "local": true
+ },
+ "146": {
+  "level": 2,
+  "guide": "萨拉在寄宿学校从贵客变为女仆。比较同一群人前后对她的称呼，观察身份如何影响礼貌。",
+  "words": 66921,
+  "unique": 5055,
+  "repo": "GITenberg/A-Little-Princess--13-Being-the-whole-story-of-Sara-Crewe-now-told-for-the-first-time_146",
+  "p": "146.txt",
+  "local": true
+ },
+ "2591": {
+  "level": 1,
+  "guide": "森林里的陌生人常常带来考验。选两篇故事，比较主人公得到帮助前做了什么。",
+  "words": 101195,
+  "unique": 4982,
+  "repo": "GITenberg/Grimms-Fairy-Tales_2591",
+  "p": "2591.txt"
+ },
+ "343": {
+  "level": 3,
+  "guide": "短小的对话里藏着反讽。挑一篇把说话者的主张和实际行为分开记，看看两者是否一致。",
+  "words": 14527,
+  "unique": 2038,
+  "repo": "GITenberg/Fables_343",
+  "p": "343.txt",
+  "local": true
+ },
+ "486": {
+  "level": 2,
+  "guide": "多萝茜漂流到伊芙国，卷入拯救王室的行动。把地下国王的游戏规则改写成条件句。",
+  "words": 38705,
+  "unique": 4127,
+  "repo": "GITenberg/Ozma-of-Oz_486",
+  "p": "486.txt"
+ },
+ "163": {
+  "level": 2,
+  "guide": "仙子与花朵在四季中经历离别与重逢。圈出描写冷暖的词，观察它们怎样暗示人物心情。",
+  "words": 34153,
+  "unique": 2594,
+  "repo": "GITenberg/Flower-Fables_163",
+  "p": "163.txt"
+ },
+ "961": {
+  "level": 2,
+  "guide": "多萝茜与奥兹玛试图阻止两族交战。分别写出双方认定的威胁，看看误会从何而来。",
+  "words": 39706,
+  "unique": 3861,
+  "repo": "GITenberg/Glinda-of-Oz--13-In-Which-Are-Related-the-Exciting-Experiences-of-Princess-Ozma-of-Oz-and-Dorot__961",
+  "p": "961.txt"
+ },
+ "47": {
+  "level": 2,
+  "guide": "安妮回到学校当老师。对照她上任前的教育理想和遇到顽皮学生时的选择。",
+  "words": 88918,
+  "unique": 7674,
+  "repo": "GITenberg/Anne-of-Avonlea_47",
+  "p": "47.txt"
+ },
+ "436": {
+  "level": 2,
+  "guide": "男孩罗布无意间接通了电力精灵的世界。每遇到一种发明，记下用途与意外后果。",
+  "words": 35011,
+  "unique": 4717,
+  "repo": "GITenberg/The-Master-Key--An-Electrical-Fairy-Tale-Founded-Upon-the-Mysteries-of-Electricity_436",
+  "p": "436.txt"
+ },
+ "485": {
+  "level": 2,
+  "guide": "一次寻常的问路变成奇异的远行。用表示方向的短语复述多萝茜遇见新伙伴的过程。",
+  "words": 39395,
+  "unique": 4007,
+  "repo": "GITenberg/The-Road-to-Oz_485",
+  "p": "485.txt"
+ },
+ "956": {
+  "level": 2,
+  "guide": "贝齐与骡子汉克遇上寻找弟弟的流浪汉。注意机械人滴答人需要上发条才能做哪些事。",
+  "words": 48328,
+  "unique": 4722,
+  "repo": "GITenberg/Tik-Tok-of-Oz_956",
+  "p": "956.txt"
+ },
+ "316": {
+  "level": 2,
+  "guide": "一群孩子尝试合办自己的报纸。比较新闻、笑话与私人回忆的语气，辨认不同的小作者。",
+  "words": 76164,
+  "unique": 6986,
+  "repo": "GITenberg/The-Golden-Road_316",
+  "p": "316.txt"
+ },
+ "384": {
+  "level": 2,
+  "guide": "马可与伙伴带着秘密消息穿越欧洲。把他们表面的旅行目的和真正的任务分别写下。",
+  "words": 99953,
+  "unique": 6231,
+  "repo": "GITenberg/The-Lost-Prince_384",
+  "p": "384.txt"
+ },
+ "419": {
+  "level": 2,
+  "guide": "一个男孩学会了能改变形体的咒语。追踪每次变形，用原名标记人物，避免混淆。",
+  "words": 39446,
+  "unique": 3591,
+  "repo": "GITenberg/The-Magic-of-Oz_419",
+  "p": "419.txt"
+ },
+ "809": {
+  "level": 3,
+  "guide": "四个孩子轮流讲出自己想象的世界。从夸张的婚姻与冒险故事里，找出他们模仿的大人腔调。",
+  "words": 13177,
+  "unique": 2558,
+  "repo": "GITenberg/Holiday-Romance_809",
+  "p": "809-0.txt",
+  "local": true
+ },
+ "113": {
+  "level": 2,
+  "guide": "玛丽搬进荒野边的大宅，听见一座上锁花园的传闻。记录植物和孩子们同步发生的变化。",
+  "words": 81198,
+  "unique": 5085,
+  "repo": "GITenberg/The-Secret-Garden_113",
+  "p": "113.txt",
+  "local": true
+ },
+ "958": {
+  "level": 2,
+  "guide": "因加王子带着魔法珍珠踏上营救之路。列出三颗珍珠的功能，再看他怎样应对遗失。",
+  "words": 49320,
+  "unique": 4617,
+  "repo": "GITenberg/Rinkitink-in-Oz--13-Wherein-Is-Recorded-the-Perilous-Quest-of-Prince-Inga-of-Pingaree-and-King-__958",
+  "p": "958.txt"
+ },
+ "51": {
+  "level": 2,
+  "guide": "安妮离开故乡上大学。留意信件与见面时的不同表达，看她如何重新理解友谊和爱情。",
+  "words": 77268,
+  "unique": 7591,
+  "repo": "GITenberg/Anne-of-the-Island_51",
+  "p": "51.txt"
+ },
+ "2726": {
+  "level": 2,
+  "guide": "孤女罗斯来到大家庭，叔叔为她安排新的生活。观察不同亲属对女孩应如何长大的看法。",
+  "words": 72902,
+  "unique": 7032,
+  "repo": "GITenberg/Eight-Cousins_2726",
+  "p": "2726.txt"
+ },
+ "2786": {
+  "level": 2,
+  "guide": "雪橇事故让两个孩子暂时失去行动自由。看看朋友们如何用具体的小事帮助他们康复。",
+  "words": 93033,
+  "unique": 8064,
+  "repo": "GITenberg/Jack-and-Jill_2786",
+  "p": "2786.txt"
+ },
+ "556": {
+  "level": 3,
+  "guide": "帕克把不同时代的人物带到孩子面前。先辨认讲述者的年代，再读穿插在故事中的诗。",
+  "words": 73503,
+  "unique": 7597,
+  "repo": "GITenberg/Rewards-and-Fairies_556",
+  "p": "556.txt"
+ },
+ "957": {
+  "level": 2,
+  "guide": "特罗特和比尔船长进入一个受巫术影响的王国。追踪稻草人如何利用自己的特殊身体化解困境。",
+  "words": 45882,
+  "unique": 4396,
+  "repo": "GITenberg/The-Scarecrow-of-Oz_957",
+  "p": "957.txt"
+ },
+ "2781": {
+  "level": 2,
+  "guide": "大象的长鼻子和豹子的斑点都有奇妙的来历。朗读反复出现的句式，试着仿写一种动物的起源。",
+  "words": 28968,
+  "unique": 3052,
+  "repo": "GITenberg/Just-So-Stories_2781",
+  "p": "2781.txt"
+ },
+ "479": {
+  "level": 2,
+  "guide": "纽约男孩塞德里克突然成为英国爵位继承人。比较他眼中的祖父与旁人口中的伯爵。",
+  "words": 58667,
+  "unique": 4708,
+  "repo": "GITenberg/Little-Lord-Fauntleroy_479",
+  "p": "479.txt"
+ },
+ "517": {
+  "level": 2,
+  "guide": "多萝茜想为亲人寻找新家，地下王国却在筹划入侵。分两条时间线整理情节。",
+  "words": 53802,
+  "unique": 4873,
+  "repo": "GITenberg/The-Emerald-City-of-Oz_517",
+  "p": "517.txt"
+ },
+ "544": {
+  "level": 2,
+  "guide": "新婚的安妮住进海边小屋。留意邻居讲述的往事，哪些细节让她重新认识眼前的人？",
+  "words": 80377,
+  "unique": 7091,
+  "repo": "GITenberg/Anne-s-House-of-Dreams_544",
+  "p": "544.txt"
+ },
+ "1354": {
+  "level": 2,
+  "guide": "小镇居民成为一篇篇故事的主角。挑出传闻和亲眼所见的不同之处。",
+  "words": 66556,
+  "unique": 6641,
+  "repo": "GITenberg/Chronicles-of-Avonlea_1354",
+  "p": "1354.txt"
+ },
+ "873": {
+  "level": 3,
+  "guide": "少年国王在梦里看见华服背后的劳动。把珠宝与衣料的描写同生产它们的人联系起来。",
+  "words": 33206,
+  "unique": 3933,
+  "repo": "GITenberg/A-House-of-Pomegranates_873",
+  "p": "873-0.txt"
+ },
+ "1597": {
+  "level": 1,
+  "guide": "熟悉的日常物件在故事中有了自己的声音。挑一个角色，试着从它的角度复述结局。",
+  "words": 55677,
+  "unique": 5362,
+  "repo": "GITenberg/Andersen-s-Fairy-Tales_1597",
+  "p": "1597.txt"
+ },
+ "136": {
+  "level": 1,
+  "guide": "影子、秋千与床铺在孩子眼中变成冒险场。选一首短诗，跟着重音读出动作的节奏。",
+  "words": 8135,
+  "unique": 1864,
+  "repo": "GITenberg/A-Child-s-Garden-of-Verses_136",
+  "p": "136.txt",
+  "local": true
+ },
+ "2787": {
+  "level": 2,
+  "guide": "波莉来到富裕朋友的家，对时髦生活有自己的判断。比较她在两次来访中的选择。",
+  "words": 102262,
+  "unique": 7749,
+  "repo": "GITenberg/An-Old-Fashioned-Girl_2787",
+  "p": "2787.txt"
+ },
+ "1332": {
+  "level": 2,
+  "guide": "婴儿彼得飞回花园，在鸟与人之间寻找归属。留意花园关门前后，叙事规则怎样变化。",
+  "words": 15881,
+  "unique": 2518,
+  "repo": "GITenberg/Peter-Pan-in-Kensington-Gardens_1332",
+  "p": "1332.txt",
+  "local": true
+ },
+ "902": {
+  "level": 2,
+  "guide": "燕子替雕像把身上的珍宝送给穷人。记录每次赠予之后，谁看见了什么变化。",
+  "words": 16352,
+  "unique": 2239,
+  "repo": "GITenberg/The-Happy-Prince-and-Other-Tales_902",
+  "p": "902-0.txt",
+  "local": true
+ },
+ "344": {
+  "level": 3,
+  "guide": "苏格兰海岸的风浪与沉船牵动人心。读标题篇时区分海上的声音和人物对声音的解释。",
+  "words": 80253,
+  "unique": 8925,
+  "repo": "GITenberg/The-Merry-Men-and-Other-Tales-and-Fables_344",
+  "p": "344.txt"
+ },
+ "2788": {
+  "level": 2,
+  "guide": "乔与丈夫在普拉姆菲尔德办学校。跟着一个孩子读，观察犯错之后他怎样重新获得信任。",
+  "words": 104996,
+  "unique": 8189,
+  "repo": "GITenberg/Little-Men_2788",
+  "p": "2788.txt"
+ },
+ "2154": {
+  "level": 2,
+  "guide": "福格把环球旅行变成一场有期限的赌局。按地点和日期做一张行程表，留意时间差。",
+  "words": 63233,
+  "unique": 6914,
+  "repo": "GITenberg/Around-the-World-in-Eighty-Days.-Junior-Deluxe-Edition_2154",
+  "p": "2154.txt"
+ },
+ "1376": {
+  "level": 3,
+  "guide": "一名成年叙述者把伦敦生活与花园幻想交织在一起。寻找彼得·潘首次出现的段落。",
+  "words": 66333,
+  "unique": 6532,
+  "repo": "GITenberg/The-Little-White-Bird--or-Adventures-in-Kensington-gardens_1376",
+  "p": "1376.txt"
+ },
+ "137": {
+  "level": 2,
+  "guide": "寄宿学校的女孩突然失去经济依靠。这是《小公主》的早期版本，可对照两版阁楼场景。",
+  "words": 16752,
+  "unique": 2217,
+  "repo": "GITenberg/Sara-Crewe--Or-What-Happened-at-Miss-Minchin-s-Boarding-School_137",
+  "p": "137.txt",
+  "local": true
+ },
+ "3499": {
+  "level": 2,
+  "guide": "曾在学校共同生活的孩子逐渐成年。为每个人记录童年愿望和后来真正选择的职业。",
+  "words": 100729,
+  "unique": 8870,
+  "repo": "GITenberg/Jo-s-Boys_3499",
+  "p": "3499.txt"
+ },
+ "3795": {
+  "level": 2,
+  "guide": "离开马戏团的男孩和一条狗在乡间找到朋友。留意他如何用表演技巧解决日常难题。",
+  "words": 81690,
+  "unique": 7734,
+  "repo": "GITenberg/Under-the-Lilacs_3795",
+  "p": "3795.txt"
+ },
+ "3796": {
+  "level": 3,
+  "guide": "战争改变了安妮小女儿的青春。把前线消息和家中承担的新职责配对阅读。",
+  "words": 105092,
+  "unique": 8492,
+  "repo": "GITenberg/Rilla-of-Ingleside_3796",
+  "p": "3796.txt"
+ },
+ "5342": {
+  "level": 2,
+  "guide": "贝弗利回忆与表亲共度的时光。观察萨拉如何用停顿和听众反应制造悬念。",
+  "words": 88040,
+  "unique": 7240,
+  "repo": "GITenberg/The-Story-Girl_5342",
+  "p": "5342.txt"
+ },
+ "5343": {
+  "level": 2,
+  "guide": "牧师家的孩子和安妮的孩子成为朋友。对照孩子们的本意与镇上大人的评价。",
+  "words": 81795,
+  "unique": 7077,
+  "repo": "GITenberg/Rainbow-Valley_5343",
+  "p": "5343.txt"
+ },
+ "5731": {
+  "level": 2,
+  "guide": "帕蒂在异国旅行与交往。留意她如何开口询问、接受邀请和化解社交误会。",
+  "words": 50563,
+  "unique": 5346,
+  "repo": "GITenberg/Patty-in-Paris_5731",
+  "p": "5731.txt"
+ },
+ "5631": {
+  "level": 2,
+  "guide": "年轻人试探彼此的感情。把真心的表达与礼貌的回应分开，寻找对话里的暗示。",
+  "words": 62339,
+  "unique": 5129,
+  "repo": "GITenberg/Patty-s-Suitors_5631",
+  "p": "5631.txt"
+ },
+ "5271": {
+  "level": 1,
+  "guide": "玛乔丽在假期里尝试新的生活。用过去时复述她一天的计划与实际发生的事。",
+  "words": 48838,
+  "unique": 4768,
+  "repo": "GITenberg/Marjorie-s-Vacation_5271",
+  "p": "5271.txt"
+ },
+ "6027": {
+  "level": 2,
+  "guide": "女孩对一扇关闭的门产生好奇。把她描述的景象和大人能够证实的事情分别列出。",
+  "words": 11442,
+  "unique": 1798,
+  "repo": "GITenberg/In-the-Closed-Room_6027",
+  "p": "6027.txt"
+ },
+ "5830": {
+  "level": 2,
+  "guide": "以花为线索串起女孩们的故事。选两篇比较花的特征与人物性格有什么联系。",
+  "words": 71703,
+  "unique": 6889,
+  "repo": "GITenberg/A-Garland-for-Girls_5830",
+  "p": "5830.txt"
+ },
+ "5264": {
+  "level": 2,
+  "guide": "帕蒂忙于聚会和社交。找出她答应别人的几件事，看不同承诺如何发生冲突。",
+  "words": 54536,
+  "unique": 5604,
+  "repo": "GITenberg/Patty-s-Butterfly-Days_5264",
+  "p": "5264.txt"
+ },
+ "5341": {
+  "level": 2,
+  "guide": "年轻教师在果园听见琴声，遇到不说话的女孩。关注音乐和书写怎样替代口头交谈。",
+  "words": 40462,
+  "unique": 4766,
+  "repo": "GITenberg/Kilmeny-of-the-Orchard_5341",
+  "p": "5341.txt"
+ },
+ "5352": {
+  "level": 1,
+  "guide": "玛乔丽在生日遇到意料之外的馈赠。分别记下礼物的形式和她由此得到的感受。",
+  "words": 8033,
+  "unique": 1760,
+  "repo": "GITenberg/Marjorie-s-Three-Gifts_5352",
+  "p": "5352.txt"
+ },
+ "8456": {
+  "level": 2,
+  "guide": "帕蒂轮流到不同的亲戚家生活。用同一组形容词比较每个家庭对她的影响。",
+  "words": 43937,
+  "unique": 4815,
+  "repo": "GITenberg/Patty-Fairfield_8456",
+  "p": "8456.txt"
+ },
+ "10268": {
+  "level": 2,
+  "guide": "帕蒂开始承担管理家庭的责任。梳理一项家务从安排到完成经历了哪些意外。",
+  "words": 48686,
+  "unique": 4981,
+  "repo": "GITenberg/Patty-at-Home_10268",
+  "p": "10268.txt"
+ },
+ "5302": {
+  "level": 1,
+  "guide": "小国王学习如何改变自己的国家。留意花园和街道的描写，寻找变化最早出现的地方。",
+  "words": 7784,
+  "unique": 1383,
+  "repo": "GITenberg/The-Land-of-the-Blue-Flower_5302",
+  "p": "5302.txt"
+ },
+ "5340": {
+  "level": 2,
+  "guide": "熟悉的村镇又有了新的秘密。追踪一则消息在人与人之间如何被改写。",
+  "words": 71043,
+  "unique": 6964,
+  "repo": "GITenberg/Further-Chronicles-of-Avonlea_5340",
+  "p": "5340.txt"
+ },
+ "8887": {
+  "level": 1,
+  "guide": "新朋友进入玛乔丽的日常生活。收集邀请别人一起玩和表达歉意的短句。",
+  "words": 53335,
+  "unique": 5119,
+  "repo": "GITenberg/Marjorie-s-New-Friend_8887",
+  "p": "8887.txt"
+ },
+ "5893": {
+  "level": 2,
+  "guide": "两个女孩一起度假。注意对话中谁先提出计划，谁又让计划改变方向。",
+  "words": 53812,
+  "unique": 4540,
+  "repo": "GITenberg/Two-Little-Women-on-a-Holiday_5893",
+  "p": "5893.txt"
+ },
+ "5314": {
+  "level": 2,
+  "guide": "兄弟俩搜集的民间故事在这里汇集。与《格林童话》对读同名故事，比较开头和结尾。",
+  "words": 284703,
+  "unique": 8671,
+  "repo": "GITenberg/Household-Tales-by-Brothers-Grimm_5314",
+  "p": "5314-8.txt"
+ },
+ "7799": {
+  "level": 2,
+  "guide": "这部改写本把荒岛上的劳动放在显眼位置。按工具、食物和住所整理生存词汇。",
+  "words": 30150,
+  "unique": 3145,
+  "repo": "GITenberg/An-American-Robinson-Crusoe_7799",
+  "p": "7799.txt"
+ },
+ "11027": {
+  "level": 1,
+  "guide": "在短篇童话里辨认禁令、违背与后果。选一篇给主人公写一条不同的建议。",
+  "words": 50699,
+  "unique": 3859,
+  "repo": "GITenberg/Grimm-s-Fairy-Stories_11027",
+  "p": "11027.txt"
+ },
+ "12313": {
+  "level": 3,
+  "guide": "安徒生在旅行记录中穿插传说与想象。读到每个地点时，辨认哪些来自观察，哪些来自故事。",
+  "words": 41866,
+  "unique": 6027,
+  "repo": "GITenberg/Pictures-of-Sweden_12313",
+  "p": "12313.txt"
+ },
+ "14352": {
+  "level": 2,
+  "guide": "新来者让帕蒂重新面对家庭和社交礼节。记录人物如何介绍自己，又如何被别人介绍。",
+  "words": 53382,
+  "unique": 5170,
+  "repo": "GITenberg/Patty-and-Azalea_14352",
+  "p": "14352.txt"
+ },
+ "6936": {
+  "level": 1,
+  "guide": "改写者尽量用短词讲述荒岛经历。对照原版找出一个长词如何被拆成几个简单动作。",
+  "words": 27518,
+  "unique": 1606,
+  "repo": "GITenberg/Robinson-Crusoe---in-Words-of-One-Syllable_6936",
+  "p": "6936.txt"
+ },
+ "10463": {
+  "level": 2,
+  "guide": "女孩在森林与小屋之间发现新的生活。追踪描写住所的词怎样从陌生变得亲切。",
+  "words": 34579,
+  "unique": 3046,
+  "repo": "GITenberg/The-Little-House-in-the-Fairy-Wood_10463",
+  "p": "10463.txt"
+ },
+ "10466": {
+  "level": 2,
+  "guide": "小伊丽莎白试图亲自帮助穷人。观察她从书上学来的理想与城市生活之间的距离。",
+  "words": 27418,
+  "unique": 3052,
+  "repo": "GITenberg/Little-Saint-Elizabeth-and-Other-Stories_10466",
+  "p": "10466.txt"
+ },
+ "76": {
+  "level": 3,
+  "guide": "哈克与吉姆乘木筏沿密西西比河漂流。留意方言和叙述者的偏见，区分人物判断与作品反讽。",
+  "words": 111190,
+  "unique": 6641,
+  "repo": "GITenberg/Adventures-of-Huckleberry-Finn_76",
+  "p": "76.txt"
+ },
+ "17145": {
+  "level": 1,
+  "guide": "孩子们为万圣夜做准备。用按时间排序的动词讲讲他们如何装扮和玩游戏。",
+  "words": 6608,
+  "unique": 1496,
+  "repo": "GITenberg/Hallowe-en-at-Merryvale_17145",
+  "p": "17145.txt"
+ },
+ "14449": {
+  "level": 2,
+  "guide": "少年在危险中检验自己想象中的勇敢。读标题篇时注意酒精、判断与冒险之间的关系。",
+  "words": 33524,
+  "unique": 5321,
+  "repo": "GITenberg/Dutch-Courage-and-Other-Stories_14449",
+  "p": "14449.txt"
+ },
+ "4985": {
+  "level": 2,
+  "guide": "孤女露丝投奔经营磨坊的亲人。记下她在新环境中发现的秘密和获得的帮助。",
+  "words": 42453,
+  "unique": 4399,
+  "repo": "GITenberg/Ruth-Fielding-of-the-Red-Mill--Or-Jasper-Parloe-s-Secret_4985",
+  "p": "4985.txt"
+ },
+ "6851": {
+  "level": 2,
+  "guide": "冬季出游演变成林间历险。借助表示方向、距离与气候的词画一条路线。",
+  "words": 40951,
+  "unique": 4401,
+  "repo": "GITenberg/Ruth-Fielding-at-Snow-Camp--Or-Lost-in-the-Backwoods_6851",
+  "p": "6851.txt"
+ },
+ "12336": {
+  "level": 2,
+  "guide": "一条狗面对新旧主人之间的选择。观察作者如何通过动作描写动物的感情。",
+  "words": 60527,
+  "unique": 7181,
+  "repo": "GITenberg/Brown-Wolf-and-Other-Jack-London-StoriesChosen-and-Edited-By-Franklin-K.-Mathiews_12336",
+  "p": "12336.txt"
+ },
+ "17860": {
+  "level": 1,
+  "guide": "从一篇熟悉的童话入手，圈出开头许下的愿望，再看它到结尾是否改变。",
+  "words": 37128,
+  "unique": 3932,
+  "repo": "GITenberg/Stories-from-Hans-Andersen_17860",
+  "p": "17860.txt"
+ },
+ "8574": {
+  "level": 1,
+  "guide": "破旧玩偶屋旁出现了华丽的新邻居。比较两个家庭的生活状态和面对困难的方式。",
+  "words": 9250,
+  "unique": 1421,
+  "repo": "GITenberg/Racketty-Packetty-House-as-Told-by-Queen-Crosspatch_8574",
+  "p": "8574.txt"
+ },
+ "6853": {
+  "level": 2,
+  "guide": "贝蒂来到陌生的大城市。收集问路和说明身份的表达，看看线索如何串联。",
+  "words": 44371,
+  "unique": 5205,
+  "repo": "GITenberg/Betty-Gordon-in-Washington--Or-Strange-Adventures-in-a-Great-City_6853",
+  "p": "6853.txt"
+ },
+ "10317": {
+  "level": 2,
+  "guide": "学校生活中藏着一条寻宝线索。把同学间的猜测和已经证实的发现分开。",
+  "words": 42715,
+  "unique": 5373,
+  "repo": "GITenberg/Betty-Gordon-at-Boarding-School--Or-The-Treasure-of-Indian-Chasm_10317",
+  "p": "10317.txt"
+ },
+ "7425": {
+  "level": 1,
+  "guide": "面向学龄读者的选篇适合短时阅读。读完一篇，用三句话分别写人物、困难和解决办法。",
+  "words": 40649,
+  "unique": 4217,
+  "repo": "GITenberg/The-Louisa-Alcott-Reader--a-Supplementary-Reader-for-the-Fourth-Year-of-School_7425",
+  "p": "7425.txt"
+ },
+ "14630": {
+  "level": 2,
+  "guide": "露丝在岛上追查猎人的宝藏。找出哪些地点描写后来变成了解谜线索。",
+  "words": 40748,
+  "unique": 4494,
+  "repo": "GITenberg/Ruth-Fielding-on-Cliff-Island--13-Or-The-Old-Hunter-s-Treasure-Box_14630",
+  "p": "14630.txt"
+ },
+ "14635": {
+  "level": 2,
+  "guide": "女孩们尝试借助电影帮助学校。记录从构思故事到拍摄需要哪些角色和工作。",
+  "words": 43449,
+  "unique": 4844,
+  "repo": "GITenberg/Ruth-Fielding-in-Moving-Pictures--Or-Helping-the-Dormitory-Fund_14635",
+  "p": "14635.txt"
+ },
+ "14546": {
+  "level": 2,
+  "guide": "一次山中旅行牵出身份之谜。注意陌生人出现时反复被提到的名字和物件。",
+  "words": 41961,
+  "unique": 4567,
+  "repo": "GITenberg/Betty-Gordon-at-Mountain-Camp--13-Or-The-Mystery-of-Ida-Bellethorne_14546",
+  "p": "14546.txt"
+ },
+ "17157": {
+  "level": 2,
+  "guide": "旅行者进入尺度迥异的社会。对照其他版本，看看体型变化怎样改变他与当地人的关系。",
+  "words": 52009,
+  "unique": 5844,
+  "repo": "GITenberg/Gulliver-s-TravelsInto-Several-Remote-Regions-of-the-World_17157",
+  "p": "17157.txt"
+ },
+ "15720": {
+  "level": 2,
+  "guide": "电影拍摄把露丝带往新的地域。分清镜头内的表演与镜头外发生的意外。",
+  "words": 43440,
+  "unique": 5025,
+  "repo": "GITenberg/Ruth-Fielding-in-the-Great-NorthwestOr-The-Indian-Girl-Star-of-the-Movies_15720",
+  "p": "15720.txt"
+ },
+ "111": {
+  "level": 2,
+  "guide": "一个独臂少年在林沼中看守珍贵木材。观察工作、自然与友谊怎样改变他对自己的看法。",
+  "words": 82117,
+  "unique": 6989,
+  "repo": "GITenberg/Freckles_111",
+  "p": "111.txt"
+ },
+ "1448": {
+  "level": 1,
+  "guide": "海蒂从阿尔卑斯山来到法兰克福。对照两地的声音、食物与睡眠，理解她的乡愁。",
+  "words": 91809,
+  "unique": 5129,
+  "repo": "GITenberg/Heidi_1448",
+  "p": "1448.txt"
+ },
+ "238": {
+  "level": 3,
+  "guide": "萨莉接手孤儿院，用一封封信汇报变化。根据称呼和落款判断写信人与收信人的关系。",
+  "words": 67140,
+  "unique": 7764,
+  "repo": "GITenberg/Dear-Enemy_238",
+  "p": "238.txt"
+ },
+ "440": {
+  "level": 2,
+  "guide": "只熟悉音乐与山野的男孩来到小镇。找出他用音乐理解日常生活的段落。",
+  "words": 60102,
+  "unique": 4906,
+  "repo": "GITenberg/Just-David_440",
+  "p": "440.txt"
+ },
+ "2391": {
+  "level": 2,
+  "guide": "布鲁斯从家庭走向战场。观察作者如何用气味、声音和动作呈现狗的判断。",
+  "words": 38168,
+  "unique": 6180,
+  "repo": "GITenberg/Bruce_2391",
+  "p": "2391.txt"
+ },
+ "1816": {
+  "level": 2,
+  "guide": "小女孩在与动物相处时面对关于天性的疑问。分清她希望动物怎样做和动物实际怎样做。",
+  "words": 11046,
+  "unique": 2011,
+  "repo": "GITenberg/Tattine_1816",
+  "p": "1816.txt"
+ },
+ "832": {
+  "level": 2,
+  "guide": "绿林好汉在舍伍德森林中与权势周旋。记录挑战、承诺与身份揭晓时的对话。",
+  "words": 62380,
+  "unique": 5886,
+  "repo": "GITenberg/Robin-Hood_832",
+  "p": "832.txt"
+ },
+ "271": {
+  "level": 2,
+  "guide": "一匹马用第一人称讲述几度易主的经历。比较不同主人使用缰绳和马具的方式。",
+  "words": 59961,
+  "unique": 4156,
+  "repo": "GITenberg/Black-Beauty_271",
+  "p": "271.txt"
+ },
+ "296": {
+  "level": 2,
+  "guide": "少年为维持生计寻找工作。追踪每笔钱的来去，看误会怎样影响他的名誉。",
+  "words": 27798,
+  "unique": 2994,
+  "repo": "GITenberg/The-Cash-Boy_296",
+  "p": "296.txt"
+ },
+ "1450": {
+  "level": 1,
+  "guide": "女孩把寻找值得高兴的事变成游戏。选一件她遇到的坏事，比较她与邻居的反应。",
+  "words": 56839,
+  "unique": 4350,
+  "repo": "GITenberg/Pollyanna_1450",
+  "p": "1450.txt"
+ },
+ "704": {
+  "level": 2,
+  "guide": "一位富人在梦中看到自己为来世积累的住所。找出行善和期待回报之间的矛盾。",
+  "words": 8829,
+  "unique": 2032,
+  "repo": "GITenberg/The-Mansion_704",
+  "p": "704.txt"
+ },
+ "2393": {
+  "level": 2,
+  "guide": "一个人的生活因照顾一条狗而改变。留意责任感第一次转化成行动的地方。",
+  "words": 26398,
+  "unique": 4870,
+  "repo": "GITenberg/His-Dog_2393",
+  "p": "2393.txt"
+ },
+ "2825": {
+  "level": 3,
+  "guide": "水中精灵与骑士的相遇牵出灵魂和誓言的故事。追踪每次出现水的意象。",
+  "words": 33230,
+  "unique": 4384,
+  "repo": "GITenberg/Undine_2825",
+  "p": "2825.txt"
+ },
+ "1367": {
+  "level": 2,
+  "guide": "山村男孩想效仿传说中的同名人物。比较他理解的英雄行为与周围人真正需要的帮助。",
+  "words": 10198,
+  "unique": 2047,
+  "repo": "GITenberg/Findelkind_1367",
+  "p": "1367.txt"
+ },
+ "783": {
+  "level": 3,
+  "guide": "探险者追寻失落之城。整理他们出发前的推断，逐条核对后来亲眼看到的证据。",
+  "words": 57673,
+  "unique": 6748,
+  "repo": "GITenberg/The-Lost-City_783",
+  "p": "783.txt"
+ }
+}

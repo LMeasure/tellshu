@@ -1,6 +1,11 @@
+import flatlandTitle from '@/data/flatlandFrontispiece.json'
+import { relationshipMap, RelationshipPage } from '@/components/reader/RelationshipPage'
+import { ReaderBookTitle } from '@/components/reader/ReaderBookTitle'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
+  Network,
+  BookOpenText,
   Volume2,
   Copy,
   Headphones,
@@ -47,7 +52,7 @@ import { detectBilingual, detectLanguage, type LangKind } from '@/lib/textLang'
 import { createRecorderSession, isRecordingSupported, fmtDuration, recitationTitle } from '@/lib/recorder'
 import type { RecordingSession } from '@/services/recording'
 import { paginate } from '@/lib/paging'
-import { packByHeight, paraToPageMap, wholeParaPages, type FitPage } from '@/lib/fitPaging'
+import { packByHeight, pageContains, pageForPosition, paraToPageMap, wholeParaPages, type FitPage } from '@/lib/fitPaging'
 import {
   DEFAULT_MASK_CONFIG,
   buildMaskPlan,
@@ -83,7 +88,6 @@ import {
   type ReadingAnnotation,
   type ReadingDoc,
 } from '@/domain/learning'
-import { MaterialShelfButton } from '@/components/import/MaterialShelfButton'
 import { searchPages } from '@/domain/pdf'
 import { useAppStore, type ReaderPrefs } from '@/store/useAppStore'
 import type { AnnotationColor, AnnotationStyle } from '@/domain/types'
@@ -125,17 +129,10 @@ const FONT_STACKS: Record<ReaderPrefs['fontFamily'], string> = {
   serif: '"Songti SC", SimSun, "Noto Serif SC", Georgia, serif',
 }
 
-const MARGIN_CLASS: Record<ReaderPrefs['margin'], string> = {
-  sm: 'px-4',
-  md: 'px-6',
-  lg: 'px-8',
-}
-
-/** 边距档位对应的左右内边距（px），与 MARGIN_CLASS 保持一致（测量分页用） */
+/** 窄屏按边距排版，宽屏再限制每行字数。测量和展示共用同一组尺寸。 */
 const MARGIN_PX: Record<ReaderPrefs['margin'], number> = { sm: 16, md: 24, lg: 32 }
-
-/** 正文上下内边距合计（pt-4 + pb-8 = 16 + 32） */
-const PAGE_PAD_Y = 48
+const COLUMN_EM: Record<ReaderPrefs['margin'], number> = { sm: 41, md: 36, lg: 31 }
+const PAGE_BOTTOM = 32
 /** 分页安全余量：避免亚像素/字体度量误差导致最后一行被裁掉（需求 5：严禁截断） */
 /** 一页一屏：上下内边距之外再加一整行的安全余量——末行测高偏差/浏览器底栏都吃在这里 */
 const PAGE_SAFETY = 40
@@ -148,11 +145,13 @@ function IconAction({
   label,
   onClick,
   active = false,
+  secondary = false,
   children,
 }: {
   label: string
   onClick: () => void
   active?: boolean
+  secondary?: boolean
   children: React.ReactNode
 }) {
   return (
@@ -162,6 +161,7 @@ function IconAction({
       title={label}
       className={cn(
         'flex h-9 w-9 items-center justify-center rounded-lg transition-colors touch-target',
+        secondary && 'reader-audio-extra',
         active ? 'bg-accent text-accent-foreground' : 'bg-secondary text-secondary-foreground hover:bg-muted',
       )}
     >
@@ -197,6 +197,7 @@ function MemoTimer({
 export function Reader() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const rootRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const measureRef = useRef<HTMLDivElement>(null)
@@ -300,8 +301,7 @@ export function Reader() {
   const lastColorRef = useRef<AnnotationColor>('yellow')
   /** 本次划词已创建过批注的 span key → annotation id，避免连续换色/线型时重复新建 */
   const annotatedKeysRef = useRef<Map<string, string>>(new Map())
-  const pullStartRef = useRef<{ y: number; inTop: boolean } | null>(null)
-  const [ribbonAnim, setRibbonAnim] = useState(false)
+  const savingBookmark = useRef(false)
 
   /* ---------------- 默写状态 ---------------- */
   const [maskConfig, setMaskConfig] = useState<MaskConfig>(DEFAULT_MASK_CONFIG)
@@ -333,8 +333,43 @@ export function Reader() {
     [doc?.content],
   )
 
-  const [avail, setAvail] = useState({ w: 0, h: 0 })
+  const relations = useMemo(() => relationshipMap(doc, paragraphs),
+    [doc?.id, doc?.chapters, doc?.type, doc?.source_id, doc?.source_site, paragraphs])
+  const mapOpen = !!relations && location.hash === '#relationships'
+  const closeMap = () => location.state?.fromPage
+    ? navigate(-1) : navigate(location.pathname + location.search, { replace: true })
+  function switchMap() {
+    if (mapOpen) { closeMap(); return }
+    if (listening && !paused) pauseListen()
+    clearSelection()
+    closeAllOverlays()
+    setPop(null)
+    navigate('#relationships', {state:{fromPage:true}})
+  }
+  const padX = MARGIN_PX[prefs.margin]
+  const maxTextWidth = Math.min(800, COLUMN_EM[prefs.margin] * prefs.fontSize)
+  const [avail, setAvail] = useState({ w: 0, h: 0, top: 16 })
+  const contentW = Math.min(maxTextWidth, Math.max(0, avail.w - padX * 2))
+  const pageH = Math.max(prefs.fontSize * prefs.lineHeight + 1, avail.h - avail.top - PAGE_BOTTOM - PAGE_SAFETY - NAV_RESERVE)
+  // 《平面国》的扉页是等宽字符画，始终完整保留在同一页。原文和持久化的段落坐标不变。
+  const hasFrontispiece = doc?.source_site==='gutenberg' && doc.source_id==='201' &&
+    paragraphs[2]?.replace(/\s+/g,' ')===flatlandTitle.replace(/\s+/g,' ')
+  const plateSize = Math.min(14,contentW/41,pageH/22)
+  const columnStyle = {
+    maxWidth: maxTextWidth + padX * 2,
+    paddingInline: padX,
+    paddingTop: avail.top,
+    fontSize: prefs.fontSize,
+    lineHeight: prefs.lineHeight,
+    fontFamily: FONT_STACKS[prefs.fontFamily],
+  }
   const [fitPages, setFitPages] = useState<FitPage[] | null>(null)
+  const positionRef = useRef<{ id: string; para: number; start: number } | null>(null)
+  // 旧版进度只有按字符预算生成的页码。先还原该页首段，再换算到当前栏宽。
+  const fallbackPages = useMemo<FitPage[]>(
+    () => wholeParaPages(paragraphs, paginate(paragraphs)),
+    [paragraphs],
+  )
   /** 字体加载完成后再重测一次分页：避免系统字体未就绪导致测量偏低、整页溢出被裁（需求 5） */
   const [fontsReady, setFontsReady] = useState(false)
   useEffect(() => {
@@ -379,61 +414,74 @@ export function Reader() {
 
   const docLang: LangKind = useMemo(() => detectLanguage(doc?.content ?? ''), [doc?.content])
 
-  // 观察内容区尺寸（标题栏恒定存在，尺寸稳定）
+  // 加载态没有内容区，等文档到达后再观察，包含顶栏换行导致的高度变化。
   useLayoutEffect(() => {
     const el = stageRef.current
     if (!el) return
-    const read = () => setAvail({ w: el.clientWidth, h: el.clientHeight })
+    const read = () => {
+      const w = el.clientWidth, h = el.clientHeight
+      const top = w >= 700 && h >= 540 ? 32 : 16
+      setAvail(prev => prev.w === w && prev.h === h && prev.top === top ? prev : { w, h, top })
+    }
     read()
     const ro = new ResizeObserver(read)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [])
+  }, [doc?.id])
 
   // 按真实高度分页：测量探针与正文同字号/行距/字体/宽度（字体就绪后重测一次）
   useLayoutEffect(() => {
     const probe = measureRef.current
     const stage = stageRef.current
-    if (!probe || !stage || avail.w <= 0 || avail.h <= 0 || paragraphs.length === 0) {
+    if (!probe || !stage || contentW <= 0 || avail.h <= 0 || paragraphs.length === 0) {
       setFitPages(null)
       return
     }
-    const padX = MARGIN_PX[prefs.margin]
-    const contentW = Math.max(80, avail.w - padX * 2)
     // 一页一屏：总可用高度扣除上下内边距 + 安全余量 + 底部导航栏高度
     // （导航栏为 fixed 浮层，弹出时会盖住底部，故分页末行必须预留其高度，严禁被遮挡/截断）
-    const pageH = Math.max(60, avail.h - PAGE_PAD_Y - PAGE_SAFETY - NAV_RESERVE)
     probe.style.width = `${contentW}px`
     probe.style.fontSize = `${prefs.fontSize}px`
     probe.style.lineHeight = String(prefs.lineHeight)
     probe.style.fontFamily = FONT_STACKS[prefs.fontFamily]
+    let last = { para: -1, start: 0, end: 0, height: 0 }
     const heightOf = (para: number, start: number, end: number) => {
+      if (hasFrontispiece && para===2) return plateSize * 22
+      if (para === last.para && start === last.start && end === last.end) return last.height
       probe.style.textIndent = prefs.indent && start === 0 ? `${INDENT_PX}px` : '0'
       // 必须测量**真实渲染出来的字符串**：正文按分句渲染、句间以一个空格拼接
       const raw = (paragraphs[para] ?? '').slice(start, end)
       probe.textContent = `${splitSentences(raw, { crossLanguage: true }).join(' ')} `
-      return probe.offsetHeight
+      const height = probe.getBoundingClientRect().height
+      last = { para, start, end, height }
+      return height
     }
     const pages = packByHeight(paragraphs, heightOf, pageH)
     probe.textContent = ''
+    const oldPage = doc?.last_page ?? doc?.dictation?.page ?? 0
+    const previous = positionRef.current
+    const anchor = previous && previous.id === doc?.id ? previous :
+      doc?.last_position ?? fallbackPages[oldPage]?.frags[0]
+    setPage(pageForPosition(pages, anchor ?? { para: -1, start: 0 }, oldPage))
     setFitPages(pages)
   }, [
     paragraphs,
+    doc?.id,
+    doc?.last_page,
+    doc?.last_position?.para,
+    doc?.last_position?.start,
+    doc?.dictation?.page,
+    fallbackPages,
     prefs.fontSize,
     prefs.lineHeight,
     prefs.margin,
     prefs.fontFamily,
     prefs.indent,
-    avail.w,
+    contentW,
+    avail.top,
     avail.h,
     fontsReady,
   ])
 
-  // 测量未就绪时的兜底：字符预算分页（整段不拆）
-  const fallbackPages = useMemo<FitPage[]>(
-    () => wholeParaPages(paragraphs, paginate(paragraphs)),
-    [paragraphs],
-  )
   const pages = fitPages && fitPages.length > 0 ? fitPages : fallbackPages
   const pageCount = pages.length
 
@@ -469,38 +517,22 @@ export function Reader() {
   const basePara = pageParas[0] ?? 0
   const lastPara = pageParas[pageParas.length - 1] ?? 0
 
-  /** 阅读位置锚定：重新分页后停在原来的段落，不跳页 */
-  const anchorRef = useRef<number | undefined>(undefined)
-  const anchorInitRef = useRef(false)
-  // ① 重新分页后：用「上一次提交记录的首段」锚回原位置（声明在②之前，先读到旧锚）
-  useEffect(() => {
-    if (!anchorInitRef.current) {
-      anchorInitRef.current = true
-      return
-    }
-    const a = anchorRef.current
-    if (a === undefined) return
-    setPage(paraPage[a] ?? 0)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pages])
-  // ② 记录当前页首段（供①锚定用）
-  useEffect(() => {
-    anchorRef.current = pageParas[0]
-  }, [pageParas])
+  useLayoutEffect(() => {
+    const first = fitPages?.[page]?.frags[0]
+    if (!doc || !fitPages || !first || isPendingDiscoveredBody(doc)) return
+    // 保留原字符，反复缩放窗口不会逐页向前漂移。用户翻页后才选择新的首字符。
+    const prev = positionRef.current
+    const saved = prev?.id === doc.id ? prev : doc.last_position
+    const { para, start } = saved && pageContains(fitPages[page], saved) ? saved : first
+    positionRef.current = { id: doc.id, para, start }
+    void updateReadingPage(doc.id, page, { para, start })
+  }, [doc?.id, page, fitPages])
 
-  const restoredForRef = useRef<string | null>(null)
-  useEffect(() => {
-    if (!doc || paragraphs.length === 0) return
-    if (restoredForRef.current === doc.id) return
-    restoredForRef.current = doc.id
-    setPage(Math.min(Math.max(doc.last_page ?? 0, 0), Math.max(0, pages.length - 1)))
+  useLayoutEffect(() => {
+    // 只在重排或进入滚动模式时定位，避免正常滚动触发回跳。
+    if (fitPages && prefs.pageMode === 'scroll' && mode === 'read') flipRef.current?.scrollToPage(page)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [doc?.id, paragraphs.length, pages.length])
-
-  useEffect(() => {
-    if (!doc || isPendingDiscoveredBody(doc)) return
-    updateReadingPage(doc.id, page)
-  }, [doc?.id, page])
+  }, [fitPages, prefs.pageMode, mode])
 
   useEffect(() => {
     if (!doc || isPendingDiscoveredBody(doc)) return
@@ -539,7 +571,6 @@ export function Reader() {
     setManualKeys(p.manualKeys ?? [])
     setSeed(p.seed ?? 1)
     setValues(p.values ?? {})
-    if (p.page !== undefined) setPage(Math.max(0, p.page))
   }, [doc])
 
   useEffect(() => {
@@ -861,6 +892,11 @@ export function Reader() {
   useEffect(() => {
     if (mode !== 'read') return
     function onKey(e: KeyboardEvent) {
+      if (location.hash === '#details' || document.querySelector('dialog[open]')) return
+      if (mapOpen) {
+        if (e.key === 'Escape') closeMap()
+        return
+      }
       if (e.key === 'Escape') {
         closeAllOverlays()
         return
@@ -871,7 +907,7 @@ export function Reader() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, page, pages.length, prefs.pageMode])
+  }, [mode, page, pages.length, prefs.pageMode, mapOpen, location.hash])
 
   /* ---------------- 划词选区监听 ---------------- */
   useEffect(() => {
@@ -1033,36 +1069,37 @@ export function Reader() {
   }
 
   /* ---------------- 书签 ---------------- */
-  const pageBookmark = useMemo(
-    () => (doc?.bookmarks ?? []).find((b) => b.page === page),
-    [doc?.bookmarks, page],
-  )
+  const bookmarks = useMemo(() => (doc?.bookmarks ?? []).map(b => ({
+    ...b,
+    page: pageForPosition(pages, { para: b.para, start: b.start ?? 0 }, b.page),
+  })), [pages, doc?.bookmarks])
+  const pageBookmark = bookmarks.find(b => b.page === page)
+
+  async function deleteBookmark(bookmarkId: string) {
+    if (!doc) return
+    await removeBookmark(doc.id, bookmarkId)
+    setDoc(current => current?.id === doc.id
+      ? { ...current, bookmarks: current.bookmarks?.filter(b => b.id !== bookmarkId) } : current)
+  }
 
   async function toggleBookmark() {
-    if (!doc) return
-    if (pageBookmark) {
-      await removeBookmark(doc.id, pageBookmark.id)
-      showToast('已移除书签')
-    } else {
-      await addBookmark(doc.id, page, basePara)
-      setRibbonAnim(true)
-      window.setTimeout(() => setRibbonAnim(false), 600)
-      showToast('已加书签，目录里可跳转')
+    if (!doc || savingBookmark.current || mapOpen) return
+    savingBookmark.current = true
+    try {
+      if (pageBookmark) {
+        await deleteBookmark(pageBookmark.id)
+        showToast('已取消书签')
+      } else {
+        const added = await addBookmark(doc.id, page, basePara, pages[page]?.frags[0]?.start ?? 0)
+        setDoc(current => current?.id === doc.id && !current.bookmarks?.some(b => b.id === added.id)
+          ? { ...current, bookmarks: [...(current.bookmarks ?? []), added] } : current)
+        showToast('已添加书签')
+      }
+    } catch {
+      showToast('书签未能保存，请重试')
+    } finally {
+      savingBookmark.current = false
     }
-    setDoc({ ...doc })
-  }
-
-  function stageTouchStart(e: React.TouchEvent) {
-    const t = e.touches[0]
-    const top = rootRef.current?.getBoundingClientRect().top ?? 0
-    pullStartRef.current = { y: t.clientY, inTop: t.clientY - top < 64 }
-  }
-  function stageTouchEnd(e: React.TouchEvent) {
-    const start = pullStartRef.current
-    pullStartRef.current = null
-    if (!start?.inTop || mode !== 'read') return
-    const dy = e.changedTouches[0].clientY - start.y
-    if (dy > 70) void toggleBookmark()
   }
 
   /* ---------------- 默写控制 ---------------- */
@@ -1136,6 +1173,10 @@ export function Reader() {
    * `data-para-start` 记下片段起点，selectionCapture 据此还原整段坐标。
    */
   function renderFragment(frag: { para: number; start: number; end: number }, anns: ReadingAnnotation[]) {
+    if(hasFrontispiece && frag.para===2) return (
+      <pre key="title-plate" data-para={2} data-para-start="0" className="mx-auto w-fit max-w-full"
+        style={{fontSize:plateSize,lineHeight:1.2,whiteSpace:'pre',height:plateSize*22}}>{flatlandTitle}</pre>
+    )
     const full = paragraphs[frag.para] ?? ''
     const text = full.slice(frag.start, frag.end)
     const sents = splitSentences(text, { crossLanguage: true })
@@ -1253,12 +1294,8 @@ export function Reader() {
     if (!pg) return null
     return (
       <article
-        className={cn('reader-page space-y-4 pb-8 pt-4', MARGIN_CLASS[prefs.margin])}
-        style={{
-          fontSize: prefs.fontSize,
-          lineHeight: prefs.lineHeight,
-          fontFamily: FONT_STACKS[prefs.fontFamily],
-        }}
+        className="reader-page mx-auto w-full space-y-4"
+        style={{ ...columnStyle, paddingBottom: PAGE_BOTTOM }}
       >
         {pg.frags.map((f) => renderFragment(f, pageAnns))}
       </article>
@@ -1270,12 +1307,8 @@ export function Reader() {
     const all = annotations ?? []
     return (
       <article
-        className={cn('reader-scroll space-y-4 pb-14 pt-4', MARGIN_CLASS[prefs.margin])}
-        style={{
-          fontSize: prefs.fontSize,
-          lineHeight: prefs.lineHeight,
-          fontFamily: FONT_STACKS[prefs.fontFamily],
-        }}
+        className="reader-scroll mx-auto w-full space-y-4"
+        style={{ ...columnStyle, paddingBottom: NAV_RESERVE + avail.top }}
       >
         {paragraphs.map((_, idx) =>
           renderFragment({ para: idx, start: 0, end: paragraphs[idx].length }, all),
@@ -1315,312 +1348,316 @@ export function Reader() {
   return (
     <div
       ref={rootRef}
-      className={cn('reader-surface flex h-[100dvh] flex-col', `reader-theme-${prefs.theme}`)}
-      onTouchStart={stageTouchStart}
-      onTouchEnd={stageTouchEnd}
+      className={cn('reader-surface flex h-[100dvh] flex-col', doc.type==='book' && 'book-reading', `reader-theme-${prefs.theme}`)}
       data-testid="reader-root"
     >
-      {pageBookmark && <BookmarkRibbon animate={ribbonAnim} />}
-
-      {/* 顶栏（常驻）：返回 / 标题 / 书籍加入书架 / 编辑 / 听书快捷 / 停止 / 倒计时 */}
-      <header className="safe-top shrink-0 border-b border-border/60 bg-card/60 px-3 py-2 backdrop-blur">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => navigate(-1)}
-            aria-label="返回"
-            title="返回"
-            className="text-muted-foreground touch-target"
-          >
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-          <div className="min-w-0 flex-1">
-            <div className="truncate font-semibold">{doc.title}</div>
-            <div className="text-xs reader-muted">
-              {LANG_LABEL[docLang]} · {unitLabel(docLang, doc.word_count)} ·{' '}
-              {doc.type === 'audio'
-                ? (doc.media_type ?? '').startsWith('video/')
-                  ? '视频'
-                  : '音频'
-                : doc.type === 'book'
-                  ? '书籍'
-                  : doc.type === 'transcript'
-                    ? '字幕'
-                    : '文章'}
-              {chapters.length > 0 ? ` · ${chapters.length} 章` : ''} · 第 {page + 1}/{pages.length} 页
-            </div>
-          </div>
-          {/* 仅书籍可加入/移出书架；文章、字幕、音频由 MaterialShelfButton 直接不渲染 */}
-          <MaterialShelfButton
-            doc={doc}
-            onChanged={() => {
-              void getReading(doc.id).then((fresh) => {
-                if (fresh) setDoc(fresh)
-              })
-            }}
-          />
-          <IconAction label="搜索全文" onClick={() => setSearchOpen(true)}>
-            <Search className="h-4 w-4" />
-          </IconAction>
-          {/* 仅「文章」可编辑：导入的书籍（TXT/EPUB）不支持编辑原文 */}
-          {doc.type === 'article' && (
-            <IconAction label="编辑原文" onClick={handleEdit}>
-              <Pencil className="h-4 w-4" />
-            </IconAction>
-          )}
-          {isSpeechSupported() && (
-            <IconAction
-              label={
-                listening
-                  ? paused
-                    ? '继续听书'
-                    : '暂停听书'
-                  : resumeIdx !== null
-                    ? '从上次停下的句子续听'
-                    : '从头听书'
-              }
-              active={listening && !paused}
-              onClick={toggleListen}
+      <div className={cn('reader-paper', mapOpen && 'map-open')} style={doc.type==='book'?{maxWidth:Math.max(776,maxTextWidth+padX*2+96)}:undefined}>
+        <BookmarkRibbon marked={!!pageBookmark} scroll={prefs.pageMode==='scroll'}
+          enabled={mode==='read' && !mapOpen && location.hash!=='#details' && !panelTab && !popup && !pop &&
+            !searchOpen && !thoughtOpen && !translateOpen && !noteDetail}
+          onToggle={()=>void toggleBookmark()} />
+        {/* 书名和章节共用一个详情入口 */}
+        <header className="safe-top shrink-0 border-b border-current/10 px-3 py-2">
+          <div className="reader-toolbar mx-auto flex max-w-3xl flex-wrap items-center gap-1 sm:gap-2">
+            <button
+              onClick={() => mapOpen ? closeMap() : navigate(-1)}
+              aria-label="返回"
+              title="返回"
+              className="text-muted-foreground touch-target"
             >
-              {listening && !paused ? <Pause className="h-4 w-4" /> : <Headphones className="h-4 w-4" />}
+              <ArrowLeft className="h-6 w-6" />
+            </button>
+            {doc.type==='book' ? <ReaderBookTitle doc={doc} first={basePara} last={lastPara}
+              scroll={mode==='read' && prefs.pageMode==='scroll'}
+              onShelfChanged={()=>{ void getReading(doc.id).then(fresh=>{ if(fresh)setDoc(fresh) }) }}/> :
+            <div className="min-w-0 flex-1">
+              <div className="truncate font-semibold">{doc.title}</div>
+              <div className="reader-muted flex flex-wrap items-center gap-x-2 text-xs">
+                <span className="hidden sm:inline">{LANG_LABEL[docLang]} · {unitLabel(docLang, doc.word_count)} ·{' '}
+                {doc.type === 'audio'
+                  ? (doc.media_type ?? '').startsWith('video/')
+                    ? '视频'
+                    : '音频'
+                  : doc.type === 'transcript'
+                      ? '字幕'
+                      : '文章'}
+                {chapters.length > 0 ? ` · ${chapters.length} 章` : ''}</span>
+                <span>第 {page + 1}/{pages.length} 页</span>
+
+              </div>
+            </div>}
+            <IconAction label="搜索全文" onClick={() => setSearchOpen(true)}>
+              <Search className="h-4 w-4" />
             </IconAction>
-          )}
-          {listening && remainingSec !== null && (
-            <span className="shrink-0 rounded-full bg-primary/10 px-2 py-1 text-xs font-semibold tabular-nums text-primary">
-              {fmtDuration(remainingSec * 1000)}
-            </span>
-          )}
-          {listening && (
-            <IconAction label="停止听书" onClick={stopListen}>
-              <Square className="h-4 w-4" />
-            </IconAction>
+            {/* 仅「文章」可编辑：导入的书籍（TXT/EPUB）不支持编辑原文 */}
+            {doc.type === 'article' && (
+              <IconAction label="编辑原文" onClick={handleEdit}>
+                <Pencil className="h-4 w-4" />
+              </IconAction>
+            )}
+            {isSpeechSupported() && (
+              <IconAction
+                label={
+                  listening
+                    ? paused
+                      ? '继续听书'
+                      : '暂停听书'
+                    : resumeIdx !== null
+                      ? '从上次停下的句子续听'
+                      : '从头听书'
+                }
+                secondary={!listening}
+                active={listening && !paused}
+                onClick={toggleListen}
+              >
+                {listening && !paused ? <Pause className="h-4 w-4" /> : <Headphones className="h-4 w-4" />}
+              </IconAction>
+            )}
+            {listening && remainingSec !== null && (
+              <span className="reader-audio-extra shrink-0 rounded-full bg-primary/10 px-2 py-1 text-xs font-semibold tabular-nums text-primary">
+                {fmtDuration(remainingSec * 1000)}
+              </span>
+            )}
+            {listening && (
+              <IconAction secondary label="停止听书" onClick={stopListen}>
+                <Square className="h-4 w-4" />
+              </IconAction>
+            )}
+            {relations && mode==='read' && <button type="button" className="relationship-toggle touch-target"
+              title={mapOpen?'返回原文位置':'人物关系图'}
+              aria-label={mapOpen?'返回原文位置':'人物关系图'} aria-pressed={mapOpen}
+              onClick={switchMap}>
+              {mapOpen?<BookOpenText size={19}/>:<Network size={18}/>}
+            </button>}
+          </div>
+        </header>
+
+        {/* 内容区（固定高度：视口高 - 顶栏；测量探针也挂在这里） */}
+        <div
+          ref={stageRef}
+          className="relative flex min-h-0 flex-1 flex-col"
+          style={brightness}
+          onContextMenu={(e) => {
+            // 划词：屏蔽系统原生「复制 / 搜索」菜单，只允许自定义划词弹窗
+            const t = e.target as HTMLElement
+            if (t.closest('input,textarea,[contenteditable="true"]')) return
+            e.preventDefault()
+          }}
+        >
+          <div ref={measureRef} className="measure-probe" aria-hidden />
+          {mapOpen && relations && <RelationshipPage map={relations}/>}
+
+          {mode === 'read' ? (
+            <PageFlipContainer
+              pageMode={prefs.pageMode}
+              page={page}
+              pageCount={pages.length}
+              gesturesDisabled={
+                mapOpen || popup !== null ||
+                panelTab !== null ||
+                navOpen ||
+                translateOpen ||
+                thoughtOpen ||
+                searchOpen ||
+                pop !== null
+              }
+              onPage={handlePageCommit}
+              onTapCenter={togglePanel}
+              renderPage={renderPageContent}
+              renderScroll={renderScrollContent}
+              handleRef={flipRef}
+            />
+          ) : (
+            <div
+              className="reader-nobar min-h-0 flex-1 overflow-y-auto px-4 pb-14 pt-4"
+              onClick={(e) => {
+                const t = e.target as HTMLElement
+                if (t.closest('input,textarea,button,select,a,label,[data-no-chrome]')) return
+                togglePanel()
+              }}
+            >
+              <div className="mx-auto max-w-2xl space-y-4">
+                {/* 记忆栏（顺序：计时 → 循环 → 显隐 → 选择 → 清空） */}
+                <div className="flex items-center gap-2">
+                  <MemoTimer
+                    running={memoRunning}
+                    seconds={memoSeconds}
+                    onToggle={() => setMemoRunning((r) => !r)}
+                  />
+                  <IconAction label="清空本页" onClick={resetPage}>
+                    <IconReset className="h-4 w-4" />
+                  </IconAction>
+                  <IconAction
+                    label={revealHidden ? '闭眼：隐藏答案' : '睁眼：显示答案'}
+                    active={revealHidden}
+                    onClick={() => setRevealHidden((v) => !v)}
+                  >
+                    {revealHidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </IconAction>
+                  {maskConfig.mode === 'manual' && (
+                    <>
+                      <IconAction
+                        label={selecting ? '完成选择' : '开始选择'}
+                        active={selecting}
+                        onClick={() =>
+                          setSelecting((s) => {
+                            const next = !s
+                            // 点锁（完成选择）→ 自动开始计时
+                            if (!next) setMemoRunning(true)
+                            return next
+                          })
+                        }
+                      >
+                        {selecting ? <Lock className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />}
+                      </IconAction>
+                      {manualKeys.length > 0 && (
+                        <IconAction label="清空选择" onClick={() => setManualKeys([])}>
+                          <IconBroom className="h-4 w-4" />
+                        </IconAction>
+                      )}
+                    </>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <Badge>
+                    已填 {stats.filled}/{stats.total}
+                  </Badge>
+                  <Badge className="bg-emerald-500/15 text-emerald-700">正确 {stats.correct}</Badge>
+                  {stats.wrong > 0 && (
+                    <Badge className="bg-rose-500/15 text-rose-700">错误 {stats.wrong}</Badge>
+                  )}
+                  <Badge>{stats.accuracy}% 正确率</Badge>
+                </div>
+
+                <div className="rounded-xl bg-secondary/40 p-3">
+                  {selecting && maskConfig.mode === 'manual' && (
+                    <p className="mb-3 rounded-lg bg-primary/10 px-3 py-2 text-xs text-primary">
+                      选择阶段：点按或横向滑动选词（再滑一次即取消），完成后点「完成选择」开始默写。
+                    </p>
+                  )}
+                  <InlineDictation
+                    paragraphs={pageParagraphs}
+                    hidden={hidden}
+                    values={localValues}
+                    lang={docLang}
+                    onChange={handleSlotChange}
+                    selectable={maskConfig.mode === 'manual'}
+                    selecting={selecting && maskConfig.mode === 'manual'}
+                    onToggleSlot={handleToggleSlot}
+                    reveal={revealHidden}
+                    onInputFocus={() => {
+                      // 手动暂停后光标进入输入框 → 自动继续计时
+                      setMemoRunning(true)
+                    }}
+                  />
+                </div>
+
+                <Button variant="primary" className="w-full" onClick={() => setShowCompare((v) => !v)}>
+                  <Eye className="h-4 w-4" /> {showCompare ? '收起对照' : '核验本页'}
+                </Button>
+
+                {showCompare && (
+                  <div className="space-y-2 rounded-xl border border-border p-3">
+                    <article className="space-y-3 text-[16px] leading-7">
+                      {pageParagraphs.map((p, pi) => (
+                        <p key={pi} className="whitespace-pre-wrap break-words">
+                          {tokenize(p, docLang).map((tk, ti) => {
+                            const k = slotKey(pi, ti)
+                            if (!hidden.has(k)) return <span key={k}>{tk.t}</span>
+                            const st = inlineState(tk.t, localValues[k] ?? '')
+                            return (
+                              <span
+                                key={k}
+                                className={cn(
+                                  'rounded px-0.5',
+                                  st === 'ok' && 'text-emerald-600',
+                                  st === 'wrong' && 'memo-wrong',
+                                  st === 'typing' && 'text-primary',
+                                  st === 'empty' && 'text-muted-foreground/60 underline decoration-dotted',
+                                )}
+                              >
+                                {tk.t}
+                              </span>
+                            )
+                          })}
+                        </p>
+                      ))}
+                    </article>
+                    <p className="text-xs reader-muted">
+                      绿色=写对 · 红色=写错 · 蓝色=写到一半 · 虚线下划线=未填
+                    </p>
+                  </div>
+                )}
+
+                <div className="rounded-xl border border-border p-3">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-sm font-semibold">录音背诵</span>
+                    {recording && (
+                      <span className="font-mono text-xs text-rose-600">
+                        ● 录制中 {fmtDuration(recSeconds * 1000)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex gap-2">
+                    {!recording ? (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        className="flex-1"
+                        disabled={!isRecordingSupported()}
+                        onClick={startRec}
+                      >
+                        <Mic className="h-4 w-4" /> {recs.length ? '继续录制' : '开始录音'}
+                      </Button>
+                    ) : (
+                      <Button variant="accent" size="sm" className="flex-1" onClick={stopRec}>
+                        <Square className="h-4 w-4" /> 结束并保存
+                      </Button>
+                    )}
+                    {recording && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          recorderRef.current?.cancel()
+                          setRecording(false)
+                        }}
+                      >
+                        取消
+                      </Button>
+                    )}
+                  </div>
+                  {!isRecordingSupported() && (
+                    <p className="mt-2 text-xs reader-muted">
+                      {(() => {
+                        const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
+                        if (/Android/i.test(ua) && /Quark|UCBrowser|UCWEB|AliApp/i.test(ua)) {
+                          return '夸克/UC 浏览器不支持录音，请用 Chrome / Edge / Safari 打开本页。'
+                        }
+                        return '当前浏览器不支持录音（可换 Chrome / Edge 试试）。'
+                      })()}
+                    </p>
+                  )}
+                  {recError && <p className="mt-2 text-xs text-rose-600">{recError}</p>}
+
+                  {recs.length > 0 && (
+                    <ul className="mt-3 space-y-2">
+                      {recs.map((r) => (
+                        <RecitationRow key={r.id} rec={r} onDelete={() => removeRec(r.id)} />
+                      ))}
+                    </ul>
+                  )}
+                  {recs.length === 0 && !recording && (
+                    <p className="mt-2 text-xs reader-muted">
+                      录下的音频保存在本机，并自动归档到「我的 → 背诵」，可回放、可删除、可继续录制。
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
           )}
         </div>
-      </header>
-
-      {/* 内容区（固定高度：视口高 - 顶栏；测量探针也挂在这里） */}
-      <div
-        ref={stageRef}
-        className="relative flex min-h-0 flex-1 flex-col"
-        style={brightness}
-        onContextMenu={(e) => {
-          // 划词：屏蔽系统原生「复制 / 搜索」菜单，只允许自定义划词弹窗
-          const t = e.target as HTMLElement
-          if (t.closest('input,textarea,[contenteditable="true"]')) return
-          e.preventDefault()
-        }}
-      >
-        <div ref={measureRef} className="measure-probe" aria-hidden />
-
-        {mode === 'read' ? (
-          <PageFlipContainer
-            pageMode={prefs.pageMode}
-            page={page}
-            pageCount={pages.length}
-            gesturesDisabled={
-              popup !== null ||
-              panelTab !== null ||
-              navOpen ||
-              translateOpen ||
-              thoughtOpen ||
-              searchOpen ||
-              pop !== null
-            }
-            onPage={handlePageCommit}
-            onTapCenter={togglePanel}
-            renderPage={renderPageContent}
-            renderScroll={renderScrollContent}
-            handleRef={flipRef}
-          />
-        ) : (
-          <div
-            className="reader-nobar min-h-0 flex-1 overflow-y-auto px-4 pb-14 pt-4"
-            onClick={(e) => {
-              const t = e.target as HTMLElement
-              if (t.closest('input,textarea,button,select,a,label,[data-no-chrome]')) return
-              togglePanel()
-            }}
-          >
-            <div className="space-y-4">
-              {/* 记忆栏（顺序：计时 → 循环 → 显隐 → 选择 → 清空） */}
-              <div className="flex items-center gap-2">
-                <MemoTimer
-                  running={memoRunning}
-                  seconds={memoSeconds}
-                  onToggle={() => setMemoRunning((r) => !r)}
-                />
-                <IconAction label="清空本页" onClick={resetPage}>
-                  <IconReset className="h-4 w-4" />
-                </IconAction>
-                <IconAction
-                  label={revealHidden ? '闭眼：隐藏答案' : '睁眼：显示答案'}
-                  active={revealHidden}
-                  onClick={() => setRevealHidden((v) => !v)}
-                >
-                  {revealHidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </IconAction>
-                {maskConfig.mode === 'manual' && (
-                  <>
-                    <IconAction
-                      label={selecting ? '完成选择' : '开始选择'}
-                      active={selecting}
-                      onClick={() =>
-                        setSelecting((s) => {
-                          const next = !s
-                          // 点锁（完成选择）→ 自动开始计时
-                          if (!next) setMemoRunning(true)
-                          return next
-                        })
-                      }
-                    >
-                      {selecting ? <Lock className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />}
-                    </IconAction>
-                    {manualKeys.length > 0 && (
-                      <IconAction label="清空选择" onClick={() => setManualKeys([])}>
-                        <IconBroom className="h-4 w-4" />
-                      </IconAction>
-                    )}
-                  </>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <Badge>
-                  已填 {stats.filled}/{stats.total}
-                </Badge>
-                <Badge className="bg-emerald-500/15 text-emerald-700">正确 {stats.correct}</Badge>
-                {stats.wrong > 0 && (
-                  <Badge className="bg-rose-500/15 text-rose-700">错误 {stats.wrong}</Badge>
-                )}
-                <Badge>{stats.accuracy}% 正确率</Badge>
-              </div>
-
-              <div className="rounded-xl bg-secondary/40 p-3">
-                {selecting && maskConfig.mode === 'manual' && (
-                  <p className="mb-3 rounded-lg bg-primary/10 px-3 py-2 text-xs text-primary">
-                    选择阶段：点按或横向滑动选词（再滑一次即取消），完成后点「完成选择」开始默写。
-                  </p>
-                )}
-                <InlineDictation
-                  paragraphs={pageParagraphs}
-                  hidden={hidden}
-                  values={localValues}
-                  lang={docLang}
-                  onChange={handleSlotChange}
-                  selectable={maskConfig.mode === 'manual'}
-                  selecting={selecting && maskConfig.mode === 'manual'}
-                  onToggleSlot={handleToggleSlot}
-                  reveal={revealHidden}
-                  onInputFocus={() => {
-                    // 手动暂停后光标进入输入框 → 自动继续计时
-                    setMemoRunning(true)
-                  }}
-                />
-              </div>
-
-              <Button variant="primary" className="w-full" onClick={() => setShowCompare((v) => !v)}>
-                <Eye className="h-4 w-4" /> {showCompare ? '收起对照' : '核验本页'}
-              </Button>
-
-              {showCompare && (
-                <div className="space-y-2 rounded-xl border border-border p-3">
-                  <article className="space-y-3 text-[16px] leading-7">
-                    {pageParagraphs.map((p, pi) => (
-                      <p key={pi} className="whitespace-pre-wrap break-words">
-                        {tokenize(p, docLang).map((tk, ti) => {
-                          const k = slotKey(pi, ti)
-                          if (!hidden.has(k)) return <span key={k}>{tk.t}</span>
-                          const st = inlineState(tk.t, localValues[k] ?? '')
-                          return (
-                            <span
-                              key={k}
-                              className={cn(
-                                'rounded px-0.5',
-                                st === 'ok' && 'text-emerald-600',
-                                st === 'wrong' && 'memo-wrong',
-                                st === 'typing' && 'text-primary',
-                                st === 'empty' && 'text-muted-foreground/60 underline decoration-dotted',
-                              )}
-                            >
-                              {tk.t}
-                            </span>
-                          )
-                        })}
-                      </p>
-                    ))}
-                  </article>
-                  <p className="text-xs reader-muted">
-                    绿色=写对 · 红色=写错 · 蓝色=写到一半 · 虚线下划线=未填
-                  </p>
-                </div>
-              )}
-
-              <div className="rounded-xl border border-border p-3">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-sm font-semibold">录音背诵</span>
-                  {recording && (
-                    <span className="font-mono text-xs text-rose-600">
-                      ● 录制中 {fmtDuration(recSeconds * 1000)}
-                    </span>
-                  )}
-                </div>
-                <div className="flex gap-2">
-                  {!recording ? (
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      className="flex-1"
-                      disabled={!isRecordingSupported()}
-                      onClick={startRec}
-                    >
-                      <Mic className="h-4 w-4" /> {recs.length ? '继续录制' : '开始录音'}
-                    </Button>
-                  ) : (
-                    <Button variant="accent" size="sm" className="flex-1" onClick={stopRec}>
-                      <Square className="h-4 w-4" /> 结束并保存
-                    </Button>
-                  )}
-                  {recording && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        recorderRef.current?.cancel()
-                        setRecording(false)
-                      }}
-                    >
-                      取消
-                    </Button>
-                  )}
-                </div>
-                {!isRecordingSupported() && (
-                  <p className="mt-2 text-xs reader-muted">
-                    {(() => {
-                      const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
-                      if (/Android/i.test(ua) && /Quark|UCBrowser|UCWEB|AliApp/i.test(ua)) {
-                        return '夸克/UC 浏览器不支持录音，请用 Chrome / Edge / Safari 打开本页。'
-                      }
-                      return '当前浏览器不支持录音（可换 Chrome / Edge 试试）。'
-                    })()}
-                  </p>
-                )}
-                {recError && <p className="mt-2 text-xs text-rose-600">{recError}</p>}
-
-                {recs.length > 0 && (
-                  <ul className="mt-3 space-y-2">
-                    {recs.map((r) => (
-                      <RecitationRow key={r.id} rec={r} onDelete={() => removeRec(r.id)} />
-                    ))}
-                  </ul>
-                )}
-                {recs.length === 0 && !recording && (
-                  <p className="mt-2 text-xs reader-muted">
-                    录下的音频保存在本机，并自动归档到「我的 → 背诵」，可回放、可删除、可继续录制。
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* 全局遮罩：点击空白处清空所有弹窗（导航栏 / 设置面板 / 划线菜单），恢复纯阅读 */}
@@ -1661,17 +1698,17 @@ export function Reader() {
         toc={{
           page,
           chapters: chapterItems,
-          bookmarks: doc.bookmarks ?? [],
+          bookmarks,
           pageBookmark,
           paraPreview: (p) => paragraphs[p]?.slice(0, 24) ?? `第 ${page + 1} 页`,
           onToggleBookmark: () => void toggleBookmark(),
           onJumpPage: (p) => gotoPage(p),
-          onRemoveBookmark: (id) => void removeBookmark(doc.id, id).then(() => setDoc({ ...doc })),
+          onRemoveBookmark: (id) => void deleteBookmark(id),
         }}
         notes={{
           annotations,
           onJump: (a) => {
-            gotoPage(a.page)
+            gotoPage(pageForPosition(pages, a, a.page))
             closePanel()
           },
           onDelete: (aid) => void deleteAnnotation(aid).then(loadAnnotations),
@@ -1758,6 +1795,7 @@ export function Reader() {
           rect={popup.rect}
           defaultStyle={lastStyleRef.current}
           defaultColor={lastColorRef.current}
+          practiceText={popup.text}
           onListen={handleListenSelection}
           onCopy={handleCopySelection}
           onTranslate={() => void handleTranslateSelection()}

@@ -1,11 +1,11 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useMemo } from 'react'
 import { createPortal } from 'react-dom'
-import { Loader2, Volume2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { IconForward } from '@/components/icons/shushu'
 import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import type { ContentWord } from '@/data/types'
 import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
-import { speakFocused, isSpeechSupported } from '@/lib/speech'
 import { parseDefinitionZh } from '@/lib/wordSense'
 
 /**
@@ -87,7 +87,7 @@ export function WordPopover({
       />
       <div
         className="fixed z-50 select-text rounded-xl border border-border bg-card p-3 shadow-soft"
-        style={{ left, top, width: WIDTH, touchAction: 'auto' }}
+        style={{ left, top, maxHeight: vh - top - 8, overflowY: "auto", width: Math.min(WIDTH, vw - 16), touchAction: 'auto' }}
         data-testid="word-popover"
         {...shield}
         onPointerDown={(e) => e.stopPropagation()}
@@ -95,20 +95,10 @@ export function WordPopover({
         onPointerUp={(e) => e.stopPropagation()}
         onPointerCancel={(e) => e.stopPropagation()}
       >
-        <div className="flex items-baseline gap-2">
-          <span className="text-lg font-semibold text-foreground">{raw}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="break-all text-lg font-semibold text-foreground">{raw}</span>
           {data?.ipa ? <span className="text-xs text-muted-foreground">/{data.ipa}/</span> : null}
-          {target && isSpeechSupported() ? (
-            <button
-              type="button"
-              onClick={() => void speakFocused(target, false)}
-              className="ml-auto flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-primary"
-              aria-label="朗读这个单词"
-              title="朗读"
-            >
-              <Volume2 className="h-3.5 w-3.5" />
-            </button>
-          ) : null}
+          <PracticeTools text={raw} />
         </div>
 
         <div className="mt-1.5 min-h-[42px] text-sm leading-relaxed text-foreground">

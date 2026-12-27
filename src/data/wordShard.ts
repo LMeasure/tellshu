@@ -1,13 +1,9 @@
 /**
  * 单词微词分片（详情 / 阅读器查词）
  * ------------------------------------------------------------------
- * 整本词书是 5–10MB。打开一个词只应下载该词所在的前缀分片
- * （`words/<三位>.json`，由 scripts/build_word_shards.py 从现有词本切出）。
- *
- * 分片键必须与生成脚本一致：NFKD、小写、只留 a–z、取前 3 位，不足补 `_`。
- *   book → boo，a → a__，be → be_，father-in-law → fat，blasé → bla
- *
- * `words/index.json` 只声明分片方案（kind / prefix_len），不含词条。
+ * 先读 words/index.json 确认格式。foundation-v1 使用 UTF-8 FNV-1a
+ * 高 12 位定位到 4096 个分片，分片内部再按完整拼写查找。
+ * 旧版 word-shards 保留 NFKD、三字母前缀规则。
  * 清单 404 / HTML（还没上传到 R2，或 Pages 把路径回落成首页）时，
  * 调用方可以回退到旧的「按词本」路径；清单就绪而该词不在分片里，就是未收录。
  */
@@ -50,15 +46,29 @@ export type WordShardRead =
 /** 'ready' 分片已发布；'missing' 部署里没有这套分片；'unavailable' 这次没读到（不断言未收录）。 */
 export type WordShardManifestState = 'ready' | 'missing' | 'unavailable'
 
+let foundation = false
+
+export function foundationKey(word: string) {
+  const normalized = word.trim().toLowerCase().replace(/’/g, "'")
+  let hash = 2166136261
+  for (const byte of new TextEncoder().encode(normalized)) {
+    hash = Math.imul(hash ^ byte, 16777619)
+  }
+  return (hash >>> 20).toString(16).padStart(3, '0')
+}
+
 let manifestState: 'ready' | 'missing' | null = null
 let manifestInflight: Promise<WordShardManifestState> | null = null
 
 export function resetWordShardCache(): void {
+  foundation = false
   manifestState = null
   manifestInflight = null
 }
 
 function manifestFrom(data: WordShardManifest | null): 'ready' | 'missing' {
+  foundation = data?.kind === 'foundation-v1' && data.shards === 4096
+  if (foundation) return 'ready'
   if (data && data.kind === 'word-shards' && data.prefix_len === WORD_SHARD_PREFIX_LEN) {
     return 'ready'
   }
@@ -70,7 +80,8 @@ export function loadWordShardManifest(): Promise<WordShardManifestState> {
   if (manifestState) return Promise.resolve(manifestState)
   if (manifestInflight) return manifestInflight
   const pending = fetchJson<WordShardManifest>(WORD_SHARD_MANIFEST).then((result) => {
-    if (manifestInflight === pending) manifestInflight = null
+    if (manifestInflight !== pending) return 'unavailable'
+    manifestInflight = null
     if (result.ok) {
       const state = manifestFrom(result.data)
       manifestState = state
@@ -97,32 +108,25 @@ function pickWord(rows: unknown, query: string): ContentWord | null {
   return null
 }
 
-/**
- * 读这个词的微词分片。
- * 清单与分片并行发出：清单未就绪时丢掉分片结果，让调用方走旧路径；
- * 清单就绪后只信分片，不再为「未收录」去拉整本。
- */
+/** 清单决定使用百万词库还是兼容旧版三字母分片。 */
 export async function readWordShard(word: string): Promise<WordShardRead> {
   const q = word.trim().toLowerCase()
   if (!q) return { state: 'absent' }
-  if (manifestState === 'missing') return { state: 'unavailable' }
-
-  const rel = wordShardRel(q)
-  if (manifestState === 'ready') {
-    const shard = await fetchJson<unknown>(rel, { timeoutMs: 8_000 })
-    if (!shard.ok) {
-      if (shard.reason === 'http' && (shard.status === 404 || shard.status === 403)) return { state: 'absent' }
+  if (await loadWordShardManifest() !== 'ready') return { state: 'unavailable' }
+  if (foundation) {
+    const key = q.replace(/’/g, "'")
+    const shard = await fetchJson<Record<string, ContentWord>>(
+      'foundation/' + foundationKey(key) + '.json', { timeoutMs: 8000 },
+    )
+    if (!shard.ok || !shard.data || typeof shard.data !== 'object' || Array.isArray(shard.data)) {
       return { state: 'unavailable' }
     }
-    const hit = pickWord(shard.data, q)
-    return hit ? { state: 'hit', word: hit } : { state: 'absent' }
+    const row = Object.prototype.hasOwnProperty.call(shard.data, key) && shard.data[key]
+    if (!row) return { state: 'absent' }
+    return typeof row.word === 'string' && row.word.toLowerCase().replace(/’/g, "'") === key
+      ? { state: 'hit', word: row } : { state: 'unavailable' }
   }
-
-  const [manifest, shard] = await Promise.all([
-    loadWordShardManifest(),
-    fetchJson<unknown>(rel, { timeoutMs: 8_000 }),
-  ])
-  if (manifest !== 'ready') return { state: 'unavailable' }
+  const shard = await fetchJson<unknown>(wordShardRel(q), { timeoutMs: 8000 })
   if (!shard.ok) {
     if (shard.reason === 'http' && (shard.status === 404 || shard.status === 403)) return { state: 'absent' }
     return { state: 'unavailable' }

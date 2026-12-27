@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Copy, Highlighter, Languages, MessageSquarePlus, Volume2, Mail } from 'lucide-react'
 import {
@@ -28,6 +29,7 @@ interface Props {
   rect: DOMRect
   defaultStyle: AnnotationStyle
   defaultColor: AnnotationColor
+  practiceText?: string
   onListen: () => void
   onCopy: () => void
   /** 翻译选中文字（本地语料精确查找，查不到显示未收录） */
@@ -48,6 +50,7 @@ export function SelectionPopup({
   rect,
   defaultStyle,
   defaultColor,
+  practiceText,
   onListen,
   onCopy,
   onTranslate,
@@ -112,6 +115,13 @@ export function SelectionPopup({
         <PopBtn icon={MessageSquarePlus} label="写想法" onClick={onThought} />
         <PopBtn icon={Mail} label="反馈" onClick={onFeedback} />
       </div>
+
+      {practiceText && /[a-z]/i.test(practiceText) && practiceText.length <= 500 && (
+        <div className="mt-1 flex items-center justify-between border-t border-border px-2 pt-1">
+          <span className="text-xs text-muted-foreground">选文朗读与跟读</span>
+          <PracticeTools text={practiceText} />
+        </div>
+      )}
 
       {/* 划线行：三种样式 + 五种颜色，点按即应用（记住最近一次选择）；单行不换行 */}
       {styleOpen && (

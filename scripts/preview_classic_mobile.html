@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>述树 · 手机排版预览</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#e9f0e9;color:#203c31;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+  main {display:flex;flex-direction:column;align-items:center;min-height:100dvh}
+  header {display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;flex-wrap:wrap}
+  h1 {font:600 18px/1.4 Georgia,"Songti SC",serif;letter-spacing:.06em;margin:0 8px 0 0}
+  select,button,a {font:inherit;color:#10553e;background:#ffffffa8;padding:0 14px;min-height:44px;
+    border:1px solid #19493422;border-radius:12px;cursor:pointer}
+  a {display:inline-flex;align-items:center;text-decoration:none}
+  button:hover,select:hover,a:hover {background:#fff}
+  :focus-visible {outline:2px solid #16583e;outline-offset:2px}
+  #surface {position:relative;border-radius:24px;box-shadow:0 0 0 6px #263931,0 20px 48px #203c312a;margin:9px 0 20px}
+  iframe {display:block;position:absolute;top:0;left:0;transform-origin:top left;border:0;background:#fffdf6}
+  @media(max-width:540px){h1{display:none}header{gap:5px}select,button,a{padding:0 6px;font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>述树 · 手机预览</h1>
+    <select aria-label="屏幕尺寸">
+      <option>320 × 568</option><option>360 × 800</option>
+      <option selected>390 × 844</option><option>430 × 932</option>
+    </select>
+    <button type="button" aria-pressed="false">切换横屏</button>
+    <a href="/discover?tab=classics">电脑端</a>
+  </header>
+  <div id="surface"><iframe title="述树书城" src="/discover?tab=classics"></iframe></div>
+</main>
+<script>
+  const select=document.querySelector('select'), rotate=document.querySelector('button')
+  const frame=document.querySelector('iframe'), surface=document.querySelector('#surface')
+  const header=document.querySelector('header')
+  let wide=false
+  function fit(){
+    let [w,h]=select.value.split(' × ').map(Number)
+    if(wide)[w,h]=[h,w]
+    const scale=Math.min(1,(innerWidth-32)/w,Math.max(200,innerHeight-header.offsetHeight-34)/h)
+    surface.style.width=(w*scale)+'px'
+    surface.style.height=(h*scale)+'px'
+    frame.width=String(w)
+    frame.height=String(h)
+    frame.style.transform='scale('+scale+')'
+    frame.style.borderRadius=(24/scale)+'px'
+  }
+  select.addEventListener('change',fit)
+  rotate.addEventListener('click',()=>{
+    wide=!wide
+    rotate.textContent=wide?'切换竖屏':'切换横屏'
+    rotate.setAttribute('aria-pressed',String(wide))
+    fit()
+  })
+  window.addEventListener('resize',fit)
+  fit()
+</script>
+</body>
+</html>

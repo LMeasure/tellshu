@@ -1,0 +1,7550 @@
+{
+ "1001": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1001.txt",
+  "repo": "GITenberg/Divine-Comedy-Longfellow-s-Translation-Hell_1001",
+  "sha": "729dc380639b1041d6a42daaf5efb4154bf9ab17",
+  "unique": 5454,
+  "words": 38298
+ },
+ "10031": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "10031.txt",
+  "repo": "GITenberg/The-Complete-Poetical-Works-of-Edgar-Allan-Poe--13-Including-Essays-on-Poetry_10031",
+  "sha": "a3e5c4bd0a47eaefac24d00ad5b784e62e4d84e3",
+  "unique": 8360,
+  "words": 61181
+ },
+ "10067": {
+  "enc": "utf-8",
+  "p": "10067.txt",
+  "repo": "GITenberg/The-Mystery-of-the-Boule-Cabinet--A-Detective-Story_10067",
+  "sha": "697555148d6809ea280041039662a1004db695cf",
+  "unique": 5490,
+  "words": 68609
+ },
+ "10094": {
+  "enc": "utf-8",
+  "p": "10094.txt",
+  "repo": "GITenberg/A-Soldier-of-Virginia--A-Tale-of-Colonel-Washington-and-Braddock-s-Defeat_10094",
+  "sha": "4e4b16787497719cc3c121cb571feba9d4f00016",
+  "unique": 6927,
+  "words": 81503
+ },
+ "1013": {
+  "enc": "utf-8",
+  "p": "1013.txt",
+  "repo": "GITenberg/The-First-Men-in-the-Moon_1013",
+  "sha": "555a7e5ccb0479e47a16ceba456f78948e651263",
+  "unique": 7366,
+  "words": 68625
+ },
+ "1022": {
+  "enc": "utf-8",
+  "p": "1022.txt",
+  "repo": "GITenberg/Walking_1022",
+  "sha": "5cd5445c54affb47d6c0660741b15d24b935edaa",
+  "unique": 2876,
+  "words": 12208
+ },
+ "1023": {
+  "enc": "utf-8",
+  "p": "1023.txt",
+  "repo": "GITenberg/Bleak-House_1023",
+  "sha": "09c82395369584e5ee539fd162da95410b40813e",
+  "unique": 16290,
+  "words": 355467
+ },
+ "1024": {
+  "enc": "utf-8",
+  "p": "1024.txt",
+  "repo": "GITenberg/The-Wrecker_1024",
+  "sha": "b9f7d76ff03aef834c31d578b3ccd888c9b3defd",
+  "unique": 12722,
+  "words": 138806
+ },
+ "1028": {
+  "enc": "utf-8",
+  "p": "1028.txt",
+  "repo": "GITenberg/The-Professor_1028",
+  "sha": "45996ced5c6975f12c10cedf0063e2fa346fec18",
+  "unique": 10003,
+  "words": 88796
+ },
+ "1031": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1031-0.txt",
+  "repo": "GITenberg/Charmides-and-Other-Poems_1031",
+  "sha": "db39c427b915b6a870763496e72ddf480697a05a",
+  "unique": 3245,
+  "words": 12332
+ },
+ "1033": {
+  "enc": "utf-8",
+  "p": "1033.txt",
+  "repo": "GITenberg/Rose-o-the-River_1033",
+  "sha": "25643587a706f23d8d1eb264edfc0e3283de640b",
+  "unique": 4923,
+  "words": 27705
+ },
+ "1036": {
+  "enc": "utf-8",
+  "p": "1036.txt",
+  "repo": "GITenberg/Joe-Wilson-and-His-Mates_1036",
+  "sha": "e01320927789eba84504776c63874060239784d3",
+  "unique": 6719,
+  "words": 83977
+ },
+ "1037": {
+  "enc": "utf-8",
+  "p": "1037.txt",
+  "repo": "GITenberg/The-Life-of-John-Bunyan_1037",
+  "sha": "70e956bd671a1c4186d2e934c1151c4810f10574",
+  "unique": 6876,
+  "words": 50275
+ },
+ "10378": {
+  "enc": "utf-8",
+  "p": "10378.txt",
+  "repo": "GITenberg/Autobiography_10378",
+  "sha": "7fabe8f837a2a3da7aa751e3bd27a717671a025b",
+  "unique": 6969,
+  "words": 75140
+ },
+ "1043": {
+  "enc": "utf-8",
+  "p": "1043.txt",
+  "repo": "GITenberg/The-Story-of-Evolution_1043",
+  "sha": "0f23916e6a1b5cb20f292cbdfa149bf8fb5ddb55",
+  "unique": 8399,
+  "words": 106248
+ },
+ "1044": {
+  "enc": "utf-8",
+  "p": "1044-0.txt",
+  "repo": "GITenberg/Extract-from-Captain-Stormfield-s-Visit-to-Heaven_1044",
+  "sha": "bd58efcd0ac77877fb4a52cb310ba363568a6061",
+  "unique": 2421,
+  "words": 15141
+ },
+ "105": {
+  "enc": "utf-8",
+  "p": "105.txt",
+  "repo": "GITenberg/Persuasion_105",
+  "sha": "a67e271e4fb1e9faf5116a1bb25647fe02c40cee",
+  "unique": 5955,
+  "words": 83329
+ },
+ "1050": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1050.txt",
+  "repo": "GITenberg/The-Dark-Lady-of-the-Sonnets_1050",
+  "sha": "9e398f8b450454d4be96fef746fc54f0d1ef12c8",
+  "unique": 3380,
+  "words": 15535
+ },
+ "10541": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "10541.txt",
+  "repo": "GITenberg/Children-s-Classics-in-Dramatic-Form--13-A-Reader-for-the-Fourth-Grade_10541",
+  "sha": "aba56261e035457ef88f7f1b3c97c3595db5d807",
+  "unique": 2417,
+  "words": 24400
+ },
+ "106": {
+  "enc": "utf-8",
+  "p": "106.txt",
+  "repo": "GITenberg/Jungle-Tales-of-Tarzan_106",
+  "sha": "5edb3e1e751dc3dc07875b5a3d1c8b32b2fa7f0a",
+  "unique": 6618,
+  "words": 74407
+ },
+ "1063": {
+  "digest": "bbdb9e08e50d82fe6d5fdbca15f76ac15f2d85787d192c3f8fc2189b57e84efa",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1063.txt",
+  "repo": "GITenberg/The-Cask-of-Amontillado_1063",
+  "sha": "ef24abe3ed1f289dfb47ec837e3b778e2ca19aa3",
+  "unique": 804,
+  "words": 2363
+ },
+ "1064": {
+  "digest": "2043ab31828d2825666abc1ba2d8e32fe33388925560b56b82f37301711b1e81",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1064.txt",
+  "repo": "GITenberg/The-Masque-of-the-Red-Death_1064",
+  "sha": "d5c55103508b2021e72cb7010028588c7059b8b8",
+  "unique": 861,
+  "words": 2450
+ },
+ "1065": {
+  "digest": "013bd99af3740b08a76c4461d30d61f8d977debe78576ecd1b11cbbf63ce2a8c",
+  "enc": "utf-8",
+  "lines": true,
+  "local": true,
+  "p": "1065.txt",
+  "repo": "GITenberg/The-Raven_1065",
+  "sha": "a326a02d21a05b6f69083b0f9a0e07488336133f",
+  "unique": 451,
+  "words": 1114
+ },
+ "1066": {
+  "enc": "utf-8",
+  "p": "1066-0.txt",
+  "repo": "GITenberg/William-the-Conqueror_1066",
+  "sha": "5ca425aedd812aecf74889fe1525dcc647f091aa",
+  "unique": 4883,
+  "words": 57205
+ },
+ "10712": {
+  "enc": "utf-8",
+  "p": "10712.txt",
+  "repo": "GITenberg/White-Jacket--Or-The-World-on-a-Man-of-War_10712",
+  "sha": "1fefaa02560bde2938f16cdd0614577095332943",
+  "unique": 14767,
+  "words": 140341
+ },
+ "1074": {
+  "enc": "utf-8",
+  "p": "1074.txt",
+  "repo": "GITenberg/The-Sea-Wolf_1074",
+  "sha": "36f6b2298e6e7d8ac3d8107aeebdec8d817482af",
+  "unique": 9390,
+  "words": 105919
+ },
+ "108": {
+  "enc": "utf-8",
+  "p": "108.txt",
+  "repo": "GITenberg/The-Return-of-Sherlock-Holmes_108",
+  "sha": "6009b0b6103f816d6b213db50acdb6b602546146",
+  "unique": 8331,
+  "words": 112498
+ },
+ "1080": {
+  "digest": "672d25f303432c012038246b000f9f2dc413a74382860fae0abc1938a1d862d9",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1080.txt",
+  "repo": "GITenberg/A-Modest-Proposal--13-For-preventing-the-children-of-poor-people-in-Ireland-from-being-a-burde__1080",
+  "sha": "a1623b7b2429897882ed26d1800e29de0a56877d",
+  "unique": 1090,
+  "words": 3425
+ },
+ "1081": {
+  "enc": "utf-8",
+  "p": "1081.txt",
+  "repo": "GITenberg/Dead-Souls_1081",
+  "sha": "e3de0793cdb7eed7a239b8f4ec5205d26e89aabc",
+  "unique": 11955,
+  "words": 142595
+ },
+ "1082": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg's Etext of Voyage of The Paper Canoe, by Bishop"
+  ],
+  "p": "1082.txt",
+  "repo": "GITenberg/Voyage-of-the-Paper-Canoe--a-geographical-journey-of-2500-miles-from-Quebec-to-the-Gulf-of-Mex__1082",
+  "sha": "a7dc10ff4f9cc2cfce1618c9d64041e0584096a6",
+  "unique": 9294,
+  "words": 83626
+ },
+ "1083": {
+  "enc": "utf-8",
+  "p": "1083.txt",
+  "repo": "GITenberg/The-Arrow-of-Gold--A-Story-Between-Two-Notes_1083",
+  "sha": "f8a0667762ddf3f9ff32352c15ba57c9640d33b5",
+  "unique": 8714,
+  "words": 107601
+ },
+ "1085": {
+  "enc": "utf-8",
+  "p": "1085.txt",
+  "repo": "GITenberg/Life-of-John-Sterling_1085",
+  "sha": "62cab0e2fd2450de1e21af2913fa532ef539eeeb",
+  "unique": 10381,
+  "words": 88511
+ },
+ "10892": {
+  "enc": "utf-8",
+  "p": "10892.txt",
+  "repo": "GITenberg/Dawn_10892",
+  "sha": "d85d0bbe70774dfaf9dce2ad12ed0cd9fb51e5eb",
+  "unique": 11366,
+  "words": 189743
+ },
+ "1090": {
+  "enc": "utf-8",
+  "p": "1090.txt",
+  "repo": "GITenberg/The-Bickerstaff-Partridge-Papers_1090",
+  "sha": "a1e5677102367c866bd025b13c9086af6660e501",
+  "unique": 2919,
+  "words": 13134
+ },
+ "1092": {
+  "enc": "utf-8",
+  "p": "1092-0.txt",
+  "repo": "GITenberg/The-Description-of-Wales_1092",
+  "sha": "3a5013d524116321a71ef6218bd91db4f6365f52",
+  "unique": 3944,
+  "words": 17772
+ },
+ "1097": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1097.txt",
+  "repo": "GITenberg/Mrs.-Warren-s-Profession_1097",
+  "sha": "c8b31cbafb31bafa9650e38dd67187bedb07bebf",
+  "unique": 4898,
+  "words": 34761
+ },
+ "1098": {
+  "enc": "utf-8",
+  "p": "1098.txt",
+  "repo": "GITenberg/The-Turmoil--A-Novel_1098",
+  "sha": "fd00197b48d3f950bdb90f0ac3b880c424f18287",
+  "unique": 7857,
+  "words": 90497
+ },
+ "11": {
+  "digest": "7e46d206dac6401ddaefea47420c7fdd5c0ce8a462e26f6f829133bb03481d18",
+  "enc": "utf-8",
+  "local": true,
+  "p": "11.txt",
+  "repo": "GITenberg/Alice-s-Adventures-in-Wonderland_11",
+  "sha": "9d73b1d7447b7ddc158b1b157f5f700d21bd2fb7",
+  "unique": 2667,
+  "words": 26563
+ },
+ "110": {
+  "enc": "utf-8",
+  "p": "110.txt",
+  "repo": "GITenberg/Tess-of-the-d-Urbervilles--a-Pure-Woman_110",
+  "sha": "7535866b54a57d84210addb491dc14fee6668934",
+  "unique": 12786,
+  "words": 149727
+ },
+ "11052": {
+  "enc": "utf-8",
+  "p": "11052.txt",
+  "repo": "GITenberg/The-Custom-of-the-Country_11052",
+  "sha": "36e891357b21e613e365da4ae5c138dad67fd5bf",
+  "unique": 11432,
+  "words": 140085
+ },
+ "11136": {
+  "enc": "utf-8",
+  "p": "11136.txt",
+  "repo": "GITenberg/A-Discourse-Upon-the-Origin-and-the-Foundation-of-the-Inequality-Among-Mankind_11136",
+  "sha": "e142d40a538cfe1475cc11003a3d7b980bf1c214",
+  "unique": 3834,
+  "words": 26839
+ },
+ "11231": {
+  "enc": "utf-8",
+  "p": "11231.txt",
+  "repo": "GITenberg/Bartleby-the-Scrivener--A-Story-of-Wall-Street_11231",
+  "sha": "030c4c6326bad7dde9f290c10d568f96bbfbb0bd",
+  "unique": 3052,
+  "words": 14481
+ },
+ "11354": {
+  "enc": "utf-8",
+  "p": "11354.txt",
+  "repo": "GITenberg/The-Irrational-KnotBeing-the-Second-Novel-of-His-Nonage_11354",
+  "sha": "0ce25714e323073c0a4af84a1f25f468498a9f0c",
+  "unique": 9345,
+  "words": 120999
+ },
+ "1142": {
+  "enc": "utf-8",
+  "p": "1142.txt",
+  "repo": "GITenberg/Typhoon_1142",
+  "sha": "37bdbfb7a7d36dd5347113bef599dc48d677806d",
+  "unique": 5025,
+  "words": 31109
+ },
+ "1146": {
+  "enc": "utf-8",
+  "p": "1146.txt",
+  "repo": "GITenberg/The-Journal-of-a-Voyage-to-Lisbon_1146",
+  "sha": "b52c9538c66de71376efc807424ef912721b3a33",
+  "unique": 5705,
+  "words": 45219
+ },
+ "1155": {
+  "enc": "utf-8",
+  "p": "1155.txt",
+  "repo": "GITenberg/The-Secret-Adversary_1155",
+  "sha": "2d79ea2a6ab59ee053b50297bd788e278287d6c1",
+  "unique": 6834,
+  "words": 75824
+ },
+ "1156": {
+  "enc": "utf-8",
+  "p": "1156.txt",
+  "repo": "GITenberg/Babbitt_1156",
+  "sha": "ca5cb3eee88285ba7e590c444a97868edfbba102",
+  "unique": 12925,
+  "words": 123582
+ },
+ "1158": {
+  "enc": "utf-8",
+  "p": "1158.txt",
+  "repo": "GITenberg/Penrod-and-Sam_1158",
+  "sha": "3f6eb0a8208c9d4c7fff7f07da75f05cfd35073a",
+  "unique": 7716,
+  "words": 66813
+ },
+ "1159": {
+  "enc": "utf-8",
+  "p": "1159.txt",
+  "repo": "GITenberg/Fire-Tongue_1159",
+  "sha": "19132f22302c09fa8692e8cde8d5aec9d3684a3f",
+  "unique": 6522,
+  "words": 63841
+ },
+ "11620": {
+  "enc": "utf-8",
+  "p": "11620.txt",
+  "repo": "GITenberg/My-Brilliant-Career_11620",
+  "sha": "b91fab6e58c5bcd2a301c0d483760e69e7d10dea",
+  "unique": 9085,
+  "words": 88816
+ },
+ "1164": {
+  "enc": "utf-8",
+  "p": "1164.txt",
+  "repo": "GITenberg/The-Iron-Heel_1164",
+  "sha": "c0e3e9761afd3d22722e28d8bcd4a4259ef050a6",
+  "unique": 8841,
+  "words": 87957
+ },
+ "11640": {
+  "enc": "utf-8",
+  "p": "11640.txt",
+  "repo": "GITenberg/Love-and-Mr.-Lewisham_11640",
+  "sha": "f61a6eb6f664c63e6f64c5c656aaade857ea5e03",
+  "unique": 7703,
+  "words": 65433
+ },
+ "1168": {
+  "enc": "utf-8",
+  "p": "1168.txt",
+  "repo": "GITenberg/The-Pool-in-the-Desert_1168",
+  "sha": "d1f3041ea397116666e954263ba43b9b1c78ca4b",
+  "unique": 7439,
+  "words": 68495
+ },
+ "1172": {
+  "enc": "utf-8",
+  "p": "1172.txt",
+  "repo": "GITenberg/The-Cavalry-General_1172",
+  "sha": "c521f6e177e69359e9bc1ded0e5dee6eb4a89718",
+  "unique": 2788,
+  "words": 13234
+ },
+ "1177": {
+  "enc": "utf-8",
+  "p": "1177.txt",
+  "repo": "GITenberg/The-Memorabilia_1177",
+  "sha": "08a3de8eabe74a6f89c02f551faa427cda15ad1c",
+  "unique": 7582,
+  "words": 68565
+ },
+ "1182": {
+  "enc": "utf-8",
+  "p": "1182.txt",
+  "repo": "GITenberg/Dope_1182",
+  "sha": "0893e4afb1947e3120f3bb6ed3de0fd98935f38c",
+  "unique": 8966,
+  "words": 88204
+ },
+ "1184": {
+  "enc": "utf-8",
+  "p": "1184.txt",
+  "repo": "GITenberg/The-Count-of-Monte-Cristo_1184",
+  "sha": "83df4dccfdc069470ca8495f21421078b85e9ab7",
+  "unique": 16707,
+  "words": 461081
+ },
+ "11866": {
+  "enc": "utf-8",
+  "p": "11866.txt",
+  "repo": "GITenberg/The-Life-and-Most-Surprising-Adventures-of-Robinson-Crusoe-of-York-Mariner--1801-_11866",
+  "sha": "8fa23de67cb30fd5680f1ead34c99905d7e4d3f2",
+  "unique": 7935,
+  "words": 119772
+ },
+ "119": {
+  "enc": "utf-8",
+  "p": "119.txt",
+  "repo": "GITenberg/A-Tramp-Abroad_119",
+  "sha": "e4d56587d65abe273ae31bee18be8b3caf977d49",
+  "unique": 13759,
+  "words": 158025
+ },
+ "1190": {
+  "enc": "utf-8",
+  "p": "1190.txt",
+  "repo": "GITenberg/The-Jolly-Corner_1190",
+  "sha": "09b1d45321ee2733cb94c4b557b664d08f2ba75e",
+  "unique": 2729,
+  "words": 14368
+ },
+ "11901": {
+  "enc": "utf-8",
+  "p": "11901.txt",
+  "repo": "GITenberg/Tommy-and-Grizel_11901",
+  "sha": "832fb72fe0999514cfa61ecbdc4c16c776eddadf",
+  "unique": 7667,
+  "words": 125665
+ },
+ "1197": {
+  "enc": "utf-8",
+  "p": "1197.txt",
+  "repo": "GITenberg/Taras-Bulba-and-Other-Tales_1197",
+  "sha": "86fc349ee141b5e90991f088360b58aa768bff02",
+  "unique": 9820,
+  "words": 109151
+ },
+ "11984": {
+  "enc": "utf-8",
+  "p": "11984.txt",
+  "repo": "GITenberg/A-Pluralistic-Universe--13-Hibbert-Lectures-at-Manchester-College-on-the-Present-Situation-in__11984",
+  "sha": "0e9b25e097cfaf2fa9b380da8960b0621d604c75",
+  "unique": 7545,
+  "words": 74280
+ },
+ "12": {
+  "enc": "utf-8",
+  "p": "12.txt",
+  "repo": "GITenberg/Through-the-Looking-Glass_12",
+  "sha": "4a23d60bb40bda76bf4e5b208f7966adc424f094",
+  "unique": 2856,
+  "words": 29474
+ },
+ "12004": {
+  "enc": "utf-8",
+  "p": "12004.txt",
+  "repo": "GITenberg/Essays-on-some-unsettled-Questions-of-Political-Economy_12004",
+  "sha": "417e9c4bf7af450207fc08a1d5dc0d6e3fe99546",
+  "unique": 3892,
+  "words": 49693
+ },
+ "1202": {
+  "enc": "utf-8",
+  "p": "1202.txt",
+  "repo": "GITenberg/Tales-of-Unrest_1202",
+  "sha": "98204a4faf984f2d68e090379e5b846c2d06ee9c",
+  "unique": 7164,
+  "words": 62453
+ },
+ "1203": {
+  "enc": "utf-8",
+  "p": "1203.txt",
+  "repo": "GITenberg/Dolly-Dialogues_1203",
+  "sha": "fa7475d24ae3bfeb92fb9754618e973c1363da11",
+  "unique": 3277,
+  "words": 27947
+ },
+ "12037": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "12037.txt",
+  "repo": "GITenberg/The-Wild-Knight-and-Other-Poems_12037",
+  "sha": "c96f5451d6bcf578f813c90f6368ca2e082184d0",
+  "unique": 2510,
+  "words": 12279
+ },
+ "1204": {
+  "enc": "utf-8",
+  "p": "1204.txt",
+  "repo": "GITenberg/Cabin-Fever_1204",
+  "sha": "c950232b44943d5d41492373a99d269be036743f",
+  "unique": 6565,
+  "words": 56261
+ },
+ "1205": {
+  "enc": "utf-8",
+  "p": "1205.txt",
+  "repo": "GITenberg/The-Colour-of-Life_1205",
+  "sha": "a8219d21e3a81d93fca4d472584abaa62ed88543",
+  "unique": 3745,
+  "words": 19537
+ },
+ "121": {
+  "enc": "utf-8",
+  "p": "121.txt",
+  "repo": "GITenberg/Northanger-Abbey_121",
+  "sha": "f08ffbb727fd34b86e6a19c9e44b245bd305768d",
+  "unique": 6202,
+  "words": 77514
+ },
+ "1212": {
+  "enc": "utf-8",
+  "p": "1212.txt",
+  "repo": "GITenberg/Love-and-Freindship--sic-_1212",
+  "sha": "fa42d0e89c8d761cdb73153d7bee9c95d06175a0",
+  "unique": 4230,
+  "words": 33451
+ },
+ "12137": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*** START OF THIS PROJECT GUTENBERG EBOOK LA LEGENDE DES SIECLES ***",
+   "*** END OF THIS PROJECT GUTENBERG EBOOK LA LEGENDE DES SIECLES ***"
+  ],
+  "multilingual": true,
+  "p": "12137.txt",
+  "repo": "GITenberg/La-L-gende-des-Si-cles_12137",
+  "sha": "621fb9c649a26c1339179f0e2742391318d86643",
+  "unique": 11131,
+  "words": 59228
+ },
+ "122": {
+  "enc": "utf-8",
+  "p": "122.txt",
+  "repo": "GITenberg/The-Return-of-the-Native_122",
+  "sha": "36c17525d61e0ac36f1101e43876ff99a9a0f5b1",
+  "unique": 10723,
+  "words": 142425
+ },
+ "1222": {
+  "enc": "utf-8",
+  "p": "1222.txt",
+  "repo": "GITenberg/Cobb-s-Anatomy_1222",
+  "sha": "a94c9dad595be51aeca3d3dc0cfa6a7491faa859",
+  "unique": 3749,
+  "words": 18016
+ },
+ "1224": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of this Etext of \"Sidney Lanier\", by Edwin Mims"
+  ],
+  "p": "1224.txt",
+  "repo": "GITenberg/A-Biography-of-Sidney-Lanier_1224",
+  "sha": "59d6cd8388c3e2821c6f59035f8e4cfb47addc5d",
+  "unique": 9651,
+  "words": 85082
+ },
+ "12241": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "12241.txt",
+  "repo": "GITenberg/Poems-by-Emily-Dickinson-Third-Series_12241",
+  "sha": "88ca2a29bb9e14e898f6d1c51859791897ee8aaf",
+  "unique": 2629,
+  "words": 9409
+ },
+ "1225": {
+  "enc": "utf-8",
+  "p": "1225.txt",
+  "repo": "GITenberg/Faraday-as-a-Discoverer_1225",
+  "sha": "4733e361845c25db5ae2b2acef1784ce02808ba2",
+  "unique": 4801,
+  "words": 39148
+ },
+ "12259": {
+  "enc": "utf-8",
+  "p": "12259.txt",
+  "repo": "GITenberg/Memoirs-of-a-CavalierFrom-the-Year-1632-to-the-Year-1648._12259",
+  "sha": "badb7c67b62d8cdc9fbf2cff7e88c1d36bc67832",
+  "unique": 6424,
+  "words": 107182
+ },
+ "1227": {
+  "enc": "utf-8",
+  "p": "1227.txt",
+  "repo": "GITenberg/The-Expression-of-the-Emotions-in-Man-and-Animals_1227",
+  "sha": "9d343d080c392fe9eadd75bb16518a1ffaf0b8e8",
+  "unique": 7733,
+  "words": 108266
+ },
+ "1228": {
+  "enc": "utf-8",
+  "p": "1228.txt",
+  "repo": "GITenberg/On-the-Origin-of-Species-By-Means-of-Natural-Selection--13-Or-the-Preservation-of-Favoured-Rac__1228",
+  "sha": "ba607432fcfb41f70921a39aa06bca9a72463c27",
+  "unique": 7250,
+  "words": 154675
+ },
+ "123": {
+  "enc": "utf-8",
+  "p": "123.txt",
+  "repo": "GITenberg/At-the-Earth-s-Core_123",
+  "sha": "7ca2e38044e1c3f1d117a3124e314ec7d38a470d",
+  "unique": 5561,
+  "words": 49804
+ },
+ "1231": {
+  "enc": "utf-8",
+  "p": "1231.txt",
+  "repo": "GITenberg/On-the-Track_1231",
+  "sha": "7fd57ab769fed6fb64d75dfa174aa756abcd319a",
+  "unique": 5252,
+  "words": 41064
+ },
+ "1232": {
+  "enc": "utf-8",
+  "p": "1232.txt",
+  "repo": "GITenberg/The-Prince_1232",
+  "sha": "505d4f2d8658b0ade4a9c670fc53fbda476c79c0",
+  "unique": 5154,
+  "words": 49428
+ },
+ "1235": {
+  "enc": "utf-8",
+  "p": "1235.txt",
+  "repo": "GITenberg/Captain-Fracasse_1235",
+  "sha": "5589c304b6712b2ed8e2ea70d43606414a9a7427",
+  "unique": 11225,
+  "words": 160540
+ },
+ "1236": {
+  "enc": "utf-8",
+  "p": "1236.txt",
+  "repo": "GITenberg/First-Across-the-Continent--13-The-Story-of-the-Exploring-Expedition-of-Lewis-and-Clark-in-180__1236",
+  "sha": "88a385ba9d8cac23d6d723ac3eb10083858e73c4",
+  "unique": 7955,
+  "words": 108942
+ },
+ "1237": {
+  "enc": "utf-8",
+  "p": "1237.txt",
+  "repo": "GITenberg/Father-Goriot_1237",
+  "sha": "23ce2d8496a5766637296ec6a4c4992d9fd82be7",
+  "unique": 9065,
+  "words": 103866
+ },
+ "12384": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "12384.txt",
+  "repo": "GITenberg/Battle-Pieces-and-Aspects-of-the-War_12384",
+  "sha": "87b139bf6bbe50c024ded604220815b4dd272d62",
+  "unique": 6653,
+  "words": 30738
+ },
+ "1245": {
+  "enc": "utf-8",
+  "p": "1245.txt",
+  "repo": "GITenberg/Night-and-Day_1245",
+  "sha": "260c223cab2b9930540bf3a5adf54b9aef58eb85",
+  "unique": 10787,
+  "words": 166887
+ },
+ "125": {
+  "enc": "utf-8",
+  "p": "125.txt",
+  "repo": "GITenberg/A-Girl-of-the-Limberlost_125",
+  "sha": "dca02c59b9f570fe487934555d2394922bb66b92",
+  "unique": 7526,
+  "words": 119998
+ },
+ "1250": {
+  "enc": "utf-8",
+  "p": "1250.txt",
+  "repo": "GITenberg/Anthem_1250",
+  "sha": "307c21c8db5db65e5533a7ba4fa6dd4fe0167983",
+  "unique": 1975,
+  "words": 19081
+ },
+ "1257": {
+  "enc": "utf-8",
+  "p": "1257.txt",
+  "repo": "GITenberg/The-Three-Musketeers_1257",
+  "sha": "ad62b518ef8cb7470031ee2b5a823093c1fe13ba",
+  "unique": 10551,
+  "words": 229790
+ },
+ "1258": {
+  "enc": "utf-8",
+  "p": "1258.txt",
+  "repo": "GITenberg/Ten-Years-Later_1258",
+  "sha": "5f57ad9ce83101306ca5a68a1c9eb64a642a0221",
+  "unique": 12377,
+  "words": 265650
+ },
+ "12587": {
+  "enc": "utf-8",
+  "p": "12587.txt",
+  "repo": "GITenberg/The-Man-Who-Laughs--13-A-Romance-of-English-History_12587",
+  "sha": "e63d3c9bd42f01464a6cc9554d529c5bca6784e8",
+  "unique": 16540,
+  "words": 206226
+ },
+ "1259": {
+  "enc": "utf-8",
+  "p": "1259.txt",
+  "repo": "GITenberg/Twenty-Years-After_1259",
+  "sha": "98e37afd7a9e867427e705fa6825a71ec036468f",
+  "unique": 11305,
+  "words": 242387
+ },
+ "126": {
+  "enc": "utf-8",
+  "p": "126.txt",
+  "repo": "GITenberg/The-Poison-Belt_126",
+  "sha": "11688d7ad461b66ecbe67e5981ec44ccc87df403",
+  "unique": 4761,
+  "words": 29329
+ },
+ "1260": {
+  "enc": "utf-8",
+  "p": "1260.txt",
+  "repo": "GITenberg/Jane-Eyre_1260",
+  "sha": "39b00ea1c79ea3c894e3f0e8d7c934cfc8e80642",
+  "unique": 13362,
+  "words": 187282
+ },
+ "1261": {
+  "enc": "utf-8",
+  "p": "1261.txt",
+  "repo": "GITenberg/Betty-Zane_1261",
+  "sha": "70dee5216abd3108202b7a0063609e1823c015f6",
+  "unique": 8082,
+  "words": 101100
+ },
+ "1263": {
+  "enc": "utf-8",
+  "p": "1263.txt",
+  "repo": "GITenberg/The-Glimpses-of-the-Moon_1263",
+  "sha": "421aa27607ffe587e956c8b4df54aed6ccf98960",
+  "unique": 8414,
+  "words": 82586
+ },
+ "1265": {
+  "enc": "utf-8",
+  "p": "1265.txt",
+  "repo": "GITenberg/Queen-Victoria_1265",
+  "sha": "c2569f04174e3fb50f8323e05c0892a9ea909e40",
+  "unique": 9625,
+  "words": 88461
+ },
+ "1268": {
+  "enc": "utf-8",
+  "p": "1268.txt",
+  "repo": "GITenberg/The-Mysterious-Island_1268",
+  "sha": "cdab3e8697aef046431ba7b733c2b006f7cf510d",
+  "unique": 9930,
+  "words": 193422
+ },
+ "1273": {
+  "enc": "utf-8",
+  "p": "1273.txt",
+  "repo": "GITenberg/The-Autobiography-of-a-Slander_1273",
+  "sha": "6f71f2ce72b24edff00d675d51cb65afb638a68f",
+  "unique": 2690,
+  "words": 14122
+ },
+ "12841": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "12841.txt",
+  "repo": "GITenberg/John-Marr-and-Other-Poems_12841",
+  "sha": "0fe9a749cf298ec326d8983ad85f62892be84892",
+  "unique": 5674,
+  "words": 20796
+ },
+ "12867": {
+  "enc": "utf-8",
+  "p": "12867.txt",
+  "repo": "GITenberg/The-Banquet--Il-Convito-_12867",
+  "sha": "168cfbcba5ffbd4cc40a1a94bfa0a219b18d2f63",
+  "unique": 5405,
+  "words": 83779
+ },
+ "1287": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of The Poems of Goethe, Bowring, Tr."
+  ],
+  "p": "1287.txt",
+  "repo": "GITenberg/The-Poems-of-Goethe-Translated-in-the-Original-Metres_1287",
+  "sha": "f923947c8019d28b09fc48810816d267170602fe",
+  "unique": 10081,
+  "words": 96311
+ },
+ "1289": {
+  "enc": "utf-8",
+  "p": "1289-0.txt",
+  "repo": "GITenberg/Three-Ghost-Stories_1289",
+  "sha": "fcc4e4b4efbbfbfc58f4f9d482159517e739264e",
+  "unique": 3751,
+  "words": 21169
+ },
+ "1290": {
+  "enc": "utf-8",
+  "p": "1290.txt",
+  "repo": "GITenberg/Salammbo_1290",
+  "sha": "5151d750f5e02608fd967f0ad83b7150b31f6ebc",
+  "unique": 9084,
+  "words": 105785
+ },
+ "1296": {
+  "enc": "utf-8",
+  "p": "1296.txt",
+  "repo": "GITenberg/The-Provost_1296",
+  "sha": "06923aa60e8c29e94eaf28c034fb043e9e04c40f",
+  "unique": 6512,
+  "words": 55334
+ },
+ "1307": {
+  "enc": "utf-8",
+  "p": "1307.txt",
+  "repo": "GITenberg/The-Magic-Skin_1307",
+  "sha": "abbf313d353bea52ee02567a22a695e8ebc3540d",
+  "unique": 10982,
+  "words": 97021
+ },
+ "1315": {
+  "enc": "utf-8",
+  "p": "1315.txt",
+  "repo": "GITenberg/Autobiography-and-Selected-Essays_1315",
+  "sha": "2b0f507b546a243682f1629d038637719d69a633",
+  "unique": 6918,
+  "words": 54194
+ },
+ "1319": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext Increasing Human Efficiency In Business"
+  ],
+  "p": "1319.txt",
+  "repo": "GITenberg/Increasing-Human-Efficiency-in-Business-a-contribution-to-the-psychology-of-business_1319",
+  "sha": "203344d5d3c04c733eaf4238beca27ad04ad5019",
+  "unique": 6373,
+  "words": 58816
+ },
+ "132": {
+  "enc": "utf-8",
+  "p": "132.txt",
+  "repo": "GITenberg/The-Art-of-War_132",
+  "sha": "43ca671c7408a29533c53705b50293095f99d707",
+  "unique": 6465,
+  "words": 53485
+ },
+ "1321": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1321-0.txt",
+  "repo": "GITenberg/The-Waste-Land_1321",
+  "sha": "ed51e3441e56996107729c9bd18aa4e389b52183",
+  "unique": 1828,
+  "words": 4595
+ },
+ "1322": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1322.txt",
+  "repo": "GITenberg/Leaves-of-Grass_1322",
+  "sha": "dc662b58f8dbba4ac94ea7307c14185cca964ade",
+  "unique": 13891,
+  "words": 122291
+ },
+ "1324": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of Russia in 1919, by Arthur Ransome"
+  ],
+  "p": "1324.txt",
+  "repo": "GITenberg/Russia-in-1919_1324",
+  "sha": "0d3cb06f0dd9af67bcb5f9f544d8d2bd7a2e4c7b",
+  "unique": 5144,
+  "words": 41762
+ },
+ "1329": {
+  "enc": "utf-8",
+  "p": "1329.txt",
+  "repo": "GITenberg/A-Voyage-to-Arcturus_1329",
+  "sha": "2ef8954e4aa0ba0d8c7e074301e86135421aec6c",
+  "unique": 7579,
+  "words": 93068
+ },
+ "1334": {
+  "enc": "utf-8",
+  "p": "1334.txt",
+  "repo": "GITenberg/Paul-Kelver_1334",
+  "sha": "487098f961ea9e988cda9acfa4a9344f8726585d",
+  "unique": 11227,
+  "words": 136833
+ },
+ "1337": {
+  "enc": "utf-8",
+  "p": "1337.txt",
+  "repo": "GITenberg/Shelley_1337",
+  "sha": "5525ed3fb806a838b0a3169f322248f72a9eb966",
+  "unique": 4872,
+  "words": 21290
+ },
+ "13372": {
+  "enc": "utf-8",
+  "p": "13372.txt",
+  "repo": "GITenberg/The-Gloved-Hand_13372",
+  "sha": "719dec23cc5114b733415dcbd2aee9ddda406b15",
+  "unique": 5584,
+  "words": 70236
+ },
+ "1338": {
+  "enc": "utf-8",
+  "p": "1338.txt",
+  "repo": "GITenberg/Selected-Prose-of-Oscar-Wilde_1338",
+  "sha": "96725766916a01c6b4273e8bd5e70e98643301f9",
+  "unique": 5571,
+  "words": 32463
+ },
+ "13409": {
+  "enc": "utf-8",
+  "p": "13409.txt",
+  "repo": "GITenberg/The-Horse-Stealers-and-Other-Stories_13409",
+  "sha": "01869ea6483e7523ac0f363622e9ae02993f7aec",
+  "unique": 6916,
+  "words": 66546
+ },
+ "13412": {
+  "enc": "utf-8",
+  "p": "13412.txt",
+  "repo": "GITenberg/The-Schoolmaster-and-Other-Stories_13412",
+  "sha": "141aab7b00944836b17454c4251c56066bcbb6dc",
+  "unique": 6416,
+  "words": 56481
+ },
+ "13413": {
+  "enc": "utf-8",
+  "p": "13413.txt",
+  "repo": "GITenberg/The-Party-and-Other-Stories_13413",
+  "sha": "37b5cb5457a1f94295fccf00f667e1eb1b105097",
+  "unique": 6733,
+  "words": 69641
+ },
+ "13414": {
+  "enc": "utf-8",
+  "p": "13414.txt",
+  "repo": "GITenberg/Love-and-Other-Stories_13414",
+  "sha": "d626c13978a0b1914f200d0e1acc3c697836da94",
+  "unique": 6624,
+  "words": 62999
+ },
+ "13416": {
+  "enc": "utf-8",
+  "p": "13416.txt",
+  "repo": "GITenberg/The-Darling-and-Other-Stories_13416",
+  "sha": "146c5bed33131ed32eae8ee74bec4340d6aa0282",
+  "unique": 6841,
+  "words": 71857
+ },
+ "13418": {
+  "enc": "utf-8",
+  "p": "13418.txt",
+  "repo": "GITenberg/The-Chorus-Girl-and-Other-Stories_13418",
+  "sha": "503b8694f1fecdfb837835309bfd6c70d2f2a221",
+  "unique": 7205,
+  "words": 73091
+ },
+ "13419": {
+  "enc": "utf-8",
+  "p": "13419.txt",
+  "repo": "GITenberg/The-Bishop-and-Other-Stories_13419",
+  "sha": "ec70be7e7c08cbb4196f4d9f041381b6d2b4fd40",
+  "unique": 6918,
+  "words": 77012
+ },
+ "1342": {
+  "enc": "utf-8",
+  "p": "1342.txt",
+  "repo": "GITenberg/Pride-and-Prejudice_1342",
+  "sha": "0a7d439c2f34b0dfacb88b7116429a9575b5735c",
+  "unique": 6467,
+  "words": 121830
+ },
+ "13483": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "13483.txt",
+  "repo": "GITenberg/The-Drama_13483",
+  "sha": "0b5285b3b3e441b5472b95d16c660c9375d13004",
+  "unique": 4709,
+  "words": 28662
+ },
+ "135": {
+  "digest": "f0f53b7203ca81fef9fd7a5c8c3030258e041000d052eed2ebfa0a66725fc1cf",
+  "enc": "utf-8",
+  "local": true,
+  "p": "135.txt",
+  "repo": "GITenberg/Les-Mis-rables_135",
+  "sha": "e83953cd604c5d2ce3c6c68c435b8dd53075f539",
+  "unique": 24611,
+  "words": 565789
+ },
+ "13505": {
+  "enc": "utf-8",
+  "p": "13505.txt",
+  "repo": "GITenberg/The-Duel-and-Other-Stories_13505",
+  "sha": "6d3a2f0fb7d1055742f92ce8d3445fbcf7847382",
+  "unique": 7084,
+  "words": 72324
+ },
+ "13514": {
+  "enc": "utf-8",
+  "p": "13514.txt",
+  "repo": "GITenberg/Tales-of-a-Traveller_13514",
+  "sha": "ef291973eabc03b4f2c878cd033946840dbd86ce",
+  "unique": 11394,
+  "words": 114896
+ },
+ "13518": {
+  "enc": "utf-8",
+  "p": "13518.txt",
+  "repo": "GITenberg/The-Journey-to-the-Polar-Sea_13518",
+  "sha": "9571ffb54625de85cdd06da28eb9895f75daaa92",
+  "unique": 9702,
+  "words": 174095
+ },
+ "1353": {
+  "enc": "utf-8",
+  "p": "1353.txt",
+  "repo": "GITenberg/Off-on-a-Comet--a-Journey-through-Planetary-Space_1353",
+  "sha": "d16433ae9c72dbf0eb84d9dd2a278d5635fc85b7",
+  "unique": 9023,
+  "words": 100965
+ },
+ "1355": {
+  "enc": "utf-8",
+  "p": "1355.txt",
+  "repo": "GITenberg/The-Underground-City--Or-The-Black-Indies--13--Sometimes-Called-The-Child-of-the-Cavern-_1355",
+  "sha": "6a502b30afcc22bcc6d0ff8c85b5cdbf68f52afe",
+  "unique": 5022,
+  "words": 43710
+ },
+ "1358": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1358.txt",
+  "repo": "GITenberg/Enoch-Arden--amp-c._1358",
+  "sha": "8e2c4d3f9c2c118949793d00a04320d90715621f",
+  "unique": 4379,
+  "words": 22880
+ },
+ "13626": {
+  "enc": "utf-8",
+  "p": "13626.txt",
+  "repo": "GITenberg/The-Forty-Five-Guardsmen_13626",
+  "sha": "b51bfce3b8ef32f3dc7152ce1d1c39046d445a91",
+  "unique": 8707,
+  "words": 150931
+ },
+ "1368": {
+  "enc": "utf-8",
+  "p": "1368.txt",
+  "repo": "GITenberg/When-the-World-Shook--13-Being-an-Account-of-the-Great-Adventure-of-Bastin-Bickley-and-Arbuthn__1368",
+  "sha": "39bddd80d04723d3d882b5b73130321b73405739",
+  "unique": 8676,
+  "words": 120379
+ },
+ "1371": {
+  "enc": "utf-8",
+  "p": "1371.txt",
+  "repo": "GITenberg/Astoria--Or-Anecdotes-of-an-Enterprise-Beyond-the-Rocky-Mountains_1371",
+  "sha": "0bd8b1d4eb4e5c653b93d1817e6c1e04b1b09601",
+  "unique": 11267,
+  "words": 161730
+ },
+ "13725": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "13725.txt",
+  "repo": "GITenberg/Stories-from-the-Odyssey_13725",
+  "sha": "cf93456cb1a0870424b1ef3092524b2615d69c8a",
+  "unique": 6728,
+  "words": 68628
+ },
+ "1374": {
+  "enc": "utf-8",
+  "p": "1374.txt",
+  "repo": "GITenberg/Vendetta_1374",
+  "sha": "9657cc2517fa3e473b8136d8fd9e140f346214ef",
+  "unique": 3992,
+  "words": 25074
+ },
+ "1377": {
+  "enc": "utf-8",
+  "p": "1377.txt",
+  "repo": "GITenberg/The-Talisman_1377",
+  "sha": "0c1b721e2fef252ca7a6aaf82982200e2f480e11",
+  "unique": 11276,
+  "words": 129595
+ },
+ "1378": {
+  "enc": "utf-8",
+  "p": "1378.txt",
+  "repo": "GITenberg/The-Land-of-Footprints_1378",
+  "sha": "69e028d2f6d21f257df41aa34758695ce2633d54",
+  "unique": 9749,
+  "words": 96307
+ },
+ "1385": {
+  "enc": "utf-8",
+  "p": "1385.txt",
+  "repo": "GITenberg/Lin-McLean_1385",
+  "sha": "2237aad18b5d7bbf903c801333b2e2f8696c6be6",
+  "unique": 7744,
+  "words": 71324
+ },
+ "1386": {
+  "enc": "utf-8",
+  "p": "1386.txt",
+  "repo": "GITenberg/Lady-Baltimore_1386",
+  "sha": "1732d8f190683411bffce3796682c449ad8eeba1",
+  "unique": 8787,
+  "words": 94675
+ },
+ "139": {
+  "enc": "utf-8",
+  "p": "139.txt",
+  "repo": "GITenberg/The-Lost-World_139",
+  "sha": "033566a5f237be85e523a76f6eaa7cb64a42f398",
+  "unique": 8108,
+  "words": 76103
+ },
+ "1393": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1393.txt",
+  "repo": "GITenberg/Amours-De-Voyage_1393",
+  "sha": "d66f7a27b49052fe56a91003bb72e754ba640891",
+  "unique": 3182,
+  "words": 14445
+ },
+ "1399": {
+  "enc": "utf-8",
+  "p": "1399.txt",
+  "repo": "GITenberg/Anna-Karenina_1399",
+  "sha": "3b2934d605aaf7062f5cba8d721d872b45e57781",
+  "unique": 13550,
+  "words": 350491
+ },
+ "1401": {
+  "enc": "utf-8",
+  "p": "1401.txt",
+  "repo": "GITenberg/Tarzan-the-Untamed_1401",
+  "sha": "08a4cfa3a14f07e4079a99b8d353d6ef4ef79e49",
+  "unique": 7892,
+  "words": 109176
+ },
+ "1407": {
+  "enc": "utf-8",
+  "p": "1407.txt",
+  "repo": "GITenberg/A-Message-from-the-Sea_1407",
+  "sha": "d675f22c2841d4806a153d8c1b66d7b648c4dfa5",
+  "unique": 2331,
+  "words": 12343
+ },
+ "1408": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of The Natural History of Selborne"
+  ],
+  "p": "1408.txt",
+  "repo": "GITenberg/The-Natural-History-of-Selborne_1408",
+  "sha": "475e346380a7d50e442a69c44a09f3996e8febaf",
+  "unique": 9886,
+  "words": 84584
+ },
+ "14094": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "14094.txt",
+  "repo": "GITenberg/The-Suppressed-Poems-of-Alfred-Lord-Tennyson_14094",
+  "sha": "bf82da7187e43de8ddfa81ca062d4f9b7cd22483",
+  "unique": 4560,
+  "words": 21935
+ },
+ "141": {
+  "enc": "utf-8",
+  "p": "141.txt",
+  "repo": "GITenberg/Mansfield-Park_141",
+  "sha": "2d8f2ac0791def5c0c7b27f9b6880d6248067b9f",
+  "unique": 8096,
+  "words": 159927
+ },
+ "1412": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg's Etext of Masterman Ready, by Captain Marryat"
+  ],
+  "p": "1412.txt",
+  "repo": "GITenberg/Masterman-Ready_1412",
+  "sha": "31eb600ed7c4308b50485b26b145eef5ea465a75",
+  "unique": 5636,
+  "words": 99461
+ },
+ "14228": {
+  "enc": "utf-8",
+  "p": "14228.txt",
+  "repo": "GITenberg/Bracebridge-Hall_14228",
+  "sha": "b7730f1757b592721e6dcfb24a8801ed4f7662b3",
+  "unique": 7009,
+  "words": 46966
+ },
+ "14233": {
+  "enc": "utf-8",
+  "p": "14233.txt",
+  "repo": "GITenberg/Over-Strand-and-Field--A-Record-of-Travel-through-Brittany_14233",
+  "sha": "7e906ab188ba18dc1a00c98e7def3ccbe9004615",
+  "unique": 6057,
+  "words": 33930
+ },
+ "1424": {
+  "enc": "utf-8",
+  "p": "1424.txt",
+  "repo": "GITenberg/Castle-Rackrent_1424",
+  "sha": "d31c1d69e5acb6becf0bee5caaf33f55180ffefd",
+  "unique": 5482,
+  "words": 45256
+ },
+ "1433": {
+  "enc": "utf-8",
+  "p": "1433.txt",
+  "repo": "GITenberg/The-Red-Inn_1433",
+  "sha": "8149c246306212ce65718cd0581027cc5a5a842d",
+  "unique": 2914,
+  "words": 13067
+ },
+ "1436": {
+  "enc": "utf-8",
+  "p": "1436.txt",
+  "repo": "GITenberg/A-Voyage-to-Abyssinia_1436",
+  "sha": "97eebd2ccb7ed7ef0f07ef5c283fe20e1f9546dd",
+  "unique": 5067,
+  "words": 41226
+ },
+ "1437": {
+  "enc": "utf-8",
+  "p": "1437.txt",
+  "repo": "GITenberg/Juana_1437",
+  "sha": "3506b8da256d31db53636d2814d8edf58137fe40",
+  "unique": 3939,
+  "words": 22134
+ },
+ "1438": {
+  "enc": "utf-8",
+  "p": "1438.txt",
+  "repo": "GITenberg/No-Name_1438",
+  "sha": "94b43359bee577da7dde646b86442be22bfad044",
+  "unique": 11770,
+  "words": 265366
+ },
+ "144": {
+  "enc": "utf-8",
+  "p": "144.txt",
+  "repo": "GITenberg/The-Voyage-Out_144",
+  "sha": "f08dc45c5d95fd3613b1a1359cc11b1a04bc38b2",
+  "unique": 9835,
+  "words": 136872
+ },
+ "14436": {
+  "enc": "utf-8",
+  "p": "14436.txt",
+  "repo": "GITenberg/Military-Memoirs-of-Capt.-George-Carleton_14436",
+  "sha": "35929932db67f2eb3758adcfd01bd38000fb45df",
+  "unique": 7459,
+  "words": 80633
+ },
+ "14442": {
+  "enc": "utf-8",
+  "p": "14442.txt",
+  "repo": "GITenberg/Memoirs-of-Major-Alexander-Ramkins--1718-_14442",
+  "sha": "00455848c06eeeb52504d2bd95a864d21b528846",
+  "unique": 3938,
+  "words": 28345
+ },
+ "14480": {
+  "enc": "utf-8",
+  "p": "14480.txt",
+  "repo": "GITenberg/Twenty-six-and-One-and-Other-Stories_14480",
+  "sha": "15d27792b012a20ab62cae1988de2b9d11ab79c0",
+  "unique": 4090,
+  "words": 28803
+ },
+ "145": {
+  "enc": "utf-8",
+  "p": "145.txt",
+  "repo": "GITenberg/Middlemarch_145",
+  "sha": "cf0cdbf8e55128e47dacb43f1f5c68d7adc40a01",
+  "unique": 16450,
+  "words": 318462
+ },
+ "1454": {
+  "enc": "utf-8",
+  "p": "1454.txt",
+  "repo": "GITenberg/Maitre-Cornelius_1454",
+  "sha": "ceefb1076dd9fe836f4ac2d237a30388078cc071",
+  "unique": 3859,
+  "words": 21702
+ },
+ "1457": {
+  "enc": "utf-8",
+  "p": "1457.txt",
+  "repo": "GITenberg/Mistress-Wilding_1457",
+  "sha": "99ff56d85314d69df1628ee2b928165837bf641e",
+  "unique": 7877,
+  "words": 89349
+ },
+ "1459": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1459.txt",
+  "repo": "GITenberg/Prufrock-and-Other-Observations_1459",
+  "sha": "f054eca0275f4629d8807acacafb2df740823224",
+  "unique": 1305,
+  "words": 3846
+ },
+ "1460": {
+  "enc": "utf-8",
+  "p": "1460.txt",
+  "repo": "GITenberg/The-Black-Dwarf_1460",
+  "sha": "01cf7960f4775621eba49569cfae90e25e6d28c1",
+  "unique": 7797,
+  "words": 58023
+ },
+ "1461": {
+  "enc": "utf-8",
+  "p": "1461.txt",
+  "repo": "GITenberg/A-Legend-of-Montrose_1461",
+  "sha": "7b0dd3093dc102b0e970b57827c4c6b6830fcaf3",
+  "unique": 9819,
+  "words": 89381
+ },
+ "1462": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Some Roundabout Papers, by Thackeray"
+  ],
+  "p": "1462.txt",
+  "repo": "GITenberg/Some-Roundabout-Papers_1462",
+  "sha": "10c417ee93118fee3ccfa088b533c4683cf87679",
+  "unique": 2664,
+  "words": 9893
+ },
+ "1465": {
+  "enc": "utf-8",
+  "p": "1465.txt",
+  "repo": "GITenberg/The-Wreck-of-the-Golden-Mary_1465",
+  "sha": "32bba562fdefa25dbdafb51750fce7b4acfa6bfa",
+  "unique": 2206,
+  "words": 12843
+ },
+ "1466": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Creatures That Once Were Men, by Gorky"
+  ],
+  "p": "1466.txt",
+  "repo": "GITenberg/Creatures-That-Once-Were-Men_1466",
+  "sha": "0e926da71f34ad738a4b48bac1f17ee5ceba5509",
+  "unique": 6732,
+  "words": 63633
+ },
+ "147": {
+  "enc": "utf-8",
+  "p": "147.txt",
+  "repo": "GITenberg/Common-Sense_147",
+  "sha": "1dff273a7f9b84de854ba67d399d82c2a8fd5bbd",
+  "unique": 3465,
+  "words": 21587
+ },
+ "14706": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "14706.txt",
+  "repo": "GITenberg/Greybeards-at-Play--Literature-and-Art-for-Old-Gentlemen_14706",
+  "sha": "1a0de21786069697d75803312e5c44aa4a021b69",
+  "unique": 814,
+  "words": 1749
+ },
+ "1472": {
+  "enc": "utf-8",
+  "p": "1472.txt",
+  "repo": "GITenberg/In-a-German-Pension_1472",
+  "sha": "5f01191c3bf2318627d96c4b4ba8845f5018cee1",
+  "unique": 4403,
+  "words": 30831
+ },
+ "1473": {
+  "enc": "utf-8",
+  "p": "1473.txt",
+  "repo": "GITenberg/The-Absentee_1473",
+  "sha": "58553316856aac214925db50876002ef950f8fec",
+  "unique": 7807,
+  "words": 103744
+ },
+ "1476": {
+  "enc": "utf-8",
+  "p": "1476.txt",
+  "repo": "GITenberg/Chance--A-Tale-in-Two-Parts_1476",
+  "sha": "970d5d994abf515063647adfaa782151f3f18a1a",
+  "unique": 9939,
+  "words": 137610
+ },
+ "148": {
+  "enc": "utf-8",
+  "p": "148.txt",
+  "repo": "GITenberg/The-Autobiography-of-Benjamin-Franklin_148",
+  "sha": "58285968e54a0df4573a8af3445bf2c18c8f8d32",
+  "unique": 6823,
+  "words": 65985
+ },
+ "1491": {
+  "enc": "utf-8",
+  "p": "1491-0.txt",
+  "repo": "GITenberg/Letters-to-Dead-Authors_1491",
+  "sha": "6cdd1f2183c79bf9e02437f4a7cc4b40ccffdf74",
+  "unique": 6964,
+  "words": 35006
+ },
+ "14952": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "14952.txt",
+  "repo": "GITenberg/Selections-from-Wordsworth-and-Tennyson_14952",
+  "sha": "3141e62f2ee2f67fc47859c1c0210a21607507d6",
+  "unique": 6783,
+  "words": 40634
+ },
+ "14961": {
+  "enc": "utf-8",
+  "p": "14961.txt",
+  "repo": "GITenberg/Sentimental-TommyThe-Story-of-His-Boyhood_14961",
+  "sha": "6962a2a0d757d0e068b5adf4a95531ec9d7422fa",
+  "unique": 9074,
+  "words": 114638
+ },
+ "1497": {
+  "enc": "utf-8",
+  "p": "1497.txt",
+  "repo": "GITenberg/The-Republic_1497",
+  "sha": "2d78af27d6614b8af2a49b70740795c31bc93d15",
+  "unique": 10487,
+  "words": 216770
+ },
+ "1504": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of The Comedy of Errors by Shakespeare"
+  ],
+  "p": "1504.txt",
+  "repo": "GITenberg/The-Comedy-of-Errors_1504",
+  "sha": "e5ce182a9b415e7403f25250ed6904db81d2dc27",
+  "unique": 2557,
+  "words": 16125
+ },
+ "1508": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of The Taming of the Shrew by Shakespeare"
+  ],
+  "p": "1508.txt",
+  "repo": "GITenberg/The-Taming-of-the-Shrew_1508",
+  "sha": "77c5299c498be0e189caa56b9ad9dd45816f76ab",
+  "unique": 3326,
+  "words": 22187
+ },
+ "1514": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of A Midsummer Night's Dream by Shakespeare"
+  ],
+  "p": "1514.txt",
+  "repo": "GITenberg/A-Midsummer-Night-s-Dream_1514",
+  "sha": "c6cfc9a7aa800bab593717ca63412f5cc1488863",
+  "unique": 3047,
+  "words": 17228
+ },
+ "1517": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1517.txt",
+  "repo": "GITenberg/The-Merry-Wives-of-Windsor_1517",
+  "sha": "2a049d4c417a77d3560bc6c3555983dfae91486c",
+  "unique": 3310,
+  "words": 23467
+ },
+ "1519": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Much Ado About Nothing by Shakespeare"
+  ],
+  "p": "1519.txt",
+  "repo": "GITenberg/Much-Ado-about-Nothing_1519",
+  "sha": "37a45cf952d98b9a7dee041786898d4fa254f613",
+  "unique": 3014,
+  "words": 22545
+ },
+ "1524": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "The End of Project Gutenberg Etext of Hamlet by Shakespeare"
+  ],
+  "p": "1524.txt",
+  "repo": "GITenberg/Hamlet-Prince-of-Denmark_1524",
+  "sha": "5e6aa8da85bdd846a74b8f36310e59246c6b7413",
+  "unique": 4810,
+  "words": 31862
+ },
+ "1529": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of All's Well That Ends Well by Shakespeare"
+  ],
+  "p": "1529.txt",
+  "repo": "GITenberg/All-s-Well-That-Ends-Well_1529",
+  "sha": "5ad277e3a63f25e11f0ce48f720ae19310a01c29",
+  "unique": 3569,
+  "words": 24422
+ },
+ "153": {
+  "enc": "utf-8",
+  "p": "153.txt",
+  "repo": "GITenberg/Jude-the-Obscure_153",
+  "sha": "1666bb6091ad5f4cf6f95824f723b722ae35a447",
+  "unique": 11315,
+  "words": 145448
+ },
+ "15356": {
+  "enc": "utf-8",
+  "p": "15356.txt",
+  "repo": "GITenberg/Red-Money_15356",
+  "sha": "a2249ca1f0e19c80defe0e2c2e7eea6ac7b692a3",
+  "unique": 7169,
+  "words": 88324
+ },
+ "15368": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "15368.txt",
+  "repo": "GITenberg/Fugitive-Pieces_15368",
+  "sha": "547f503b4f703a333d835d2b342c42c07d50acbb",
+  "unique": 2875,
+  "words": 10396
+ },
+ "1538": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Cymbeline by Shakespeare"
+  ],
+  "p": "1538.txt",
+  "repo": "GITenberg/Cymbeline_1538",
+  "sha": "883d29d710c2c002fe55f009263d0fc66c9be700",
+  "unique": 3202,
+  "words": 17669
+ },
+ "1539": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1539.txt",
+  "repo": "GITenberg/The-Winter-s-Tale_1539",
+  "sha": "fcd4a802401cf05fa29eb73d34d98b5dc5f047cb",
+  "unique": 3982,
+  "words": 26049
+ },
+ "154": {
+  "enc": "utf-8",
+  "p": "154.txt",
+  "repo": "GITenberg/The-Rise-of-Silas-Lapham_154",
+  "sha": "4f82026a04e0c39e148014440af6d33194b82124",
+  "unique": 8415,
+  "words": 129304
+ },
+ "1540": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of The Tempest by Shakespeare"
+  ],
+  "p": "1540.txt",
+  "repo": "GITenberg/The-Tempest_1540",
+  "sha": "d5dae0ecd6a86427166aefcd52e308732577b006",
+  "unique": 3253,
+  "words": 17518
+ },
+ "15402": {
+  "enc": "utf-8",
+  "p": "15402.txt",
+  "repo": "GITenberg/What-Answer-_15402",
+  "sha": "192e93e15a569e4afbdc7b0feb719e37d3bb2be9",
+  "unique": 7300,
+  "words": 66814
+ },
+ "1556": {
+  "enc": "utf-8",
+  "p": "1556.txt",
+  "repo": "GITenberg/The-Marriage-Contract_1556",
+  "sha": "da73af334d583b4218b7e88f0c6c52c2e3d45ef9",
+  "unique": 5915,
+  "words": 49419
+ },
+ "1557": {
+  "enc": "utf-8",
+  "p": "1557.txt",
+  "repo": "GITenberg/Men-of-Iron_1557",
+  "sha": "38c0dedd554c2c3a7af3327795625f8f781bf87f",
+  "unique": 6375,
+  "words": 68312
+ },
+ "1564": {
+  "enc": "utf-8",
+  "p": "1564.txt",
+  "repo": "GITenberg/Boswell-s-Life-of-Johnson--13-Abridged-and-edited-with-an-introduction-by-Charles-Grosvenor-Os__1564",
+  "sha": "95973a3fa67419fb404cc4b2c6504658e35a486f",
+  "unique": 12599,
+  "words": 217174
+ },
+ "15644": {
+  "enc": "utf-8",
+  "p": "15644.txt",
+  "repo": "GITenberg/Thirteen-Months-in-the-Rebel-Army--13-Being-a-Narrative-of-Personal-Adventures-in-the-Infantr__15644",
+  "sha": "45762576995e27f766091a36ba32ab83fd2216bd",
+  "unique": 5680,
+  "words": 42141
+ },
+ "1569": {
+  "enc": "utf-8",
+  "p": "1569.txt",
+  "repo": "GITenberg/The-Lily-of-the-Valley_1569",
+  "sha": "37966b329c3db8ed076d8e0b22446087366b9cab",
+  "unique": 9246,
+  "words": 101352
+ },
+ "157": {
+  "enc": "utf-8",
+  "p": "157.txt",
+  "repo": "GITenberg/Daddy-Long-Legs_157",
+  "sha": "bcb7e95ec5c0982b93af949b82375d58d723f97b",
+  "unique": 4962,
+  "words": 37331
+ },
+ "158": {
+  "enc": "utf-8",
+  "p": "158.txt",
+  "repo": "GITenberg/Emma_158",
+  "sha": "619ef5737aeac77910fb0c77716ec216a0b2c108",
+  "unique": 7393,
+  "words": 160435
+ },
+ "1583": {
+  "enc": "utf-8",
+  "p": "1583.txt",
+  "repo": "GITenberg/Options_1583",
+  "sha": "2657cae59d440975d6cb235b196d2974f787bf4a",
+  "unique": 9134,
+  "words": 64029
+ },
+ "15850": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "15850.txt",
+  "repo": "GITenberg/Iphigenia-in-Tauris_15850",
+  "sha": "52e50dcba6403e41f805ab7e05dbd426a8ce62ba",
+  "unique": 3397,
+  "words": 16462
+ },
+ "15859": {
+  "enc": "utf-8",
+  "p": "15859.txt",
+  "repo": "GITenberg/The-Piazza-Tales_15859",
+  "sha": "b64f6d0e0400159b848f2a78c1f955e40bb3593e",
+  "unique": 10944,
+  "words": 79689
+ },
+ "1587": {
+  "enc": "utf-8",
+  "p": "1587-0.txt",
+  "repo": "GITenberg/The-Black-Robe_1587",
+  "sha": "63cb705acaa03d088456f2180362d4f366e1a292",
+  "unique": 7324,
+  "words": 107701
+ },
+ "1588": {
+  "enc": "utf-8",
+  "p": "1588.txt",
+  "repo": "GITenberg/A-Rogue-s-Life_1588",
+  "sha": "359017f47c7b312172f6226c8408f9e35c5108bd",
+  "unique": 6042,
+  "words": 47908
+ },
+ "159": {
+  "enc": "utf-8",
+  "p": "159.txt",
+  "repo": "GITenberg/The-Island-of-Doctor-Moreau_159",
+  "sha": "e5c39a20aeb63f8de8ad6e0d1f89f586be6707b1",
+  "unique": 5499,
+  "words": 43823
+ },
+ "1594": {
+  "enc": "utf-8",
+  "p": "1594.txt",
+  "repo": "GITenberg/Essays-in-Little_1594",
+  "sha": "30ac1c217f9b8479f123b90db395666a84e5fa3c",
+  "unique": 8904,
+  "words": 58131
+ },
+ "1595": {
+  "enc": "utf-8",
+  "p": "1595.txt",
+  "repo": "GITenberg/Whirligigs_1595",
+  "sha": "e4efdc083e50d736012d20a4bcbb2e49fc0c4256",
+  "unique": 10681,
+  "words": 75469
+ },
+ "15963": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "15963.txt",
+  "repo": "GITenberg/May-Dayand-Other-Pieces_15963",
+  "sha": "06434646231c93cfb78b6e2765f22b4ffc27bd21",
+  "unique": 4566,
+  "words": 17021
+ },
+ "15994": {
+  "enc": "utf-8",
+  "p": "15994.txt",
+  "repo": "GITenberg/A-Reckless-Character-and-Other-Stories_15994",
+  "sha": "b6cac4e6c96e3c67eb149cfbdfca88819956ce00",
+  "unique": 8176,
+  "words": 80221
+ },
+ "1600": {
+  "enc": "utf-8",
+  "p": "1600.txt",
+  "repo": "GITenberg/Symposium_1600",
+  "sha": "c052ca5294da4e1bb9fb46fe236fbb079392ebb7",
+  "unique": 3884,
+  "words": 32718
+ },
+ "1606": {
+  "enc": "utf-8",
+  "p": "1606.txt",
+  "repo": "GITenberg/Kenilworth_1606",
+  "sha": "bb4b40c0b6de0564fb8ab85bb6185c1d2c66a8fc",
+  "unique": 14187,
+  "words": 188216
+ },
+ "1608": {
+  "enc": "utf-8",
+  "p": "1608.txt",
+  "repo": "GITenberg/Camille--La-Dame-aux-Camilias-_1608",
+  "sha": "2310442d5d24447672cad2447d79af1ee4f51430",
+  "unique": 4641,
+  "words": 66482
+ },
+ "161": {
+  "enc": "utf-8",
+  "p": "161.txt",
+  "repo": "GITenberg/Sense-and-Sensibility_161",
+  "sha": "a7fa3b29acdf77acf6f85045ec0035897cf80460",
+  "unique": 6505,
+  "words": 119569
+ },
+ "1613": {
+  "enc": "utf-8",
+  "p": "1613.txt",
+  "repo": "GITenberg/Count-Bunker--13-Being-a-Bald-Yet-Veracious-Chronicle-Containing-Some-Further-Particulars-of-T__1613",
+  "sha": "2760b63023a4d110667f6b759664bcd6b776c85d",
+  "unique": 7265,
+  "words": 57159
+ },
+ "1614": {
+  "enc": "utf-8",
+  "p": "1614.txt",
+  "repo": "GITenberg/The-Golden-Fleece--A-Romance_1614",
+  "sha": "ff8b43fb08cf58bf65a570bc0188c8d4396ca34f",
+  "unique": 4737,
+  "words": 30641
+ },
+ "1616": {
+  "enc": "utf-8",
+  "p": "1616.txt",
+  "repo": "GITenberg/Cratylus_1616",
+  "sha": "cc6a828bc7371bacd0e8a9246647e6d4cf256b1c",
+  "unique": 5093,
+  "words": 52979
+ },
+ "1621": {
+  "enc": "utf-8",
+  "p": "1621.txt",
+  "repo": "GITenberg/Miss-or-Mrs.-_1621",
+  "sha": "7ed7a9396940009289c6a1c73b7879a6f119fca9",
+  "unique": 4087,
+  "words": 30937
+ },
+ "1624": {
+  "enc": "utf-8",
+  "p": "1624.txt",
+  "repo": "GITenberg/The-Two-Destinies_1624",
+  "sha": "7c91c13306196df267ad1f113ce26714db077aaa",
+  "unique": 6579,
+  "words": 89424
+ },
+ "1625": {
+  "enc": "utf-8",
+  "p": "1625.txt",
+  "repo": "GITenberg/The-Frozen-Deep_1625",
+  "sha": "a0da9fe8111dc6ae611018547cdcdfac83f60afc",
+  "unique": 3429,
+  "words": 28388
+ },
+ "1626": {
+  "enc": "utf-8",
+  "p": "1626.txt",
+  "repo": "GITenberg/After-Dark_1626",
+  "sha": "96cde642e3d91e56783d633a2db0ff9b3a0a137f",
+  "unique": 9504,
+  "words": 136921
+ },
+ "1628": {
+  "enc": "utf-8",
+  "p": "1628.txt",
+  "repo": "GITenberg/My-Lady-s-Money_1628",
+  "sha": "ad6d38eae3c2db6472a2ca99772f37f47d808a74",
+  "unique": 5204,
+  "words": 53228
+ },
+ "16287": {
+  "enc": "utf-8",
+  "p": "16287.txt",
+  "repo": "GITenberg/Talks-To-Teachers-On-Psychology--And-To-Students-On-Some-Of-Life-s-Ideals_16287",
+  "sha": "0a2aada99ac3adf06408a4002a34b7c875118d60",
+  "unique": 7544,
+  "words": 62346
+ },
+ "1629": {
+  "enc": "utf-8",
+  "p": "1629.txt",
+  "repo": "GITenberg/-I-Say-No-_1629",
+  "sha": "741abb3f6d693776654b1b54e262df2c4ebddfc6",
+  "unique": 7339,
+  "words": 119593
+ },
+ "1630": {
+  "enc": "utf-8",
+  "p": "1630.txt",
+  "repo": "GITenberg/Little-Novels_1630",
+  "sha": "8d500f953fa0b3a7551742cba17c25aef20fab70",
+  "unique": 8701,
+  "words": 148571
+ },
+ "1631": {
+  "enc": "utf-8",
+  "p": "1631.txt",
+  "repo": "GITenberg/A-Monk-of-Fife--13-Being-the-Chronicle-Written-by-Norman-Leslie-of-Pitcullo-Concerning-Marvell__1631",
+  "sha": "0b9f6758a1c3c154369972c2ab6cc6b4d2d4982d",
+  "unique": 7737,
+  "words": 106031
+ },
+ "1632": {
+  "enc": "utf-8",
+  "p": "1632.txt",
+  "repo": "GITenberg/A-Book-of-Scoundrels_1632",
+  "sha": "dcf618d8e3fd51a17021203b80f9a3d687466c3c",
+  "unique": 8292,
+  "words": 55780
+ },
+ "16376": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "16376.txt",
+  "repo": "GITenberg/Browning-s-Shorter-Poems_16376",
+  "sha": "b535928ccc7c1e8e75c0ba70381df988f9cc3a26",
+  "unique": 7965,
+  "words": 48838
+ },
+ "164": {
+  "enc": "utf-8",
+  "p": "164.txt",
+  "repo": "GITenberg/Twenty-Thousand-Leagues-under-the-Sea_164",
+  "sha": "cb7cf84e834c1adb85e775bd913889d8547387da",
+  "unique": 8796,
+  "words": 102936
+ },
+ "1642": {
+  "enc": "utf-8",
+  "p": "1642.txt",
+  "repo": "GITenberg/Euthyphro_1642",
+  "sha": "0b923db0a9e029f07a97581d34011c146b66108d",
+  "unique": 1333,
+  "words": 9239
+ },
+ "1643": {
+  "enc": "utf-8",
+  "p": "1643.txt",
+  "repo": "GITenberg/Meno_1643",
+  "sha": "99b4589228321264aa66098cd05494242142bf96",
+  "unique": 2545,
+  "words": 22244
+ },
+ "16452": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "16452.txt",
+  "repo": "GITenberg/The-Iliad-of-Homer--13-Translated-into-English-Blank-Verse-by-William-Cowper_16452",
+  "sha": "e683ce99aa279f70edd056bb851391c6a0ca8736",
+  "unique": 13007,
+  "words": 170256
+ },
+ "1646": {
+  "enc": "utf-8",
+  "p": "1646.txt",
+  "repo": "GITenberg/Roads-of-Destiny_1646",
+  "sha": "cd59812285fc6e2303ac1534156dcf3b72464bdc",
+  "unique": 12386,
+  "words": 97282
+ },
+ "16508": {
+  "enc": "utf-8",
+  "p": "16508.txt",
+  "repo": "GITenberg/American-Men-of-Action_16508",
+  "sha": "bfdf9a58b903a02061d58367f0e3e00b1b058676",
+  "unique": 8629,
+  "words": 92806
+ },
+ "16521": {
+  "enc": "utf-8",
+  "p": "16521.txt",
+  "repo": "GITenberg/Fanny-Goes-to-War_16521",
+  "sha": "109f1b2d76f5c526624fecf404d696bebdad98c3",
+  "unique": 8041,
+  "words": 75983
+ },
+ "1656": {
+  "enc": "utf-8",
+  "p": "1656.txt",
+  "repo": "GITenberg/Apology_1656",
+  "sha": "506c01c0f1a5fe2d8bb67fb2761ee50421ab98e3",
+  "unique": 2245,
+  "words": 16189
+ },
+ "1657": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of this Project Gutenberg Etext of Crito, by Plato"
+  ],
+  "p": "1657.txt",
+  "repo": "GITenberg/Crito_1657",
+  "sha": "13b4f127b246bafecdbd64fcb775364fae02d225",
+  "unique": 1191,
+  "words": 6619
+ },
+ "1658": {
+  "enc": "utf-8",
+  "p": "1658.txt",
+  "repo": "GITenberg/Phaedo_1658",
+  "sha": "b28ee6373aec114fa5f93382cf500e7d2ddc76fb",
+  "unique": 4076,
+  "words": 42952
+ },
+ "166": {
+  "enc": "utf-8",
+  "p": "166.txt",
+  "repo": "GITenberg/Summer_166",
+  "sha": "8496acf495b16a150554c7413f6cd55f384a4e4f",
+  "unique": 6278,
+  "words": 57496
+ },
+ "1661": {
+  "enc": "utf-8",
+  "p": "1661.txt",
+  "repo": "GITenberg/The-Adventures-of-Sherlock-Holmes_1661",
+  "sha": "70349ec04e577406123e9d89af4863cd610ccc1e",
+  "unique": 8245,
+  "words": 104598
+ },
+ "16643": {
+  "enc": "utf-8",
+  "p": "16643.txt",
+  "repo": "GITenberg/Essays-by-Ralph-Waldo-Emerson_16643",
+  "sha": "26ab0d1bbc3ae40105dbf4976be0c7c00d86b2ca",
+  "unique": 10911,
+  "words": 91939
+ },
+ "1668": {
+  "enc": "utf-8",
+  "p": "1668.txt",
+  "repo": "GITenberg/The-Tapestried-Chamber-and-Death-of-the-Laird-s-Jock_1668",
+  "sha": "d52c2528194e8a3d3028f818aa9c83a3431b107f",
+  "unique": 2119,
+  "words": 7913
+ },
+ "1672": {
+  "enc": "utf-8",
+  "p": "1672.txt",
+  "repo": "GITenberg/Gorgias_1672",
+  "sha": "df43d0faf5dd894178e13303b4b224d8c221c418",
+  "unique": 4855,
+  "words": 59555
+ },
+ "1673": {
+  "enc": "utf-8",
+  "p": "1673.txt",
+  "repo": "GITenberg/Lesser-Hippias_1673",
+  "sha": "6f602b1e04d63b8a01c82d5a410b48eac69d389b",
+  "unique": 1548,
+  "words": 9418
+ },
+ "1674": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of The Narrative of Sojourner Truth"
+  ],
+  "p": "1674.txt",
+  "repo": "GITenberg/The-Narrative-of-Sojourner-Truth_1674",
+  "sha": "c549b377760a8058021248974100ee8cf11d7974",
+  "unique": 4934,
+  "words": 35356
+ },
+ "1678": {
+  "enc": "utf-8",
+  "p": "1678.txt",
+  "repo": "GITenberg/An-Historical-Mystery--The-Gondreville-Mystery-_1678",
+  "sha": "1a6018a781caa90654e25d7e1e0a6f64af82ccdb",
+  "unique": 7436,
+  "words": 75443
+ },
+ "1681": {
+  "enc": "utf-8",
+  "p": "1681.txt",
+  "repo": "GITenberg/Eryxias_1681",
+  "sha": "f3b940fb4cba008f0f04d29b0f8cf34eb2ad07af",
+  "unique": 1293,
+  "words": 7138
+ },
+ "1682": {
+  "enc": "utf-8",
+  "p": "1682.txt",
+  "repo": "GITenberg/Menexenus_1682",
+  "sha": "06b177e7586558aba4ab534a8d63a4ad054d25c1",
+  "unique": 1946,
+  "words": 10154
+ },
+ "1692": {
+  "enc": "utf-8",
+  "p": "1692.txt",
+  "repo": "GITenberg/1492_1692",
+  "sha": "a468a19611dfb6e2bad61e890763a7bf831b3222",
+  "unique": 8042,
+  "words": 102012
+ },
+ "1693": {
+  "enc": "utf-8",
+  "p": "1693.txt",
+  "repo": "GITenberg/Dangerous-Days_1693",
+  "sha": "2d2cb443f99bdd9ff321296d2bc7498b61e07c18",
+  "unique": 8359,
+  "words": 119701
+ },
+ "16931": {
+  "enc": "utf-8",
+  "p": "16931.txt",
+  "repo": "GITenberg/Four-American-Leaders_16931",
+  "sha": "d583459ed1de7332fa85e33a0bdc8408ffe2d411",
+  "unique": 3519,
+  "words": 15965
+ },
+ "1695": {
+  "enc": "utf-8",
+  "p": "1695.txt",
+  "repo": "GITenberg/The-Man-Who-Was-Thursday--A-Nightmare_1695",
+  "sha": "696ad752cdf5ba2c181e869dc6055f6b21aa2152",
+  "unique": 6501,
+  "words": 58187
+ },
+ "1696": {
+  "enc": "utf-8",
+  "p": "1696.txt",
+  "repo": "GITenberg/The-Club-of-Queer-Trades_1696",
+  "sha": "8301d90d15e5fcc80896dcc1e3978b8b9da14456",
+  "unique": 5668,
+  "words": 44213
+ },
+ "1698": {
+  "enc": "utf-8",
+  "p": "1698.txt",
+  "repo": "GITenberg/The-Survivors-of-the-Chancellor_1698",
+  "sha": "07ce01467a8afefd9fe8dd9bba4de5c8e5bbbce6",
+  "unique": 5960,
+  "words": 52905
+ },
+ "1709": {
+  "enc": "utf-8",
+  "p": "1709.txt",
+  "repo": "GITenberg/New-Grub-Street_1709",
+  "sha": "2791b480e0c9e3ab82039dd0fef1372e9320dfa5",
+  "unique": 10357,
+  "words": 186554
+ },
+ "171": {
+  "enc": "utf-8",
+  "p": "171.txt",
+  "repo": "GITenberg/Charlotte-Temple_171",
+  "sha": "0700aed2793bf32de74b2728cc6ab113b2cc25b8",
+  "unique": 4473,
+  "words": 36935
+ },
+ "1710": {
+  "enc": "utf-8",
+  "p": "1710.txt",
+  "repo": "GITenberg/La-Grande-Breteche_1710",
+  "sha": "1417e0ec60275e82021373793fdc59341a555665",
+  "unique": 1943,
+  "words": 8179
+ },
+ "17100": {
+  "enc": "utf-8",
+  "p": "17100.txt",
+  "repo": "GITenberg/Beatrix-of-Clare_17100",
+  "sha": "8a9d5a85fb677cc1bf8232e9491166767705ee3a",
+  "unique": 6998,
+  "words": 80538
+ },
+ "1712": {
+  "enc": "utf-8",
+  "p": "1712.txt",
+  "repo": "GITenberg/The-Rescue--A-Romance-of-the-Shallows_1712",
+  "sha": "c10d72ca17afef039cd1f2ced067345e72ea1c45",
+  "unique": 9257,
+  "words": 134256
+ },
+ "17131": {
+  "enc": "utf-8",
+  "p": "17131.txt",
+  "repo": "GITenberg/The-Colonel-of-the-Red-Huzzars_17131",
+  "sha": "772223954aa11330f8b101e673200bdbc510e914",
+  "unique": 5894,
+  "words": 71054
+ },
+ "1718": {
+  "enc": "utf-8",
+  "p": "1718.txt",
+  "repo": "GITenberg/Manalive_1718",
+  "sha": "3057a0d61fbe6ac3c6c7f64b8a953e1608ac6595",
+  "unique": 7524,
+  "words": 58057
+ },
+ "1719": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1719.txt",
+  "repo": "GITenberg/The-Ballad-of-the-White-Horse_1719",
+  "sha": "56dbe933b3cf966a83091faddc62b8f094bd7cdf",
+  "unique": 3122,
+  "words": 17503
+ },
+ "1720": {
+  "enc": "utf-8",
+  "p": "1720.txt",
+  "repo": "GITenberg/The-Man-Who-Knew-Too-Much_1720",
+  "sha": "411bda6ef0c32a7750341200b2389a19dc9510ce",
+  "unique": 6481,
+  "words": 59770
+ },
+ "1721": {
+  "enc": "utf-8",
+  "p": "1721.txt",
+  "repo": "GITenberg/The-Trees-of-Pride_1721",
+  "sha": "9ff0064a354e3ca91bff87cc770bc526f697550a",
+  "unique": 3812,
+  "words": 25076
+ },
+ "1723": {
+  "enc": "utf-8",
+  "p": "1723.txt",
+  "repo": "GITenberg/Cow-Country_1723",
+  "sha": "1224ac61490a11cb4c609e2ff39f76b05929d2b3",
+  "unique": 6831,
+  "words": 69236
+ },
+ "1725": {
+  "enc": "utf-8",
+  "p": "1725.txt",
+  "repo": "GITenberg/Heart-of-the-West_1725",
+  "sha": "cd416e5b67e3d82402dd692f1dc2ed0c7e1bbbd2",
+  "unique": 10753,
+  "words": 78153
+ },
+ "1727": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1727.txt",
+  "repo": "GITenberg/The-Odyssey--13-Rendered-into-English-prose-for-the-use-of-those-who-cannot-read-the-original_1727",
+  "sha": "f73e1965a9880dd2eff3fd7b6fde2c146555edef",
+  "unique": 7482,
+  "words": 129285
+ },
+ "1728": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext The Odyssey, by Homer, Butcher & Lang Tr"
+  ],
+  "p": "1728.txt",
+  "repo": "GITenberg/The-Odyssey-of-Homer-Done-into-English-Prose_1728",
+  "sha": "8d161b823372c9374870f911abab9adf59ce8e85",
+  "unique": 7271,
+  "words": 142130
+ },
+ "1730": {
+  "enc": "utf-8",
+  "p": "1730.txt",
+  "repo": "GITenberg/Michael-Brother-of-Jerry_1730",
+  "sha": "0ccf42f55474f663e6ce2ef96f42761efd7eb1df",
+  "unique": 10007,
+  "words": 96453
+ },
+ "1732": {
+  "enc": "utf-8",
+  "p": "1732.txt",
+  "repo": "GITenberg/The-Schoolmistress-and-Other-Stories_1732",
+  "sha": "7401e42990d565b72d37783d3f9ab3ff04b440b0",
+  "unique": 6519,
+  "words": 63452
+ },
+ "1733": {
+  "enc": "utf-8",
+  "p": "1733.txt",
+  "repo": "GITenberg/The-Red-Cross-Girl_1733",
+  "sha": "3f7a59c1ca0bb8c14841fcff657c2a00497cf4de",
+  "unique": 7356,
+  "words": 67126
+ },
+ "1735": {
+  "enc": "utf-8",
+  "p": "1735.txt",
+  "repo": "GITenberg/Sophist_1735",
+  "sha": "e14f1d163bc3bdaa804a827b337f623e824816e9",
+  "unique": 4131,
+  "words": 45383
+ },
+ "17352": {
+  "enc": "utf-8",
+  "p": "17352.txt",
+  "repo": "GITenberg/The-Awakening--13--The-Resurrection-_17352",
+  "sha": "48e467629d56c36f04337926b18448cd3dda7710",
+  "unique": 8454,
+  "words": 109516
+ },
+ "17393": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "17393.txt",
+  "repo": "GITenberg/Men-and-Women_17393",
+  "sha": "d68455a627259b266b7015133c9d4363bcf0d042",
+  "unique": 6603,
+  "words": 35670
+ },
+ "174": {
+  "enc": "utf-8",
+  "p": "174.txt",
+  "repo": "GITenberg/The-Picture-of-Dorian-Gray_174",
+  "sha": "e3de9090fb56f2745adfe21bdf015a4e6e942354",
+  "unique": 7110,
+  "words": 79135
+ },
+ "1743": {
+  "enc": "utf-8",
+  "p": "1743.txt",
+  "repo": "GITenberg/Twelve-Stories-and-a-Dream_1743",
+  "sha": "630d4bb7d3a731f9ac2fc71a6ee74ea567355b0d",
+  "unique": 8136,
+  "words": 73474
+ },
+ "1745": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1745.txt",
+  "repo": "GITenberg/The-Poetical-Works-of-John-Milton_1745",
+  "sha": "926aa83573e096c20df49c4627b91789f3a92581",
+  "unique": 15718,
+  "words": 143966
+ },
+ "1750": {
+  "enc": "utf-8",
+  "p": "1750.txt",
+  "repo": "GITenberg/Laws_1750",
+  "sha": "688f8c23fec863924a295e3cf30103d3cd76c3be",
+  "unique": 10152,
+  "words": 239303
+ },
+ "1756": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1756.txt",
+  "repo": "GITenberg/Uncle-Vanya--Scenes-from-Country-Life-in-Four-Acts_1756",
+  "sha": "e4f2faa12d39dd74c61833ce415c074b667f9e6a",
+  "unique": 2390,
+  "words": 16537
+ },
+ "1762": {
+  "enc": "utf-8",
+  "p": "1762.txt",
+  "repo": "GITenberg/The-Consul_1762",
+  "sha": "fc6f3cf0c5b8489eb33d3ed6b24e3d9b28cc5239",
+  "unique": 1813,
+  "words": 7271
+ },
+ "177": {
+  "enc": "utf-8",
+  "p": "177.txt",
+  "repo": "GITenberg/The-American_177",
+  "sha": "57e8d4445fde1f7ee0fb4721a61d8f9b958990e6",
+  "unique": 9236,
+  "words": 134509
+ },
+ "17731": {
+  "enc": "utf-8",
+  "p": "17731.txt",
+  "repo": "GITenberg/The-Nigger-Of-The--Narcissus---A-Tale-Of-The-Forecastle_17731",
+  "sha": "a22be7a214da79f47fb5aba7cf61de3d2fc4e5e2",
+  "unique": 7205,
+  "words": 54800
+ },
+ "17780": {
+  "enc": "utf-8",
+  "p": "17780.txt",
+  "repo": "GITenberg/Scenes-of-Clerical-Life_17780",
+  "sha": "ac6603101ad03af2b182b9c7cb0a187cb3ebcd69",
+  "unique": 12656,
+  "words": 145113
+ },
+ "179": {
+  "enc": "utf-8",
+  "p": "179.txt",
+  "repo": "GITenberg/The-Europeans_179",
+  "sha": "ca1b4cd1797f2f577b2d1d3044ef7749b466b081",
+  "unique": 5363,
+  "words": 59721
+ },
+ "1806": {
+  "enc": "utf-8",
+  "p": "1806.txt",
+  "repo": "GITenberg/The-Frame-Up_1806",
+  "sha": "464a584d5d00ede2586a4dcfecfd9fcbfc3c2cd6",
+  "unique": 1790,
+  "words": 7806
+ },
+ "1815": {
+  "enc": "utf-8",
+  "p": "1815.txt",
+  "repo": "GITenberg/The-Boys-Life-of-Abraham-Lincoln_1815",
+  "sha": "1dea03820494fb10acaee045c92f3c205408194c",
+  "unique": 6254,
+  "words": 56335
+ },
+ "1818": {
+  "enc": "utf-8",
+  "p": "1818.txt",
+  "repo": "GITenberg/The-Spy_1818",
+  "sha": "49e6f3a8382de88c53c92c48ee60b946a1084f63",
+  "unique": 1745,
+  "words": 7177
+ },
+ "1820": {
+  "digest": "b341f59dcf902cfb395f7d8e2ea91dd6411aa25313d9dd4afd1221c10344f717",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1820.txt",
+  "repo": "GITenberg/A-Wasted-Day_1820",
+  "sha": "715c699437671bf047ce80fa261608f460ca1687",
+  "unique": 1383,
+  "words": 5132
+ },
+ "1822": {
+  "enc": "utf-8",
+  "p": "1822.txt",
+  "repo": "GITenberg/The-Amateur_1822",
+  "sha": "44ab10261d08e19dae45e76a9644d9df30ffe4a7",
+  "unique": 1740,
+  "words": 7997
+ },
+ "1837": {
+  "enc": "utf-8",
+  "p": "1837.txt",
+  "repo": "GITenberg/The-Prince-and-the-Pauper_1837",
+  "sha": "45669ae67aa285be28aba78e68ecb5a05294f5a8",
+  "unique": 8020,
+  "words": 70726
+ },
+ "1838": {
+  "enc": "utf-8",
+  "p": "1838.txt",
+  "repo": "GITenberg/A-New-Voyage-to-Carolina--13-Containing-the-exact-description-and-natural-history-of-that-coun__1838",
+  "sha": "96c7e3047c89e3c6b4a33e50e146c58c81cc0bec",
+  "unique": 9890,
+  "words": 108129
+ },
+ "1850": {
+  "enc": "utf-8",
+  "p": "1850.txt",
+  "repo": "GITenberg/Old-Christmas_1850",
+  "sha": "54289b218f7bab1a5089028b07d21b6e3a292d4b",
+  "unique": 4207,
+  "words": 18495
+ },
+ "1852": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1852.txt",
+  "repo": "GITenberg/Lucile_1852",
+  "sha": "0ccc3348fd7dd13b0cb6313ae871ef6e1f779f3d",
+  "unique": 7919,
+  "words": 68463
+ },
+ "1858": {
+  "enc": "utf-8",
+  "p": "1858.txt",
+  "repo": "GITenberg/Plain-Tales-from-the-Hills_1858",
+  "sha": "c2cadea10292acc872980a982c09eefa045b0a88",
+  "unique": 8187,
+  "words": 72372
+ },
+ "1862": {
+  "enc": "utf-8",
+  "p": "1862.txt",
+  "repo": "GITenberg/Tartarin-of-Tarascon_1862",
+  "sha": "6eb8fb2e388f5a4d0faf452c740b8971fa33ad73",
+  "unique": 6087,
+  "words": 28774
+ },
+ "1864": {
+  "enc": "utf-8",
+  "p": "1864.txt",
+  "repo": "GITenberg/Hero-Tales-from-American-History_1864",
+  "sha": "84c8c2eef6fce082c2d6f927129245b3d78f7686",
+  "unique": 6326,
+  "words": 52360
+ },
+ "1868": {
+  "enc": "utf-8",
+  "p": "1868-0.txt",
+  "repo": "GITenberg/Penelope-s-Postscripts_1868",
+  "sha": "b9f1a1c268f2ca8016d469ae9bee830993830d55",
+  "unique": 6105,
+  "words": 30325
+ },
+ "1882": {
+  "enc": "utf-8",
+  "p": "1882.txt",
+  "repo": "GITenberg/The-Young-Forester_1882",
+  "sha": "5d9ca2a1b548e3f615ea734a2cf6d525c7a8a97e",
+  "unique": 5321,
+  "words": 50140
+ },
+ "1883": {
+  "enc": "utf-8",
+  "p": "1883.txt",
+  "repo": "GITenberg/The-Wife-and-Other-Stories_1883",
+  "sha": "7ae2788e73b43d1844caafaef40faa88336626bc",
+  "unique": 7266,
+  "words": 76797
+ },
+ "1895": {
+  "enc": "utf-8",
+  "p": "1895.txt",
+  "repo": "GITenberg/Armadale_1895",
+  "sha": "30a3b533d44820792bdf13bd899945e5cbe559ed",
+  "unique": 11817,
+  "words": 298048
+ },
+ "1896": {
+  "enc": "utf-8",
+  "p": "1896.txt",
+  "repo": "GITenberg/Under-the-Red-Robe_1896",
+  "sha": "ad2cf549f9403a59fd5eb1040450f44310ee2177",
+  "unique": 5999,
+  "words": 64642
+ },
+ "1900": {
+  "enc": "utf-8",
+  "p": "1900.txt",
+  "repo": "GITenberg/Typee--A-Romance-of-the-South-Seas_1900",
+  "sha": "dc2664d5a1253b72706f3fbf57f62f700f696f6a",
+  "unique": 10991,
+  "words": 113830
+ },
+ "1916": {
+  "enc": "utf-8",
+  "p": "1916.txt",
+  "repo": "GITenberg/The-Great-Stone-Face-and-Other-Tales-of-the-White-Mountains_1916",
+  "sha": "92bf6971fb418cbdaf3d399fa45e50958af3ff8a",
+  "unique": 3729,
+  "words": 19482
+ },
+ "1918": {
+  "digest": "a4bdf11cb76d9f57768d07563ef21d052fc5e577d4be6437a4f281c71c60bef3",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1918.txt",
+  "repo": "GITenberg/Long-Odds_1918",
+  "sha": "53cd44a04b8497caa2dc0d26ed9529491a4abd79",
+  "unique": 1496,
+  "words": 6467
+ },
+ "1923": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext The Poisoned Pen by, Arthur B. Reeve"
+  ],
+  "p": "1923.txt",
+  "repo": "GITenberg/The-Poisoned-Pen_1923",
+  "sha": "82da38e1acdb83e2c70b9090b0e4f70f7ce851f3",
+  "unique": 9098,
+  "words": 103351
+ },
+ "1930": {
+  "enc": "utf-8",
+  "p": "1930.txt",
+  "repo": "GITenberg/Penguin-Island_1930",
+  "sha": "1fe057eab2ce87421d2b72c8ba92e68dad19a156",
+  "unique": 9657,
+  "words": 81333
+ },
+ "1934": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1934.txt",
+  "repo": "GITenberg/Songs-of-Innocence-and-Songs-of-Experience_1934",
+  "sha": "e1694cf97599b98eb536beed722e79d9971565cb",
+  "unique": 1311,
+  "words": 5558
+ },
+ "1936": {
+  "enc": "utf-8",
+  "p": "1936-0.txt",
+  "repo": "GITenberg/Letters-from-England-1846-1849_1936",
+  "sha": "f557ec36c85e86910429d3eb7f278cdfe6284c8e",
+  "unique": 4420,
+  "words": 31893
+ },
+ "1938": {
+  "enc": "utf-8",
+  "p": "1938.txt",
+  "repo": "GITenberg/Resurrection_1938",
+  "sha": "8af2ee5d1f702c6d9aa80912bc32483e4e5d1135",
+  "unique": 9932,
+  "words": 173154
+ },
+ "1944": {
+  "enc": "utf-8",
+  "p": "1944.txt",
+  "repo": "GITenberg/The-Witch-and-Other-Stories_1944",
+  "sha": "6b92060c6d72fabd713a292d3992710d30421f9f",
+  "unique": 6710,
+  "words": 74028
+ },
+ "1945": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1945.txt",
+  "repo": "GITenberg/Egmont_1945",
+  "sha": "7b0970749b402af3f08a0143b24057d6aba21dea",
+  "unique": 4520,
+  "words": 29172
+ },
+ "1946": {
+  "enc": "utf-8",
+  "markers": [
+   "*** START OF THIS PROJECT GUTENBERG EBOOK ON WAR ***",
+   "*** END OF THIS PROJECT GUTENBERG EBOOK ON WAR ***"
+  ],
+  "p": "1946.txt",
+  "repo": "GITenberg/On-War---Volume-1_1946",
+  "sha": "d26757f629374f66381306967ac61b177eb50259",
+  "unique": 6864,
+  "words": 107251
+ },
+ "1950": {
+  "enc": "utf-8",
+  "p": "1950.txt",
+  "repo": "GITenberg/A-Woman-of-Thirty_1950",
+  "sha": "d697f5fdee213a97686cbff8a960c70e61c4bee7",
+  "unique": 7817,
+  "words": 70684
+ },
+ "1952": {
+  "digest": "fa808ea6c0f5758fa3e7555573c0be9b42a1fb7e23d772475f9dbe2d63bc59d9",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1952.txt",
+  "repo": "GITenberg/The-Yellow-Wallpaper_1952",
+  "sha": "3a2b5f55c6f1d13a7ae623282d38fde5a6ff352b",
+  "unique": 1234,
+  "words": 6143
+ },
+ "1956": {
+  "enc": "utf-8",
+  "p": "1956.txt",
+  "repo": "GITenberg/And-Even-Now_1956",
+  "sha": "8ba2c7d411bd898c60b76617868aca07a0de4ce0",
+  "unique": 8719,
+  "words": 65122
+ },
+ "1958": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1958.txt",
+  "repo": "GITenberg/Hermann-and-Dorothea_1958",
+  "sha": "566dbbd9a07bc61f955bc194f62580aaf6992111",
+  "unique": 3910,
+  "words": 24028
+ },
+ "1965": {
+  "enc": "utf-8",
+  "p": "1965.txt",
+  "repo": "GITenberg/Captain-Blood_1965",
+  "sha": "008c7b5d77db0866c4a379fde56303b4bbe67c42",
+  "unique": 9680,
+  "words": 113647
+ },
+ "1966": {
+  "enc": "utf-8",
+  "p": "1966.txt",
+  "repo": "GITenberg/The-Path-of-the-King_1966",
+  "sha": "11ccaf3392f25fc00ad3c4319f4a8eebd38cc264",
+  "unique": 9996,
+  "words": 85354
+ },
+ "1974": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1974.txt",
+  "repo": "GITenberg/The-Poetics-of-Aristotle_1974",
+  "sha": "b981ebff7207455c2c2f9fece12bf7a3d7866619",
+  "unique": 2364,
+  "words": 15230
+ },
+ "1977": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1977.txt",
+  "repo": "GITenberg/Phaedra_1977",
+  "sha": "bd045f2be0aea73dbd2f12670d570c0cdd36de7e",
+  "unique": 2791,
+  "words": 14033
+ },
+ "1983": {
+  "enc": "utf-8",
+  "p": "1983.txt",
+  "repo": "GITenberg/Monsieur-Beaucaire_1983",
+  "sha": "0e818fe8a59f01a83100847f27943de7b6344889",
+  "unique": 2549,
+  "words": 12943
+ },
+ "1985": {
+  "enc": "utf-8",
+  "p": "1985.txt",
+  "repo": "GITenberg/Men-s-Wives_1985",
+  "sha": "ebb69bf9b39cea05dd01be78710ce269699fe655",
+  "unique": 7797,
+  "words": 65861
+ },
+ "1987": {
+  "enc": "utf-8",
+  "p": "1987.txt",
+  "repo": "GITenberg/The-Outlet_1987",
+  "sha": "7c17df22a41a18d349e944b4d90a700d0955c633",
+  "unique": 7689,
+  "words": 94261
+ },
+ "1998": {
+  "enc": "utf-8",
+  "p": "1998.txt",
+  "repo": "GITenberg/Thus-Spake-Zarathustra--A-Book-for-All-and-None_1998",
+  "sha": "f7265f12cd1a9f02d0d84a37032c0b06aa2d303e",
+  "unique": 9840,
+  "words": 111964
+ },
+ "1999": {
+  "enc": "utf-8",
+  "p": "1999.txt",
+  "repo": "GITenberg/Crome-Yellow_1999",
+  "sha": "9175b4011fcd29dfa2a21ffb1d1f99cd1a42ee2d",
+  "unique": 8048,
+  "words": 57199
+ },
+ "20": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "20.txt",
+  "repo": "GITenberg/Paradise-Lost_20",
+  "sha": "1c5817a860b740f1148dbb1de0f7c2d75bac148c",
+  "unique": 10243,
+  "words": 80016
+ },
+ "2002": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2002.txt",
+  "repo": "GITenberg/Sonnets-from-the-Portuguese_2002",
+  "sha": "4b3ade9467fafca1e3b983ebfe1f5fea9e471757",
+  "unique": 1506,
+  "words": 5532
+ },
+ "2009": {
+  "enc": "utf-8",
+  "p": "2009.txt",
+  "repo": "GITenberg/The-Origin-of-Species-by-Means-of-Natural-Selection--13-Or-the-Preservation-of-Favoured-Races-__2009",
+  "sha": "a7ec66380600291b826f6ead4244deac9252da52",
+  "unique": 9317,
+  "words": 207437
+ },
+ "201": {
+  "digest": "8f919aafd1a0d9c2a61e3211914922fe236b3a8fa6d36ea95e04b184b6c677cd",
+  "enc": "utf-8",
+  "local": true,
+  "p": "201.txt",
+  "repo": "GITenberg/Flatland--A-Romance-of-Many-Dimensions--Illustrated-_201",
+  "sha": "015ba71d9cd928b490f0a866a8dda59ff8018656",
+  "unique": 4710,
+  "words": 34250
+ },
+ "2010": {
+  "enc": "utf-8",
+  "p": "2010.txt",
+  "repo": "GITenberg/The-Autobiography-of-Charles-Darwin_2010",
+  "sha": "c0ba11ecec4d95b16ee0fb1a1eae7558277e4dbd",
+  "unique": 3568,
+  "words": 22548
+ },
+ "2014": {
+  "enc": "utf-8",
+  "p": "2014.txt",
+  "repo": "GITenberg/The-Lodger_2014",
+  "sha": "0147689a3e26aae4622c4891f9d5f610878a2560",
+  "unique": 5702,
+  "words": 78382
+ },
+ "2019": {
+  "enc": "utf-8",
+  "p": "2019.txt",
+  "repo": "GITenberg/The-Bat_2019",
+  "sha": "f466a9a412a0c0734881882b79d39a4ffe9443d9",
+  "unique": 5901,
+  "words": 62577
+ },
+ "202": {
+  "enc": "utf-8",
+  "p": "202.txt",
+  "repo": "GITenberg/My-Bondage-and-My-Freedom_202",
+  "sha": "da94f8783da98ac669395b53599e721d5e8cdb96",
+  "unique": 10758,
+  "words": 135662
+ },
+ "2021": {
+  "enc": "utf-8",
+  "p": "2021.txt",
+  "repo": "GITenberg/Nostromo--A-Tale-of-the-Seaboard_2021",
+  "sha": "6701137a958f49cbfde400c48270dd9cbd4d5a05",
+  "unique": 12824,
+  "words": 170969
+ },
+ "2024": {
+  "enc": "utf-8",
+  "p": "2024.txt",
+  "repo": "GITenberg/Diary-of-a-Pilgrimage_2024",
+  "sha": "bc1282f1bf1026a64d58cef0c21fd505843349a9",
+  "unique": 5761,
+  "words": 41890
+ },
+ "2028": {
+  "enc": "utf-8",
+  "p": "2028.txt",
+  "repo": "GITenberg/The-Yellow-Claw_2028",
+  "sha": "8e91e4d21b7c6d030e9758f1fdff1ec1b1eb54f0",
+  "unique": 8878,
+  "words": 90249
+ },
+ "2029": {
+  "enc": "utf-8",
+  "p": "2029.txt",
+  "repo": "GITenberg/Lahoma_2029",
+  "sha": "dd1205effa3d926af5291b1ec2c16bf679499b05",
+  "unique": 7018,
+  "words": 73704
+ },
+ "2033": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext The Unknown Guest, by Maurice Maeterlinck"
+  ],
+  "p": "2033.txt",
+  "repo": "GITenberg/The-Unknown-Guest_2033",
+  "sha": "bc26683d7102ca5d173f9e7f36231620db34d410",
+  "unique": 6804,
+  "words": 58371
+ },
+ "2034": {
+  "enc": "utf-8",
+  "p": "2034.txt",
+  "repo": "GITenberg/Waverley--Or-Tis-Sixty-Years-Since_2034",
+  "sha": "f96e73dc034afba37cc31295aae42b73a161553d",
+  "unique": 15385,
+  "words": 182059
+ },
+ "2036": {
+  "enc": "utf-8",
+  "p": "2036.txt",
+  "repo": "GITenberg/Eight-Years-Wanderings-in-Ceylon_2036",
+  "sha": "cbf945ed452c3e66bb88cd189436dcc658b4fc90",
+  "unique": 8838,
+  "words": 88637
+ },
+ "204": {
+  "enc": "utf-8",
+  "p": "204.txt",
+  "repo": "GITenberg/The-Innocence-of-Father-Brown_204",
+  "sha": "7fc31390b8ece503084da5535eec6a741192bf85",
+  "unique": 8209,
+  "words": 79109
+ },
+ "2040": {
+  "enc": "utf-8",
+  "p": "2040.txt",
+  "repo": "GITenberg/Confessions-of-an-English-Opium-Eater_2040",
+  "sha": "fed6d01c0677db46c148c264c4afb548edd19ca4",
+  "unique": 5906,
+  "words": 38602
+ },
+ "2044": {
+  "enc": "utf-8",
+  "p": "2044.txt",
+  "repo": "GITenberg/The-Education-of-Henry-Adams_2044",
+  "sha": "7873c847cee851be962081559619bbfb0697bf1b",
+  "unique": 12755,
+  "words": 176229
+ },
+ "2045": {
+  "enc": "utf-8",
+  "p": "2045.txt",
+  "repo": "GITenberg/My-Memories-of-Eighty-Years_2045",
+  "sha": "593537ddf0b1fcf4b2db00ab8b68b93d3c9f7e4e",
+  "unique": 8647,
+  "words": 115340
+ },
+ "2048": {
+  "enc": "utf-8",
+  "p": "2048.txt",
+  "repo": "GITenberg/The-Sketch-Book-of-Geoffrey-Crayon_2048",
+  "sha": "5781bf7f8770ce924acea9d9ad1ba5c483c486a1",
+  "unique": 13699,
+  "words": 128771
+ },
+ "2049": {
+  "enc": "utf-8",
+  "p": "2049.txt",
+  "repo": "GITenberg/Liber-Amoris-Or-The-New-Pygmalion_2049",
+  "sha": "1b9a7ac61d0f07ee37db61d14882dba0357cf8c0",
+  "unique": 3808,
+  "words": 30923
+ },
+ "205": {
+  "enc": "utf-8",
+  "p": "205.txt",
+  "repo": "GITenberg/Walden-and-On-The-Duty-Of-Civil-Disobedience_205",
+  "sha": "ef740fbc0f9bf70ce68534ff40f151f597ca580b",
+  "unique": 11479,
+  "words": 116045
+ },
+ "2067": {
+  "enc": "utf-8",
+  "p": "2067.txt",
+  "repo": "GITenberg/Beasts-Men-and-Gods_2067",
+  "sha": "39d836b528c32f7948e42a65c72edc77570979c0",
+  "unique": 7733,
+  "words": 81160
+ },
+ "2068": {
+  "enc": "utf-8",
+  "p": "2068.txt",
+  "repo": "GITenberg/Keziah-Coffin_2068",
+  "sha": "fc4112157aa01ac773e70f8ae6106bcf277b10c6",
+  "unique": 7715,
+  "words": 102151
+ },
+ "2070": {
+  "enc": "utf-8",
+  "p": "2070.txt",
+  "repo": "GITenberg/To-the-Last-Man_2070",
+  "sha": "e7667c843cd565b91d0c33312e8fd52420020275",
+  "unique": 7961,
+  "words": 95494
+ },
+ "2083": {
+  "enc": "utf-8",
+  "p": "2083.txt",
+  "repo": "GITenberg/In-Search-of-the-Castaways--Or-The-Children-of-Captain-Grant_2083",
+  "sha": "1f294e707cc634cfe1156b6c5738fd90372fb95e",
+  "unique": 11150,
+  "words": 155436
+ },
+ "209": {
+  "enc": "utf-8",
+  "p": "209.txt",
+  "repo": "GITenberg/The-Turn-of-the-Screw_209",
+  "sha": "619115b147644821c1a8351325451d3a7c767746",
+  "unique": 4516,
+  "words": 42840
+ },
+ "2097": {
+  "enc": "utf-8",
+  "p": "2097.txt",
+  "repo": "GITenberg/The-Sign-of-the-Four_2097",
+  "sha": "987fdb5b3ad269a95fc64caa7518ab9d7e062583",
+  "unique": 5564,
+  "words": 43135
+ },
+ "2124": {
+  "enc": "utf-8",
+  "p": "2124.txt",
+  "repo": "GITenberg/A-Record-of-Buddhistic-Kingdoms--13-Being-an-account-by-the-Chinese-monk-Fa-hsien-of-travels-i__2124",
+  "sha": "2e1d13c0432c95e8e6d456241b5b649c7966501d",
+  "unique": 5739,
+  "words": 48872
+ },
+ "2127": {
+  "enc": "utf-8",
+  "p": "2127.txt",
+  "repo": "GITenberg/Paul-and-Virginia_2127",
+  "sha": "4a1056a032cd1c45849b52039064652860a31d22",
+  "unique": 5791,
+  "words": 47023
+ },
+ "2134": {
+  "enc": "utf-8",
+  "p": "2134.txt",
+  "repo": "GITenberg/Utopia-of-Usurers-and-Other-Essays_2134",
+  "sha": "4dd6fad959dcff1873a1862c988bb1021b7abb79",
+  "unique": 5130,
+  "words": 32777
+ },
+ "2142": {
+  "enc": "utf-8",
+  "p": "2142.txt",
+  "repo": "GITenberg/Childhood_2142",
+  "sha": "66ea239bb9785f6ac000a94a276db79f214c9dc4",
+  "unique": 5028,
+  "words": 38714
+ },
+ "215": {
+  "digest": "c02fcdac71bd7aa3baccd9509ddc83412b5366d4147b22b0804df34d8bcc6a8b",
+  "enc": "utf-8",
+  "local": true,
+  "p": "215.txt",
+  "repo": "GITenberg/The-Call-of-the-Wild_215",
+  "sha": "0adde0c2fbe6aa79f50deb7f3579b653aca2742a",
+  "unique": 4867,
+  "words": 31888
+ },
+ "2153": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of Mary Barton, by Elizabeth Gaskell"
+  ],
+  "p": "2153.txt",
+  "repo": "GITenberg/Mary-Barton_2153",
+  "sha": "9b63f05f86d7a5de45ded3b4b37166b5187e0321",
+  "unique": 10515,
+  "words": 161190
+ },
+ "2165": {
+  "enc": "utf-8",
+  "p": "2165.txt",
+  "repo": "GITenberg/The-Lifted-Veil_2165",
+  "sha": "ce613a0688754ba712df674d276cdfc21cecdd31",
+  "unique": 3453,
+  "words": 17737
+ },
+ "217": {
+  "enc": "utf-8",
+  "p": "217.txt",
+  "repo": "GITenberg/Sons-and-Lovers_217",
+  "sha": "c43a3904d905acdf6d9342b45068a138beb59434",
+  "unique": 10081,
+  "words": 161019
+ },
+ "2175": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2175.txt",
+  "repo": "GITenberg/You-Never-Can-Tell_2175",
+  "sha": "b62bdba289687fbdd282079ff2cd7e93f9e89cd7",
+  "unique": 4321,
+  "words": 34860
+ },
+ "2177": {
+  "enc": "utf-8",
+  "p": "2177.txt",
+  "repo": "GITenberg/Thankful-Blossom_2177",
+  "sha": "0a243a7ab298c4d7b58344804fddcaf6b91fbf64",
+  "unique": 3599,
+  "words": 18954
+ },
+ "2184": {
+  "reason": "error"
+ },
+ "2185": {
+  "enc": "utf-8",
+  "p": "2185.txt",
+  "repo": "GITenberg/Maruja_2185",
+  "sha": "c301acf37f19c02e8325e6939817c3154d93a09d",
+  "unique": 5856,
+  "words": 42196
+ },
+ "2186": {
+  "enc": "utf-8",
+  "p": "2186.txt",
+  "repo": "GITenberg/-Captains-Courageous---A-Story-of-the-Grand-Banks_2186",
+  "sha": "bf2d3a08cb4196b4642dff09d6b742f7113c9350",
+  "unique": 7299,
+  "words": 52930
+ },
+ "2197": {
+  "enc": "utf-8",
+  "p": "2197.txt",
+  "repo": "GITenberg/The-Gambler_2197",
+  "sha": "31f5308d8f9017a0ed34537fbf71d8163b3bfe92",
+  "unique": 5759,
+  "words": 60784
+ },
+ "220": {
+  "enc": "utf-8",
+  "p": "220.txt",
+  "repo": "GITenberg/The-Secret-Sharer_220",
+  "sha": "6b1826b680fd6ce1525674c9209a16a3e686d614",
+  "unique": 2827,
+  "words": 16679
+ },
+ "222": {
+  "enc": "utf-8",
+  "p": "222.txt",
+  "repo": "GITenberg/The-Moon-and-Sixpence_222",
+  "sha": "1486cf5756df1a7a8f0e63449be074093726efaa",
+  "unique": 7097,
+  "words": 74982
+ },
+ "2226": {
+  "enc": "utf-8",
+  "p": "2226.txt",
+  "repo": "GITenberg/Kim_2226",
+  "sha": "1f0f125bd9b4beaceecd8255f9cfc9c48dcdf4a2",
+  "unique": 10317,
+  "words": 105916
+ },
+ "223": {
+  "enc": "utf-8",
+  "p": "223.txt",
+  "repo": "GITenberg/The-Wisdom-of-Father-Brown_223",
+  "sha": "555c2238d2549fddeb0dac68fba5317a307ba844",
+  "unique": 8122,
+  "words": 71895
+ },
+ "2247": {
+  "enc": "utf-8",
+  "keepLast": true,
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "FINIS. Twelfe Night, Or what you will."
+  ],
+  "p": "2247.txt",
+  "repo": "GITenberg/Twelfth-Night_2247",
+  "sha": "4cb53dd041112057c7a755c2e247d79cf0e571b7",
+  "unique": 3550,
+  "words": 21438
+ },
+ "2267": {
+  "enc": "utf-8",
+  "keepLast": true,
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "THE TRAGEDIE OF Othello, the Moore of Venice."
+  ],
+  "p": "2267.txt",
+  "repo": "GITenberg/Othello_2267",
+  "sha": "8da41c3459974d025496a24ca12726bc5516161c",
+  "unique": 4229,
+  "words": 28087
+ },
+ "2276": {
+  "enc": "utf-8",
+  "p": "2276.txt",
+  "repo": "GITenberg/The-Private-Memoirs-and-Confessions-of-a-Justified-Sinner_2276",
+  "sha": "740a5c5d4dadd1b7608f3700c1245d4cb7f84008",
+  "unique": 8177,
+  "words": 84135
+ },
+ "228": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "228.txt",
+  "repo": "GITenberg/The-Aeneid_228",
+  "sha": "03c2fff13c91ac449b31b83e0f8ad926856a82fc",
+  "unique": 8876,
+  "words": 106472
+ },
+ "2286": {
+  "enc": "utf-8",
+  "p": "2286.txt",
+  "repo": "GITenberg/Devil-s-Ford_2286",
+  "sha": "4129bc9c03534f02694bd021faf194eea5a17674",
+  "unique": 4367,
+  "words": 24870
+ },
+ "2287": {
+  "enc": "utf-8",
+  "p": "2287.txt",
+  "repo": "GITenberg/Havoc_2287",
+  "sha": "d49ad88ccb5f9c965e868032f0254281084c7283",
+  "unique": 5915,
+  "words": 85047
+ },
+ "2288": {
+  "enc": "utf-8",
+  "p": "2288.txt",
+  "repo": "GITenberg/Through-Russia_2288",
+  "sha": "7b64dbc1f55a30b0d29a5068ca7d3d8bac2e2a30",
+  "unique": 10388,
+  "words": 99843
+ },
+ "2289": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2289.txt",
+  "repo": "GITenberg/Rosmersholm_2289",
+  "sha": "8aaf7d9d8f27eeed6860404a0759952918895504",
+  "unique": 2846,
+  "words": 27906
+ },
+ "2292": {
+  "enc": "utf-8",
+  "p": "2292.txt",
+  "repo": "GITenberg/Yet-Again_2292",
+  "sha": "7b910295521fb4b5d4b8fd17e5b99905342f448f",
+  "unique": 9378,
+  "words": 62685
+ },
+ "2296": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2296.txt",
+  "repo": "GITenberg/Pillars-of-Society_2296",
+  "sha": "6f130e386d0d69bc8338d6c5b92b10813cdacaff",
+  "unique": 3174,
+  "words": 32418
+ },
+ "2298": {
+  "enc": "utf-8",
+  "p": "2298.txt",
+  "repo": "GITenberg/Great-Astronomers_2298",
+  "sha": "44126b458090cc5d83f3a5f0bd7b1bc030944c93",
+  "unique": 7519,
+  "words": 90976
+ },
+ "23": {
+  "enc": "utf-8",
+  "p": "23.txt",
+  "repo": "GITenberg/Narrative-of-the-Life-of-Frederick-Douglass-an-American-Slave_23",
+  "sha": "c47b7d5baa1a64000cefe7060f740d89904d8e82",
+  "unique": 5208,
+  "words": 40948
+ },
+ "2300": {
+  "enc": "utf-8",
+  "p": "2300.txt",
+  "repo": "GITenberg/The-Descent-of-Man-and-Selection-in-Relation-to-Sex_2300",
+  "sha": "b9b56fddb1f327c5f674db0d6c1560cd99c303fe",
+  "unique": 14572,
+  "words": 303946
+ },
+ "2302": {
+  "enc": "utf-8",
+  "p": "2302.txt",
+  "repo": "GITenberg/Poor-Folk_2302",
+  "sha": "6afd6a303ab0cb112b4c1323f4399ade9c16acf8",
+  "unique": 5576,
+  "words": 54683
+ },
+ "2309": {
+  "enc": "utf-8",
+  "p": "2309.txt",
+  "repo": "GITenberg/The-Freelands_2309",
+  "sha": "85fbe03c1015bc6c1db971e0107d6810a9b75055",
+  "unique": 8886,
+  "words": 100149
+ },
+ "2311": {
+  "enc": "utf-8",
+  "p": "2311.txt",
+  "repo": "GITenberg/Travels-through-France-and-Italy_2311",
+  "sha": "dcb19bf2aebca8a531ecb88db324b2d0cbced09d",
+  "unique": 15034,
+  "words": 142041
+ },
+ "2317": {
+  "enc": "utf-8",
+  "p": "2317.txt",
+  "repo": "GITenberg/The-Story-of-My-Heart--An-Autobiography_2317",
+  "sha": "4f0c9bfd29c58c09948080fee69891eacdbc84b1",
+  "unique": 4264,
+  "words": 32180
+ },
+ "232": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "232.txt",
+  "repo": "GITenberg/The-Georgics_232",
+  "sha": "6e8b02394114d0f2cac40a1a01d434c88f0b35b8",
+  "unique": 5283,
+  "words": 21195
+ },
+ "2326": {
+  "enc": "utf-8",
+  "p": "2326.txt",
+  "repo": "GITenberg/His-Own-People_2326",
+  "sha": "30ed116b4f084004bfe9bf6503574a252078037a",
+  "unique": 3174,
+  "words": 16677
+ },
+ "2343": {
+  "enc": "utf-8",
+  "p": "2343.txt",
+  "repo": "GITenberg/The-Adventure-of-Wisteria-Lodge_2343",
+  "sha": "c3d1ee225eac41b92399d717f25ec7043465d2cf",
+  "unique": 2319,
+  "words": 11449
+ },
+ "2345": {
+  "enc": "utf-8",
+  "p": "2345.txt",
+  "repo": "GITenberg/The-Adventure-of-the-Red-Circle_2345",
+  "sha": "9643874805a2f3c1edebbec9b43fcfc46cd59550",
+  "unique": 1648,
+  "words": 7361
+ },
+ "2353": {
+  "enc": "utf-8",
+  "p": "2353-0.txt",
+  "repo": "GITenberg/Tea-Table-Talk_2353",
+  "sha": "232fb7df3f192ee4b6991cff94d49f5dc4120d42",
+  "unique": 3784,
+  "words": 20194
+ },
+ "2356": {
+  "enc": "utf-8",
+  "p": "2356.txt",
+  "repo": "GITenberg/Tommy-and-Co._2356",
+  "sha": "0ca104f56ec6d9695b0243c2d523ebb95f6a22a9",
+  "unique": 6113,
+  "words": 54999
+ },
+ "236": {
+  "enc": "utf-8",
+  "p": "236.txt",
+  "repo": "GITenberg/The-Jungle-Book_236",
+  "sha": "85347561faf313a5c3988cf8928f13fd09cf26da",
+  "unique": 4880,
+  "words": 51158
+ },
+ "2369": {
+  "enc": "utf-8",
+  "p": "2369.txt",
+  "repo": "GITenberg/One-of-Ours_2369",
+  "sha": "ec53dd5110d82ecebbaaf3ab8f655208bae6fb39",
+  "unique": 10358,
+  "words": 125876
+ },
+ "2370": {
+  "enc": "utf-8",
+  "p": "2370.txt",
+  "repo": "GITenberg/Sir-Gibbie_2370",
+  "sha": "136cc3cd0f5615465f970930ecde452bcb49c154",
+  "unique": 12958,
+  "words": 189752
+ },
+ "2376": {
+  "enc": "utf-8",
+  "p": "2376.txt",
+  "repo": "GITenberg/Up-from-Slavery--An-Autobiography_2376",
+  "sha": "c96481326bee8c5093add36c0ea340e44ae93424",
+  "unique": 5891,
+  "words": 76763
+ },
+ "2377": {
+  "enc": "utf-8",
+  "p": "2377.txt",
+  "repo": "GITenberg/The-Son-of-the-Wolf_2377",
+  "sha": "6b043bc1e7427d910930c2105e1f3e4c1f0d7926",
+  "unique": 6629,
+  "words": 48895
+ },
+ "2385": {
+  "enc": "utf-8",
+  "p": "2385.txt",
+  "repo": "GITenberg/Gala-Days_2385",
+  "sha": "2da91876adf389fdc1ee44232cc0a5c487342609",
+  "unique": 12823,
+  "words": 101773
+ },
+ "2394": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of the Project Gutenberg etext of The Grand Canyon of Arizona by James."
+  ],
+  "p": "2394.txt",
+  "repo": "GITenberg/The-Grand-Canyon-of-Arizona-How-to-See-It_2394",
+  "sha": "22287c92dce3760f8cc806bb869c3c6964e939eb",
+  "unique": 8854,
+  "words": 84979
+ },
+ "2397": {
+  "enc": "utf-8",
+  "markers": [
+   "*** START OF THIS PROJECT GUTENBERG EBOOK STORY OF MY LIFE ***",
+   "*** END OF THIS PROJECT GUTENBERG EBOOK STORY OF MY LIFE ***"
+  ],
+  "p": "2397.txt",
+  "repo": "GITenberg/The-Story-of-My-Life--13-With-her-letters--1887-1901--and-a-supplementary-account-of-her-educa__2397",
+  "sha": "b07d283a39df2cf0070107b6bd0439cf9946d3de",
+  "unique": 9553,
+  "words": 134728
+ },
+ "2399": {
+  "enc": "utf-8",
+  "p": "2399.txt",
+  "repo": "GITenberg/Imaginary-Portraits_2399",
+  "sha": "dd235b74dc1e04f82995d6db6ac31da5bc2ee194",
+  "unique": 5716,
+  "words": 32769
+ },
+ "24": {
+  "enc": "utf-8",
+  "p": "24.txt",
+  "repo": "GITenberg/O-Pioneers-_24",
+  "sha": "e9e083b34ec9672045594ce15d8c9fcd46b693fa",
+  "unique": 5703,
+  "words": 55536
+ },
+ "2401": {
+  "enc": "cp437",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of the Project Gutenberg etext of The Memoirs of the General"
+  ],
+  "p": "2401.txt",
+  "repo": "GITenberg/The-Memoirs-of-General-Baron-de-Marbot_2401",
+  "sha": "59631f0b13638c584b0335f7dbeff62e14e68c5c",
+  "unique": 11286,
+  "words": 210293
+ },
+ "2412": {
+  "enc": "utf-8",
+  "p": "2412.txt",
+  "repo": "GITenberg/The-Categories_2412",
+  "sha": "0323ae800fff358963c0f17016eacc09e64badfb",
+  "unique": 1268,
+  "words": 14479
+ },
+ "2413": {
+  "enc": "utf-8",
+  "p": "2413.txt",
+  "repo": "GITenberg/Madame-Bovary_2413",
+  "sha": "b2f275a535ef3ff90f6367444828e89c7cf01842",
+  "unique": 10861,
+  "words": 115849
+ },
+ "242": {
+  "enc": "utf-8",
+  "p": "242.txt",
+  "repo": "GITenberg/My-Antonia_242",
+  "sha": "8cfbd78dc24e1c1ca25cf3c034e3d02ac51bad64",
+  "unique": 7741,
+  "words": 81542
+ },
+ "2429": {
+  "enc": "utf-8",
+  "p": "2429.txt",
+  "repo": "GITenberg/Lost-Face_2429",
+  "sha": "9ebd910809249fa38e2b0842e8b5defdd36c8b0c",
+  "unique": 5192,
+  "words": 41137
+ },
+ "243": {
+  "enc": "utf-8",
+  "p": "243.txt",
+  "repo": "GITenberg/The-Forged-Coupon-and-Other-Stories_243",
+  "sha": "9247987a4bf67ce40e30ad2277a8b627c40f4599",
+  "unique": 6947,
+  "words": 57850
+ },
+ "2436": {
+  "enc": "utf-8",
+  "p": "2436-0.txt",
+  "repo": "GITenberg/The-Marriages_2436",
+  "sha": "bdd6526d66b83eef32aba1ffb5c26829f267b3af",
+  "unique": 2353,
+  "words": 13126
+ },
+ "244": {
+  "enc": "utf-8",
+  "p": "244.txt",
+  "repo": "GITenberg/A-Study-in-Scarlet_244",
+  "sha": "d7e98a66be686f45b929629245adfaeebf1a2ef9",
+  "unique": 5893,
+  "words": 43902
+ },
+ "2440": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext The Naturalist on the River Amazons"
+  ],
+  "p": "2440-8.txt",
+  "repo": "GITenberg/The-Naturalist-on-the-River-Amazons_2440",
+  "sha": "26bbf9116523e9e82060c71e9b59589351584176",
+  "unique": 13098,
+  "words": 174956
+ },
+ "2445": {
+  "enc": "utf-8",
+  "p": "2445.txt",
+  "repo": "GITenberg/Letters-on-England_2445",
+  "sha": "026f490158ca3b9325577ab1b58cc36f8cb795bb",
+  "unique": 5811,
+  "words": 37810
+ },
+ "2446": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2446.txt",
+  "repo": "GITenberg/An-Enemy-of-the-People_2446",
+  "sha": "072fa42b3f1bafbb8857c8981c5a345308e120fe",
+  "unique": 3318,
+  "words": 31544
+ },
+ "2447": {
+  "enc": "utf-8",
+  "p": "2447.txt",
+  "repo": "GITenberg/Eminent-Victorians_2447",
+  "sha": "f90e65def76d5dcd527ab345c67a6d716eb2afd4",
+  "unique": 10405,
+  "words": 98879
+ },
+ "2450": {
+  "enc": "utf-8",
+  "p": "2450.txt",
+  "repo": "GITenberg/Boyhood_2450",
+  "sha": "36cd9027044d040daae6e7360aac5b76009c56e6",
+  "unique": 4507,
+  "words": 28667
+ },
+ "2453": {
+  "enc": "utf-8",
+  "p": "2453.txt",
+  "repo": "GITenberg/Beyond_2453",
+  "sha": "e05bf34d96ecaf494bd40ce37f6963f1e2a7740a",
+  "unique": 9168,
+  "words": 116747
+ },
+ "2462": {
+  "enc": "utf-8",
+  "p": "2462.txt",
+  "repo": "GITenberg/Dona-Perfecta_2462",
+  "sha": "1ba2a28fe99453ae48909350f2ad098af8e09d4b",
+  "unique": 7662,
+  "words": 75128
+ },
+ "2465": {
+  "enc": "utf-8",
+  "p": "2465.txt",
+  "repo": "GITenberg/Carmen_2465",
+  "sha": "6143d3c0dbed244f4416d170cf05528aee749170",
+  "unique": 3781,
+  "words": 24024
+ },
+ "2466": {
+  "enc": "utf-8",
+  "p": "2466.txt",
+  "repo": "GITenberg/Virgin-Soil_2466",
+  "sha": "f19a753efeae4b5a4aa30f6e77f6906052b3ca3e",
+  "unique": 7905,
+  "words": 95920
+ },
+ "2467": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2467.txt",
+  "repo": "GITenberg/Ghosts--A-Domestic-Tragedy-in-Three-Acts_2467",
+  "sha": "d5c1042dbe5691fc12c907176540c9f235063d1d",
+  "unique": 2451,
+  "words": 22781
+ },
+ "2472": {
+  "enc": "utf-8",
+  "p": "2472.txt",
+  "repo": "GITenberg/White-Lies_2472",
+  "sha": "741edc543710ddfc994f3d1c6070b10a79b60b8c",
+  "unique": 8601,
+  "words": 120203
+ },
+ "2480": {
+  "enc": "utf-8",
+  "p": "2480.txt",
+  "repo": "GITenberg/Under-Western-Eyes_2480",
+  "sha": "df36f8d8c219495ff869554aa8585a6940fe059e",
+  "unique": 9041,
+  "words": 112799
+ },
+ "2490": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2490.txt",
+  "repo": "GITenberg/Lamia_2490",
+  "sha": "6364b168853395126167601c440a8405f14a8ad0",
+  "unique": 1941,
+  "words": 5453
+ },
+ "2500": {
+  "enc": "utf-8",
+  "p": "2500.txt",
+  "repo": "GITenberg/Siddhartha_2500",
+  "sha": "b93c2c989fb0e4b14b8887622456bf60f1736635",
+  "unique": 3640,
+  "words": 39202
+ },
+ "2512": {
+  "enc": "utf-8",
+  "p": "2512-0.txt",
+  "repo": "GITenberg/The-Cruise-of-the-Snark_2512",
+  "sha": "19cf8ee5efd25a8ced8bccf03cf4aa296c8b1905",
+  "unique": 9068,
+  "words": 79521
+ },
+ "2516": {
+  "enc": "utf-8",
+  "p": "2516.txt",
+  "repo": "GITenberg/Redgauntlet--A-Tale-Of-The-Eighteenth-Century_2516",
+  "sha": "3c5516d3d25141d7a2cbac96f9c1fa8af35cd6ff",
+  "unique": 14549,
+  "words": 187878
+ },
+ "2521": {
+  "enc": "utf-8",
+  "p": "2521.txt",
+  "repo": "GITenberg/Lizzie-Leigh_2521",
+  "sha": "579e7ac5b812f80202df0d2507179947434e0414",
+  "unique": 2170,
+  "words": 12823
+ },
+ "2522": {
+  "enc": "utf-8",
+  "p": "2522.txt",
+  "repo": "GITenberg/A-Dark-Night-s-Work_2522",
+  "sha": "892d294d60c86770df3009d1e7194615ec7bc933",
+  "unique": 6464,
+  "words": 67404
+ },
+ "2523": {
+  "enc": "utf-8",
+  "p": "2523.txt",
+  "repo": "GITenberg/The-Memoirs-of-Victor-Hugo_2523",
+  "sha": "01532be259f5ed5a3654318903f5b1ef8042fa2c",
+  "unique": 9110,
+  "words": 76574
+ },
+ "2524": {
+  "enc": "utf-8",
+  "p": "2524.txt",
+  "repo": "GITenberg/My-Lady-Ludlow_2524",
+  "sha": "7e734d7e0643cb9e9367ad79a4455028bb57d75b",
+  "unique": 6901,
+  "words": 77646
+ },
+ "2527": {
+  "enc": "utf-8",
+  "p": "2527.txt",
+  "repo": "GITenberg/The-Sorrows-of-Young-Werther_2527",
+  "sha": "ac9da38d69f6f8413dd9284289ce5776181724fa",
+  "unique": 5215,
+  "words": 42601
+ },
+ "2528": {
+  "enc": "utf-8",
+  "p": "2528.txt",
+  "repo": "GITenberg/The-Women-of-the-French-Salons_2528",
+  "sha": "51a67a693c76281185198d34b4c3c8e2c26f0691",
+  "unique": 8204,
+  "words": 92170
+ },
+ "2529": {
+  "enc": "utf-8",
+  "p": "2529.txt",
+  "repo": "GITenberg/The-Analysis-of-Mind_2529",
+  "sha": "c565d8f9b7768c159ed78e733a05095439be845f",
+  "unique": 5481,
+  "words": 88990
+ },
+ "2532": {
+  "digest": "d897b416b9b5f5c8cd259538bee2446025a8ec7fec783702ed5fc17b6cdfb630",
+  "enc": "utf-8",
+  "local": true,
+  "p": "2532.txt",
+  "repo": "GITenberg/The-Half-Brothers_2532",
+  "sha": "96a7b8434c90e50bb89eff54818ea2730724e055",
+  "unique": 1227,
+  "words": 5217
+ },
+ "2533": {
+  "enc": "utf-8",
+  "p": "2533-0.txt",
+  "repo": "GITenberg/Round-the-Sofa_2533",
+  "sha": "96f89c7f429744f9a7e66b5fa51e44229370d72f",
+  "unique": 1128,
+  "words": 3891
+ },
+ "2536": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2536.txt",
+  "repo": "GITenberg/Amphitryon_2536",
+  "sha": "798f9bd305df77888b06deb85ebccf01d44da726",
+  "unique": 2386,
+  "words": 15512
+ },
+ "2542": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2542.txt",
+  "repo": "GITenberg/A-Doll-s-House---a-play_2542",
+  "sha": "368d9bcaca5debedd1906d89c07018c68607dabf",
+  "unique": 2472,
+  "words": 26776
+ },
+ "2548": {
+  "enc": "utf-8",
+  "p": "2548-0.txt",
+  "repo": "GITenberg/The-Poor-Clare_2548",
+  "sha": "76bf5ae5ed32a82c2e18b7ce2bb0f72a38bd65ea",
+  "unique": 3582,
+  "words": 22737
+ },
+ "2549": {
+  "enc": "utf-8",
+  "p": "2549-0.txt",
+  "repo": "GITenberg/The-Doom-of-the-Griffiths_2549",
+  "sha": "d42072d9d067acbb9b54d5bb51fe0617a60df635",
+  "unique": 3132,
+  "words": 14495
+ },
+ "2554": {
+  "enc": "utf-8",
+  "p": "2554.txt",
+  "repo": "GITenberg/Crime-and-Punishment_2554",
+  "sha": "01a9752b86b94539ad572902b51b6449d672bd5f",
+  "unique": 9822,
+  "words": 204139
+ },
+ "2555": {
+  "enc": "utf-8",
+  "p": "2555.txt",
+  "repo": "GITenberg/Under-the-Redwoods_2555",
+  "sha": "8615e8e0ac00120b879e1ed3bde7af2d6121f4ed",
+  "unique": 8549,
+  "words": 63676
+ },
+ "2569": {
+  "enc": "utf-8",
+  "p": "2569.txt",
+  "repo": "GITenberg/The-Day-s-Work---Volume-1_2569",
+  "sha": "9a8cf35c2c2134697ec1ec59f6775eb9ea9e0a31",
+  "unique": 11534,
+  "words": 105455
+ },
+ "2571": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2571.txt",
+  "repo": "GITenberg/Peace_2571",
+  "sha": "b7264e347c3263141ff35bdef49c23bffbf87d05",
+  "unique": 3133,
+  "words": 15849
+ },
+ "2573": {
+  "enc": "utf-8",
+  "p": "2573.txt",
+  "repo": "GITenberg/The-Caged-Lion_2573",
+  "sha": "6a9d14450fbf4ce519fef98e8150e747e35cb4ce",
+  "unique": 9893,
+  "words": 107175
+ },
+ "2574": {
+  "enc": "utf-8",
+  "p": "2574.txt",
+  "repo": "GITenberg/On-the-Frontier_2574",
+  "sha": "b21e3383fb7e1349a0071efb0eb106a632538044",
+  "unique": 6252,
+  "words": 44432
+ },
+ "2590": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of Guy Mannering, by Sir Walter Scott"
+  ],
+  "p": "2590.txt",
+  "repo": "GITenberg/Guy-Mannering_2590",
+  "sha": "5ec87d4fb46919415ec5c6a37238682c7fe1cf6b",
+  "unique": 14358,
+  "words": 174165
+ },
+ "2595": {
+  "enc": "utf-8",
+  "p": "2595.txt",
+  "repo": "GITenberg/Ramsey-Milholland_2595",
+  "sha": "e911b6bd9d21bfe0cec89f60446b6c65209bf7dc",
+  "unique": 5280,
+  "words": 40796
+ },
+ "2600": {
+  "enc": "utf-8",
+  "p": "2600.txt",
+  "repo": "GITenberg/War-and-Peace_2600",
+  "sha": "250c4d9b680f9d14b26900aea0e5fa999b15806a",
+  "unique": 18474,
+  "words": 564653
+ },
+ "2605": {
+  "enc": "utf-8",
+  "markers": [
+   "*END THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Noto, by Percival Lowell"
+  ],
+  "p": "2605.txt",
+  "repo": "GITenberg/Noto-An-Unexplored-Corner-of-Japan_2605",
+  "sha": "340c78cc885e24ae0327ddd0b31533e38a835c8c",
+  "unique": 6666,
+  "words": 43530
+ },
+ "2606": {
+  "enc": "utf-8",
+  "p": "2606-0.txt",
+  "repo": "GITenberg/The-Pigeon-Pie_2606",
+  "sha": "d6d90ee07badd1f6b8b007a2b2a12aa0e67e5132",
+  "unique": 3816,
+  "words": 27294
+ },
+ "2608": {
+  "enc": "utf-8",
+  "p": "2608.txt",
+  "repo": "GITenberg/Roundabout-Papers_2608",
+  "sha": "66a6ce88ce8d1f9736c400fc9a993f4ee9d87440",
+  "unique": 13027,
+  "words": 121589
+ },
+ "2609": {
+  "enc": "utf-8",
+  "p": "2609.txt",
+  "repo": "GITenberg/The-Vicomte-De-Bragelonne_2609",
+  "sha": "bd9da84ff32b0f923b67ab171193ba3b534944cd",
+  "unique": 10699,
+  "words": 190304
+ },
+ "2610": {
+  "enc": "utf-8",
+  "p": "2610.txt",
+  "repo": "GITenberg/Notre-Dame-de-Paris_2610",
+  "sha": "4381dd52a17429de2bae63bb9e7cfa4726852bbd",
+  "unique": 14235,
+  "words": 184764
+ },
+ "262": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "262.txt",
+  "repo": "GITenberg/The-Collected-Poems-of-Rupert-Brooke_262",
+  "sha": "916cd022d54f0b08a967bbb9874c8f3b26fa1662",
+  "unique": 4520,
+  "words": 24869
+ },
+ "2627": {
+  "digest": "792ed8945d7e293e23e176105b17e4c403962f144fc883deb8aa30737083273e",
+  "enc": "utf-8",
+  "local": true,
+  "p": "2627.txt",
+  "repo": "GITenberg/On-the-Method-of-Zadig--13-Essay--1-from--Science-and-Hebrew-Tradition-_2627",
+  "sha": "626549fccf6c02df7ab8c2e4c5596437015633e1",
+  "unique": 1576,
+  "words": 5735
+ },
+ "2628": {
+  "enc": "utf-8",
+  "p": "2628.txt",
+  "repo": "GITenberg/The-Rise-and-Progress-of-Palaeontology--13-Essay--2-from--Science-and-Hebrew-Tradition-_2628",
+  "sha": "04c3e03e63d537626ebe662fbbc54b06e87bf787",
+  "unique": 1364,
+  "words": 5246
+ },
+ "2629": {
+  "enc": "utf-8",
+  "p": "2629.txt",
+  "repo": "GITenberg/Lectures-on-Evolution--13-Essay--3-from--Science-and-Hebrew-Tradition-_2629",
+  "sha": "1bf81c6ce6ef4769541091963e93f2b20d48f0b2",
+  "unique": 2850,
+  "words": 20599
+ },
+ "2631": {
+  "enc": "utf-8",
+  "p": "2631.txt",
+  "repo": "GITenberg/Mr.-Gladstone-and-Genesis--13-Essay--5-from--Science-and-Hebrew-Tradition-_2631",
+  "sha": "1f88f57b8171da02366ae7a4eeaf265907e7ac90",
+  "unique": 2050,
+  "words": 9459
+ },
+ "2633": {
+  "enc": "utf-8",
+  "p": "2633.txt",
+  "repo": "GITenberg/Hasisadra-s-Adventure--13-Essay--7-from--Science-and-Hebrew-Tradition-_2633",
+  "sha": "9781072330fadca780103a91581708c6815cd69a",
+  "unique": 2647,
+  "words": 11709
+ },
+ "2638": {
+  "enc": "utf-8",
+  "p": "2638.txt",
+  "repo": "GITenberg/The-Idiot_2638",
+  "sha": "b1caba5c2927a831fce78fbe706521105cd5a549",
+  "unique": 10417,
+  "words": 243796
+ },
+ "2639": {
+  "enc": "utf-8",
+  "p": "2639.txt",
+  "repo": "GITenberg/Villa-Rubein-and-Other-Stories_2639",
+  "sha": "6350d1ddde4deb7af059739b9f16a7efebf31635",
+  "unique": 8446,
+  "words": 95833
+ },
+ "2642": {
+  "enc": "utf-8",
+  "p": "2642.txt",
+  "repo": "GITenberg/Back-Home_2642",
+  "sha": "a6fd05e755d373d73d557a70a98e0bcd6777e3da",
+  "unique": 7941,
+  "words": 59902
+ },
+ "2662": {
+  "enc": "utf-8",
+  "p": "2662.txt",
+  "repo": "GITenberg/Under-the-Greenwood-Tree--Or-The-Mellstock-Quire--13-A-Rural-Painting-of-the-Dutch-School_2662",
+  "sha": "8a205fa430de6a4700f427f52f9afbe25e0e6f49",
+  "unique": 7041,
+  "words": 58112
+ },
+ "267": {
+  "enc": "utf-8",
+  "p": "267.txt",
+  "repo": "GITenberg/The-Touchstone_267",
+  "sha": "4657249de9af615cd545925dc768db172433b5d2",
+  "unique": 4395,
+  "words": 26809
+ },
+ "2680": {
+  "enc": "utf-8",
+  "p": "2680.txt",
+  "repo": "GITenberg/Meditations_2680",
+  "sha": "cb9f6fa4a0ac4b62ab3d860a26a7730adcd15843",
+  "unique": 6211,
+  "words": 71893
+ },
+ "2684": {
+  "enc": "utf-8",
+  "p": "2684.txt",
+  "repo": "GITenberg/Five-Tales_2684",
+  "sha": "a5d67b41f653a0a28eafeca4922643e1ccc653d6",
+  "unique": 8844,
+  "words": 94542
+ },
+ "2687": {
+  "enc": "utf-8",
+  "p": "2687.txt",
+  "repo": "GITenberg/The-Snare_2687",
+  "sha": "1e401e03b9d7af533864baa7491f9924831b671e",
+  "unique": 7579,
+  "words": 81547
+ },
+ "2694": {
+  "enc": "utf-8",
+  "p": "2694.txt",
+  "repo": "GITenberg/I-and-My-Chimney_2694",
+  "sha": "221cb6fa25689a1854b3b94048fd814242c65932",
+  "unique": 2723,
+  "words": 11424
+ },
+ "2697": {
+  "enc": "utf-8",
+  "p": "2697.txt",
+  "repo": "GITenberg/The-Guardian-Angel_2697",
+  "sha": "a48aefb6a35df0f8a0b761b4e43dfe4d27510c5b",
+  "unique": 10659,
+  "words": 124726
+ },
+ "27": {
+  "enc": "utf-8",
+  "p": "27.txt",
+  "repo": "GITenberg/Far-from-the-Madding-Crowd_27",
+  "sha": "4bbd10c8099cc2ee8e49867bddb6cba0474ea860",
+  "unique": 12304,
+  "words": 137151
+ },
+ "2701": {
+  "enc": "utf-8",
+  "p": "2701.txt",
+  "repo": "GITenberg/Moby-Dick--Or-The-Whale_2701",
+  "sha": "1c00afd1a06e84018890e5e021b5551b96328bcd",
+  "unique": 18638,
+  "words": 213514
+ },
+ "2702": {
+  "enc": "utf-8",
+  "p": "2702.txt",
+  "repo": "GITenberg/The-Lion-s-Skin_2702",
+  "sha": "d95059f7881f74ecfbe0cc22325810b394a830a8",
+  "unique": 7596,
+  "words": 83936
+ },
+ "2708": {
+  "enc": "utf-8",
+  "p": "2708.txt",
+  "repo": "GITenberg/Colomba_2708",
+  "sha": "3b945603e53427425ad231be91763e2b11f2e108",
+  "unique": 5633,
+  "words": 49015
+ },
+ "2710": {
+  "enc": "utf-8",
+  "p": "2710.txt",
+  "repo": "GITenberg/Louise-de-la-Valliere_2710",
+  "sha": "35a40a685483d8f9018eeef6506a9868a6e050b6",
+  "unique": 9410,
+  "words": 168390
+ },
+ "2715": {
+  "enc": "utf-8",
+  "p": "2715-0.txt",
+  "repo": "GITenberg/The-Real-Thing-and-Other-Tales_2715",
+  "sha": "05bfa555360dd9ab73a6dd297dbe77ecc27c215f",
+  "unique": 6899,
+  "words": 68483
+ },
+ "2721": {
+  "enc": "utf-8",
+  "p": "2721.txt",
+  "repo": "GITenberg/Eric-Brighteyes_2721",
+  "sha": "cf8edc4985c87d60a45cac257c546e9c85a7a663",
+  "unique": 5432,
+  "words": 108142
+ },
+ "2722": {
+  "enc": "utf-8",
+  "p": "2722.txt",
+  "repo": "GITenberg/Morning-Star_2722",
+  "sha": "7ccfa443b1bdabff3a0219854767bae55b4fbd7c",
+  "unique": 5545,
+  "words": 85350
+ },
+ "2727": {
+  "enc": "utf-8",
+  "p": "2727.txt",
+  "repo": "GITenberg/Allan-s-Wife_2727",
+  "sha": "40e971557a6d5589df07794231ea67d2e4d6659c",
+  "unique": 4887,
+  "words": 50873
+ },
+ "2735": {
+  "enc": "utf-8",
+  "p": "2735.txt",
+  "repo": "GITenberg/The-Golden-Dog_2735",
+  "sha": "9c1a1dcc00035c18201c3d8897298c91a1ded23e",
+  "unique": 14289,
+  "words": 229782
+ },
+ "2759": {
+  "enc": "utf-8",
+  "p": "2759.txt",
+  "repo": "GITenberg/The-Man-in-the-Iron-Mask_2759",
+  "sha": "62bde465d6334808039e488ec0ffb978e0b133c1",
+  "unique": 10712,
+  "words": 174372
+ },
+ "2763": {
+  "enc": "utf-8",
+  "p": "2763.txt",
+  "repo": "GITenberg/The-World-s-Desire_2763",
+  "sha": "fef05c83faf7170add2e7464bee9b2f1f130cf9f",
+  "unique": 5350,
+  "words": 86097
+ },
+ "2764": {
+  "enc": "utf-8",
+  "p": "2764.txt",
+  "repo": "GITenberg/The-Mahatma-and-the-Hare--A-Dream-Story_2764",
+  "sha": "936febba783eb965e4049ecfb9e9247b1196ea0a",
+  "unique": 2902,
+  "words": 22868
+ },
+ "2765": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2765.txt",
+  "repo": "GITenberg/The-Lady-from-the-Sea_2765",
+  "sha": "ad8674010a519de809eb766688ecb4c242829ade",
+  "unique": 2330,
+  "words": 26430
+ },
+ "2766": {
+  "enc": "utf-8",
+  "p": "2766.txt",
+  "repo": "GITenberg/The-Red-Acorn_2766",
+  "sha": "9c34bfe7d4f9034c68dbd80c539ba018812af823",
+  "unique": 10590,
+  "words": 80927
+ },
+ "2772": {
+  "enc": "utf-8",
+  "p": "2772.txt",
+  "repo": "GITenberg/The-Country-House_2772",
+  "sha": "0995cd0ed05583da6924f287238f305e5e51f6b7",
+  "unique": 7532,
+  "words": 78843
+ },
+ "2773": {
+  "enc": "utf-8",
+  "p": "2773.txt",
+  "repo": "GITenberg/Fraternity_2773",
+  "sha": "59b270ab60b0fe61def6f54b1876af5e0cb90674",
+  "unique": 8546,
+  "words": 95024
+ },
+ "2775": {
+  "enc": "utf-8",
+  "p": "2775.txt",
+  "repo": "GITenberg/The-Good-Soldier_2775",
+  "sha": "6e0afe13efe21ed6f86c49c27809499032c5e5a4",
+  "unique": 7000,
+  "words": 75888
+ },
+ "2776": {
+  "enc": "utf-8",
+  "p": "2776.txt",
+  "repo": "GITenberg/The-Four-Million_2776",
+  "sha": "2be051699bff600ba70b76ce596587ace31c9aa8",
+  "unique": 8424,
+  "words": 52247
+ },
+ "2791": {
+  "enc": "utf-8",
+  "p": "2791.txt",
+  "repo": "GITenberg/Essays-and-Tales_2791",
+  "sha": "f296f7b823847360e6f61a4ce243d513690106e8",
+  "unique": 6342,
+  "words": 45318
+ },
+ "2792": {
+  "enc": "utf-8",
+  "p": "2792-0.txt",
+  "repo": "GITenberg/My-Ten-Years-Imprisonment_2792",
+  "sha": "a1532cc1a01528b03153f7fe6252b84c1dff126f",
+  "unique": 6680,
+  "words": 64983
+ },
+ "280": {
+  "enc": "utf-8",
+  "p": "280.txt",
+  "repo": "GITenberg/Records-of-a-Family-of-Engineers_280",
+  "sha": "48b9626fc7d6a6ce7a6e2f93154d060fcd94ceec",
+  "unique": 7113,
+  "words": 65049
+ },
+ "2802": {
+  "enc": "utf-8",
+  "p": "2802.txt",
+  "repo": "GITenberg/Ramona_2802",
+  "sha": "5174f91495b9c4e487fea3cf929c21e0f89854be",
+  "unique": 9029,
+  "words": 154114
+ },
+ "2804": {
+  "enc": "utf-8",
+  "p": "2804.txt",
+  "repo": "GITenberg/Rose-in-Bloom--13-A-Sequel-to--Eight-Cousins-_2804",
+  "sha": "7f700e1464f49d848787e76ddca15b19ee045723",
+  "unique": 7557,
+  "words": 94278
+ },
+ "2806": {
+  "enc": "utf-8",
+  "p": "2806.txt",
+  "repo": "GITenberg/The-Phantom-Rickshaw-and-Other-Ghost-Stories_2806",
+  "sha": "a6bfdc632018bc85d230e7d7ee0b8c8c43d994b7",
+  "unique": 6124,
+  "words": 45995
+ },
+ "2807": {
+  "enc": "utf-8",
+  "p": "2807.txt",
+  "repo": "GITenberg/To-Have-and-to-Hold_2807",
+  "sha": "d1a4dbdf25daa270386517fc82620a012d890870",
+  "unique": 8471,
+  "words": 116251
+ },
+ "2814": {
+  "enc": "utf-8",
+  "p": "2814.txt",
+  "repo": "GITenberg/Dubliners_2814",
+  "sha": "0b872c236e31e105c3cd6df645c5a72208ad7f05",
+  "unique": 7531,
+  "words": 67623
+ },
+ "2817": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2817.txt",
+  "repo": "GITenberg/Chamber-Music_2817",
+  "sha": "5a0662cf4ba8e94cf751a0551d6c4a39ce039f15",
+  "unique": 801,
+  "words": 2898
+ },
+ "2822": {
+  "enc": "utf-8",
+  "p": "2822-0.txt",
+  "repo": "GITenberg/London-in-1731_2822",
+  "sha": "aa1f20eef1d7fd749492a1515393f939f39db8c3",
+  "unique": 5595,
+  "words": 39920
+ },
+ "2826": {
+  "enc": "utf-8",
+  "p": "2826.txt",
+  "repo": "GITenberg/The-Two-Captains_2826",
+  "sha": "b43d0933e2efa9202aab961c1797a5a53d80b8e3",
+  "unique": 3065,
+  "words": 16002
+ },
+ "2827": {
+  "enc": "utf-8",
+  "p": "2827.txt",
+  "repo": "GITenberg/Aslauga-s-Knight_2827",
+  "sha": "0e54cb4748b2e1741ab756f6cc69bbe2cc7621f5",
+  "unique": 2387,
+  "words": 12934
+ },
+ "2828": {
+  "enc": "utf-8",
+  "p": "2828.txt",
+  "repo": "GITenberg/Under-the-Deodars_2828",
+  "sha": "f52d3491407ea1f50a7ba0f0c7e2769f7cdcf690",
+  "unique": 6468,
+  "words": 42286
+ },
+ "283": {
+  "enc": "utf-8",
+  "p": "283.txt",
+  "repo": "GITenberg/The-Reef_283",
+  "sha": "5f13094cbc0e4d288e22473c5811351e841ec35a",
+  "unique": 8205,
+  "words": 96944
+ },
+ "2830": {
+  "enc": "utf-8",
+  "p": "2830.txt",
+  "repo": "GITenberg/Reginald_2830",
+  "sha": "c3fcae89f74c6471720e4b04dfa83f6e8f786528",
+  "unique": 3214,
+  "words": 13914
+ },
+ "2841": {
+  "enc": "utf-8",
+  "p": "2841.txt",
+  "repo": "GITenberg/The-Ivory-Child_2841",
+  "sha": "74d1afad75b72857f065ee924e78247f88cee18f",
+  "unique": 7894,
+  "words": 112254
+ },
+ "2843": {
+  "enc": "utf-8",
+  "p": "2843.txt",
+  "repo": "GITenberg/Little-Travels-and-Roadside-Sketches_2843",
+  "sha": "b0aa7a2e1fc2e5969221cc850c787d327d2f0e2c",
+  "unique": 3543,
+  "words": 15036
+ },
+ "2844": {
+  "enc": "utf-8",
+  "p": "2844.txt",
+  "repo": "GITenberg/The-Fatal-Boots_2844",
+  "sha": "80f18a8fed077103e912f2b90d980854033c9e1b",
+  "unique": 2981,
+  "words": 18785
+ },
+ "2846": {
+  "enc": "utf-8",
+  "p": "2846.txt",
+  "repo": "GITenberg/The-Life-of-Flavius-Josephus_2846",
+  "sha": "722bc9576e8f166e93156efbde93fd41db02c0b5",
+  "unique": 2658,
+  "words": 27057
+ },
+ "2852": {
+  "enc": "utf-8",
+  "p": "2852.txt",
+  "repo": "GITenberg/The-Hound-of-the-Baskervilles_2852",
+  "sha": "3ca30e64f07bdd25902e6cae1baa29a5c33fb3da",
+  "unique": 5702,
+  "words": 59256
+ },
+ "2858": {
+  "enc": "utf-8",
+  "p": "2858.txt",
+  "repo": "GITenberg/Cressy_2858",
+  "sha": "a5c80dcc304e98d715701c26bbd598be6ccf23f5",
+  "unique": 7344,
+  "words": 54905
+ },
+ "2864": {
+  "enc": "utf-8",
+  "p": "2864.txt",
+  "repo": "GITenberg/The-Trumpet-Major_2864",
+  "sha": "d6255459fc6bec89261276fa15a2bd9417599dc2",
+  "unique": 9751,
+  "words": 114311
+ },
+ "2866": {
+  "enc": "utf-8",
+  "p": "2866.txt",
+  "repo": "GITenberg/Windsor-Castle_2866",
+  "sha": "94e6eecb15bd1c7022926dd3211a460aa541d21f",
+  "unique": 9622,
+  "words": 116033
+ },
+ "2868": {
+  "enc": "utf-8",
+  "p": "2868.txt",
+  "repo": "GITenberg/The-Green-Mummy_2868",
+  "sha": "21d25ade33009e067b0ccb4329bd3c3ffd98055a",
+  "unique": 6866,
+  "words": 88392
+ },
+ "287": {
+  "enc": "utf-8",
+  "p": "287.txt",
+  "repo": "GITenberg/Remember-the-Alamo_287",
+  "sha": "625ff39ee03cc95aedbcacfeb4cce0b4f4e34da2",
+  "unique": 7471,
+  "words": 81063
+ },
+ "2870": {
+  "enc": "utf-8",
+  "p": "2870-0.txt",
+  "repo": "GITenberg/Washington-Square_2870",
+  "sha": "26818b650cdeb07b931126851cccb9dd87d0a8c2",
+  "unique": 5552,
+  "words": 64261
+ },
+ "2876": {
+  "enc": "utf-8",
+  "markers": [
+   "  *** START OF THIS PROJECT GUTENBERG EBOOK THE LIGHT THAT FAILED ***",
+   "  *** END OF THIS PROJECT GUTENBERG EBOOK THE LIGHT THAT FAILED ***"
+  ],
+  "p": "2876.txt",
+  "repo": "GITenberg/The-Light-That-Failed_2876",
+  "sha": "8e0cd3c04313a1d57513c3640319484452525344",
+  "unique": 7548,
+  "words": 71620
+ },
+ "2880": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2880.txt",
+  "repo": "GITenberg/A-Blot-in-the-Scutcheon_2880",
+  "sha": "86f608678f28280333017167a5714266e0192e4c",
+  "unique": 2443,
+  "words": 12152
+ },
+ "2883": {
+  "enc": "utf-8",
+  "p": "2883.txt",
+  "repo": "GITenberg/The-Gold-Bag_2883",
+  "sha": "774f0c21ac4481695ddc5e9981096d73f3318481",
+  "unique": 5072,
+  "words": 66495
+ },
+ "289": {
+  "enc": "utf-8",
+  "p": "289.txt",
+  "repo": "GITenberg/The-Wind-in-the-Willows_289",
+  "sha": "e8c7bb10ab62c8002a2a8f6a3770e321f9f1ee32",
+  "unique": 6844,
+  "words": 58853
+ },
+ "2895": {
+  "enc": "windows-1252",
+  "p": "2895.txt",
+  "repo": "GITenberg/Following-the-Equator--A-Journey-Around-the-World_2895",
+  "sha": "2386df8ee112750c9002d2a271fe6ea849ebd1d6",
+  "unique": 15883,
+  "words": 188968
+ },
+ "2903": {
+  "enc": "utf-8",
+  "p": "2903.txt",
+  "repo": "GITenberg/Studies-and-Essays--The-Inn-of-Tranquility-and-Others_2903",
+  "sha": "a587cff41d4297f54d6baa550dd899323086391f",
+  "unique": 3324,
+  "words": 17014
+ },
+ "291": {
+  "enc": "utf-8",
+  "p": "291.txt",
+  "repo": "GITenberg/The-Golden-Age_291",
+  "sha": "49f15268416686f048b95416d8f1f7c0eb41414a",
+  "unique": 6532,
+  "words": 36216
+ },
+ "2911": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   " *** START OF THIS PROJECT GUTENBERG EBOOK JUSTICE (SECOND SERIES PLAYS) ***",
+   " *** END OF THIS PROJECT GUTENBERG EBOOK JUSTICE (SECOND SERIES PLAYS) ***"
+  ],
+  "p": "2911.txt",
+  "repo": "GITenberg/Justice_2911",
+  "sha": "d8c653e41f4dedc5ec0504310901aa91f53a1388",
+  "unique": 2977,
+  "words": 22967
+ },
+ "2915": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   " *** START OF THIS PROJECT GUTENBERG EBOOK A BIT O' LOVE (FOURTH SERIES ***",
+   " *** END OF THIS PROJECT GUTENBERG EBOOK A BIT O' LOVE (FOURTH SERIES ***"
+  ],
+  "p": "2915.txt",
+  "repo": "GITenberg/A-Bit-O-Love_2915",
+  "sha": "8053d60405920d16d266805dcc3ce9134cc2f7b5",
+  "unique": 2689,
+  "words": 16883
+ },
+ "2922": {
+  "enc": "utf-8",
+  "p": "2922.txt",
+  "repo": "GITenberg/The-Past-Condition-of-Organic-Nature--13-Lecture-II.--of-VI.---Lectures-to-Working-Men--at-the__2922",
+  "sha": "4985363b820127ed1f963b5e5c93068e7e19e5c9",
+  "unique": 1376,
+  "words": 6746
+ },
+ "2927": {
+  "enc": "utf-8",
+  "markers": [
+   "*END THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.07.00*END*",
+   "End of The Project Gutenberg Etext of The Darwinian Hypothesis"
+  ],
+  "p": "2927.txt",
+  "repo": "GITenberg/The-Darwinian-Hypothesis_2927",
+  "sha": "452d0bed956ce5403421cb82667166847560ead2",
+  "unique": 1558,
+  "words": 5271
+ },
+ "2929": {
+  "enc": "utf-8",
+  "p": "2929.txt",
+  "repo": "GITenberg/The-Origin-of-Species--13-From-The-Westminster-Review-April-1860_2929",
+  "sha": "0194030ce1a59523378bcaf2544ddc00e804cd3f",
+  "unique": 2892,
+  "words": 14066
+ },
+ "293": {
+  "enc": "utf-8",
+  "p": "293.txt",
+  "repo": "GITenberg/Paul-Prescott-s-Charge_293",
+  "sha": "de2ca64387c85e1ad42372d893519179510ad413",
+  "unique": 5633,
+  "words": 59272
+ },
+ "2930": {
+  "enc": "utf-8",
+  "p": "2930.txt",
+  "repo": "GITenberg/Criticisms-on--The-Origin-of-Species---13-From-The-Natural-History-Review-1864_2930",
+  "sha": "7a2ea73cc82ecb17e96f4b763cd3f9f6711ffc82",
+  "unique": 1708,
+  "words": 6524
+ },
+ "2931": {
+  "enc": "utf-8",
+  "p": "2931.txt",
+  "repo": "GITenberg/Evidence-as-to-Man-s-Place-in-Nature_2931",
+  "sha": "f863eecd47a0ef28213071b299d2a4c15f736cf1",
+  "unique": 3396,
+  "words": 17127
+ },
+ "2935": {
+  "enc": "utf-8",
+  "p": "2935.txt",
+  "repo": "GITenberg/On-the-Study-of-Zoology_2935",
+  "sha": "9f29b3efbbda0679bccb4b6cf9e96b4aee62a356",
+  "unique": 1773,
+  "words": 8072
+ },
+ "2944": {
+  "enc": "utf-8",
+  "p": "2944.txt",
+  "repo": "GITenberg/Essays---First-Series_2944",
+  "sha": "a92be8ba5b3511a003a22ba31523c14397aaa83a",
+  "unique": 9047,
+  "words": 74401
+ },
+ "2950": {
+  "enc": "utf-8",
+  "p": "2950.txt",
+  "repo": "GITenberg/The-Midnight-Queen_2950",
+  "sha": "ef1e7b16e41ae7f213bb05996e3ffbabde033985",
+  "unique": 7423,
+  "words": 86357
+ },
+ "2988": {
+  "enc": "utf-8",
+  "p": "2988.txt",
+  "repo": "GITenberg/Mark-Twain--A-Biography.-Complete_2988",
+  "sha": "ca0cf6953168d79b61e955f8fab80f93b81e5106",
+  "unique": 23805,
+  "words": 509770
+ },
+ "2993": {
+  "enc": "utf-8",
+  "p": "2993.txt",
+  "repo": "GITenberg/Samuel-Butler--A-Sketch_2993",
+  "sha": "cf400f2325038fd76a259fd98b3236c7f4aae411",
+  "unique": 2751,
+  "words": 13222
+ },
+ "3007": {
+  "enc": "utf-8",
+  "p": "3007.txt",
+  "repo": "GITenberg/The-Smoky-God--Or-A-Voyage-to-the-Inner-World_3007",
+  "sha": "26c2cfbddb64e34e53641c29664fc46050e6c930",
+  "unique": 3528,
+  "words": 18429
+ },
+ "301": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "301.txt",
+  "repo": "GITenberg/The-Ballad-of-Reading-Gaol_301",
+  "sha": "9aa813aaa81bf9e1e8aa7abc5730f98292bd1be4",
+  "unique": 1199,
+  "words": 8227
+ },
+ "3044": {
+  "enc": "utf-8",
+  "p": "3044.txt",
+  "repo": "GITenberg/Desperate-Remedies_3044",
+  "sha": "dffedd6504677542b9a75a08e13a841fc22e806b",
+  "unique": 10791,
+  "words": 141648
+ },
+ "3056": {
+  "enc": "utf-8",
+  "p": "3056.txt",
+  "repo": "GITenberg/Wessex-Tales_3056",
+  "sha": "e7e3ff36a25cf1e6f133dc2172af2126cf1e2973",
+  "unique": 8256,
+  "words": 81127
+ },
+ "3090": {
+  "enc": "utf-8",
+  "p": "3090.txt",
+  "repo": "GITenberg/Complete-Original-Short-Stories-of-Guy-De-Maupassant_3090",
+  "sha": "0cd6e3e26e650ba4ddb00172b874586dc3c0b4bc",
+  "unique": 19124,
+  "words": 491887
+ },
+ "310": {
+  "enc": "utf-8",
+  "p": "310.txt",
+  "repo": "GITenberg/Before-Adam_310",
+  "sha": "6cfbf789a7912c13adde2c1b46dd28e1ccf9bf34",
+  "unique": 4507,
+  "words": 39142
+ },
+ "3145": {
+  "enc": "utf-8",
+  "p": "3145-0.txt",
+  "repo": "GITenberg/The-Author-of-Beltraffio_3145",
+  "sha": "77779d57b99a16e15c3bcea3c1f39dab1818364c",
+  "unique": 3232,
+  "words": 19389
+ },
+ "3146": {
+  "enc": "utf-8",
+  "p": "3146.txt",
+  "repo": "GITenberg/Two-on-a-Tower_3146",
+  "sha": "e7ff9980332fa800c16bf9a2d5d763bf52effe71",
+  "unique": 9126,
+  "words": 94709
+ },
+ "3155": {
+  "enc": "utf-8",
+  "p": "3155.txt",
+  "repo": "GITenberg/She_3155",
+  "sha": "f3eecc3fad26381d0cf46e59ec25bea1373ea58d",
+  "unique": 9122,
+  "words": 131048
+ },
+ "3176": {
+  "enc": "utf-8",
+  "p": "3176.txt",
+  "repo": "GITenberg/The-Innocents-Abroad_3176",
+  "sha": "e67e19d076a021c9b2574f1f6551722b9c0c2099",
+  "unique": 15567,
+  "words": 195463
+ },
+ "319": {
+  "enc": "utf-8",
+  "p": "319-0.txt",
+  "repo": "GITenberg/The-Ways-of-Men_319",
+  "sha": "5cddc07b8bfebd8abcde681dd6d644a66f1c6493",
+  "unique": 9572,
+  "words": 64425
+ },
+ "3190": {
+  "enc": "utf-8",
+  "p": "3190.txt",
+  "repo": "GITenberg/1601--Conversation-as-it-was-by-the-Social-Fireside-in-the-Time-of-the-Tudors_3190",
+  "sha": "9d965e30b84e666880134d25fe1413b104f02979",
+  "unique": 3153,
+  "words": 11564
+ },
+ "32": {
+  "enc": "utf-8",
+  "p": "32.txt",
+  "repo": "GITenberg/Herland_32",
+  "sha": "47f82c022eb2d0c915fd54b2495d05e33bccf3cc",
+  "unique": 6058,
+  "words": 53065
+ },
+ "3207": {
+  "enc": "utf-8",
+  "p": "3207.txt",
+  "repo": "GITenberg/Leviathan_3207",
+  "sha": "d14c9c60c844671e23afec710f58946d0101dfcb",
+  "unique": 9686,
+  "words": 212272
+ },
+ "321": {
+  "enc": "utf-8",
+  "p": "321.txt",
+  "repo": "GITenberg/Moran-of-the-Lady-Letty_321",
+  "sha": "35b94a2e34d1e96f9e26f2f47d4d0b2e7c5dd670",
+  "unique": 5683,
+  "words": 44195
+ },
+ "3258": {
+  "enc": "utf-8",
+  "p": "3258.txt",
+  "repo": "GITenberg/A-Laodicean---A-Story-of-To-day_3258",
+  "sha": "1f6ce9462492e654a3b8cef70f9b17b88380b63c",
+  "unique": 11115,
+  "words": 139151
+ },
+ "326": {
+  "enc": "utf-8",
+  "p": "326.txt",
+  "repo": "GITenberg/Steep-Trails--13-California-Utah-Nevada-Washington-Oregon-the-Grand-Canyon_326",
+  "sha": "67a2e79f6cd0cc94399c023921076528f8ad6c91",
+  "unique": 8741,
+  "words": 81730
+ },
+ "3296": {
+  "enc": "utf-8",
+  "p": "3296.txt",
+  "repo": "GITenberg/The-Confessions-of-St.-Augustine_3296",
+  "sha": "d15d99e4c91ea4137e263986a421ccb1e19aa607",
+  "unique": 7434,
+  "words": 111907
+ },
+ "33": {
+  "enc": "utf-8",
+  "p": "33.txt",
+  "repo": "GITenberg/The-Scarlet-Letter_33",
+  "sha": "0eb484c952189bd80ba467ffbc7673032dd8f117",
+  "unique": 8949,
+  "words": 84377
+ },
+ "331": {
+  "enc": "utf-8",
+  "p": "331.txt",
+  "repo": "GITenberg/The-Mucker_331",
+  "sha": "a793d874a927ae2e9340e2f1607feeebfa0af3b3",
+  "unique": 9496,
+  "words": 123365
+ },
+ "332": {
+  "enc": "utf-8",
+  "p": "332.txt",
+  "repo": "GITenberg/The-Burial-of-the-Guns_332",
+  "sha": "cbe2c676e8e84deef323bb82c986beba4cdfb4fa",
+  "unique": 5417,
+  "words": 55267
+ },
+ "3321": {
+  "enc": "utf-8",
+  "p": "3321.txt",
+  "repo": "GITenberg/Children-of-the-Whirlwind_3321",
+  "sha": "9dedde7c191e128182aa54153ce269d8dca470f7",
+  "unique": 7666,
+  "words": 97343
+ },
+ "333": {
+  "enc": "utf-8",
+  "p": "333.txt",
+  "repo": "GITenberg/Robert-Louis-Stevenson_333",
+  "sha": "2f90c8191d8c45f89ec7da6f1d967215fcb957ff",
+  "unique": 2905,
+  "words": 10675
+ },
+ "3332": {
+  "reason": "missing"
+ },
+ "336": {
+  "enc": "utf-8",
+  "p": "336.txt",
+  "repo": "GITenberg/Indian-Heroes-and-Great-Chieftains_336",
+  "sha": "4b4fff38b2c89d4c03f6dc72b1c3416dea8379e1",
+  "unique": 4994,
+  "words": 39672
+ },
+ "337": {
+  "enc": "utf-8",
+  "p": "337.txt",
+  "repo": "GITenberg/Indian-Boyhood_337",
+  "sha": "a16b0f59a89ca510ce01a69e6be21ce7eefba5f0",
+  "unique": 5974,
+  "words": 54827
+ },
+ "3418": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "3418.txt",
+  "repo": "GITenberg/Captain-Brassbound-s-Conversion_3418",
+  "sha": "fff2fd997c52b4ae58e5d4f2808097450f0d9803",
+  "unique": 4658,
+  "words": 28521
+ },
+ "345": {
+  "enc": "utf-8",
+  "p": "345.txt",
+  "repo": "GITenberg/Dracula_345",
+  "sha": "b6f73c6a78878851adc88db05cf0f945b63853f7",
+  "unique": 9744,
+  "words": 161402
+ },
+ "3469": {
+  "enc": "utf-8",
+  "p": "3469.txt",
+  "repo": "GITenberg/The-Hand-of-Ethelberta--A-Comedy-in-Chapters_3469",
+  "sha": "4729f642a9cb00c53aba24060f269d518b4372d7",
+  "unique": 11127,
+  "words": 142340
+ },
+ "3490": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "3490.txt",
+  "repo": "GITenberg/The-Admirable-Crichton_3490",
+  "sha": "a324a81f6995b5766e8905a6515d13a372118b94",
+  "unique": 3572,
+  "words": 24986
+ },
+ "35": {
+  "enc": "utf-8",
+  "p": "35.txt",
+  "repo": "GITenberg/The-Time-Machine_35",
+  "sha": "274f8365792e456d976f64578a4b3a71502db45e",
+  "unique": 4686,
+  "words": 32476
+ },
+ "350": {
+  "enc": "utf-8",
+  "p": "350.txt",
+  "repo": "GITenberg/Fanny-Herself_350",
+  "sha": "2bf3821e6ebc2d42c143bcb323e94ba57f791e95",
+  "unique": 10164,
+  "words": 99206
+ },
+ "351": {
+  "enc": "utf-8",
+  "p": "351.txt",
+  "repo": "GITenberg/Of-Human-Bondage_351",
+  "sha": "a9bfac00c1db41741a3da1c776021955cf96a977",
+  "unique": 12772,
+  "words": 259618
+ },
+ "3526": {
+  "enc": "utf-8",
+  "p": "3526.txt",
+  "repo": "GITenberg/Five-Weeks-in-a-Balloon--13-Or-Journeys-and-Discoveries-in-Africa-by-Three-Englishmen_3526",
+  "sha": "efee930615cc257e6bf7b5503be7c08d1883840c",
+  "unique": 8716,
+  "words": 92467
+ },
+ "354": {
+  "enc": "utf-8",
+  "p": "354.txt",
+  "repo": "GITenberg/The-Story-of-a-Pioneer_354",
+  "sha": "7d10c3d0b5b516098e06b0ebd946b138cdde2276",
+  "unique": 7952,
+  "words": 86583
+ },
+ "3544": {
+  "digest": "c196ee80679a262c6aeb2f2ca4a83fd0896176b769cc62e4624b9692893a626b",
+  "enc": "utf-8",
+  "lines": true,
+  "local": true,
+  "p": "3544.txt",
+  "repo": "GITenberg/How-He-Lied-to-Her-Husband_3544",
+  "sha": "8467fa07837b6fee2704f05a2da18a779965f21e",
+  "unique": 1862,
+  "words": 8568
+ },
+ "355": {
+  "enc": "utf-8",
+  "p": "355.txt",
+  "repo": "GITenberg/The-Parasite--A-Story_355",
+  "sha": "d168483aab28c68e1ee79ceed63f69d6cc2081a9",
+  "unique": 2831,
+  "words": 17805
+ },
+ "358": {
+  "enc": "utf-8",
+  "p": "358.txt",
+  "repo": "GITenberg/The-Scarlet-Car_358",
+  "sha": "7fcbaa5f7d60693e7672b94b82d4311677a66491",
+  "unique": 3425,
+  "words": 21586
+ },
+ "36": {
+  "enc": "utf-8",
+  "p": "36.txt",
+  "repo": "GITenberg/The-War-of-the-Worlds_36",
+  "sha": "6552c05ab20acc98e6d6930de0821c663e2a8f96",
+  "unique": 6905,
+  "words": 60216
+ },
+ "360": {
+  "enc": "utf-8",
+  "p": "360.txt",
+  "repo": "GITenberg/What-is-Property--An-Inquiry-into-the-Principle-of-Right-and-of-Government_360",
+  "sha": "f250e1462c091cf83863add30dc3cd64fc983e97",
+  "unique": 11351,
+  "words": 154042
+ },
+ "363": {
+  "enc": "utf-8",
+  "p": "363.txt",
+  "repo": "GITenberg/The-Oakdale-Affair_363",
+  "sha": "12566f086213b446e10168944c380f2ccdc088f2",
+  "unique": 5328,
+  "words": 41793
+ },
+ "3631": {
+  "enc": "utf-8",
+  "p": "3631.txt",
+  "repo": "GITenberg/On-the-Significance-of-Science-and-Art_3631",
+  "sha": "37086ddad2f321316f8379e53e546c8e643e4d06",
+  "unique": 3233,
+  "words": 23740
+ },
+ "364": {
+  "enc": "utf-8",
+  "p": "364.txt",
+  "repo": "GITenberg/The-Mad-King_364",
+  "sha": "8db108455cbf386f9a93e1975b1e7c1ae667fbaa",
+  "unique": 7122,
+  "words": 93489
+ },
+ "365": {
+  "enc": "utf-8",
+  "p": "365.txt",
+  "repo": "GITenberg/The-Land-of-Little-Rain_365",
+  "sha": "aaa0d2dae6d312f310368f4858d7c87ee1497fcb",
+  "unique": 6031,
+  "words": 35486
+ },
+ "3664": {
+  "enc": "utf-8",
+  "p": "3664.txt",
+  "repo": "GITenberg/Yvette_3664",
+  "sha": "1bb7f47dd48b40a90519925015d3236c752e161e",
+  "unique": 3776,
+  "words": 24746
+ },
+ "370": {
+  "enc": "utf-8",
+  "p": "370.txt",
+  "repo": "GITenberg/The-Fortunes-and-Misfortunes-of-the-Famous-Moll-Flanders_370",
+  "sha": "b63f2a85f10e81deafd591ef11c2aad951695250",
+  "unique": 5988,
+  "words": 137926
+ },
+ "3733": {
+  "enc": "utf-8",
+  "p": "3733.txt",
+  "repo": "GITenberg/Bel-Ami--Or-The-History-of-a-Scoundrel--A-Novel_3733",
+  "sha": "467fba72510e3f47fe0b9ba25d3e10ee97cacfcb",
+  "unique": 5030,
+  "words": 51658
+ },
+ "3735": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "3735.txt",
+  "repo": "GITenberg/The-Inspector-General_3735",
+  "sha": "c3521862ce3d883d6dfa4eea3ffff539b7fdc0e4",
+  "unique": 3807,
+  "words": 29649
+ },
+ "376": {
+  "enc": "utf-8",
+  "p": "376.txt",
+  "repo": "GITenberg/A-Journal-of-the-Plague-Year--13-Written-by-a-Citizen-Who-Continued-All-the-While-in-London_376",
+  "sha": "ecde24b9faf2f5e5ff0c08f1875da1db634a687a",
+  "unique": 5864,
+  "words": 94241
+ },
+ "377": {
+  "enc": "utf-8",
+  "p": "377.txt",
+  "repo": "GITenberg/Kansas-Women-in-Literature_377",
+  "sha": "7647bf7e7d7a2e1b76b4e605a725e4bfa65f6e1f",
+  "unique": 1903,
+  "words": 6869
+ },
+ "3780": {
+  "enc": "utf-8",
+  "markers": [
+   "*END THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.07/27/01*END*",
+   "End of the Project Gutenberg Etext of The King's Highway, by G.P.R. James"
+  ],
+  "p": "3780.txt",
+  "repo": "GITenberg/The-King-s-Highway_3780",
+  "sha": "d30c4668fd273fb0f6b7f40d8af8b09391516a59",
+  "unique": 8843,
+  "words": 178889
+ },
+ "3783": {
+  "enc": "utf-8",
+  "p": "3783.txt",
+  "repo": "GITenberg/Mother_3783",
+  "sha": "83df4973aa000c2ebefd45c9cadab3d92c051af1",
+  "unique": 8504,
+  "words": 132513
+ },
+ "379": {
+  "enc": "utf-8",
+  "p": "379.txt",
+  "repo": "GITenberg/Worldly-Ways--amp--Byways_379",
+  "sha": "0a9cf7d7f0c4e7046062cdbbacdb08bc29d04531",
+  "unique": 8514,
+  "words": 64344
+ },
+ "380": {
+  "enc": "utf-8",
+  "p": "380.txt",
+  "repo": "GITenberg/Weir-of-Hermiston--An-Unfinished-Romance_380",
+  "sha": "d3249d2418a313d645492449dc07a24624756a70",
+  "unique": 7197,
+  "words": 48234
+ },
+ "3804": {
+  "enc": "utf-8",
+  "p": "3804.txt",
+  "repo": "GITenberg/Pierre-and-Jean_3804",
+  "sha": "de50a0f9cfaf6d12cd8da6cf82da5f8ebe37634f",
+  "unique": 5566,
+  "words": 45977
+ },
+ "3808": {
+  "enc": "utf-8",
+  "p": "3808.txt",
+  "repo": "GITenberg/Robur-the-Conqueror_3808",
+  "sha": "7595d6818c9854a4cdcb542cd3cf624d3ee0c66c",
+  "unique": 6334,
+  "words": 52175
+ },
+ "3809": {
+  "enc": "utf-8",
+  "p": "3809.txt",
+  "repo": "GITenberg/The-Master-of-the-World_3809",
+  "sha": "0352786be9baf5623b78bae754a11e7f7c3e9dc6",
+  "unique": 4703,
+  "words": 42978
+ },
+ "3817": {
+  "enc": "utf-8",
+  "p": "3817.txt",
+  "repo": "GITenberg/To-Let_3817",
+  "sha": "4df195bdf938f66c9a30981f3110133991917da4",
+  "unique": 8338,
+  "words": 89159
+ },
+ "3825": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "3825.txt",
+  "repo": "GITenberg/Pygmalion_3825",
+  "sha": "5f5a642de3ca96bdec96b3c6de75305950cd04ef",
+  "unique": 4462,
+  "words": 33694
+ },
+ "388": {
+  "enc": "utf-8",
+  "p": "388.txt",
+  "repo": "GITenberg/The-Crossing_388",
+  "sha": "99024d0b1661c6fab2456013d68a6425c27e3d85",
+  "unique": 12978,
+  "words": 204895
+ },
+ "3913": {
+  "enc": "utf-8",
+  "p": "3913.txt",
+  "repo": "GITenberg/The-Confessions-of-Jean-Jacques-Rousseau---Complete_3913",
+  "sha": "60a60cac0de0fef5c8a14b0a1574605089ec22bf",
+  "unique": 12375,
+  "words": 275203
+ },
+ "394": {
+  "enc": "utf-8",
+  "p": "394-0.txt",
+  "repo": "GITenberg/Cranford_394",
+  "sha": "d7dd6587212d4e4e0030a7dab6c79254e87a8f19",
+  "unique": 6848,
+  "words": 71462
+ },
+ "397": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "397.txt",
+  "repo": "GITenberg/L-Allegro-Il-Penseroso-Comus-and-Lycidas_397",
+  "sha": "4a87787940736919dde930af79b66b9e53d0105e",
+  "unique": 3483,
+  "words": 11313
+ },
+ "399": {
+  "enc": "utf-8",
+  "p": "399.txt",
+  "repo": "GITenberg/Cast-Upon-the-Breakers_399",
+  "sha": "25a16e2cc61a9e19198f01be3a2a123909d0e084",
+  "unique": 4217,
+  "words": 56047
+ },
+ "402": {
+  "enc": "utf-8",
+  "p": "402.txt",
+  "repo": "GITenberg/Penrod_402",
+  "sha": "d9ddd8158e3718272a0391657c6a2dfdd0495438",
+  "unique": 8210,
+  "words": 57728
+ },
+ "4021": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4021.txt",
+  "repo": "GITenberg/Dear-Brutus_4021",
+  "sha": "e5f882b8639659c4f412d9c656c965c129ff7ac0",
+  "unique": 3030,
+  "words": 21846
+ },
+ "4023": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4023.txt",
+  "repo": "GITenberg/Candida_4023",
+  "sha": "b418f0b8197cccf648476d4516dc9c819a1d1101",
+  "unique": 3701,
+  "words": 22734
+ },
+ "403": {
+  "enc": "utf-8",
+  "p": "403.txt",
+  "repo": "GITenberg/Soldiers-of-Fortune_403",
+  "sha": "837fe3c5b13c5e24081529e61549727394e7ef52",
+  "unique": 6704,
+  "words": 78032
+ },
+ "4045": {
+  "enc": "utf-8",
+  "p": "4045.txt",
+  "repo": "GITenberg/Omoo--Adventures-in-the-South-Seas_4045",
+  "sha": "7668b113dc38d30f8cc6488ad7f88e0e2d3f7eb1",
+  "unique": 11160,
+  "words": 102262
+ },
+ "4070": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4070.txt",
+  "repo": "GITenberg/The-Master-Builder_4070",
+  "sha": "b638111e174784e0da811e77be76abfe5ba8fd6f",
+  "unique": 3054,
+  "words": 29228
+ },
+ "4093": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4093.txt",
+  "repo": "GITenberg/Hedda-Gabler_4093",
+  "sha": "36a83f7893a864ae6f41a840335087e96b042f78",
+  "unique": 3257,
+  "words": 30497
+ },
+ "41": {
+  "enc": "utf-8",
+  "p": "41.txt",
+  "repo": "GITenberg/The-Legend-of-Sleepy-Hollow_41",
+  "sha": "b58baff917e78e3c9560619908b7337e9487fe3c",
+  "unique": 3232,
+  "words": 12256
+ },
+ "412": {
+  "digest": "3630d678cbb4c140ad1906de7062f824ba61e7a63a826fdcff941ec3977a91d0",
+  "enc": "utf-8",
+  "local": true,
+  "p": "412.txt",
+  "repo": "GITenberg/John-Jacob-Astor_412",
+  "sha": "0e7ecbd2505f52bc260cbbf327e2a59939a471d9",
+  "unique": 1870,
+  "words": 6556
+ },
+ "414": {
+  "enc": "utf-8",
+  "p": "414.txt",
+  "repo": "GITenberg/The-Pageant-of-Summer_414",
+  "sha": "6a84b23dc34308d428f2001c3d15f425955cdfb0",
+  "unique": 1801,
+  "words": 7173
+ },
+ "415": {
+  "enc": "utf-8",
+  "p": "415-0.txt",
+  "repo": "GITenberg/The-Bible-in-Spain--13-Or-the-Journeys-Adventures-and-Imprisonments-of-an-Englishman-in-an-Atte__415",
+  "sha": "31ce394a04ad4fad2f75e7f3e327fe5f2f0b325e",
+  "unique": 13986,
+  "words": 222262
+ },
+ "421": {
+  "enc": "utf-8",
+  "p": "421.txt",
+  "repo": "GITenberg/Kidnapped_421",
+  "sha": "9ac12517fa4c08274a9eff5682d9d3eb65f2533c",
+  "unique": 6864,
+  "words": 82010
+ },
+ "4217": {
+  "enc": "utf-8",
+  "p": "4217.txt",
+  "repo": "GITenberg/A-Portrait-of-the-Artist-as-a-Young-Man_4217",
+  "sha": "7fc40d22116aa9862d3ea490d8ec914460b58001",
+  "unique": 9201,
+  "words": 84831
+ },
+ "422": {
+  "enc": "utf-8",
+  "p": "422.txt",
+  "repo": "GITenberg/The-Romany-Rye_422",
+  "sha": "0f8a6c76d1d18c2e354f65a1fa8fb6d22196fb6e",
+  "unique": 11085,
+  "words": 162095
+ },
+ "4222": {
+  "enc": "utf-8",
+  "p": "4222.txt",
+  "repo": "GITenberg/Laperouse_4222",
+  "sha": "fe6c50f9e6a6c8ed1c2337a1431926a4e46e5afb",
+  "unique": 4158,
+  "words": 22068
+ },
+ "4223": {
+  "enc": "utf-8",
+  "p": "4223.txt",
+  "repo": "GITenberg/The-Mystery-of-a-Hansom-Cab_4223",
+  "sha": "38126aac41b700cfd6cd2b3cc23068b087d44eb0",
+  "unique": 7322,
+  "words": 88394
+ },
+ "4232": {
+  "enc": "utf-8",
+  "p": "4232-0.txt",
+  "repo": "GITenberg/A-Week-on-the-Concord-and-Merrimack-Rivers_4232",
+  "sha": "91fb7bcafe39efea3ba89a3662edb5dd1ad6584c",
+  "unique": 12480,
+  "words": 115491
+ },
+ "4253": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4253.txt",
+  "repo": "GITenberg/Dramatic-Romances_4253",
+  "sha": "7ce99b420d814669d6ce68810a5de9adeb38adb7",
+  "unique": 6898,
+  "words": 35669
+ },
+ "4264": {
+  "enc": "utf-8",
+  "p": "4264.txt",
+  "repo": "GITenberg/The-Golden-Bowl---Complete_4264",
+  "sha": "dce74466dc4be21a70797d7a444638719efa0695",
+  "unique": 10479,
+  "words": 207670
+ },
+ "427": {
+  "enc": "utf-8",
+  "p": "427.txt",
+  "repo": "GITenberg/The-Great-War-Syndicate_427",
+  "sha": "b07754bce3586b0ae190dbe5b0beb6b6160e2b5d",
+  "unique": 3753,
+  "words": 35720
+ },
+ "4274": {
+  "enc": "utf-8",
+  "p": "4274.txt",
+  "repo": "GITenberg/Wives-and-Daughters_4274",
+  "sha": "371f217820f1c257492246e708cac227a445475b",
+  "unique": 12196,
+  "words": 272360
+ },
+ "4275": {
+  "enc": "utf-8",
+  "p": "4275.txt",
+  "repo": "GITenberg/Ruth_4275",
+  "sha": "fc19710df70dc269a13286146ea8bdc854c9489c",
+  "unique": 10060,
+  "words": 161891
+ },
+ "428": {
+  "enc": "utf-8",
+  "p": "428.txt",
+  "repo": "GITenberg/Frivolous-Cupid_428",
+  "sha": "e087d1a90c2ced4ed200ee8739309dd10baaa698",
+  "unique": 4214,
+  "words": 30628
+ },
+ "4280": {
+  "enc": "utf-8",
+  "p": "4280.txt",
+  "repo": "GITenberg/The-Critique-of-Pure-Reason_4280",
+  "sha": "7932c9d36bab367acef954db4594400589be285c",
+  "unique": 6659,
+  "words": 209173
+ },
+ "43": {
+  "enc": "utf-8",
+  "p": "43.txt",
+  "repo": "GITenberg/The-Strange-Case-of-Dr.-Jekyll-and-Mr.-Hyde_43",
+  "sha": "5ee15fcfada406ea1f3a359314ac9bca4a926d50",
+  "unique": 4002,
+  "words": 25678
+ },
+ "4300": {
+  "enc": "utf-8",
+  "p": "4300.txt",
+  "repo": "GITenberg/Ulysses_4300",
+  "sha": "ef4266a6a1e3dc9f4f4fa2ca2c1122f00ed9872a",
+  "unique": 29788,
+  "words": 264370
+ },
+ "4320": {
+  "enc": "utf-8",
+  "p": "4320.txt",
+  "repo": "GITenberg/An-Enquiry-Concerning-the-Principles-of-Morals_4320",
+  "sha": "a98b1ec79e3720f3c7efae75006ed6ada9abedc2",
+  "unique": 5554,
+  "words": 48215
+ },
+ "433": {
+  "enc": "utf-8",
+  "p": "433.txt",
+  "repo": "GITenberg/The-Conflict_433",
+  "sha": "844815827e67c593aa83914722d9190d5feac20d",
+  "unique": 7965,
+  "words": 95223
+ },
+ "435": {
+  "enc": "utf-8",
+  "p": "435.txt",
+  "repo": "GITenberg/Miracle-Mongers-and-Their-Methods--13-A-Complete-Expos--of-the-Modus-Operandi-of-Fire-Eaters-He__435",
+  "sha": "0b08310a106bb94b35e621b80b14a4282bec0728",
+  "unique": 5972,
+  "words": 39108
+ },
+ "4363": {
+  "enc": "utf-8",
+  "p": "4363.txt",
+  "repo": "GITenberg/Beyond-Good-and-Evil_4363",
+  "sha": "9d09eebd9d29b814d91858572b49abdf0bb805d1",
+  "unique": 8029,
+  "words": 63484
+ },
+ "4397": {
+  "enc": "windows-1252",
+  "p": "4397.txt",
+  "repo": "GITenberg/The-Forsyte-Saga---Complete_4397",
+  "sha": "070241cbebfccd6c169f2b7829a04b9353f3d245",
+  "unique": 16790,
+  "words": 320163
+ },
+ "44": {
+  "enc": "utf-8",
+  "p": "44.txt",
+  "repo": "GITenberg/The-Song-of-the-Lark_44",
+  "sha": "80ca3ff9ed37ca61f79e7feffdcac37377eef032",
+  "unique": 11042,
+  "words": 151572
+ },
+ "442": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "442.txt",
+  "repo": "GITenberg/Love-Songs_442",
+  "sha": "2e8d8d25bf0d9930a7c2d624c0e3ee6764cd68ee",
+  "unique": 1387,
+  "words": 6516
+ },
+ "446": {
+  "enc": "utf-8",
+  "p": "446.txt",
+  "repo": "GITenberg/A-Book-of-Remarkable-Criminals_446",
+  "sha": "5b8a68e6cda67c23a995cba87fe46bbac91a068a",
+  "unique": 8623,
+  "words": 93609
+ },
+ "448": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of The Psychology of Revolution"
+  ],
+  "p": "448.txt",
+  "repo": "GITenberg/The-Psychology-of-Revolution_448",
+  "sha": "161f8a620b3de30341965352282fcbfb57020a78",
+  "unique": 7308,
+  "words": 78771
+ },
+ "451": {
+  "enc": "utf-8",
+  "p": "451.txt",
+  "repo": "GITenberg/The-Shadow-Line--A-Confession_451",
+  "sha": "dda270bf7a47fde8ab39e3d46c51394529f20f33",
+  "unique": 5266,
+  "words": 39728
+ },
+ "4514": {
+  "enc": "utf-8",
+  "p": "4514.txt",
+  "repo": "GITenberg/Tales-of-Men-and-Ghosts_4514",
+  "sha": "5911cd6c9ae927748cbbee51acee4898cd2a6fe5",
+  "unique": 9539,
+  "words": 95309
+ },
+ "4517": {
+  "enc": "utf-8",
+  "p": "4517.txt",
+  "repo": "GITenberg/Ethan-Frome_4517",
+  "sha": "fdc62aa8b87736b736c2507493f71f8f7ab83896",
+  "unique": 4683,
+  "words": 34818
+ },
+ "4519": {
+  "enc": "utf-8",
+  "p": "4519.txt",
+  "repo": "GITenberg/The-Descent-of-Man-and-Other-Stories_4519",
+  "sha": "8b6ae0dce1a5721395c561a4a99c8239530e79db",
+  "unique": 7980,
+  "words": 69879
+ },
+ "4530": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4530.txt",
+  "repo": "GITenberg/Precipitations_4530",
+  "sha": "c75b4b00ff4aa25881679ea0e2447759e0da15f8",
+  "unique": 2152,
+  "words": 7844
+ },
+ "4531": {
+  "enc": "utf-8",
+  "p": "4531.txt",
+  "repo": "GITenberg/The-Secret-Passage_4531",
+  "sha": "c607151b3de7297833808f7870dc7d1492bfe7b3",
+  "unique": 5769,
+  "words": 87202
+ },
+ "4533": {
+  "enc": "utf-8",
+  "p": "4533.txt",
+  "repo": "GITenberg/The-Hermit-and-the-Wild-Woman-and-Other-Stories_4533",
+  "sha": "1f32d44690de8a3086f54f4c287f664c804b35f9",
+  "unique": 7864,
+  "words": 63036
+ },
+ "4537": {
+  "enc": "utf-8",
+  "p": "4537.txt",
+  "repo": "GITenberg/Sylvia-s-Lovers---Complete_4537",
+  "sha": "669f3eeb0d560d78ad53725c7f17aba1f22d756a",
+  "unique": 11911,
+  "words": 191154
+ },
+ "456": {
+  "enc": "utf-8",
+  "p": "456.txt",
+  "repo": "GITenberg/The-Door-in-the-Wall-and-Other-Stories_456",
+  "sha": "1cee4e9da4505dc5a6596f5885b3aa9573e64c6d",
+  "unique": 5793,
+  "words": 43425
+ },
+ "459": {
+  "enc": "utf-8",
+  "p": "459.txt",
+  "repo": "GITenberg/The-White-People_459",
+  "sha": "52e932dd31ca4b36b5497c4b026c4d0e55ba994d",
+  "unique": 2261,
+  "words": 21498
+ },
+ "46": {
+  "enc": "utf-8",
+  "p": "46.txt",
+  "repo": "GITenberg/A-Christmas-Carol_46",
+  "sha": "965b5e85a21b935941469b28dd525b9d89baed0d",
+  "unique": 4401,
+  "words": 28632
+ },
+ "465": {
+  "enc": "utf-8",
+  "p": "465.txt",
+  "repo": "GITenberg/The-Mountains_465",
+  "sha": "1876180aece0eb7ae5a51aa2f4d493d839081cac",
+  "unique": 7480,
+  "words": 53489
+ },
+ "4654": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4654.txt",
+  "repo": "GITenberg/The-Daemon-of-the-World_4654",
+  "sha": "811cf576122c38334189360f7f4b2df3f5e82de6",
+  "unique": 1599,
+  "words": 4199
+ },
+ "467": {
+  "enc": "utf-8",
+  "p": "467.txt",
+  "repo": "GITenberg/The-Princess-of-Cleves_467",
+  "sha": "6355936c6cbe4fa531b462dc73253838c197fab1",
+  "unique": 3794,
+  "words": 61565
+ },
+ "468": {
+  "enc": "utf-8",
+  "p": "468.txt",
+  "repo": "GITenberg/Manon-Lescaut_468",
+  "sha": "537da017c76eb331798cf2931ffb94512c973a27",
+  "unique": 5680,
+  "words": 62398
+ },
+ "4696": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4696.txt",
+  "repo": "GITenberg/The-Witch-of-Atlas_4696",
+  "sha": "8aba0845786a15a7281462dbf18c5331591c1699",
+  "unique": 1739,
+  "words": 5232
+ },
+ "4697": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4697.txt",
+  "repo": "GITenberg/Peter-Bell-the-Third_4697",
+  "sha": "c60d70b39548407bbb8426d59e1b92a4b4f6614d",
+  "unique": 1936,
+  "words": 5783
+ },
+ "471": {
+  "enc": "utf-8",
+  "p": "471.txt",
+  "repo": "GITenberg/The-Bride-of-Lammermoor_471",
+  "sha": "f3e8a4dfa413bf4e89c7f5df3aca671e05ce482c",
+  "unique": 11828,
+  "words": 126892
+ },
+ "4737": {
+  "enc": "utf-8",
+  "p": "4737-0.txt",
+  "repo": "GITenberg/A-Tale-of-a-Tub_4737",
+  "sha": "a160358e717ede13c1dc689e47e1b341dc499910",
+  "unique": 6690,
+  "words": 46129
+ },
+ "4738": {
+  "enc": "utf-8",
+  "p": "4738-0.txt",
+  "repo": "GITenberg/Three-Prayers-and-Sermons_4738",
+  "sha": "58bee877bbf40fe20070bbbbf9847f45d3979385",
+  "unique": 2096,
+  "words": 11348
+ },
+ "476": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg's Etext of James Nasmyth's Autobiography"
+  ],
+  "p": "476.txt",
+  "repo": "GITenberg/James-Nasmyth-Engineer-An-Autobiography_476",
+  "sha": "42b076118f95ecf8b79d4ea2fafee9f59dffcca0",
+  "unique": 11088,
+  "words": 144799
+ },
+ "4761": {
+  "enc": "utf-8",
+  "p": "4761.txt",
+  "repo": "GITenberg/The-Cossacks--A-Tale-of-1852_4761",
+  "sha": "691b475e0f27a7c3ba2a78a0eb0355def909c961",
+  "unique": 5724,
+  "words": 62000
+ },
+ "4764": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   " *** START OF THIS PROJECT GUTENBERG EBOOK A FAMILY MAN (FIFTH SERIES PLAYS) ***",
+   " *** END OF THIS PROJECT GUTENBERG EBOOK A FAMILY MAN (FIFTH SERIES PLAYS) ***"
+  ],
+  "p": "4764.txt",
+  "repo": "GITenberg/A-Family-Man---in-three-acts_4764",
+  "sha": "edf5b434c1aa1089d824c9b800927c39b280f0f9",
+  "unique": 2844,
+  "words": 20623
+ },
+ "4782": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4782.txt",
+  "repo": "GITenberg/When-We-Dead-Awaken_4782",
+  "sha": "a18785cc789143c5dc0f54933c4eb0741c7e5fea",
+  "unique": 2692,
+  "words": 19455
+ },
+ "4788": {
+  "enc": "utf-8",
+  "p": "4788-8.txt",
+  "repo": "GITenberg/Mademoiselle-Fifi_4788",
+  "sha": "85ee7a2d16e229b56faa0e568fb706ea7f1435a3",
+  "unique": 4245,
+  "words": 20349
+ },
+ "4800": {
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*** START OF THE PROJECT GUTENBERG ETEXT THE COMPLETE POETICAL WORKS ***",
+   "*** END OF PROJECT GUTENBERG EBOOK SHELLEY'S COMPLETE POETICAL WORKS ***"
+  ],
+  "p": "4800.txt",
+  "repo": "GITenberg/The-Complete-Poetical-Works-of-Percy-Bysshe-Shelley-Complete_4800",
+  "sha": "4481f2d43a4ea62a3d5079c4a472db8bdcfda16f",
+  "unique": 21501,
+  "words": 356453
+ },
+ "482": {
+  "enc": "utf-8",
+  "p": "482.txt",
+  "repo": "GITenberg/The-Woodlanders_482",
+  "sha": "2bf4c24795c9165bbff49a8215ccd798439412a5",
+  "unique": 11061,
+  "words": 135943
+ },
+ "487": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "487.txt",
+  "repo": "GITenberg/Songs-of-Travel-and-Other-Verses_487",
+  "sha": "d081a7839aa3df1c5e24201e32968cc669ef24c6",
+  "unique": 2305,
+  "words": 8124
+ },
+ "488": {
+  "enc": "utf-8",
+  "p": "488.txt",
+  "repo": "GITenberg/She-Stands-Accused_488",
+  "sha": "1e51f9cb230bedbe1d8779bdf12f66e0ffb89dcb",
+  "unique": 8098,
+  "words": 71312
+ },
+ "489": {
+  "enc": "utf-8",
+  "p": "489.txt",
+  "repo": "GITenberg/One-Basket_489",
+  "sha": "c52271947e152ba62e88c9e08cb0b6028037f251",
+  "unique": 6728,
+  "words": 48144
+ },
+ "490": {
+  "digest": "ad0b2066c2506d0702e3f6ddc4f4742197fc67a58e107af866574a5f90b8a1b3",
+  "enc": "utf-8",
+  "local": true,
+  "p": "490.txt",
+  "repo": "GITenberg/Life-and-Adventures-of-Calamity-Jane_490",
+  "sha": "7de528192649331a125d31259a9f67904cff13b0",
+  "unique": 681,
+  "words": 2047
+ },
+ "491": {
+  "enc": "utf-8",
+  "p": "491.txt",
+  "repo": "GITenberg/Rezanov_491",
+  "sha": "7346ef99d0ba647478694cb4939cc33c8626af98",
+  "unique": 7986,
+  "words": 65692
+ },
+ "497": {
+  "enc": "utf-8",
+  "p": "497-0.txt",
+  "repo": "GITenberg/Tracks-of-a-Rolling-Stone_497",
+  "sha": "60fd27418a51f71cf5d9600040a4d05c363bbb25",
+  "unique": 13067,
+  "words": 105216
+ },
+ "502": {
+  "enc": "utf-8",
+  "p": "502.txt",
+  "repo": "GITenberg/Desert-Gold_502",
+  "sha": "501c804485daa9854e121bf84e06365de99ed32f",
+  "unique": 8309,
+  "words": 104549
+ },
+ "506": {
+  "enc": "utf-8",
+  "p": "506.txt",
+  "repo": "GITenberg/The-Shuttle_506",
+  "sha": "7d8828ef0a2938c892c1b8fa34c730716b95a53f",
+  "unique": 12295,
+  "words": 214518
+ },
+ "507": {
+  "enc": "utf-8",
+  "p": "507.txt",
+  "repo": "GITenberg/Adam-Bede_507",
+  "sha": "314724dc2e7c831d044f213cf19057605230b510",
+  "unique": 12466,
+  "words": 215300
+ },
+ "5071": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5071.txt",
+  "repo": "GITenberg/The-Philanderer_5071",
+  "sha": "a69d49c17151b3994dbe7795b0438ef96f73d78b",
+  "unique": 3281,
+  "words": 25080
+ },
+ "508": {
+  "enc": "utf-8",
+  "p": "508.txt",
+  "repo": "GITenberg/Twice-Told-Tales_508",
+  "sha": "17763615fe44c644061f2e77214a0415176c3cf6",
+  "unique": 9461,
+  "words": 85116
+ },
+ "513": {
+  "enc": "utf-8",
+  "p": "513.txt",
+  "repo": "GITenberg/The-Snow-Image_513",
+  "sha": "e26eb257f8c9997b377c9561daca37efd642c37d",
+  "unique": 5254,
+  "words": 34402
+ },
+ "5131": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5131.txt",
+  "repo": "GITenberg/Childe-Harold-s-Pilgrimage_5131",
+  "sha": "f66285b96a93cfea0b6039c2b9becfa12846ae08",
+  "unique": 6739,
+  "words": 37766
+ },
+ "514": {
+  "enc": "utf-8",
+  "p": "514.txt",
+  "repo": "GITenberg/Little-Women_514",
+  "sha": "c2d745afb9c9cd3a16346b0e905c7065684f1e3d",
+  "unique": 11199,
+  "words": 186217
+ },
+ "518": {
+  "enc": "utf-8",
+  "p": "518.txt",
+  "repo": "GITenberg/The-Enchanted-Island-of-Yew--13-Whereon-Prince-Marvel-Encountered-the-High-Ki-of-Twi-and-Other-__518",
+  "sha": "b1006d1ca43843dbfbfcd3035eede0f54d849f2a",
+  "unique": 4084,
+  "words": 37182
+ },
+ "521": {
+  "enc": "utf-8",
+  "p": "521.txt",
+  "repo": "GITenberg/The-Life-and-Adventures-of-Robinson-Crusoe_521",
+  "sha": "7073499d440f92d5ad287362f5048c9c906f4875",
+  "unique": 6229,
+  "words": 121092
+ },
+ "524": {
+  "enc": "utf-8",
+  "p": "524.txt",
+  "repo": "GITenberg/Ann-Veronica--A-Modern-Love-Story_524",
+  "sha": "52a11c9cb76c990bf5b37349ce76407e74164fb4",
+  "unique": 9451,
+  "words": 96807
+ },
+ "525": {
+  "enc": "utf-8",
+  "p": "525.txt",
+  "repo": "GITenberg/Youth-a-Narrative_525",
+  "sha": "98cbbc0fadd31ba51efd804ba7d4f62bdc664b3c",
+  "unique": 2689,
+  "words": 13338
+ },
+ "5265": {
+  "enc": "utf-8",
+  "p": "5265.txt",
+  "repo": "GITenberg/The-Ball-and-the-Cross_5265",
+  "sha": "20879c149a68d2b5d6cd76f0ed3f714d7153c4d2",
+  "unique": 8128,
+  "words": 79788
+ },
+ "533": {
+  "enc": "utf-8",
+  "p": "533.txt",
+  "repo": "GITenberg/The-Song-of-the-Cardinal_533",
+  "sha": "8bf70983c3c77181782b591b4931e38db4983754",
+  "unique": 4125,
+  "words": 25298
+ },
+ "5335": {
+  "enc": "utf-8",
+  "p": "5335.txt",
+  "repo": "GITenberg/Raspberry-Jam_5335",
+  "sha": "0ec5024144cb8bb6f71e8b27f731d16179a29625",
+  "unique": 6057,
+  "words": 61630
+ },
+ "537": {
+  "enc": "utf-8",
+  "p": "537.txt",
+  "repo": "GITenberg/Tales-of-Terror-and-Mystery_537",
+  "sha": "541d3fcf947bbd7a5b4d74c4b1220603abfdfca2",
+  "unique": 7707,
+  "words": 75342
+ },
+ "541": {
+  "enc": "utf-8",
+  "p": "541.txt",
+  "repo": "GITenberg/The-Age-of-Innocence_541",
+  "sha": "5fc62fd8ba1f8e8e6ba3129da0d50c7154a2a66d",
+  "unique": 9772,
+  "words": 102026
+ },
+ "5428": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5428.txt",
+  "repo": "GITenberg/A-Defence-of-Poetry-and-Other-Essays_5428",
+  "sha": "8bb29687a12494e0e6aa7c3a5064b2f9f53be451",
+  "unique": 4331,
+  "words": 28622
+ },
+ "546": {
+  "enc": "utf-8",
+  "p": "546.txt",
+  "repo": "GITenberg/Under-the-Andes_546",
+  "sha": "3e9b8a95195570191a800726145dc5c93d3b9840",
+  "unique": 6552,
+  "words": 91041
+ },
+ "550": {
+  "enc": "utf-8",
+  "p": "550.txt",
+  "repo": "GITenberg/Silas-Marner_550",
+  "sha": "bfe1d6cc28be5f172cb6118d483fd973e44ee9eb",
+  "unique": 7285,
+  "words": 71490
+ },
+ "557": {
+  "enc": "utf-8",
+  "p": "557.txt",
+  "repo": "GITenberg/Puck-of-Pook-s-Hill_557",
+  "sha": "192b76bb201e11109bd768ab98058a2a89a84a02",
+  "unique": 6191,
+  "words": 58340
+ },
+ "559": {
+  "enc": "utf-8",
+  "p": "559.txt",
+  "repo": "GITenberg/Greenmantle_559",
+  "sha": "287ae981ab05272a68bcaab2852ed8b54ec6262f",
+  "unique": 9079,
+  "words": 98916
+ },
+ "560": {
+  "enc": "utf-8",
+  "p": "560.txt",
+  "repo": "GITenberg/Mr-Standfast_560",
+  "sha": "501e990983444c45211f5d6a68000d150940fadf",
+  "unique": 11110,
+  "words": 128640
+ },
+ "5604": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5604.txt",
+  "repo": "GITenberg/Getting-Married_5604",
+  "sha": "c2bcdeb840203a59ea30a2159f95ea63e6c9243c",
+  "unique": 6445,
+  "words": 58378
+ },
+ "5618": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5618-0.txt",
+  "repo": "GITenberg/Six-Plays_5618",
+  "sha": "e071c4fac779aec215b35c9ff49b1a8196c6d77c",
+  "unique": 4643,
+  "words": 83277
+ },
+ "564": {
+  "enc": "utf-8",
+  "p": "564.txt",
+  "repo": "GITenberg/The-Mystery-of-Edwin-Drood_564",
+  "sha": "7524e6bb780b12ba30e2f89c3f01e90938a7ca18",
+  "unique": 9686,
+  "words": 96052
+ },
+ "5654": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5654.txt",
+  "repo": "GITenberg/What-Every-Woman-Knows_5654",
+  "sha": "69e89b6956d071cd3525dcbc651aa952b80c007a",
+  "unique": 3472,
+  "words": 26164
+ },
+ "5660": {
+  "enc": "utf-8",
+  "p": "5660.txt",
+  "repo": "GITenberg/Mary-Louise_5660",
+  "sha": "78a6bf362dcebe42bd9041b154208e1deaa19036",
+  "unique": 5394,
+  "words": 46618
+ },
+ "5670": {
+  "enc": "utf-8",
+  "p": "5670.txt",
+  "repo": "GITenberg/Jacob-s-Room_5670",
+  "sha": "309333a07aaa690ef7c0136434b3a720388536a2",
+  "unique": 7595,
+  "words": 54982
+ },
+ "5682": {
+  "enc": "utf-8",
+  "p": "5682.txt",
+  "repo": "GITenberg/Fundamental-Principles-of-the-Metaphysic-of-Morals_5682",
+  "sha": "1711352a7cab78b88425de1d3397ba19589600a6",
+  "unique": 2633,
+  "words": 30810
+ },
+ "5683": {
+  "enc": "utf-8",
+  "p": "5683.txt",
+  "repo": "GITenberg/The-Critique-of-Practical-Reason_5683",
+  "sha": "fca50dbdb4eb68ba189d78051b44308029fe7890",
+  "unique": 4036,
+  "words": 62841
+ },
+ "5684": {
+  "enc": "utf-8",
+  "p": "5684.txt",
+  "repo": "GITenberg/The-Metaphysical-Elements-of-Ethics_5684",
+  "sha": "4576f51b7ce36333b3c2b61d7bbcc0cced50c143",
+  "unique": 1776,
+  "words": 13083
+ },
+ "5721": {
+  "enc": "utf-8",
+  "p": "5721.txt",
+  "repo": "GITenberg/A-House-of-Gentlefolk_5721",
+  "sha": "891c36445a932143a5cb8019d9ba7d18f0926d66",
+  "unique": 6544,
+  "words": 61745
+ },
+ "574": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "574.txt",
+  "repo": "GITenberg/Poems-of-William-Blake_574",
+  "sha": "ecacb2a279af5cfbe184d3af71247b38d0932bdc",
+  "unique": 1549,
+  "words": 6834
+ },
+ "5745": {
+  "enc": "utf-8",
+  "p": "5745.txt",
+  "repo": "GITenberg/She-and-Allan_5745",
+  "sha": "0c48dbb55ab1ac05f38cebfbc35f1cae2f731d53",
+  "unique": 7942,
+  "words": 121102
+ },
+ "5777": {
+  "enc": "utf-8",
+  "p": "5777.txt",
+  "repo": "GITenberg/Life-s-Handicap--Being-Stories-of-Mine-Own-People_5777",
+  "sha": "1bcb80607e06aee35bf94e0f5fe980b475931ab4",
+  "unique": 11439,
+  "words": 106550
+ },
+ "58": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "58.txt",
+  "repo": "GITenberg/Paradise-Regained_58",
+  "sha": "8bc4090dea869b9658f7b38c7a17407e1ddec252",
+  "unique": 3662,
+  "words": 15714
+ },
+ "583": {
+  "enc": "utf-8",
+  "p": "583.txt",
+  "repo": "GITenberg/The-Woman-in-White_583",
+  "sha": "6a41e0d8b2f41396561d3b0ab3f7825e1c8e14da",
+  "unique": 10643,
+  "words": 246961
+ },
+ "585": {
+  "enc": "utf-8",
+  "p": "585.txt",
+  "repo": "GITenberg/Running-a-Thousand-Miles-for-Freedom--13-Or-The-Escape-of-William-and-Ellen-Craft-from-Slavery_585",
+  "sha": "760aea7428531d78bc375b9f56dc4e984f630c9f",
+  "unique": 3811,
+  "words": 25309
+ },
+ "587": {
+  "enc": "utf-8",
+  "p": "587.txt",
+  "repo": "GITenberg/Danny-s-Own-Story_587",
+  "sha": "2ce7a2a3dc5b14ad297994a928a53c749b1da6ea",
+  "unique": 5727,
+  "words": 77345
+ },
+ "5872": {
+  "enc": "utf-8",
+  "p": "5872.txt",
+  "repo": "GITenberg/Cashel-Byron-s-Profession_5872",
+  "sha": "80c623b1c699a497d7d7f1e52d15cd51402f76aa",
+  "unique": 8187,
+  "words": 83752
+ },
+ "589": {
+  "enc": "utf-8",
+  "p": "589-0.txt",
+  "repo": "GITenberg/Catriona_589",
+  "sha": "e2f1f90d0e5a232b0164d1b636442a7b252fe69d",
+  "unique": 7994,
+  "words": 101068
+ },
+ "5982": {
+  "enc": "utf-8",
+  "p": "5982.txt",
+  "repo": "GITenberg/Eeldrop-and-Appleplex_5982",
+  "sha": "dd03a17fa49d8a518afb606d1935f09ad4e15be2",
+  "unique": 1045,
+  "words": 2910
+ },
+ "599": {
+  "enc": "utf-8",
+  "p": "599.txt",
+  "repo": "GITenberg/Vanity-Fair_599",
+  "sha": "68d3e0200a15a60bb06aca93262059fa3d589a72",
+  "unique": 17231,
+  "words": 304403
+ },
+ "5997": {
+  "enc": "utf-8",
+  "p": "5997.txt",
+  "repo": "GITenberg/Maximilian-in-Mexico-A-Woman-s-Reminiscences-of-the-French-Intervention-1862-1867_5997",
+  "sha": "ccb2ae2463fe5641bfa4c547dc47f726ad5c07b8",
+  "unique": 7961,
+  "words": 64438
+ },
+ "60": {
+  "enc": "utf-8",
+  "p": "60.txt",
+  "repo": "GITenberg/The-Scarlet-Pimpernel_60",
+  "sha": "54e44412a98942722550f7ca38466a1531e4b3a3",
+  "unique": 7452,
+  "words": 84587
+ },
+ "600": {
+  "enc": "utf-8",
+  "p": "600.txt",
+  "repo": "GITenberg/Notes-from-the-Underground_600",
+  "sha": "c7008c3c15222793051c16ac15ed7013b996d0d7",
+  "unique": 4878,
+  "words": 44167
+ },
+ "6033": {
+  "enc": "utf-8",
+  "p": "6033.txt",
+  "repo": "GITenberg/Petty-Troubles-of-Married-Life-First-Part_6033",
+  "sha": "6441d28ce8df29a124e917cb7b3dad1a35e57498",
+  "unique": 4489,
+  "words": 26917
+ },
+ "605": {
+  "enc": "utf-8",
+  "p": "605.txt",
+  "repo": "GITenberg/Pellucidar_605",
+  "sha": "b51f4a11b92442e616dadd06da57216c0fa84ebb",
+  "unique": 6077,
+  "words": 57666
+ },
+ "6074": {
+  "digest": "a0a80b77cc52bc6411605f54c2b657384bc597d09e964ca7575d85b4a3507d83",
+  "enc": "utf-8",
+  "lines": true,
+  "local": true,
+  "p": "6074.txt",
+  "repo": "GITenberg/Lady-Clare_6074",
+  "sha": "60062c52fc2429b70c666e48f9017a95727b6fde",
+  "unique": 270,
+  "words": 891
+ },
+ "610": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "610.txt",
+  "repo": "GITenberg/Idylls-of-the-King_610",
+  "sha": "8280ae1c753c99e7ecf777960eed4ec97852d212",
+  "unique": 7330,
+  "words": 84595
+ },
+ "611": {
+  "enc": "utf-8",
+  "p": "611.txt",
+  "repo": "GITenberg/Prester-John_611",
+  "sha": "a5fb8d59c7f3f47d676983850685e6657c5237d0",
+  "unique": 7330,
+  "words": 76385
+ },
+ "6130": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "6130.txt",
+  "repo": "GITenberg/The-Iliad_6130",
+  "sha": "9e22372f203efe32f6fb009081a2aedeb3abd6e1",
+  "unique": 13386,
+  "words": 189079
+ },
+ "6157": {
+  "enc": "utf-8",
+  "p": "6157.txt",
+  "repo": "GITenberg/What-Men-Live-By-and-Other-Tales_6157",
+  "sha": "cc3b93b341c1e3a920b3d6b197e42ed93ec590f8",
+  "unique": 2433,
+  "words": 18827
+ },
+ "6159": {
+  "enc": "utf-8",
+  "p": "6159.txt",
+  "repo": "GITenberg/Vicky-Van_6159",
+  "sha": "af1a66fc1194ea7c3c9ac4442f2abc04acfc7803",
+  "unique": 5874,
+  "words": 61917
+ },
+ "619": {
+  "enc": "utf-8",
+  "p": "619.txt",
+  "repo": "GITenberg/The-Warden_619",
+  "sha": "a3acbfc898f3a4dba756c79aeb99e2dd21f24cee",
+  "unique": 7063,
+  "words": 72155
+ },
+ "62": {
+  "enc": "utf-8",
+  "p": "62.txt",
+  "repo": "GITenberg/A-Princess-of-Mars_62",
+  "sha": "7e8e719aa7313db03420efed2e427cc82fa54e0c",
+  "unique": 6623,
+  "words": 67444
+ },
+ "620": {
+  "enc": "utf-8",
+  "p": "620.txt",
+  "repo": "GITenberg/Sylvie-and-Bruno_620",
+  "sha": "00cf4df820e964748c149da9a3efad714a197b8c",
+  "unique": 6481,
+  "words": 65381
+ },
+ "621": {
+  "enc": "windows-1252",
+  "p": "621.txt",
+  "repo": "GITenberg/The-Varieties-of-Religious-Experience--A-Study-in-Human-Nature_621",
+  "sha": "d310c03efa3940acadc988974ae6ff3d085c321f",
+  "unique": 13913,
+  "words": 184836
+ },
+ "623": {
+  "enc": "utf-8",
+  "p": "623.txt",
+  "repo": "GITenberg/The-Battle-of-the-Books-and-other-Short-Pieces_623",
+  "sha": "a47433cde12951ff6895a78822a77e9bece296e4",
+  "unique": 6261,
+  "words": 40379
+ },
+ "625": {
+  "enc": "utf-8",
+  "p": "625.txt",
+  "repo": "GITenberg/Ponkapog-Papers_625",
+  "sha": "2f2b6be0aad213961a81518f299c430209ed3c79",
+  "unique": 6589,
+  "words": 29507
+ },
+ "6406": {
+  "enc": "utf-8",
+  "p": "6406.txt",
+  "repo": "GITenberg/The-Monastery_6406",
+  "sha": "d58d692b939f3f1a41ea1db25778845fdb2b95d9",
+  "unique": 14336,
+  "words": 175733
+ },
+ "6407": {
+  "enc": "utf-8",
+  "p": "6407.txt",
+  "repo": "GITenberg/The-Abbot_6407",
+  "sha": "0af1149e5a8059795ad0efb9d49e9108c8d81e44",
+  "unique": 13872,
+  "words": 183636
+ },
+ "6422": {
+  "enc": "utf-8",
+  "p": "6422.txt",
+  "repo": "GITenberg/The-Life-Adventures--amp--Piracies-of-the-Famous-Captain-Singleton_6422",
+  "sha": "0c7e0185f6c06a25d1fe3b1b4fb129634d2f6569",
+  "unique": 6236,
+  "words": 113524
+ },
+ "6424": {
+  "enc": "utf-8",
+  "p": "6424.txt",
+  "repo": "GITenberg/A-Modern-Utopia_6424",
+  "sha": "4b1b874607d0a56cf0409697ddd08b2f751946df",
+  "unique": 10278,
+  "words": 93239
+ },
+ "644": {
+  "enc": "utf-8",
+  "p": "644-0.txt",
+  "repo": "GITenberg/The-Haunted-Man-and-the-Ghost-s-Bargain_644",
+  "sha": "a7bdaf7d0d327e61c932f638720e00d4604f94b5",
+  "unique": 4435,
+  "words": 33967
+ },
+ "6447": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "6447.txt",
+  "repo": "GITenberg/Proserpine-and-Midas_6447",
+  "sha": "1dc7aef08843cad92de1dffc40e45ad47bdd391a",
+  "unique": 3925,
+  "words": 17349
+ },
+ "647": {
+  "enc": "utf-8",
+  "p": "647.txt",
+  "repo": "GITenberg/The-Dynamiter_647",
+  "sha": "6ebbee8241428f487faadc51cc7555be3cc2d794",
+  "unique": 8340,
+  "words": 75802
+ },
+ "648": {
+  "enc": "utf-8",
+  "p": "648.txt",
+  "repo": "GITenberg/Wild-Wales-Its-People-Language-and-Scenery_648",
+  "sha": "b3f12928d4eafd9ba9cdb53c3f08ad6ec1602f41",
+  "unique": 13535,
+  "words": 234118
+ },
+ "651": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "651-0.txt",
+  "repo": "GITenberg/Phantasmagoria-and-Other-Poems_651",
+  "sha": "325dd095d347654271cfeec7c152a44bcf9e057f",
+  "unique": 3259,
+  "words": 13321
+ },
+ "654": {
+  "enc": "utf-8",
+  "p": "654-0.txt",
+  "repo": "GITenberg/Grace-Abounding-to-the-Chief-of-Sinners_654",
+  "sha": "4cc2cfd915b2a91c0b0b6a667084cba9cc4c8319",
+  "unique": 4478,
+  "words": 57613
+ },
+ "656": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of this etext of Life of Browning by William Sharp"
+  ],
+  "p": "656.txt",
+  "repo": "GITenberg/Life-of-Robert-Browning_656",
+  "sha": "50af7ffbad7f3bdd14fba82be969e4319cf93e67",
+  "unique": 9000,
+  "words": 65068
+ },
+ "6670": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "6670.txt",
+  "repo": "GITenberg/Christmas-Eve_6670",
+  "sha": "63b527c0a85d1cae091f10d127907ed9007b1812",
+  "unique": 2803,
+  "words": 9437
+ },
+ "6688": {
+  "enc": "utf-8",
+  "p": "6688.txt",
+  "repo": "GITenberg/The-Mill-on-the-Floss_6688",
+  "sha": "bc07fada4d098569b2f6396197021b126c4c57a9",
+  "unique": 12802,
+  "words": 207751
+ },
+ "671": {
+  "enc": "utf-8",
+  "p": "671.txt",
+  "repo": "GITenberg/Phil-the-Fiddler_671",
+  "sha": "e2523f4b84d1e3786a419680e91bc5a3caf4809c",
+  "unique": 4363,
+  "words": 42641
+ },
+ "6762": {
+  "enc": "utf-8",
+  "p": "6762.txt",
+  "repo": "GITenberg/Politics--A-Treatise-on-Government_6762",
+  "sha": "06f76cc8d95d82ec4c6a5653a9a1d1176d8fa534",
+  "unique": 5528,
+  "words": 101701
+ },
+ "6763": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "6763.txt",
+  "repo": "GITenberg/Aristotle-on-the-art-of-poetry_6763",
+  "sha": "89e78f0618ed70ddf80081253b1428ed1ce76b10",
+  "unique": 2796,
+  "words": 18930
+ },
+ "689": {
+  "enc": "utf-8",
+  "p": "689.txt",
+  "repo": "GITenberg/The-Kreutzer-Sonata-and-Other-Stories_689",
+  "sha": "75f9e51012cfaa72c74a8d8873aa78f48d9c39db",
+  "unique": 6042,
+  "words": 64160
+ },
+ "6902": {
+  "enc": "utf-8",
+  "p": "6902.txt",
+  "repo": "GITenberg/On-the-Eve--A-Novel_6902",
+  "sha": "f800c44862c3a0f1fff65f1de99efee4a2be5605",
+  "unique": 6341,
+  "words": 59217
+ },
+ "6929": {
+  "enc": "utf-8",
+  "lines": true,
+  "multilingual": true,
+  "p": "6929.txt",
+  "repo": "GITenberg/Poemata-Latin-Greek-and-Italian-Poems-by-John-Milton_6929",
+  "sha": "7ec2583a901b5e3f2f13400218da06d986086d6d",
+  "unique": 6239,
+  "words": 20548
+ },
+ "6965": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "6965.txt",
+  "repo": "GITenberg/Alice-Sit-By-The-Fire_6965",
+  "sha": "95f2e1cafd363e53d135bbe02d0005ec788b5a8a",
+  "unique": 2917,
+  "words": 22366
+ },
+ "6982": {
+  "enc": "utf-8",
+  "p": "6982.txt",
+  "repo": "GITenberg/Hawthorne-and-His-Circle_6982",
+  "sha": "961f6b41d5e746d756296624eb78c32a24955518",
+  "unique": 11734,
+  "words": 100406
+ },
+ "7007": {
+  "enc": "utf-8",
+  "p": "7007.txt",
+  "repo": "GITenberg/The-True-Story-of-My-Life--A-Sketch_7007",
+  "sha": "470bf3287aa23ce65e2c09459d7ae8b715a7a0a2",
+  "unique": 6423,
+  "words": 65394
+ },
+ "703": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "703.txt",
+  "repo": "GITenberg/Lucasta_703",
+  "sha": "b5cd4d0a4fec8b0c5e13edb270b6926395346cd2",
+  "unique": 11242,
+  "words": 62491
+ },
+ "705": {
+  "enc": "utf-8",
+  "p": "705-0.txt",
+  "repo": "GITenberg/The-Roadmender_705",
+  "sha": "325beebcb13b3d55818b03a58c15cd5650e1bd09",
+  "unique": 4958,
+  "words": 25000
+ },
+ "7057": {
+  "enc": "utf-8",
+  "p": "7057.txt",
+  "repo": "GITenberg/David-Poindexter-s-Disappearance-and-Other-Tales_7057",
+  "sha": "5290edf0d685b571cbe8139f1a9c7da0460e0388",
+  "unique": 5591,
+  "words": 41799
+ },
+ "7079": {
+  "enc": "utf-8",
+  "p": "7079.txt",
+  "repo": "GITenberg/The-Companions-of-Jehu_7079",
+  "sha": "b06d9e14509f3b891bff76afad8a5826c83b2790",
+  "unique": 12052,
+  "words": 186365
+ },
+ "7089": {
+  "enc": "utf-8",
+  "p": "7089.txt",
+  "repo": "GITenberg/The-Consolidator-or-Memoirs-of-Sundry-Transactions-from-the-World-in-the-Moon_7089",
+  "sha": "929cf4146ab4e64797b4c72293aff0057beea25d",
+  "unique": 6453,
+  "words": 63520
+ },
+ "711": {
+  "enc": "utf-8",
+  "p": "711.txt",
+  "repo": "GITenberg/Allan-Quatermain_711",
+  "sha": "f243e60413c567dfe780d15758a2696b6483b9e9",
+  "unique": 8760,
+  "words": 106665
+ },
+ "7114": {
+  "enc": "utf-8",
+  "p": "7114.txt",
+  "repo": "GITenberg/Une-Vie-a-Piece-of-String-and-Other-Stories_7114",
+  "sha": "afa940396c562605610314ec7b4386bdaaef38c9",
+  "unique": 8066,
+  "words": 85340
+ },
+ "7118": {
+  "enc": "utf-8",
+  "p": "7118.txt",
+  "repo": "GITenberg/What-Maisie-Knew_7118",
+  "sha": "6710f8c52657fa5fba109e11e0df3879b198a5ca",
+  "unique": 7289,
+  "words": 95787
+ },
+ "712": {
+  "enc": "utf-8",
+  "p": "712.txt",
+  "repo": "GITenberg/Thomas-Jefferson-a-Character-Sketch_712",
+  "sha": "8f4d8541b8bb2d76f9f50f63adbf02da094915ff",
+  "unique": 6191,
+  "words": 43128
+ },
+ "7120": {
+  "enc": "utf-8",
+  "p": "7120.txt",
+  "repo": "GITenberg/Knock-Knock-Knock-and-Other-Stories_7120",
+  "sha": "93b1e689fc39d64c3a903642f803ec8c8a9ef72d",
+  "unique": 6062,
+  "words": 62747
+ },
+ "7172": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "7172.txt",
+  "repo": "GITenberg/Early-Plays---Catiline-the-Warrior-s-Barrow-Olaf-Liljekrans_7172",
+  "sha": "325be16523bf8ec0b43fa7590a8a84823cd3b7d7",
+  "unique": 5356,
+  "words": 56232
+ },
+ "718": {
+  "enc": "utf-8",
+  "p": "718.txt",
+  "repo": "GITenberg/Tono-Bungay_718",
+  "sha": "215c948b29f8cb6852a7475a3ec82a5827098ab7",
+  "unique": 12882,
+  "words": 134924
+ },
+ "725": {
+  "enc": "utf-8",
+  "p": "725.txt",
+  "repo": "GITenberg/Men-of-Invention-and-Industry_725",
+  "sha": "870190b6c1c7a8ed763fcdbe4f4034a5f40416a7",
+  "unique": 10510,
+  "words": 113959
+ },
+ "7275": {
+  "enc": "utf-8",
+  "p": "7275.txt",
+  "repo": "GITenberg/Ezra-Pound--His-Metric-and-Poetry_7275",
+  "sha": "fb2ab13cd140470fb72da9613e7e750af172f665",
+  "unique": 2013,
+  "words": 7312
+ },
+ "73": {
+  "enc": "utf-8",
+  "p": "73.txt",
+  "repo": "GITenberg/The-Red-Badge-of-Courage_73",
+  "sha": "59755355c7c6c611d26a014d8e6e5237a9cc12ef",
+  "unique": 6265,
+  "words": 46260
+ },
+ "7304": {
+  "enc": "utf-8",
+  "p": "7304.txt",
+  "repo": "GITenberg/The-Life-of-Captain-Matthew-Flinders_7304",
+  "sha": "07c9ee4bc4bee6d1327111dd64e4418b86bca7a5",
+  "unique": 11656,
+  "words": 150708
+ },
+ "7344": {
+  "enc": "utf-8",
+  "p": "7344.txt",
+  "repo": "GITenberg/Archibald-Malmaison_7344",
+  "sha": "2c1acb27532b5199465204ccc8b30c993e235c10",
+  "unique": 5213,
+  "words": 34940
+ },
+ "7355": {
+  "enc": "utf-8",
+  "p": "7355.txt",
+  "repo": "GITenberg/Texas--13-A-Brief-Account-of-the-Origin-Progress-and-Present-State-of-the-Colonial-Settlements__7355",
+  "sha": "03848b7ce841a7782a022c737eaf0559acaef38e",
+  "unique": 1617,
+  "words": 5979
+ },
+ "7370": {
+  "enc": "utf-8",
+  "p": "7370.txt",
+  "repo": "GITenberg/Second-Treatise-of-Government_7370",
+  "sha": "1d3da7f8c8acdfad62801ca173aa7f1de54ccce0",
+  "unique": 4498,
+  "words": 56219
+ },
+ "74": {
+  "enc": "utf-8",
+  "p": "74.txt",
+  "repo": "GITenberg/The-Adventures-of-Tom-Sawyer_74",
+  "sha": "39e01069b321f74c4245df1a0ee5f82a0c591931",
+  "unique": 7547,
+  "words": 70802
+ },
+ "7426": {
+  "enc": "utf-8",
+  "p": "7426.txt",
+  "repo": "GITenberg/Chicot-the-Jester_7426",
+  "sha": "a8b9a0061b8256bdf29272098dd7c079b5c4e5bd",
+  "unique": 7228,
+  "words": 137380
+ },
+ "7431": {
+  "enc": "utf-8",
+  "p": "7431.txt",
+  "repo": "GITenberg/Confessions-and-Criticisms_7431",
+  "sha": "ffdcb8fd0a51ae403e086c7ddee769dce6b1d893",
+  "unique": 7421,
+  "words": 53719
+ },
+ "7433": {
+  "enc": "utf-8",
+  "p": "7433.txt",
+  "repo": "GITenberg/The-Awkward-Age_7433",
+  "sha": "1d728214a2e30d7366fa79f6e454ff385f141bc8",
+  "unique": 7851,
+  "words": 138517
+ },
+ "744": {
+  "reason": "short"
+ },
+ "7450": {
+  "enc": "utf-8",
+  "p": "7450.txt",
+  "repo": "GITenberg/Terre-Napole-n--a-History-of-French-Explorations-and-Projects-in-Australia_7450",
+  "sha": "a527d0c7268620eeb9f6c665c4d09dfc3bf0f0ad",
+  "unique": 8743,
+  "words": 81539
+ },
+ "7516": {
+  "enc": "utf-8",
+  "p": "7516.txt",
+  "repo": "GITenberg/Crucial-Instances_7516",
+  "sha": "4bb3b69aec81c923ade839141d1e1338194333a9",
+  "unique": 7108,
+  "words": 52193
+ },
+ "7517": {
+  "enc": "utf-8",
+  "p": "7517.txt",
+  "repo": "GITenberg/Sanctuary_7517",
+  "sha": "5c26c515ead98dab6efd01c7b36374b650968eb0",
+  "unique": 4127,
+  "words": 27190
+ },
+ "753": {
+  "enc": "utf-8",
+  "p": "753.txt",
+  "repo": "GITenberg/Arizona-Nights_753",
+  "sha": "b263d1cb0b22cf72c94891506b2a930e94f62d65",
+  "unique": 7466,
+  "words": 65194
+ },
+ "7549": {
+  "enc": "utf-8",
+  "p": "7549.txt",
+  "repo": "GITenberg/Quotes-and-Images-From-The-Short-Stories-of-Maupassant_7549",
+  "sha": "9d0a996efadb91ab0640e3d15779c4037751a62e",
+  "unique": 1156,
+  "words": 2872
+ },
+ "755": {
+  "enc": "utf-8",
+  "p": "755.txt",
+  "repo": "GITenberg/A-Lady-s-Life-in-the-Rocky-Mountains_755",
+  "sha": "3eae77a08dd1b93c4956d0b0919a456d5fa7effc",
+  "unique": 8201,
+  "words": 73805
+ },
+ "759": {
+  "enc": "utf-8",
+  "p": "759.txt",
+  "repo": "GITenberg/James-Pethel_759",
+  "sha": "22564ebf421ed18f0a7c6e889563ef4f50c8266d",
+  "unique": 1780,
+  "words": 7757
+ },
+ "761": {
+  "enc": "utf-8",
+  "p": "761.txt",
+  "repo": "GITenberg/A.-V.-Laider_761",
+  "sha": "6aa4afa6ca2a28c4befa1d3918694b6e5d32808c",
+  "unique": 1695,
+  "words": 8327
+ },
+ "768": {
+  "enc": "utf-8",
+  "p": "768.txt",
+  "repo": "GITenberg/Wuthering-Heights_768",
+  "sha": "e04c018ab153d806f0086832f07fe6a183a4fe61",
+  "unique": 9648,
+  "words": 116511
+ },
+ "77": {
+  "enc": "utf-8",
+  "p": "77.txt",
+  "repo": "GITenberg/The-House-of-the-Seven-Gables_77",
+  "sha": "bf8a5676d1ab6ad25a85861029e6cfa68ef710a6",
+  "unique": 10446,
+  "words": 105930
+ },
+ "773": {
+  "enc": "utf-8",
+  "p": "773-0.txt",
+  "repo": "GITenberg/Lord-Arthur-Savile-s-Crime--The-Portrait-of-Mr.-W.H.-and-Other-Stories_773",
+  "sha": "6088564e95691ac0e9ddc268e305dfd159701516",
+  "unique": 5387,
+  "words": 39546
+ },
+ "775": {
+  "enc": "utf-8",
+  "p": "775.txt",
+  "repo": "GITenberg/When-the-Sleeper-Wakes_775",
+  "sha": "ed4bbd7d7a7cbcdb7c13230d4e8038349147a861",
+  "unique": 8185,
+  "words": 82472
+ },
+ "7779": {
+  "enc": "utf-8",
+  "p": "7779.txt",
+  "repo": "GITenberg/Of-Captain-Mission_7779",
+  "sha": "5b83dc611b4890dbd23b56b577a9cc142a827ab3",
+  "unique": 3186,
+  "words": 17167
+ },
+ "778": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "*Project Gutenberg Etext of Five Children and It, by E. Nesbit*"
+  ],
+  "p": "778.txt",
+  "repo": "GITenberg/Five-Children-and-It_778",
+  "sha": "3aa2521c5b2309ceaba053c8d4bfe57c1066e935",
+  "unique": 5057,
+  "words": 52991
+ },
+ "7782": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "7782.txt",
+  "repo": "GITenberg/The-Last-Tournament_7782",
+  "sha": "ec7615f4804185787ed8da7842d0a21111b898be",
+  "unique": 1668,
+  "words": 6228
+ },
+ "78": {
+  "enc": "utf-8",
+  "p": "78.txt",
+  "repo": "GITenberg/Tarzan-of-the-Apes_78",
+  "sha": "c9d83086768d1e0e96d66007dcd24efd9d79fbd5",
+  "unique": 7535,
+  "words": 85865
+ },
+ "780": {
+  "enc": "utf-8",
+  "p": "780.txt",
+  "repo": "GITenberg/The-War-in-the-Air_780",
+  "sha": "6e87973db01dd1bb43470e0d204f0c82f51dc6d2",
+  "unique": 10545,
+  "words": 97543
+ },
+ "7813": {
+  "enc": "utf-8",
+  "p": "7813.txt",
+  "repo": "GITenberg/Madame-De-Mauves_7813",
+  "sha": "0830ce4acdfc3722ee76b0e256034acec07f4943",
+  "unique": 4794,
+  "words": 31909
+ },
+ "782": {
+  "enc": "utf-8",
+  "p": "782-0.txt",
+  "repo": "GITenberg/The-Travels-of-Sir-John-Mandeville_782",
+  "sha": "db814450ba6f0deef2cc6d3e818a5999a022dfa5",
+  "unique": 5835,
+  "words": 84039
+ },
+ "785": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "785.txt",
+  "repo": "GITenberg/On-the-Nature-of-Things_785",
+  "sha": "4e659705f1d119018947e51eacb0749869fc40bb",
+  "unique": 7921,
+  "words": 74090
+ },
+ "788": {
+  "enc": "utf-8",
+  "p": "788-0.txt",
+  "repo": "GITenberg/The-Red-One_788",
+  "sha": "9d9edded3950a91fb54fc06451aa82de4b0c1ce6",
+  "unique": 6219,
+  "words": 37832
+ },
+ "7889": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "7889.txt",
+  "repo": "GITenberg/Erotica-Romana_7889",
+  "sha": "df80ebe096a337176bb4194b531c8fa9599f41ed",
+  "unique": 2227,
+  "words": 6778
+ },
+ "790": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "790-0.txt",
+  "repo": "GITenberg/Lady-Windermere-s-Fan_790",
+  "sha": "baf4fba4f55d0742c82a25f510cacc0157b9cfa9",
+  "unique": 2139,
+  "words": 20041
+ },
+ "791": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "791.txt",
+  "repo": "GITenberg/The-Princess_791",
+  "sha": "79b704b503f1f661c5e4eaca5216f96ef5e6960f",
+  "unique": 4795,
+  "words": 26805
+ },
+ "7942": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "7942.txt",
+  "repo": "GITenberg/Little-Eyolf_7942",
+  "sha": "6432dedfbb64cb3c0e5dcbe385187f4533cd1aa2",
+  "unique": 2542,
+  "words": 22040
+ },
+ "7993": {
+  "enc": "utf-8",
+  "p": "7993.txt",
+  "repo": "GITenberg/Oliver-Goldsmith--A-Biography_7993",
+  "sha": "57260d0fe0118f07bbd872aeaf794645443ea539",
+  "unique": 10674,
+  "words": 103867
+ },
+ "805": {
+  "enc": "utf-8",
+  "p": "805.txt",
+  "repo": "GITenberg/This-Side-of-Paradise_805",
+  "sha": "a817a60a1b5c0f88e57cc048b2a5b38655b26e09",
+  "unique": 9829,
+  "words": 81707
+ },
+ "807": {
+  "enc": "utf-8",
+  "p": "807-0.txt",
+  "repo": "GITenberg/Hunted-Down-The-Detective-Stories-of-Charles-Dickens_807",
+  "sha": "ad2917c259519a03d136022ea96fc615ef5f1062",
+  "unique": 1807,
+  "words": 8692
+ },
+ "81": {
+  "enc": "utf-8",
+  "p": "81.txt",
+  "repo": "GITenberg/The-Return-of-Tarzan_81",
+  "sha": "fb4277c6769431cc3b6004369470fb0dd10a58bb",
+  "unique": 7413,
+  "words": 89673
+ },
+ "8117": {
+  "enc": "utf-8",
+  "p": "8117.txt",
+  "repo": "GITenberg/The-Possessed--The-Devils-_8117",
+  "sha": "625b35f7c5192f7bb681ad75dd7b771ce21b8112",
+  "unique": 12124,
+  "words": 254347
+ },
+ "8118": {
+  "enc": "utf-8",
+  "p": "8118.txt",
+  "repo": "GITenberg/Redburn.-His-First-Voyage--13-Being-the-Sailor-Boy-Confessions-and-Reminiscences-of-the-Son-Of__8118",
+  "sha": "ac131c42b5bf77378866cf3905eb297123080b37",
+  "unique": 12137,
+  "words": 118784
+ },
+ "813": {
+  "enc": "utf-8",
+  "p": "813.txt",
+  "repo": "GITenberg/Reminiscences-of-Tolstoy-by-His-Son_813",
+  "sha": "7f1a438226a4b4704f5adcba37ed3bf56e631c07",
+  "unique": 3649,
+  "words": 24828
+ },
+ "814": {
+  "enc": "utf-8",
+  "p": "814.txt",
+  "repo": "GITenberg/Hunting-Sketches_814",
+  "sha": "c11ba928960d40c72620d4c70b5595523b30ce56",
+  "unique": 2939,
+  "words": 19054
+ },
+ "8141": {
+  "enc": "utf-8",
+  "p": "8141.txt",
+  "repo": "GITenberg/Mr.-Hawkins-Humorous-Adventures_8141",
+  "sha": "f770899cb6438205d9134bd9a66eeac1e5690cad",
+  "unique": 5295,
+  "words": 38587
+ },
+ "82": {
+  "enc": "utf-8",
+  "p": "82.txt",
+  "repo": "GITenberg/Ivanhoe--A-Romance_82",
+  "sha": "ae902afdf6003b8b232234e91392ac8ddff22249",
+  "unique": 13925,
+  "words": 193250
+ },
+ "820": {
+  "enc": "utf-8",
+  "p": "820.txt",
+  "repo": "GITenberg/Edison--His-Life-and-Inventions_820",
+  "sha": "a6ca55d79457f4d1cab9f3920f1bb47305114d32",
+  "unique": 14737,
+  "words": 257215
+ },
+ "8209": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "8209.txt",
+  "repo": "GITenberg/Poems-1817_8209",
+  "sha": "4abdfb72641fef6133b7462b3f6dddd8f02dd445",
+  "unique": 3433,
+  "words": 13940
+ },
+ "829": {
+  "enc": "utf-8",
+  "p": "829.txt",
+  "repo": "GITenberg/Gulliver-s-Travels_829",
+  "sha": "78629d17190c7261e18378c3d69cc1201ec50b86",
+  "unique": 8343,
+  "words": 104251
+ },
+ "83": {
+  "enc": "utf-8",
+  "p": "83.txt",
+  "repo": "GITenberg/From-the-Earth-to-the-Moon--and-Round-the-Moon_83",
+  "sha": "a4523f8d13935cbe0f65173e89c00f736be04085",
+  "unique": 8313,
+  "words": 91229
+ },
+ "834": {
+  "enc": "utf-8",
+  "p": "834.txt",
+  "repo": "GITenberg/The-Memoirs-of-Sherlock-Holmes_834",
+  "sha": "c6e683b4947e9cbfa29ae355140ea5de000d120b",
+  "unique": 7472,
+  "words": 87728
+ },
+ "838": {
+  "enc": "utf-8",
+  "p": "838.txt",
+  "repo": "GITenberg/Jasmin-Barber-Poet-Philanthropist_838",
+  "sha": "e16fad59d9668613d78c0ece08a141e652753db2",
+  "unique": 9240,
+  "words": 81591
+ },
+ "8388": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "8388-8.txt",
+  "repo": "GITenberg/Poems-by-Walt-Whitman_8388",
+  "sha": "3b52a7edd3883d4e65f76759b60afac4d4f9a6ea",
+  "unique": 9583,
+  "words": 66980
+ },
+ "839": {
+  "enc": "utf-8",
+  "p": "839-0.txt",
+  "repo": "GITenberg/New-Arabian-Nights_839",
+  "sha": "599582b517ad736b6bc4c56a389cf7dc9845a871",
+  "unique": 9263,
+  "words": 102390
+ },
+ "84": {
+  "digest": "599827ea9f266fd29fa58f62abfefc8b48f99b316e7843c21ed09a9bcbc49b19",
+  "enc": "utf-8",
+  "local": true,
+  "p": "84.txt",
+  "repo": "GITenberg/Frankenstein_84",
+  "sha": "176b1be39b6d925277c2d3bf413959a5dae8f095",
+  "unique": 7094,
+  "words": 75045
+ },
+ "843": {
+  "enc": "utf-8",
+  "p": "843.txt",
+  "repo": "GITenberg/The-Life-of-Francis-Marion_843",
+  "sha": "eb7d285841506213d20e9438e7188138dd49e8be",
+  "unique": 8606,
+  "words": 107443
+ },
+ "8438": {
+  "enc": "utf-8",
+  "p": "8438-8.txt",
+  "repo": "GITenberg/The-Ethics-of-Aristotle_8438",
+  "sha": "891a22d0cb2b45afd7a1026572b3e4bd5bbadc20",
+  "unique": 6775,
+  "words": 112607
+ },
+ "848": {
+  "enc": "utf-8",
+  "p": "848.txt",
+  "repo": "GITenberg/The-Black-Arrow--A-Tale-of-Two-Roses_848",
+  "sha": "ad49b3a4c599225e90b14eaedf36bedd2f11aa52",
+  "unique": 7359,
+  "words": 79876
+ },
+ "8486": {
+  "enc": "utf-8",
+  "p": "8486.txt",
+  "repo": "GITenberg/Ghost-Stories-of-an-Antiquary_8486",
+  "sha": "e67454343c194b193df141d37aa7ea5d13122e5a",
+  "unique": 5973,
+  "words": 45739
+ },
+ "85": {
+  "enc": "utf-8",
+  "p": "85.txt",
+  "repo": "GITenberg/The-Beasts-of-Tarzan_85",
+  "sha": "47e6b5c92bf5c7782e0675b42e29f5af32d3d07d",
+  "unique": 6155,
+  "words": 63700
+ },
+ "8525": {
+  "enc": "utf-8",
+  "p": "8525.txt",
+  "repo": "GITenberg/Eve-s-Diary-Complete_8525",
+  "sha": "59849c4e34dbc0954c9590581c4e40c5e283c346",
+  "unique": 1357,
+  "words": 6863
+ },
+ "854": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "854-0.txt",
+  "repo": "GITenberg/A-Woman-of-No-Importance_854",
+  "sha": "d80842752880ff06a5d462b92794432928700da4",
+  "unique": 2423,
+  "words": 22497
+ },
+ "855": {
+  "digest": "bc11bda4f3e62cdc92844380d15ac552471887b7ffe6288824e202d882ff0437",
+  "enc": "utf-8",
+  "local": true,
+  "p": "855.txt",
+  "repo": "GITenberg/Clocks_855",
+  "sha": "d3e9ccbc55f814ba6fd8eba00d02339a9d4a565f",
+  "unique": 1177,
+  "words": 3869
+ },
+ "856": {
+  "enc": "utf-8",
+  "p": "856.txt",
+  "repo": "GITenberg/Dreams_856",
+  "sha": "cf1ec04d28c16e0efe3c46753b88b584fa0de61e",
+  "unique": 1676,
+  "words": 6663
+ },
+ "857": {
+  "enc": "utf-8",
+  "p": "857.txt",
+  "repo": "GITenberg/Evergreens_857",
+  "sha": "797a2882e9063c016a48714e4bd17c292edc8c41",
+  "unique": 1566,
+  "words": 5898
+ },
+ "8571": {
+  "enc": "utf-8",
+  "p": "8571.txt",
+  "repo": "GITenberg/Wolfert-s-Roost-and-Miscellanies_8571",
+  "sha": "d9f15769d9d71721e9e9a1755b68ed9560141e08",
+  "unique": 9067,
+  "words": 64244
+ },
+ "858": {
+  "enc": "utf-8",
+  "p": "858.txt",
+  "repo": "GITenberg/Stage-Land_858",
+  "sha": "bb42f494d95ec2eaa958f77194b57d3869c40df7",
+  "unique": 3175,
+  "words": 19081
+ },
+ "8590": {
+  "enc": "utf-8",
+  "p": "8590.txt",
+  "repo": "GITenberg/Auld-Licht-Idyls_8590",
+  "sha": "5697c7f75e1b161f1b2511f376675ca4597c2c08",
+  "unique": 6348,
+  "words": 43851
+ },
+ "8597": {
+  "enc": "utf-8",
+  "p": "8597.txt",
+  "repo": "GITenberg/A-Sportsman-s-Sketches-Works-of-Ivan-Turgenev-Volume-I_8597",
+  "sha": "f89976682bdec5334a200dc965492705c61be403",
+  "unique": 7257,
+  "words": 69123
+ },
+ "86": {
+  "enc": "utf-8",
+  "p": "86.txt",
+  "repo": "GITenberg/A-Connecticut-Yankee-in-King-Arthur-s-Court_86",
+  "sha": "a0bf2931c2a051fc827c1939fa51dda5d97618bb",
+  "unique": 10584,
+  "words": 118368
+ },
+ "860": {
+  "enc": "utf-8",
+  "p": "860.txt",
+  "repo": "GITenberg/Baby-Mine_860",
+  "sha": "c58f882f0e5d7b7005cc85c99543840b82b95b3e",
+  "unique": 4860,
+  "words": 47407
+ },
+ "8601": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "8601.txt",
+  "repo": "GITenberg/The-Early-Poems-of-Alfred-Lord-Tennyson_8601",
+  "sha": "f8b91a01e538f0d5c6400a4da728a27a46b4aff7",
+  "unique": 12204,
+  "words": 101002
+ },
+ "863": {
+  "enc": "utf-8",
+  "p": "863.txt",
+  "repo": "GITenberg/The-Mysterious-Affair-at-Styles_863",
+  "sha": "905f235f1ee26557ea3c277516421aab9e1fd2d1",
+  "unique": 5379,
+  "words": 56981
+ },
+ "868": {
+  "enc": "utf-8",
+  "p": "868.txt",
+  "repo": "GITenberg/The-Philosopher-s-Joke_868",
+  "sha": "06a536b95b5bf948649706831ebd21d490958d6b",
+  "unique": 1569,
+  "words": 6530
+ },
+ "8696": {
+  "enc": "utf-8",
+  "p": "8696.txt",
+  "repo": "GITenberg/The-Jew-and-Other-Stories_8696",
+  "sha": "b3e44c6b8033cbcb48135bb132db1e3574cf1c96",
+  "unique": 7377,
+  "words": 68103
+ },
+ "8736": {
+  "enc": "utf-8",
+  "p": "8736.txt",
+  "repo": "GITenberg/Gaspar-Ruiz_8736",
+  "sha": "71b9bf8bc18a4225ce3ebc8725e77c441544b8f0",
+  "unique": 3705,
+  "words": 20437
+ },
+ "875": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "875-0.txt",
+  "repo": "GITenberg/The-Duchess-of-Padua_875",
+  "sha": "e2d307cf23f05a5fe88595e3d1fad196e919bcc7",
+  "unique": 2995,
+  "words": 22512
+ },
+ "877": {
+  "digest": "00cbf027b3fc8395857219c8d7bff134fb872085d29501fac36472fda4a4cc56",
+  "enc": "utf-8",
+  "local": true,
+  "p": "877.txt",
+  "repo": "GITenberg/Little-Britain_877",
+  "sha": "53368aad45917fdfe3f6e5a2f13c5e646a103056",
+  "unique": 1708,
+  "words": 5110
+ },
+ "8789": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "8789.txt",
+  "repo": "GITenberg/The-vision-of-hell.---13-and-illustrated-with-the-seventy-five-designs-of-Gustave-Dor-._8789",
+  "sha": "0c7a5214995dd60093308408f23edaef5f0f918f",
+  "unique": 6070,
+  "words": 36533
+ },
+ "880": {
+  "enc": "utf-8",
+  "p": "880.txt",
+  "repo": "GITenberg/My-Garden-Acquaintance_880",
+  "sha": "ebe09ee3b21d71ae9437c6cdd37547fa810d3cb7",
+  "unique": 2290,
+  "words": 7539
+ },
+ "8801": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "8801.txt",
+  "repo": "GITenberg/Drum-Taps_8801",
+  "sha": "e65aa55668d8e75b9986b3ae3cf5efa288095793",
+  "unique": 3414,
+  "words": 14772
+ },
+ "881": {
+  "enc": "utf-8",
+  "p": "881.txt",
+  "repo": "GITenberg/Lemorne-Versus-Huell_881",
+  "sha": "0d0d70c1b29a8fdaad05e73e8d7e7eb2cf28207d",
+  "unique": 1509,
+  "words": 6348
+ },
+ "885": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "885.txt",
+  "repo": "GITenberg/An-Ideal-Husband_885",
+  "sha": "8d02da81dfb469f4fc8b85c7340475aab63843fb",
+  "unique": 3066,
+  "words": 30944
+ },
+ "886": {
+  "enc": "utf-8",
+  "p": "886-0.txt",
+  "repo": "GITenberg/Letters-from-the-Cape_886",
+  "sha": "4c009ef39ccc62146952dbcdbf80370bcd2426d3",
+  "unique": 5963,
+  "words": 39339
+ },
+ "887": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "887-0.txt",
+  "repo": "GITenberg/Intentions_887",
+  "sha": "faad37c0f1d57a4c4fe7505fa2aa0f54958fca64",
+  "unique": 7772,
+  "words": 58599
+ },
+ "8871": {
+  "enc": "utf-8",
+  "p": "8871.txt",
+  "repo": "GITenberg/A-Desperate-Character-and-Other-Stories_8871",
+  "sha": "b3723983ff5bb845241e9a1815a8d3ce5f84f184",
+  "unique": 7317,
+  "words": 71366
+ },
+ "8893": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "8893-0.txt",
+  "repo": "GITenberg/Selections-from-Poe_8893",
+  "sha": "bd3d5fa869240d51a75a7c68931470d0d15470c4",
+  "unique": 9025,
+  "words": 67763
+ },
+ "8935": {
+  "enc": "utf-8",
+  "p": "8935.txt",
+  "repo": "GITenberg/Dream-Tales-and-Prose-Poems_8935",
+  "sha": "1dd23d318adc96cff8c23cd1c8329f5c15509a66",
+  "unique": 6913,
+  "words": 62525
+ },
+ "90": {
+  "enc": "utf-8",
+  "p": "90.txt",
+  "repo": "GITenberg/The-Son-of-Tarzan_90",
+  "sha": "0a49980c02364afdb132200295b5f4347df7c9e6",
+  "unique": 7673,
+  "words": 95018
+ },
+ "904": {
+  "enc": "utf-8",
+  "p": "904.txt",
+  "repo": "GITenberg/Her-Father-s-Daughter_904",
+  "sha": "ee23f72055a7e52ee2c6b450084c3ceb3dd880c3",
+  "unique": 8894,
+  "words": 131172
+ },
+ "909": {
+  "enc": "utf-8",
+  "p": "909.txt",
+  "repo": "GITenberg/The-Adventures-of-Col.-Daniel-Boon--13-Containing-a-Narrative-of-the-Wars-of-Kentucke_909",
+  "sha": "4151f1b814ec3b23f21aabbea1ab4c21977f4a96",
+  "unique": 1724,
+  "words": 7111
+ },
+ "91": {
+  "enc": "utf-8",
+  "p": "91.txt",
+  "repo": "GITenberg/Tom-Sawyer-Abroad_91",
+  "sha": "558b97d18127e534fe4690158d6aec7f4cbee2ca",
+  "unique": 3450,
+  "words": 33841
+ },
+ "910": {
+  "enc": "utf-8",
+  "p": "910.txt",
+  "repo": "GITenberg/White-Fang_910",
+  "sha": "010a450cc9e43fa903d7fc97d5e2b46888c8aca1",
+  "unique": 6905,
+  "words": 72166
+ },
+ "913": {
+  "enc": "utf-8",
+  "p": "913.txt",
+  "repo": "GITenberg/A-Hero-of-Our-Time_913",
+  "sha": "7a38a12d10661946a9fa3937ce75bf74bfb1a09e",
+  "unique": 6295,
+  "words": 59318
+ },
+ "9161": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "9161.txt",
+  "repo": "GITenberg/Comedy-of-Marriage-and-Other-Tales_9161",
+  "sha": "bb16a89fac1d8d8663de169315679d5cd0d54639",
+  "unique": 5789,
+  "words": 59960
+ },
+ "9162": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "9162.txt",
+  "repo": "GITenberg/Becket-and-other-plays_9162",
+  "sha": "ed4117621922565af49ee59d55eecb50a324d76f",
+  "unique": 5947,
+  "words": 55280
+ },
+ "917": {
+  "enc": "utf-8",
+  "p": "917.txt",
+  "repo": "GITenberg/Barnaby-Rudge--A-Tale-of-the-Riots-of-Eighty_917",
+  "sha": "0c3a9ea9dda17b581d2365dfb8b825a0a43e9adf",
+  "unique": 13718,
+  "words": 255404
+ },
+ "9176": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "9176.txt",
+  "repo": "GITenberg/Queen-Mary--and-Harold_9176",
+  "sha": "b1a514a3757109640daa7ce6fbc04f0135709c5c",
+  "unique": 6029,
+  "words": 54975
+ },
+ "923": {
+  "enc": "utf-8",
+  "p": "923.txt",
+  "repo": "GITenberg/A-Sketch-of-the-Life-of-Brig.-Gen.-Francis-Marion-and-a-History-of-His-Brigade_923",
+  "sha": "7163b57ce02b642824ca2c032a63fe9d72b38bc6",
+  "unique": 6146,
+  "words": 62227
+ },
+ "9236": {
+  "enc": "utf-8",
+  "p": "9236.txt",
+  "repo": "GITenberg/Main-Street-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9236",
+  "sha": "49fa510b9d8b6a79c8797ec9a50cbc5117afa7e6",
+  "unique": 2978,
+  "words": 11306
+ },
+ "9238": {
+  "enc": "utf-8",
+  "p": "9238.txt",
+  "repo": "GITenberg/Sylph-Etherege-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9238",
+  "sha": "45383c52278cbbe1faab98e0ce67c6132e260f2b",
+  "unique": 947,
+  "words": 2760
+ },
+ "9239": {
+  "enc": "utf-8",
+  "p": "9239.txt",
+  "repo": "GITenberg/Old-News-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9239",
+  "sha": "7d12bd5e982723c0466a169ee7ea4cb0ba9f1f14",
+  "unique": 2927,
+  "words": 9594
+ },
+ "924": {
+  "enc": "utf-8",
+  "p": "924-0.txt",
+  "repo": "GITenberg/To-Be-Read-at-Dusk_924",
+  "sha": "a886a38a92c8b8c059886ee31098b296f69762c1",
+  "unique": 1163,
+  "words": 4543
+ },
+ "9240": {
+  "enc": "utf-8",
+  "p": "9240.txt",
+  "repo": "GITenberg/The-Man-of-Adamant-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9240",
+  "sha": "4e294c5367b48354e7c393b9687ad6dd76a255aa",
+  "unique": 1054,
+  "words": 2944
+ },
+ "9241": {
+  "digest": "49538c1a8a6c3014fcd4519244939892c29787e65c38d441daf7a0d92e6f6536",
+  "enc": "utf-8",
+  "local": true,
+  "p": "9241.txt",
+  "repo": "GITenberg/John-Inglefield-s-Thanksgiving-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9241",
+  "sha": "16850593e261a0dfc18b3e6e6aa364686d10896c",
+  "unique": 680,
+  "words": 1984
+ },
+ "9243": {
+  "digest": "7d67b9023c45859eb6a13229d736d837325a532f3e1df200c0dfcb1fc21f3e31",
+  "enc": "utf-8",
+  "local": true,
+  "p": "9243.txt",
+  "repo": "GITenberg/The-Wives-of-the-Dead-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9243",
+  "sha": "92e3c09ffbcfeb03645ef75a8e93eab7de49fee2",
+  "unique": 953,
+  "words": 2403
+ },
+ "9244": {
+  "enc": "utf-8",
+  "p": "9244.txt",
+  "repo": "GITenberg/Little-Daffydowndilly-From---The-Snow-Image-and-Other-Twice-Told-Tales--_9244",
+  "sha": "39e4e8fc29c2c0e1c37577947029444d3a187a7b",
+  "unique": 748,
+  "words": 2584
+ },
+ "93": {
+  "enc": "utf-8",
+  "p": "93.txt",
+  "repo": "GITenberg/Tom-Sawyer-Detective_93",
+  "sha": "d7c3fe81195bdead0de52886848107613d5f8375",
+  "unique": 2512,
+  "words": 23370
+ },
+ "932": {
+  "enc": "utf-8",
+  "p": "932.txt",
+  "repo": "GITenberg/The-Fall-of-the-House-of-Usher_932",
+  "sha": "5f5c75f6ca1b3781ab833d77e886aaa22c041cc4",
+  "unique": 2056,
+  "words": 7204
+ },
+ "938": {
+  "enc": "utf-8",
+  "p": "938.txt",
+  "repo": "GITenberg/Good-Indian_938",
+  "sha": "a606a566ab8734a16cd7d98d4863c36dfb1eca4c",
+  "unique": 7372,
+  "words": 80484
+ },
+ "939": {
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of this Project Gutenberg Etext of The Life of Thomas Telford by Smiles"
+  ],
+  "p": "939.txt",
+  "repo": "GITenberg/The-Life-of-Thomas-Telford-Civil-Engineer-With-an-Introductory-History-of-Roads-and-Travelling-__939",
+  "sha": "6ad581da2bbe9af65f650110f60982ab7782dc9a",
+  "unique": 10071,
+  "words": 103333
+ },
+ "94": {
+  "enc": "utf-8",
+  "p": "94.txt",
+  "repo": "GITenberg/Alexander-s-Bridge_94",
+  "sha": "1d080ec4b97416d59a5c8aeb73f45a83513bce0a",
+  "unique": 3942,
+  "words": 28742
+ },
+ "941": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "941.txt",
+  "repo": "GITenberg/Just-Folks_941",
+  "sha": "3b29a13e99e2eefe5379101a94dfcc40119f37d4",
+  "unique": 3839,
+  "words": 27252
+ },
+ "943": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "943.txt",
+  "repo": "GITenberg/Misalliance_943",
+  "sha": "d0d8a1a6a66bef6e0d7c40d5daeb933809787d83",
+  "unique": 3819,
+  "words": 32255
+ },
+ "944": {
+  "enc": "utf-8",
+  "p": "944.txt",
+  "repo": "GITenberg/The-Voyage-of-the-Beagle_944",
+  "sha": "a4390b9e21508301231e6ee934c70a5645dce93a",
+  "unique": 12803,
+  "words": 205426
+ },
+ "9465": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "9465.txt",
+  "repo": "GITenberg/Songs-of-Two_9465",
+  "sha": "8fea16cd3d9c176227ce41e59db9e077050dafef",
+  "unique": 951,
+  "words": 3080
+ },
+ "947": {
+  "enc": "utf-8",
+  "p": "947.txt",
+  "repo": "GITenberg/The-Life-of-Horatio-Lord-Nelson_947",
+  "sha": "cd0f55011ac4190648a7cc34e55b79e49444d5d0",
+  "unique": 8034,
+  "words": 96618
+ },
+ "9487": {
+  "enc": "utf-8",
+  "p": "9487.txt",
+  "repo": "GITenberg/A-Fair-Barbarian_9487",
+  "sha": "3b79c788458a406b45b24c049fe60f73d7247b7f",
+  "unique": 4286,
+  "words": 41837
+ },
+ "95": {
+  "enc": "utf-8",
+  "p": "95.txt",
+  "repo": "GITenberg/The-Prisoner-of-Zenda_95",
+  "sha": "b5ee5cc1f349cf467c22648dd9d814fcc2ff01a7",
+  "unique": 5245,
+  "words": 54061
+ },
+ "9615": {
+  "enc": "utf-8",
+  "p": "9615.txt",
+  "repo": "GITenberg/The-Diary-of-a-Superfluous-Man-and-Other-Stories_9615",
+  "sha": "36cc57ca5f0ce72d6b9bb8b791e29c57ccb4d657",
+  "unique": 6654,
+  "words": 66327
+ },
+ "9617": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "9617.txt",
+  "repo": "GITenberg/Echoes-of-the-War_9617",
+  "sha": "3b27d5dd7967cb4bcdd0c858e617b09306be4363",
+  "unique": 3371,
+  "words": 25865
+ },
+ "9618": {
+  "enc": "utf-8",
+  "p": "9618.txt",
+  "repo": "GITenberg/The-Field-of-IcePart-II-of-the-Adventures-of-Captain-Hatteras_9618",
+  "sha": "e9d8036e055bf48ce6da6cd68f4b86a672c107bf",
+  "unique": 5312,
+  "words": 46574
+ },
+ "965": {
+  "enc": "utf-8",
+  "p": "965.txt",
+  "repo": "GITenberg/The-Black-Tulip_965",
+  "sha": "cfdb321f79aef43b34eaa5d5b260bcfb7a65b802",
+  "unique": 6461,
+  "words": 73453
+ },
+ "966": {
+  "enc": "utf-8",
+  "p": "966.txt",
+  "repo": "GITenberg/Maid-Marian_966",
+  "sha": "4bfb44b7779280587b2aff4bbe60bd8d613a916f",
+  "unique": 5610,
+  "words": 36050
+ },
+ "9662": {
+  "enc": "utf-8",
+  "p": "9662.txt",
+  "repo": "GITenberg/An-Enquiry-Concerning-Human-Understanding_9662",
+  "sha": "06aac20b17aef5df37ad24e64a31f988042ee3b8",
+  "unique": 4796,
+  "words": 57241
+ },
+ "968": {
+  "enc": "utf-8",
+  "p": "968.txt",
+  "repo": "GITenberg/Martin-Chuzzlewit_968",
+  "sha": "6d6cfd4b4f2dc1110e2c9bd6a8cf9576fa3066e5",
+  "unique": 16668,
+  "words": 338085
+ },
+ "9792": {
+  "enc": "utf-8",
+  "lines": true,
+  "p": "9792.txt",
+  "repo": "GITenberg/Redemption-and-two-other-plays_9792",
+  "sha": "8621b9592ac52b0a8dd867f469d3dd8c4496b233",
+  "unique": 5523,
+  "words": 73325
+ },
+ "980": {
+  "enc": "utf-8",
+  "p": "980.txt",
+  "repo": "GITenberg/Alice-Adams_980",
+  "sha": "171448d1e8114eac065be1210410904d03d8fac5",
+  "unique": 6876,
+  "words": 85020
+ },
+ "9846": {
+  "enc": "utf-8",
+  "p": "9846.txt",
+  "repo": "GITenberg/Excursions_9846",
+  "sha": "3746e79aa64391b47dbdf0ec9356e9485a575984",
+  "unique": 9290,
+  "words": 71784
+ },
+ "996": {
+  "enc": "utf-8",
+  "p": "996.txt",
+  "repo": "GITenberg/Don-Quixote_996",
+  "sha": "9fec45f7ede04ccb1329f5222470ea24a6af4102",
+  "unique": 16510,
+  "words": 426196
+ }
+}

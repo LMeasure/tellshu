@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { Loader2 } from 'lucide-react'
@@ -59,6 +60,7 @@ export function PdfTranslatePopup({
         onPointerCancel={(e) => e.stopPropagation()}
       >
         <div className="mb-1 text-[11px] text-muted-foreground">词库译文 · {items.length} 个词</div>
+        {items.length > 1 && <PracticeTools text={items.map(item => item.word).join(" ")} />}
         <ul className="space-y-2">
           {items.map((item, index) => (
             <li key={`${item.word}-${index}`}>
@@ -79,8 +81,9 @@ function WordLine({ item }: { item: PdfWordTranslation }) {
   )
   return (
     <div>
-      <div className="flex items-baseline gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold text-foreground">{item.word}</span>
+        <PracticeTools text={item.word} />
         {item.entry?.ipa ? <span className="text-[11px] text-muted-foreground">/{item.entry.ipa}/</span> : null}
       </div>
       {item.status === 'loading' ? (

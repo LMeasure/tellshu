@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Check, ChevronLeft, PenLine, SkipForward, AlertTriangle } from 'lucide-react'
@@ -212,6 +213,7 @@ export function SpellingResult() {
           <div className="divide-y divide-border rounded-lg border border-border/60 bg-card">
             {wrongBook.records.map((r) => (
               <div key={r.word_id} className="flex items-center gap-3 px-3 py-2.5" data-testid="wrong-book-row">
+                {r.word && <PracticeTools text={r.word} />}
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-medium" data-testid="wrong-book-word">
                     {r.word ?? r.word_id}
@@ -248,6 +250,7 @@ export function SpellingResult() {
                   {w.unavailable_reason ? ' · 词条已删除' : ''}
                 </div>
               </div>
+              {w.word && <PracticeTools text={w.word} />}
               <WordBadge status={w.status} />
             </div>
           ))}

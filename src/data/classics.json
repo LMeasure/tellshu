@@ -1,0 +1,8002 @@
+[
+ {
+  "id": 45,
+  "title": "Anne of Green Gables",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "绿山墙的安妮"
+ },
+ {
+  "id": 16,
+  "title": "Peter Pan",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "彼得·潘"
+ },
+ {
+  "id": 21,
+  "title": "Aesop's Fables",
+  "author": "Aesop",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "伊索寓言"
+ },
+ {
+  "id": 55,
+  "title": "The Wonderful Wizard of Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "绿野仙踪"
+ },
+ {
+  "id": 120,
+  "title": "Treasure Island",
+  "author": "Stevenson, Robert Louis",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "金银岛"
+ },
+ {
+  "id": 146,
+  "title": "A Little Princess",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "小公主"
+ },
+ {
+  "id": 2591,
+  "title": "Grimms' Fairy Tales",
+  "author": "Grimm, Jacob",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "格林童话"
+ },
+ {
+  "id": 343,
+  "title": "Fables",
+  "author": "Stevenson, Robert Louis",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "史蒂文森寓言"
+ },
+ {
+  "id": 486,
+  "title": "Ozma of Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奥兹玛公主"
+ },
+ {
+  "id": 163,
+  "title": "Flower Fables",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "花的寓言"
+ },
+ {
+  "id": 961,
+  "title": "Glinda of Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奥兹国的格琳达"
+ },
+ {
+  "id": 47,
+  "title": "Anne of Avonlea",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "安维利镇的安妮"
+ },
+ {
+  "id": 436,
+  "title": "The Master Key",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "万能钥匙"
+ },
+ {
+  "id": 485,
+  "title": "The Road to Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "通往奥兹国的路"
+ },
+ {
+  "id": 956,
+  "title": "Tik-Tok of Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奥兹国的滴答人"
+ },
+ {
+  "id": 316,
+  "title": "The Golden Road",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "金色之路"
+ },
+ {
+  "id": 384,
+  "title": "The Lost Prince",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "失落的王子"
+ },
+ {
+  "id": 419,
+  "title": "The Magic of Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奥兹国的魔法"
+ },
+ {
+  "id": 809,
+  "title": "Holiday Romance",
+  "author": "Dickens, Charles",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "假日传奇"
+ },
+ {
+  "id": 113,
+  "title": "The Secret Garden",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "秘密花园"
+ },
+ {
+  "id": 958,
+  "title": "Rinkitink in Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奥兹国的林基廷克"
+ },
+ {
+  "id": 51,
+  "title": "Anne of the Island",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "小岛上的安妮"
+ },
+ {
+  "id": 2726,
+  "title": "Eight Cousins",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "八个表兄弟妹"
+ },
+ {
+  "id": 2786,
+  "title": "Jack and Jill",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "杰克与吉尔"
+ },
+ {
+  "id": 556,
+  "title": "Rewards and Fairies",
+  "author": "Kipling, Rudyard",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奖赏与仙子"
+ },
+ {
+  "id": 957,
+  "title": "The Scarecrow of Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奥兹国的稻草人"
+ },
+ {
+  "id": 2781,
+  "title": "Just So Stories",
+  "author": "Kipling, Rudyard",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "原来如此的故事"
+ },
+ {
+  "id": 479,
+  "title": "Little Lord Fauntleroy",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "小公子"
+ },
+ {
+  "id": 517,
+  "title": "The Emerald City of Oz",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奥兹国的翡翠城"
+ },
+ {
+  "id": 544,
+  "title": "Anne's House of Dreams",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "安妮的梦中小屋"
+ },
+ {
+  "id": 1354,
+  "title": "Chronicles of Avonlea",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "安维利镇纪事"
+ },
+ {
+  "id": 873,
+  "title": "A House of Pomegranates",
+  "author": "Wilde, Oscar",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "石榴之家"
+ },
+ {
+  "id": 1597,
+  "title": "Andersen's Fairy Tales",
+  "author": "Andersen, H. C. (Hans Christian)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "安徒生童话"
+ },
+ {
+  "id": 136,
+  "title": "A Child's Garden of Verses",
+  "author": "Stevenson, Robert Louis",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "一个孩子的诗园"
+ },
+ {
+  "id": 2787,
+  "title": "An Old-Fashioned Girl",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "老式姑娘"
+ },
+ {
+  "id": 1332,
+  "title": "Peter Pan in Kensington Gardens",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "肯辛顿花园里的彼得·潘"
+ },
+ {
+  "id": 902,
+  "title": "The Happy Prince, and Other Tales",
+  "author": "Wilde, Oscar",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "快乐王子及其他故事"
+ },
+ {
+  "id": 344,
+  "title": "The Merry Men, and Other Tales and Fables",
+  "author": "Stevenson, Robert Louis",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "快乐汉及其他故事与寓言"
+ },
+ {
+  "id": 2788,
+  "title": "Little Men: Life at Plumfield With Jo's Boys",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "小男孩"
+ },
+ {
+  "id": 2154,
+  "title": "Around the World in Eighty Days. Junior Deluxe Edition",
+  "author": "Verne, Jules",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "八十天环游地球"
+ },
+ {
+  "id": 1376,
+  "title": "The Little White Bird; Or, Adventures in Kensington Gardens",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "小白鸟"
+ },
+ {
+  "id": 137,
+  "title": "Sara Crewe; Or, What Happened at Miss Minchin's Boarding School",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "萨拉·克鲁"
+ },
+ {
+  "id": 3499,
+  "title": "Jo's Boys",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "乔的男孩们"
+ },
+ {
+  "id": 3795,
+  "title": "Under the Lilacs",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "紫丁香下"
+ },
+ {
+  "id": 3796,
+  "title": "Rilla of Ingleside",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "壁炉山庄的里拉"
+ },
+ {
+  "id": 5342,
+  "title": "The Story Girl",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "故事姑娘"
+ },
+ {
+  "id": 5343,
+  "title": "Rainbow Valley",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "彩虹幽谷"
+ },
+ {
+  "id": 5731,
+  "title": "Patty in Paris",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "帕蒂在巴黎"
+ },
+ {
+  "id": 5631,
+  "title": "Patty's Suitors",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "帕蒂的追求者们"
+ },
+ {
+  "id": 5271,
+  "title": "Marjorie's Vacation",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "玛乔丽的假期"
+ },
+ {
+  "id": 6027,
+  "title": "In the Closed Room",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "紧闭的房间"
+ },
+ {
+  "id": 5830,
+  "title": "A Garland for Girls",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "献给女孩们的花环"
+ },
+ {
+  "id": 5264,
+  "title": "Patty's Butterfly Days",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "帕蒂的蝴蝶时光"
+ },
+ {
+  "id": 5341,
+  "title": "Kilmeny of the Orchard",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "果园里的基尔梅妮"
+ },
+ {
+  "id": 5352,
+  "title": "Marjorie's Three Gifts",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "玛乔丽的三件礼物"
+ },
+ {
+  "id": 8456,
+  "title": "Patty Fairfield",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "帕蒂·费尔菲尔德"
+ },
+ {
+  "id": 10268,
+  "title": "Patty at Home",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "帕蒂在家"
+ },
+ {
+  "id": 5302,
+  "title": "The Land of the Blue Flower",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "蓝花之国"
+ },
+ {
+  "id": 5340,
+  "title": "Further Chronicles of Avonlea",
+  "author": "Montgomery, L. M. (Lucy Maud)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "安维利镇续闻"
+ },
+ {
+  "id": 8887,
+  "title": "Marjorie's New Friend",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "玛乔丽的新朋友"
+ },
+ {
+  "id": 5893,
+  "title": "Two Little Women on a Holiday",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "两位小姑娘的假期"
+ },
+ {
+  "id": 5314,
+  "title": "Household Tales by Brothers Grimm",
+  "author": "Grimm, Jacob",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "格林家庭童话集"
+ },
+ {
+  "id": 7799,
+  "title": "An American Robinson Crusoe",
+  "author": "Defoe, Daniel",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "美国鲁滨逊"
+ },
+ {
+  "id": 11027,
+  "title": "Grimm's Fairy Stories",
+  "author": "Grimm, Jacob",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "格林童话故事选"
+ },
+ {
+  "id": 12313,
+  "title": "Pictures of Sweden",
+  "author": "Andersen, H. C. (Hans Christian)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "瑞典见闻"
+ },
+ {
+  "id": 14352,
+  "title": "Patty and Azalea",
+  "author": "Wells, Carolyn",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "帕蒂与阿扎莉娅"
+ },
+ {
+  "id": 6936,
+  "title": "Robinson Crusoe — in Words of One Syllable",
+  "author": "Defoe, Daniel",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "单音节词版鲁滨逊漂流记"
+ },
+ {
+  "id": 10463,
+  "title": "The Little House in the Fairy Wood",
+  "author": "Eliot, Ethel Cook",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "仙林里的小屋"
+ },
+ {
+  "id": 10466,
+  "title": "Little Saint Elizabeth and Other Stories",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "小圣女伊丽莎白及其他故事"
+ },
+ {
+  "id": 76,
+  "title": "Adventures of Huckleberry Finn",
+  "author": "Twain, Mark",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "哈克贝利·费恩历险记"
+ },
+ {
+  "id": 17145,
+  "title": "Hallowe'en at Merryvale",
+  "author": "Burnett, Alice Hale",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "欢乐谷的万圣夜"
+ },
+ {
+  "id": 14449,
+  "title": "Dutch Courage and Other Stories",
+  "author": "London, Jack",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "荷兰式勇气及其他故事"
+ },
+ {
+  "id": 4985,
+  "title": "Ruth Fielding of the Red Mill; Or, Jasper Parloe's Secret",
+  "author": "Emerson, Alice B.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "红磨坊的露丝·菲尔丁"
+ },
+ {
+  "id": 6851,
+  "title": "Ruth Fielding at Snow Camp; Or, Lost in the Backwoods",
+  "author": "Emerson, Alice B.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "露丝·菲尔丁的雪地营地"
+ },
+ {
+  "id": 12336,
+  "title": "Brown Wolf and Other Jack London Stories",
+  "author": "London, Jack",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "棕狼及杰克·伦敦故事选"
+ },
+ {
+  "id": 17860,
+  "title": "Stories from Hans Andersen",
+  "author": "Andersen, H. C. (Hans Christian)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "安徒生故事选"
+ },
+ {
+  "id": 8574,
+  "title": "Racketty-Packetty House, as Told by Queen Crosspatch",
+  "author": "Burnett, Frances Hodgson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "乱糟糟的玩偶屋"
+ },
+ {
+  "id": 6853,
+  "title": "Betty Gordon in Washington; Or, Strange Adventures in a Great City",
+  "author": "Emerson, Alice B.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "贝蒂·戈登在华盛顿"
+ },
+ {
+  "id": 10317,
+  "title": "Betty Gordon at Boarding School; Or, The Treasure of Indian Chasm",
+  "author": "Emerson, Alice B.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "寄宿学校里的贝蒂·戈登"
+ },
+ {
+  "id": 7425,
+  "title": "The Louisa Alcott Reader: a Supplementary Reader for the Fourth Year of School",
+  "author": "Alcott, Louisa May",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "奥尔科特英语读本"
+ },
+ {
+  "id": 14630,
+  "title": "Ruth Fielding on Cliff Island; Or, The Old Hunter's Treasure Box",
+  "author": "Emerson, Alice B.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "悬崖岛上的露丝·菲尔丁"
+ },
+ {
+  "id": 14635,
+  "title": "Ruth Fielding in Moving Pictures; Or, Helping the Dormitory Fund",
+  "author": "Emerson, Alice B.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "露丝·菲尔丁与电影"
+ },
+ {
+  "id": 14546,
+  "title": "Betty Gordon at Mountain Camp; Or, The Mystery of Ida Bellethorne",
+  "author": "Emerson, Alice B.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "山地营地的贝蒂·戈登"
+ },
+ {
+  "id": 17157,
+  "title": "Gulliver's Travels into Several Remote Regions of the World",
+  "author": "Swift, Jonathan",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "格列佛游记选本"
+ },
+ {
+  "id": 15720,
+  "title": "Ruth Fielding in the Great Northwest; Or, The Indian Girl Star of the Movies",
+  "author": "Emerson, Alice B.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "露丝·菲尔丁在大西北"
+ },
+ {
+  "id": 111,
+  "title": "Freckles",
+  "author": "Stratton-Porter, Gene",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "雀斑少年"
+ },
+ {
+  "id": 1448,
+  "title": "Heidi",
+  "author": "Spyri, Johanna",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "海蒂"
+ },
+ {
+  "id": 238,
+  "title": "Dear Enemy",
+  "author": "Webster, Jean",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "亲爱的敌人"
+ },
+ {
+  "id": 440,
+  "title": "Just David",
+  "author": "Porter, Eleanor H. (Eleanor Hodgman)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "小提琴少年大卫"
+ },
+ {
+  "id": 2391,
+  "title": "Bruce",
+  "author": "Terhune, Albert Payson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "牧羊犬布鲁斯"
+ },
+ {
+  "id": 1816,
+  "title": "Tattine",
+  "author": "Ogden, Ruth",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "塔廷"
+ },
+ {
+  "id": 832,
+  "title": "Robin Hood",
+  "author": "McSpadden, J. Walker (Joseph Walker)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "罗宾汉"
+ },
+ {
+  "id": 271,
+  "title": "Black Beauty",
+  "author": "Sewell, Anna",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "黑骏马"
+ },
+ {
+  "id": 296,
+  "title": "The Cash Boy",
+  "author": "Alger, Horatio, Jr.",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "少年收银员"
+ },
+ {
+  "id": 1450,
+  "title": "Pollyanna",
+  "author": "Porter, Eleanor H. (Eleanor Hodgman)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "波莉安娜"
+ },
+ {
+  "id": 704,
+  "title": "The Mansion",
+  "author": "Van Dyke, Henry",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "大宅"
+ },
+ {
+  "id": 2393,
+  "title": "His Dog",
+  "author": "Terhune, Albert Payson",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "他的狗"
+ },
+ {
+  "id": 2825,
+  "title": "Undine",
+  "author": "La Motte-Fouqué, Friedrich Heinrich Karl, Freiherr de",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "水妖温蒂妮"
+ },
+ {
+  "id": 1367,
+  "title": "Findelkind",
+  "author": "Ouida",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "芬德尔金德"
+ },
+ {
+  "id": 783,
+  "title": "The Lost City",
+  "author": "Badger, Jos. E. (Joseph Edward)",
+  "category": "童话与成长",
+  "batch": 1,
+  "zh": "失落之城"
+ },
+ {
+  "id": 74,
+  "title": "The Adventures of Tom Sawyer, Complete",
+  "author": "Twain, Mark",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "汤姆·索亚历险记"
+ },
+ {
+  "id": 215,
+  "title": "The Call of the Wild",
+  "author": "London, Jack",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "野性的呼唤"
+ },
+ {
+  "id": 236,
+  "title": "The Jungle Book",
+  "author": "Kipling, Rudyard",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "丛林之书"
+ },
+ {
+  "id": 521,
+  "title": "The Life and Adventures of Robinson Crusoe",
+  "author": "Defoe, Daniel",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "鲁滨逊漂流记"
+ },
+ {
+  "id": 1184,
+  "title": "The Count of Monte Cristo, Illustrated",
+  "author": "Dumas, Alexandre",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "基督山伯爵"
+ },
+ {
+  "id": 2701,
+  "title": "Moby Dick; Or, The Whale",
+  "author": "Melville, Herman",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "白鲸"
+ },
+ {
+  "id": 2226,
+  "title": "Kim",
+  "author": "Kipling, Rudyard",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "吉姆"
+ },
+ {
+  "id": 589,
+  "title": "Catriona",
+  "author": "Stevenson, Robert Louis",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "卡特里奥娜"
+ },
+ {
+  "id": 1142,
+  "title": "Typhoon",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "台风"
+ },
+ {
+  "id": 910,
+  "title": "White Fang",
+  "author": "London, Jack",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "白牙"
+ },
+ {
+  "id": 788,
+  "title": "The Red One",
+  "author": "London, Jack",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "红色巨物"
+ },
+ {
+  "id": 1918,
+  "title": "Long Odds",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "九死一生"
+ },
+ {
+  "id": 1074,
+  "title": "The Sea-Wolf",
+  "author": "London, Jack",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "海狼"
+ },
+ {
+  "id": 1540,
+  "title": "The Tempest",
+  "author": "Shakespeare, William",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "暴风雨"
+ },
+ {
+  "id": 2429,
+  "title": "Lost Face",
+  "author": "London, Jack",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "丢脸"
+ },
+ {
+  "id": 91,
+  "title": "Tom Sawyer Abroad",
+  "author": "Twain, Mark",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "汤姆·索亚在国外"
+ },
+ {
+  "id": 220,
+  "title": "The Secret Sharer",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "秘密分享者"
+ },
+ {
+  "id": 1202,
+  "title": "Tales of Unrest",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "不安的故事"
+ },
+ {
+  "id": 2247,
+  "title": "Twelfth Night",
+  "author": "Shakespeare, William",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "第十二夜"
+ },
+ {
+  "id": 2727,
+  "title": "Allan's Wife",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "艾伦的妻子"
+ },
+ {
+  "id": 525,
+  "title": "Youth, a Narrative",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "青春"
+ },
+ {
+  "id": 968,
+  "title": "Martin Chuzzlewit",
+  "author": "Dickens, Charles",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "马丁·朱述尔维特"
+ },
+ {
+  "id": 839,
+  "title": "New Arabian Nights",
+  "author": "Stevenson, Robert Louis",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "新天方夜谭"
+ },
+ {
+  "id": 1539,
+  "title": "The Winter's Tale",
+  "author": "Shakespeare, William",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "冬天的故事"
+ },
+ {
+  "id": 1504,
+  "title": "The Comedy of Errors",
+  "author": "Shakespeare, William",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "错误的喜剧"
+ },
+ {
+  "id": 2377,
+  "title": "The Son of the Wolf",
+  "author": "London, Jack",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "狼之子"
+ },
+ {
+  "id": 1407,
+  "title": "A Message from the Sea",
+  "author": "Dickens, Charles",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "来自大海的消息"
+ },
+ {
+  "id": 944,
+  "title": "The Voyage of the Beagle",
+  "author": "Darwin, Charles",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "小猎犬号航海记"
+ },
+ {
+  "id": 2710,
+  "title": "Louise de la Valliere",
+  "author": "Dumas, Alexandre",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "路易丝·德·拉瓦利埃"
+ },
+ {
+  "id": 2876,
+  "title": "The Light That Failed",
+  "author": "Kipling, Rudyard",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "消逝的光芒"
+ },
+ {
+  "id": 1730,
+  "title": "Michael, Brother of Jerry",
+  "author": "London, Jack",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "杰里的兄弟迈克尔"
+ },
+ {
+  "id": 2512,
+  "title": "The Cruise of the Snark",
+  "author": "London, Jack",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "斯纳克号航行记"
+ },
+ {
+  "id": 451,
+  "title": "The Shadow Line: A Confession",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "青春的界线"
+ },
+ {
+  "id": 1476,
+  "title": "Chance: A Tale in Two Parts",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "机缘"
+ },
+ {
+  "id": 1465,
+  "title": "The Wreck of the Golden Mary",
+  "author": "Dickens, Charles",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "金色玛丽号沉船记"
+ },
+ {
+  "id": 2609,
+  "title": "The Vicomte De Bragelonne",
+  "author": "Dumas, Alexandre",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "布拉热洛纳子爵"
+ },
+ {
+  "id": 487,
+  "title": "Songs of Travel, and Other Verses",
+  "author": "Stevenson, Robert Louis",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "旅行之歌及其他诗篇"
+ },
+ {
+  "id": 1698,
+  "title": "The Survivors of the Chancellor",
+  "author": "Verne, Jules",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "大臣号幸存者"
+ },
+ {
+  "id": 2021,
+  "title": "Nostromo: A Tale of the Seaboard",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "诺斯特罗莫"
+ },
+ {
+  "id": 1900,
+  "title": "Typee: A Romance of the South Seas",
+  "author": "Melville, Herman",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "泰比"
+ },
+ {
+  "id": 1712,
+  "title": "The Rescue: A Romance of the Shallows",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "救援"
+ },
+ {
+  "id": 1083,
+  "title": "The Arrow of Gold: A Story Between Two Notes",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "金箭"
+ },
+ {
+  "id": 1044,
+  "title": "Extract from Captain Stormfield's Visit to Heaven",
+  "author": "Twain, Mark",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "斯托姆菲尔德船长天国游记节选"
+ },
+ {
+  "id": 2186,
+  "title": "\"Captains Courageous\": A Story of the Grand Banks",
+  "author": "Kipling, Rudyard",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "勇敢的船长"
+ },
+ {
+  "id": 2895,
+  "title": "Following the Equator: A Journey Around the World",
+  "author": "Twain, Mark",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "赤道环游记"
+ },
+ {
+  "id": 370,
+  "title": "The Fortunes and Misfortunes of the Famous Moll Flanders",
+  "author": "Defoe, Daniel",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "摩尔·弗兰德斯"
+ },
+ {
+  "id": 2083,
+  "title": "In Search of the Castaways; Or, The Children of Captain Grant",
+  "author": "Verne, Jules",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "格兰特船长的儿女"
+ },
+ {
+  "id": 1371,
+  "title": "Astoria; Or, Anecdotes of an Enterprise Beyond the Rocky Mountains",
+  "author": "Irving, Washington",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "阿斯托里亚"
+ },
+ {
+  "id": 4222,
+  "title": "Laperouse",
+  "author": "Scott, Ernest, Sir",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "拉彼鲁兹"
+ },
+ {
+  "id": 3176,
+  "title": "The Innocents Abroad",
+  "author": "Twain, Mark",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "傻子出国记"
+ },
+ {
+  "id": 3490,
+  "title": "The Admirable Crichton",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "了不起的克赖顿"
+ },
+ {
+  "id": 7779,
+  "title": "Of Captain Mission",
+  "author": "Defoe, Daniel",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "米松船长纪事"
+ },
+ {
+  "id": 5131,
+  "title": "Childe Harold's Pilgrimage",
+  "author": "Byron, George Gordon Byron, Baron",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "恰尔德·哈罗尔德游记"
+ },
+ {
+  "id": 3418,
+  "title": "Captain Brassbound's Conversion",
+  "author": "Shaw, Bernard",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "布拉斯邦德船长的转变"
+ },
+ {
+  "id": 9618,
+  "title": "The Field of Ice",
+  "author": "Verne, Jules",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "冰原"
+ },
+ {
+  "id": 4045,
+  "title": "Omoo: Adventures in the South Seas",
+  "author": "Melville, Herman",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "奥穆"
+ },
+ {
+  "id": 8118,
+  "title": "Redburn. His First Voyage",
+  "author": "Melville, Herman",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "雷德本的第一次航行"
+ },
+ {
+  "id": 3007,
+  "title": "The Smoky God; Or, A Voyage to the Inner World",
+  "author": "Emerson, Willis George",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "烟雾之神"
+ },
+ {
+  "id": 7304,
+  "title": "The Life of Captain Matthew Flinders",
+  "author": "Scott, Ernest, Sir",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "马修·弗林德斯船长传"
+ },
+ {
+  "id": 13518,
+  "title": "The Journey to the Polar Sea",
+  "author": "Franklin, John",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "极地海岸之旅"
+ },
+ {
+  "id": 10712,
+  "title": "White Jacket; Or, The World on a Man-of-War",
+  "author": "Melville, Herman",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "白外套"
+ },
+ {
+  "id": 17131,
+  "title": "The Colonel of the Red Huzzars",
+  "author": "Scott, John Reed",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "红骠骑兵上校"
+ },
+ {
+  "id": 14436,
+  "title": "Military Memoirs of Capt. George Carleton",
+  "author": "Defoe, Daniel",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "乔治·卡尔顿上尉军事回忆录"
+ },
+ {
+  "id": 14442,
+  "title": "Memoirs of Major Alexander Ramkins (1718)",
+  "author": "Defoe, Daniel",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "亚历山大·拉姆金斯少校回忆录"
+ },
+ {
+  "id": 6422,
+  "title": "The Life, Adventures & Piracies of the Famous Captain Singleton",
+  "author": "Defoe, Daniel",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "辛格尔顿船长历险记"
+ },
+ {
+  "id": 7450,
+  "title": "Terre Napoleón; a History of French Explorations and Projects in Australia",
+  "author": "Scott, Ernest, Sir",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "拿破仑之地"
+ },
+ {
+  "id": 7089,
+  "title": "The Consolidator; or, Memoirs of Sundry Transactions from the World in the Moon",
+  "author": "Defoe, Daniel",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "整合者号"
+ },
+ {
+  "id": 17731,
+  "title": "The Nigger Of The \"Narcissus\": A Tale Of The Forecastle",
+  "author": "Conrad, Joseph",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "水仙号上的黑人"
+ },
+ {
+  "id": 11866,
+  "title": "The Life and Most Surprising Adventures of Robinson Crusoe, of York, Mariner (1801)",
+  "author": "Defoe, Daniel",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "鲁滨逊漂流记·1801年版"
+ },
+ {
+  "id": 1692,
+  "title": "1492",
+  "author": "Johnston, Mary",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "一四九二年"
+ },
+ {
+  "id": 331,
+  "title": "The Mucker",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "街头浪子"
+ },
+ {
+  "id": 605,
+  "title": "Pellucidar",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "佩鲁西达"
+ },
+ {
+  "id": 364,
+  "title": "The Mad King",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "疯狂的国王"
+ },
+ {
+  "id": 966,
+  "title": "Maid Marian",
+  "author": "Peacock, Thomas Love",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "玛丽安姑娘"
+ },
+ {
+  "id": 611,
+  "title": "Prester John",
+  "author": "Buchan, John",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "祭司王约翰"
+ },
+ {
+  "id": 1024,
+  "title": "The Wrecker",
+  "author": "Osbourne, Lloyd",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "沉船打捞者"
+ },
+ {
+  "id": 468,
+  "title": "Manon Lescaut",
+  "author": "Prévost, abbé",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "曼侬·莱斯科"
+ },
+ {
+  "id": 422,
+  "title": "The Romany Rye",
+  "author": "Borrow, George",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "罗姆人的朋友"
+ },
+ {
+  "id": 2687,
+  "title": "The Snare",
+  "author": "Sabatini, Rafael",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "圈套"
+ },
+ {
+  "id": 546,
+  "title": "Under the Andes",
+  "author": "Stout, Rex",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "安第斯山下"
+ },
+ {
+  "id": 90,
+  "title": "The Son of Tarzan",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "泰山之子"
+ },
+ {
+  "id": 78,
+  "title": "Tarzan of the Apes",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "人猿泰山"
+ },
+ {
+  "id": 1965,
+  "title": "Captain Blood",
+  "author": "Sabatini, Rafael",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "布拉德船长"
+ },
+ {
+  "id": 1412,
+  "title": "Masterman Ready",
+  "author": "Marryat, Frederick",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "雷迪老水手"
+ },
+ {
+  "id": 363,
+  "title": "The Oakdale Affair",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "奥克代尔事件"
+ },
+ {
+  "id": 123,
+  "title": "At the Earth's Core",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "地心探险记"
+ },
+ {
+  "id": 1625,
+  "title": "The Frozen Deep",
+  "author": "Collins, Wilkie",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "冰海深处"
+ },
+ {
+  "id": 1393,
+  "title": "Amours De Voyage",
+  "author": "Clough, Arthur Hugh",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "旅途之恋"
+ },
+ {
+  "id": 1457,
+  "title": "Mistress Wilding",
+  "author": "Sabatini, Rafael",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "怀尔丁夫人"
+ },
+ {
+  "id": 403,
+  "title": "Soldiers of Fortune",
+  "author": "Davis, Richard Harding",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "冒险家们"
+ },
+ {
+  "id": 81,
+  "title": "The Return of Tarzan",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "泰山归来"
+ },
+ {
+  "id": 85,
+  "title": "The Beasts of Tarzan",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "泰山与野兽"
+ },
+ {
+  "id": 60,
+  "title": "The Scarlet Pimpernel",
+  "author": "Orczy, Emmuska Orczy, Baroness",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "红花侠"
+ },
+ {
+  "id": 95,
+  "title": "The Prisoner of Zenda",
+  "author": "Hope, Anthony",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "曾达的囚徒"
+ },
+ {
+  "id": 1401,
+  "title": "Tarzan the Untamed",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "不屈的泰山"
+ },
+ {
+  "id": 106,
+  "title": "Jungle Tales of Tarzan",
+  "author": "Burroughs, Edgar Rice",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "泰山丛林故事"
+ },
+ {
+  "id": 2127,
+  "title": "Paul and Virginia",
+  "author": "Saint-Pierre, Bernardin de",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "保尔与薇吉妮"
+ },
+ {
+  "id": 1329,
+  "title": "A Voyage to Arcturus",
+  "author": "Lindsay, David",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "大角星之旅"
+ },
+ {
+  "id": 321,
+  "title": "Moran of the Lady Letty",
+  "author": "Norris, Frank",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "莫兰与莱蒂小姐号"
+ },
+ {
+  "id": 1862,
+  "title": "Tartarin of Tarascon",
+  "author": "Daudet, Alphonse",
+  "category": "探险与远行",
+  "batch": 2,
+  "zh": "达拉斯贡的达达兰"
+ },
+ {
+  "id": 1661,
+  "title": "The Adventures of Sherlock Holmes",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "福尔摩斯探案集"
+ },
+ {
+  "id": 11,
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Carroll, Lewis",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "爱丽丝梦游仙境"
+ },
+ {
+  "id": 35,
+  "title": "The Time Machine",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "时间机器"
+ },
+ {
+  "id": 12,
+  "title": "Through the Looking-Glass",
+  "author": "Carroll, Lewis",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "爱丽丝镜中奇遇记"
+ },
+ {
+  "id": 46,
+  "title": "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
+  "author": "Dickens, Charles",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "圣诞颂歌"
+ },
+ {
+  "id": 84,
+  "title": "Frankenstein; Or, The Modern Prometheus",
+  "author": "Shelley, Mary Wollstonecraft",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "弗兰肯斯坦"
+ },
+ {
+  "id": 126,
+  "title": "The Poison Belt",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "毒气带"
+ },
+ {
+  "id": 174,
+  "title": "The Picture of Dorian Gray",
+  "author": "Wilde, Oscar",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "道林·格雷的画像"
+ },
+ {
+  "id": 244,
+  "title": "A Study in Scarlet",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "血字的研究"
+ },
+ {
+  "id": 829,
+  "title": "Gulliver's Travels into Several Remote Nations of the World",
+  "author": "Swift, Jonathan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "格列佛游记"
+ },
+ {
+  "id": 1497,
+  "title": "The Republic",
+  "author": "Plato",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "理想国"
+ },
+ {
+  "id": 2097,
+  "title": "The Sign of the Four",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "四签名"
+ },
+ {
+  "id": 2554,
+  "title": "Crime and Punishment",
+  "author": "Dostoyevsky, Fyodor",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "罪与罚"
+ },
+ {
+  "id": 2852,
+  "title": "The Hound of the Baskervilles",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "巴斯克维尔的猎犬"
+ },
+ {
+  "id": 36,
+  "title": "The War of the Worlds",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "世界大战"
+ },
+ {
+  "id": 43,
+  "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+  "author": "Stevenson, Robert Louis",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "化身博士"
+ },
+ {
+  "id": 1064,
+  "title": "The Masque of the Red Death",
+  "author": "Poe, Edgar Allan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "红死魔的假面舞会"
+ },
+ {
+  "id": 139,
+  "title": "The Lost World",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "失落的世界"
+ },
+ {
+  "id": 164,
+  "title": "Twenty Thousand Leagues under the Sea",
+  "author": "Verne, Jules",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "海底两万里"
+ },
+ {
+  "id": 201,
+  "title": "Flatland: A Romance of Many Dimensions",
+  "author": "Abbott, Edwin Abbott",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "平面国"
+ },
+ {
+  "id": 345,
+  "title": "Dracula",
+  "author": "Stoker, Bram",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "德古拉"
+ },
+ {
+  "id": 1250,
+  "title": "Anthem",
+  "author": "Rand, Ayn",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "颂歌"
+ },
+ {
+  "id": 62,
+  "title": "A Princess of Mars",
+  "author": "Burroughs, Edgar Rice",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "火星公主"
+ },
+ {
+  "id": 1155,
+  "title": "The Secret Adversary",
+  "author": "Christie, Agatha",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "秘密对手"
+ },
+ {
+  "id": 32,
+  "title": "Herland",
+  "author": "Gilman, Charlotte Perkins",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "她乡"
+ },
+ {
+  "id": 863,
+  "title": "The Mysterious Affair at Styles",
+  "author": "Christie, Agatha",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "斯泰尔斯庄园奇案"
+ },
+ {
+  "id": 289,
+  "title": "The Wind in the Willows",
+  "author": "Grahame, Kenneth",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "柳林风声"
+ },
+ {
+  "id": 310,
+  "title": "Before Adam",
+  "author": "London, Jack",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "亚当之前"
+ },
+ {
+  "id": 1718,
+  "title": "Manalive",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "活人"
+ },
+ {
+  "id": 718,
+  "title": "Tono-Bungay",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "托诺邦盖"
+ },
+ {
+  "id": 647,
+  "title": "The Dynamiter",
+  "author": "Stevenson, Fanny Van de Grift",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "炸药党"
+ },
+ {
+  "id": 1164,
+  "title": "The Iron Heel",
+  "author": "London, Jack",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "铁蹄"
+ },
+ {
+  "id": 121,
+  "title": "Northanger Abbey",
+  "author": "Austen, Jane",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "诺桑觉寺"
+ },
+ {
+  "id": 459,
+  "title": "The White People",
+  "author": "Burnett, Frances Hodgson",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "白衣人"
+ },
+ {
+  "id": 1307,
+  "title": "The Magic Skin",
+  "author": "Balzac, Honoré de",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "驴皮记"
+ },
+ {
+  "id": 620,
+  "title": "Sylvie and Bruno",
+  "author": "Carroll, Lewis",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "西尔维与布鲁诺"
+ },
+ {
+  "id": 711,
+  "title": "Allan Quatermain",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "艾伦·夸特梅因"
+ },
+ {
+  "id": 1190,
+  "title": "The Jolly Corner",
+  "author": "James, Henry",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "欢乐角故居"
+ },
+ {
+  "id": 2722,
+  "title": "Morning Star",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "晨星"
+ },
+ {
+  "id": 2883,
+  "title": "The Gold Bag",
+  "author": "Wells, Carolyn",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "金袋子"
+ },
+ {
+  "id": 780,
+  "title": "The War in the Air",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "空中战争"
+ },
+ {
+  "id": 924,
+  "title": "To Be Read at Dusk",
+  "author": "Dickens, Charles",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "黄昏时读"
+ },
+ {
+  "id": 557,
+  "title": "Puck of Pook's Hill",
+  "author": "Kipling, Rudyard",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "普克山的帕克"
+ },
+ {
+  "id": 2548,
+  "title": "The Poor Clare",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "可怜的克莱尔"
+ },
+ {
+  "id": 93,
+  "title": "Tom Sawyer, Detective",
+  "author": "Twain, Mark",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "汤姆·索亚当侦探"
+ },
+ {
+  "id": 209,
+  "title": "The Turn of the Screw",
+  "author": "James, Henry",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "螺丝在拧紧"
+ },
+ {
+  "id": 355,
+  "title": "The Parasite: A Story",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "寄生者"
+ },
+ {
+  "id": 2721,
+  "title": "Eric Brighteyes",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "明眸埃里克"
+ },
+ {
+  "id": 1289,
+  "title": "Three Ghost Stories",
+  "author": "Dickens, Charles",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "鬼故事三篇"
+ },
+ {
+  "id": 1710,
+  "title": "La Grande Breteche",
+  "author": "Balzac, Honoré de",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "大布勒特什宅"
+ },
+ {
+  "id": 2841,
+  "title": "The Ivory Child",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "象牙之子"
+ },
+ {
+  "id": 1721,
+  "title": "The Trees of Pride",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "骄傲之树"
+ },
+ {
+  "id": 2868,
+  "title": "The Green Mummy",
+  "author": "Hume, Fergus",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "绿色木乃伊"
+ },
+ {
+  "id": 1368,
+  "title": "When the World Shook",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "世界震动之时"
+ },
+ {
+  "id": 775,
+  "title": "When the Sleeper Wakes",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "沉睡者醒来"
+ },
+ {
+  "id": 1268,
+  "title": "The Mysterious Island",
+  "author": "Verne, Jules",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "神秘岛"
+ },
+ {
+  "id": 2763,
+  "title": "The World's Desire",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "世界的欲望"
+ },
+ {
+  "id": 1063,
+  "title": "The Cask of Amontillado",
+  "author": "Poe, Edgar Allan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "一桶阿蒙蒂亚多酒"
+ },
+ {
+  "id": 223,
+  "title": "The Wisdom of Father Brown",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "布朗神父的智慧"
+ },
+ {
+  "id": 159,
+  "title": "The Island of Doctor Moreau",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "莫罗博士岛"
+ },
+ {
+  "id": 564,
+  "title": "The Mystery of Edwin Drood",
+  "author": "Dickens, Charles",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "艾德温·德鲁德之谜"
+ },
+ {
+  "id": 1013,
+  "title": "The First Men in the Moon",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "月球上最早的人类"
+ },
+ {
+  "id": 518,
+  "title": "The Enchanted Island of Yew",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "紫杉魔岛"
+ },
+ {
+  "id": 537,
+  "title": "Tales of Terror and Mystery",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "恐怖与神秘故事集"
+ },
+ {
+  "id": 1696,
+  "title": "The Club of Queer Trades",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "奇异职业俱乐部"
+ },
+ {
+  "id": 108,
+  "title": "The Return of Sherlock Holmes",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "福尔摩斯归来记"
+ },
+ {
+  "id": 204,
+  "title": "The Innocence of Father Brown",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "布朗神父的天真"
+ },
+ {
+  "id": 1720,
+  "title": "The Man Who Knew Too Much",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "知道太多的人"
+ },
+ {
+  "id": 1743,
+  "title": "Twelve Stories and a Dream",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "十二个故事和一个梦"
+ },
+ {
+  "id": 2549,
+  "title": "The Doom of the Griffiths",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "格里菲斯家族的厄运"
+ },
+ {
+  "id": 834,
+  "title": "The Memoirs of Sherlock Holmes",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "福尔摩斯回忆录"
+ },
+ {
+  "id": 932,
+  "title": "The Fall of the House of Usher",
+  "author": "Poe, Edgar Allan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "厄舍府的倒塌"
+ },
+ {
+  "id": 2343,
+  "title": "The Adventure of Wisteria Lodge",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "威斯特里亚庄园奇案"
+ },
+ {
+  "id": 2345,
+  "title": "The Adventure of the Red Circle",
+  "author": "Doyle, Arthur Conan",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "红圈会"
+ },
+ {
+  "id": 2048,
+  "title": "The Sketch-Book of Geoffrey Crayon",
+  "author": "Irving, Washington",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "见闻札记"
+ },
+ {
+  "id": 2134,
+  "title": "Utopia of Usurers and Other Essays",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "高利贷者的乌托邦及其他随笔"
+ },
+ {
+  "id": 456,
+  "title": "The Door in the Wall, and Other Stories",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "墙中之门及其他故事"
+ },
+ {
+  "id": 644,
+  "title": "The Haunted Man and the Ghost's Bargain",
+  "author": "Dickens, Charles",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "闹鬼的人与幽灵的交易"
+ },
+ {
+  "id": 1695,
+  "title": "The Man Who Was Thursday: A Nightmare",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "星期四的人"
+ },
+ {
+  "id": 86,
+  "title": "A Connecticut Yankee in King Arthur's Court",
+  "author": "Twain, Mark",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "康涅狄格州美国佬在亚瑟王朝"
+ },
+ {
+  "id": 1355,
+  "title": "The Underground City; Or, The Black Indies",
+  "author": "Verne, Jules",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "地下城"
+ },
+ {
+  "id": 2764,
+  "title": "The Mahatma and the Hare: A Dream Story",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "圣人与野兔"
+ },
+ {
+  "id": 83,
+  "title": "From the Earth to the Moon; and, Round the Moon",
+  "author": "Verne, Jules",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "从地球到月球及环月旅行"
+ },
+ {
+  "id": 917,
+  "title": "Barnaby Rudge: A Tale of the Riots of 'Eighty",
+  "author": "Dickens, Charles",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "巴纳比·拉奇"
+ },
+ {
+  "id": 1678,
+  "title": "An Historical Mystery (The Gondreville Mystery)",
+  "author": "Balzac, Honoré de",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "一桩疑案"
+ },
+ {
+  "id": 1353,
+  "title": "Off on a Comet! a Journey through Planetary Space",
+  "author": "Verne, Jules",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "彗星上的旅行"
+ },
+ {
+  "id": 2806,
+  "title": "The Phantom 'Rickshaw, and Other Ghost Stories",
+  "author": "Kipling, Rudyard",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "幽灵人力车及其他鬼故事"
+ },
+ {
+  "id": 807,
+  "title": "Hunted Down: The Detective Stories of Charles Dickens",
+  "author": "Dickens, Charles",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "追捕及其他侦探故事"
+ },
+ {
+  "id": 1668,
+  "title": "The Tapestried Chamber, and Death of the Laird's Jock",
+  "author": "Scott, Walter",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "挂毯房间与领主之子之死"
+ },
+ {
+  "id": 3155,
+  "title": "She",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "她"
+ },
+ {
+  "id": 6159,
+  "title": "Vicky Van",
+  "author": "Wells, Carolyn",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "维姬·范"
+ },
+ {
+  "id": 5660,
+  "title": "Mary Louise",
+  "author": "Baum, L. Frank (Lyman Frank)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "玛丽·路易丝"
+ },
+ {
+  "id": 5335,
+  "title": "Raspberry Jam",
+  "author": "Wells, Carolyn",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "覆盆子果酱"
+ },
+ {
+  "id": 5745,
+  "title": "She and Allan",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "她与艾伦"
+ },
+ {
+  "id": 3808,
+  "title": "Robur the Conqueror",
+  "author": "Verne, Jules",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "征服者罗比尔"
+ },
+ {
+  "id": 4531,
+  "title": "The Secret Passage",
+  "author": "Hume, Fergus",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "秘密通道"
+ },
+ {
+  "id": 6424,
+  "title": "A Modern Utopia",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "现代乌托邦"
+ },
+ {
+  "id": 3526,
+  "title": "Five Weeks in a Balloon",
+  "author": "Verne, Jules",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "气球上的五星期"
+ },
+ {
+  "id": 10892,
+  "title": "Dawn",
+  "author": "Haggard, H. Rider (Henry Rider)",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "黎明"
+ },
+ {
+  "id": 3809,
+  "title": "The Master of the World",
+  "author": "Verne, Jules",
+  "category": "幻想与悬疑",
+  "batch": 3,
+  "zh": "世界主宰"
+ },
+ {
+  "id": 1342,
+  "title": "Pride and Prejudice",
+  "author": "Austen, Jane",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "傲慢与偏见"
+ },
+ {
+  "id": 145,
+  "title": "Middlemarch",
+  "author": "Eliot, George",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "米德尔马契"
+ },
+ {
+  "id": 158,
+  "title": "Emma",
+  "author": "Austen, Jane",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "爱玛"
+ },
+ {
+  "id": 161,
+  "title": "Sense and Sensibility",
+  "author": "Austen, Jane",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "理智与情感"
+ },
+ {
+  "id": 1399,
+  "title": "Anna Karenina",
+  "author": "Tolstoy, Leo, graf",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "安娜·卡列尼娜"
+ },
+ {
+  "id": 2542,
+  "title": "A Doll's House : a play",
+  "author": "Ibsen, Henrik",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "玩偶之家"
+ },
+ {
+  "id": 105,
+  "title": "Persuasion",
+  "author": "Austen, Jane",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "劝导"
+ },
+ {
+  "id": 2804,
+  "title": "Rose in Bloom",
+  "author": "Alcott, Louisa May",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "玫瑰花开"
+ },
+ {
+  "id": 1023,
+  "title": "Bleak House",
+  "author": "Dickens, Charles",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "荒凉山庄"
+ },
+ {
+  "id": 514,
+  "title": "Little Women",
+  "author": "Alcott, Louisa May",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "小妇人"
+ },
+ {
+  "id": 4300,
+  "title": "Ulysses",
+  "author": "Joyce, James",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "尤利西斯"
+ },
+ {
+  "id": 1524,
+  "title": "Hamlet, Prince of Denmark",
+  "author": "Shakespeare, William",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "哈姆雷特"
+ },
+ {
+  "id": 1514,
+  "title": "A Midsummer Night's Dream",
+  "author": "Shakespeare, William",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "仲夏夜之梦"
+ },
+ {
+  "id": 2267,
+  "title": "Othello",
+  "author": "Shakespeare, William",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "奥赛罗"
+ },
+ {
+  "id": 768,
+  "title": "Wuthering Heights",
+  "author": "Brontë, Emily",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "呼啸山庄"
+ },
+ {
+  "id": 1260,
+  "title": "Jane Eyre: An Autobiography",
+  "author": "Brontë, Charlotte",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "简爱"
+ },
+ {
+  "id": 1952,
+  "title": "The Yellow Wallpaper",
+  "author": "Gilman, Charlotte Perkins",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "黄色墙纸"
+ },
+ {
+  "id": 166,
+  "title": "Summer",
+  "author": "Wharton, Edith",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "夏日"
+ },
+ {
+  "id": 283,
+  "title": "The Reef",
+  "author": "Wharton, Edith",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "暗礁"
+ },
+ {
+  "id": 1437,
+  "title": "Juana",
+  "author": "Balzac, Honoré de",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "胡安娜"
+ },
+ {
+  "id": 507,
+  "title": "Adam Bede",
+  "author": "Eliot, George",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "亚当·比德"
+ },
+ {
+  "id": 506,
+  "title": "The Shuttle",
+  "author": "Burnett, Frances Hodgson",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "穿梭"
+ },
+ {
+  "id": 177,
+  "title": "The American",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "美国人"
+ },
+ {
+  "id": 2453,
+  "title": "Beyond",
+  "author": "Galsworthy, John",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "彼岸"
+ },
+ {
+  "id": 1538,
+  "title": "Cymbeline",
+  "author": "Shakespeare, William",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "辛白林"
+ },
+ {
+  "id": 550,
+  "title": "Silas Marner",
+  "author": "Eliot, George",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "织工马南"
+ },
+ {
+  "id": 179,
+  "title": "The Europeans",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "欧洲人"
+ },
+ {
+  "id": 141,
+  "title": "Mansfield Park",
+  "author": "Austen, Jane",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "曼斯菲尔德庄园"
+ },
+ {
+  "id": 144,
+  "title": "The Voyage Out",
+  "author": "Woolf, Virginia",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "远航"
+ },
+ {
+  "id": 267,
+  "title": "The Touchstone",
+  "author": "Wharton, Edith",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "试金石"
+ },
+ {
+  "id": 482,
+  "title": "The Woodlanders",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "林地居民"
+ },
+ {
+  "id": 1245,
+  "title": "Night and Day",
+  "author": "Woolf, Virginia",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "夜与日"
+ },
+ {
+  "id": 153,
+  "title": "Jude the Obscure",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "无名的裘德"
+ },
+ {
+  "id": 2153,
+  "title": "Mary Barton",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "玛丽·巴顿"
+ },
+ {
+  "id": 2197,
+  "title": "The Gambler",
+  "author": "Dostoyevsky, Fyodor",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "赌徒"
+ },
+ {
+  "id": 2684,
+  "title": "Five Tales",
+  "author": "Galsworthy, John",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "五篇故事"
+ },
+ {
+  "id": 2773,
+  "title": "Fraternity",
+  "author": "Galsworthy, John",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "兄弟情谊"
+ },
+ {
+  "id": 33,
+  "title": "The Scarlet Letter",
+  "author": "Hawthorne, Nathaniel",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "红字"
+ },
+ {
+  "id": 82,
+  "title": "Ivanhoe: A Romance",
+  "author": "Scott, Walter",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "艾凡赫"
+ },
+ {
+  "id": 2309,
+  "title": "The Freelands",
+  "author": "Galsworthy, John",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "弗里兰一家"
+ },
+ {
+  "id": 2413,
+  "title": "Madame Bovary",
+  "author": "Flaubert, Gustave",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "包法利夫人"
+ },
+ {
+  "id": 2436,
+  "title": "The Marriages",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "婚事"
+ },
+ {
+  "id": 541,
+  "title": "The Age of Innocence",
+  "author": "Wharton, Edith",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "纯真年代"
+ },
+ {
+  "id": 1950,
+  "title": "A Woman of Thirty",
+  "author": "Balzac, Honoré de",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "三十岁的女人"
+ },
+ {
+  "id": 790,
+  "title": "Lady Windermere's Fan",
+  "author": "Wilde, Oscar",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "温德米尔夫人的扇子"
+ },
+ {
+  "id": 2694,
+  "title": "I and My Chimney",
+  "author": "Melville, Herman",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "我和我的烟囱"
+ },
+ {
+  "id": 471,
+  "title": "The Bride of Lammermoor",
+  "author": "Scott, Walter",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "拉默穆尔的新娘"
+ },
+ {
+  "id": 122,
+  "title": "The Return of the Native",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "还乡"
+ },
+ {
+  "id": 2772,
+  "title": "The Country House",
+  "author": "Galsworthy, John",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "乡间别墅"
+ },
+ {
+  "id": 2864,
+  "title": "The Trumpet-Major",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "号兵长"
+ },
+ {
+  "id": 2870,
+  "title": "Washington Square",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "华盛顿广场"
+ },
+ {
+  "id": 1556,
+  "title": "The Marriage Contract",
+  "author": "Balzac, Honoré de",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "婚约"
+ },
+ {
+  "id": 1519,
+  "title": "Much Ado about Nothing",
+  "author": "Shakespeare, William",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "无事生非"
+ },
+ {
+  "id": 27,
+  "title": "Far from the Madding Crowd",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "远离尘嚣"
+ },
+ {
+  "id": 1569,
+  "title": "The Lily of the Valley",
+  "author": "Balzac, Honoré de",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "幽谷百合"
+ },
+ {
+  "id": 1508,
+  "title": "The Taming of the Shrew",
+  "author": "Shakespeare, William",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "驯悍记"
+ },
+ {
+  "id": 1263,
+  "title": "The Glimpses of the Moon",
+  "author": "Wharton, Edith",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "月下掠影"
+ },
+ {
+  "id": 2765,
+  "title": "The Lady from the Sea",
+  "author": "Ibsen, Henrik",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "海上夫人"
+ },
+ {
+  "id": 1529,
+  "title": "All's Well That Ends Well",
+  "author": "Shakespeare, William",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "终成眷属"
+ },
+ {
+  "id": 77,
+  "title": "The House of the Seven Gables",
+  "author": "Hawthorne, Nathaniel",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "七角楼"
+ },
+ {
+  "id": 1517,
+  "title": "The Merry Wives of Windsor",
+  "author": "Shakespeare, William",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "温莎的风流娘儿们"
+ },
+ {
+  "id": 280,
+  "title": "Records of a Family of Engineers",
+  "author": "Stevenson, Robert Louis",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "工程师家族纪事"
+ },
+ {
+  "id": 1608,
+  "title": "Camille (La Dame aux Camilias)",
+  "author": "Dumas, Alexandre",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "茶花女"
+ },
+ {
+  "id": 524,
+  "title": "Ann Veronica: A Modern Love Story",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "安·维罗妮卡"
+ },
+ {
+  "id": 2715,
+  "title": "The Real Thing and Other Tales",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "真品及其他"
+ },
+ {
+  "id": 110,
+  "title": "Tess of the d'Urbervilles: A Pure Woman",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "德伯家的苔丝"
+ },
+ {
+  "id": 380,
+  "title": "Weir of Hermiston: An Unfinished Romance",
+  "author": "Stevenson, Robert Louis",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "赫米斯顿的韦尔"
+ },
+ {
+  "id": 2467,
+  "title": "Ghosts: A Domestic Tragedy in Three Acts",
+  "author": "Ibsen, Henrik",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "群鬼"
+ },
+ {
+  "id": 1756,
+  "title": "Uncle Vanya: Scenes from Country Life in Four Acts",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "万尼亚舅舅"
+ },
+ {
+  "id": 2662,
+  "title": "Under the Greenwood Tree; Or, The Mellstock Quire",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "绿荫下"
+ },
+ {
+  "id": 4275,
+  "title": "Ruth",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "露丝"
+ },
+ {
+  "id": 3817,
+  "title": "To Let",
+  "author": "Galsworthy, John",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "出租"
+ },
+ {
+  "id": 4023,
+  "title": "Candida",
+  "author": "Shaw, Bernard",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "康蒂妲"
+ },
+ {
+  "id": 3146,
+  "title": "Two on a Tower",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "塔上恋人"
+ },
+ {
+  "id": 4517,
+  "title": "Ethan Frome",
+  "author": "Wharton, Edith",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "伊坦·弗洛美"
+ },
+ {
+  "id": 3044,
+  "title": "Desperate Remedies",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "非常手段"
+ },
+ {
+  "id": 5071,
+  "title": "The Philanderer",
+  "author": "Shaw, Bernard",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "风流才子"
+ },
+ {
+  "id": 7517,
+  "title": "Sanctuary",
+  "author": "Wharton, Edith",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "庇护"
+ },
+ {
+  "id": 5604,
+  "title": "Getting Married",
+  "author": "Shaw, Bernard",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "结婚"
+ },
+ {
+  "id": 4274,
+  "title": "Wives and Daughters",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "妻子与女儿"
+ },
+ {
+  "id": 3145,
+  "title": "The Author of Beltraffio",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "《贝尔特拉菲奥》的作者"
+ },
+ {
+  "id": 3321,
+  "title": "Children of the Whirlwind",
+  "author": "Scott, Leroy",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "旋风之子"
+ },
+ {
+  "id": 7433,
+  "title": "The Awkward Age",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "尴尬的年龄"
+ },
+ {
+  "id": 7118,
+  "title": "What Maisie Knew",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "梅西所知道的"
+ },
+ {
+  "id": 3544,
+  "title": "How He Lied to Her Husband",
+  "author": "Shaw, Bernard",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "他怎样骗了她的丈夫"
+ },
+ {
+  "id": 7813,
+  "title": "Madame De Mauves",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "德·莫夫夫人"
+ },
+ {
+  "id": 4264,
+  "title": "The Golden Bowl — Complete",
+  "author": "James, Henry",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "金碗"
+ },
+ {
+  "id": 4397,
+  "title": "The Forsyte Saga - Complete",
+  "author": "Galsworthy, John",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "福尔赛世家"
+ },
+ {
+  "id": 6688,
+  "title": "The Mill on the Floss",
+  "author": "Eliot, George",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "弗洛斯河上的磨坊"
+ },
+ {
+  "id": 3258,
+  "title": "A Laodicean : A Story of To-day",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "冷淡的人"
+ },
+ {
+  "id": 4764,
+  "title": "A Family Man : in three acts",
+  "author": "Galsworthy, John",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "一家之主"
+ },
+ {
+  "id": 9487,
+  "title": "A Fair Barbarian",
+  "author": "Burnett, Frances Hodgson",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "美丽的野蛮人"
+ },
+ {
+  "id": 11901,
+  "title": "Tommy and Grizel",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "汤米与格丽泽尔"
+ },
+ {
+  "id": 11354,
+  "title": "The Irrational Knot",
+  "author": "Shaw, Bernard",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "不合情理的婚姻"
+ },
+ {
+  "id": 11640,
+  "title": "Love and Mr. Lewisham",
+  "author": "Wells, H. G. (Herbert George)",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "爱情与刘易舍姆先生"
+ },
+ {
+  "id": 15402,
+  "title": "What Answer?",
+  "author": "Dickinson, Anna E. (Anna Elizabeth)",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "如何回答"
+ },
+ {
+  "id": 3469,
+  "title": "The Hand of Ethelberta: A Comedy in Chapters",
+  "author": "Hardy, Thomas",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "埃塞尔伯塔之手"
+ },
+ {
+  "id": 11052,
+  "title": "The Custom of the Country",
+  "author": "Wharton, Edith",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "乡土习俗"
+ },
+ {
+  "id": 6033,
+  "title": "Petty Troubles of Married Life, First Part",
+  "author": "Balzac, Honoré de",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "婚姻生活的小烦恼·上"
+ },
+ {
+  "id": 9161,
+  "title": "Comedy of Marriage and Other Tales",
+  "author": "Maupassant, Guy de",
+  "category": "爱情与家庭",
+  "batch": 4,
+  "zh": "婚姻喜剧及其他"
+ },
+ {
+  "id": 1080,
+  "title": "A Modest Proposal",
+  "author": "Swift, Jonathan",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "一个小小的建议"
+ },
+ {
+  "id": 996,
+  "title": "Don Quixote",
+  "author": "Cervantes Saavedra, Miguel de",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "堂吉诃德"
+ },
+ {
+  "id": 2500,
+  "title": "Siddhartha",
+  "author": "Hesse, Hermann",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "悉达多"
+ },
+ {
+  "id": 2276,
+  "title": "The Private Memoirs and Confessions of a Justified Sinner",
+  "author": "Hogg, James",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "一个自以为得救的罪人的自白"
+ },
+ {
+  "id": 394,
+  "title": "Cranford",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "克兰福德"
+ },
+ {
+  "id": 2302,
+  "title": "Poor Folk",
+  "author": "Dostoyevsky, Fyodor",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "穷人"
+ },
+ {
+  "id": 1938,
+  "title": "Resurrection",
+  "author": "Tolstoy, Leo, graf",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "复活"
+ },
+ {
+  "id": 2466,
+  "title": "Virgin Soil",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "处女地"
+ },
+ {
+  "id": 2521,
+  "title": "Lizzie Leigh",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "莉齐·利"
+ },
+ {
+  "id": 2288,
+  "title": "Through Russia",
+  "author": "Gorky, Maksim",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "俄罗斯纪行"
+ },
+ {
+  "id": 2524,
+  "title": "My Lady Ludlow",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "勒德洛夫人"
+ },
+ {
+  "id": 2533,
+  "title": "Round the Sofa",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "围坐沙发旁"
+ },
+ {
+  "id": 2165,
+  "title": "The Lifted Veil",
+  "author": "Eliot, George",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "揭开的面纱"
+ },
+ {
+  "id": 2532,
+  "title": "The Half-Brothers",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "同母异父的兄弟"
+ },
+ {
+  "id": 2522,
+  "title": "A Dark Night's Work",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "暗夜罪行"
+ },
+ {
+  "id": 1212,
+  "title": "Love and Freindship [sic]",
+  "author": "Austen, Jane",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "爱情与友谊"
+ },
+ {
+  "id": 1614,
+  "title": "The Golden Fleece: A Romance",
+  "author": "Hawthorne, Julian",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "金羊毛"
+ },
+ {
+  "id": 2527,
+  "title": "The Sorrows of Young Werther",
+  "author": "Goethe, Johann Wolfgang von",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "少年维特之烦恼"
+ },
+ {
+  "id": 1090,
+  "title": "The Bickerstaff-Partridge Papers",
+  "author": "Swift, Jonathan",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "比克斯塔夫与帕特里奇文集"
+ },
+ {
+  "id": 3664,
+  "title": "Yvette",
+  "author": "Maupassant, Guy de",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "伊薇特"
+ },
+ {
+  "id": 3783,
+  "title": "Mother",
+  "author": "Gorky, Maksim",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "母亲"
+ },
+ {
+  "id": 3804,
+  "title": "Pierre and Jean",
+  "author": "Maupassant, Guy de",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "皮埃尔与让"
+ },
+ {
+  "id": 5670,
+  "title": "Jacob's Room",
+  "author": "Woolf, Virginia",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "雅各的房间"
+ },
+ {
+  "id": 4737,
+  "title": "A Tale of a Tub",
+  "author": "Swift, Jonathan",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "一只桶的故事"
+ },
+ {
+  "id": 5721,
+  "title": "A House of Gentlefolk",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "贵族之家"
+ },
+ {
+  "id": 6902,
+  "title": "On the eve: A novel",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "前夜"
+ },
+ {
+  "id": 7344,
+  "title": "Archibald Malmaison",
+  "author": "Hawthorne, Julian",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "阿奇博尔德·马尔梅松"
+ },
+ {
+  "id": 8590,
+  "title": "Auld Licht Idyls",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "老教派田园诗"
+ },
+ {
+  "id": 8597,
+  "title": "A Sportsman's Sketches",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "猎人笔记"
+ },
+ {
+  "id": 8117,
+  "title": "The Possessed (The Devils)",
+  "author": "Dostoyevsky, Fyodor",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "群魔"
+ },
+ {
+  "id": 11620,
+  "title": "My Brilliant Career",
+  "author": "Franklin, Miles",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "我的光辉生涯"
+ },
+ {
+  "id": 4217,
+  "title": "A Portrait of the Artist as a Young Man",
+  "author": "Joyce, James",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "一个青年艺术家的画像"
+ },
+ {
+  "id": 14228,
+  "title": "Bracebridge Hall",
+  "author": "Irving, Washington",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "布雷斯布里奇庄园"
+ },
+ {
+  "id": 17352,
+  "title": "The Awakening",
+  "author": "Tolstoy, Leo, graf",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "觉醒"
+ },
+ {
+  "id": 17780,
+  "title": "Scenes of Clerical Life",
+  "author": "Eliot, George",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "教区生活场景"
+ },
+ {
+  "id": 11231,
+  "title": "Bartleby, the Scrivener: A Story of Wall-Street",
+  "author": "Melville, Herman",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "抄写员巴特比"
+ },
+ {
+  "id": 1156,
+  "title": "Babbitt",
+  "author": "Lewis, Sinclair",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "巴比特"
+ },
+ {
+  "id": 1438,
+  "title": "No Name",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "无名"
+ },
+ {
+  "id": 619,
+  "title": "The Warden",
+  "author": "Trollope, Anthony",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "养老院院长"
+ },
+ {
+  "id": 2465,
+  "title": "Carmen",
+  "author": "Mérimée, Prosper",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "卡门"
+ },
+ {
+  "id": 599,
+  "title": "Vanity Fair",
+  "author": "Thackeray, William Makepeace",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "名利场"
+ },
+ {
+  "id": 1895,
+  "title": "Armadale",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "阿马代尔"
+ },
+ {
+  "id": 433,
+  "title": "The Conflict",
+  "author": "Phillips, David Graham",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "冲突"
+ },
+ {
+  "id": 980,
+  "title": "Alice Adams",
+  "author": "Tarkington, Booth",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "艾丽丝·亚当斯"
+ },
+ {
+  "id": 2858,
+  "title": "Cressy",
+  "author": "Harte, Bret",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "克雷西"
+ },
+ {
+  "id": 350,
+  "title": "Fanny Herself",
+  "author": "Ferber, Edna",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "范妮本传"
+ },
+ {
+  "id": 1629,
+  "title": "\"I Say No\"",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "我说不"
+ },
+ {
+  "id": 291,
+  "title": "The Golden Age",
+  "author": "Grahame, Kenneth",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "黄金时代"
+ },
+ {
+  "id": 217,
+  "title": "Sons and Lovers",
+  "author": "Lawrence, D. H. (David Herbert)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "儿子与情人"
+ },
+ {
+  "id": 1473,
+  "title": "The Absentee",
+  "author": "Edgeworth, Maria",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "离乡的地主"
+ },
+ {
+  "id": 1985,
+  "title": "Men's Wives",
+  "author": "Thackeray, William Makepeace",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "男人们的妻子"
+ },
+ {
+  "id": 2370,
+  "title": "Sir Gibbie",
+  "author": "MacDonald, George",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "吉比爵士"
+ },
+ {
+  "id": 171,
+  "title": "Charlotte Temple",
+  "author": "Rowson, Mrs.",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "夏洛特·坦普尔"
+ },
+ {
+  "id": 351,
+  "title": "Of Human Bondage",
+  "author": "Maugham, W. Somerset (William Somerset)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "人性的枷锁"
+ },
+ {
+  "id": 1158,
+  "title": "Penrod and Sam",
+  "author": "Tarkington, Booth",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "彭罗德与萨姆"
+ },
+ {
+  "id": 1222,
+  "title": "Cobb's Anatomy",
+  "author": "Cobb, Irvin S. (Irvin Shrewsbury)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "科布谈人体"
+ },
+ {
+  "id": 1621,
+  "title": "Miss or Mrs.?",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "小姐还是夫人"
+ },
+ {
+  "id": 1630,
+  "title": "Little Novels",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "短篇小说集"
+ },
+ {
+  "id": 2286,
+  "title": "Devil's Ford",
+  "author": "Harte, Bret",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "魔鬼渡口"
+ },
+ {
+  "id": 1203,
+  "title": "Dolly Dialogues",
+  "author": "Hope, Anthony",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "多莉对话录"
+ },
+ {
+  "id": 1587,
+  "title": "The Black Robe",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "黑袍"
+ },
+ {
+  "id": 1588,
+  "title": "A Rogue's Life",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "浪子生涯"
+ },
+ {
+  "id": 94,
+  "title": "Alexander's Bridge",
+  "author": "Cather, Willa",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "亚历山大的桥"
+ },
+ {
+  "id": 1693,
+  "title": "Dangerous Days",
+  "author": "Rinehart, Mary Roberts",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "危急岁月"
+ },
+ {
+  "id": 587,
+  "title": "Danny's Own Story",
+  "author": "Marquis, Don",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "丹尼自述"
+ },
+ {
+  "id": 1424,
+  "title": "Castle Rackrent",
+  "author": "Edgeworth, Maria",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "拉克伦特堡"
+ },
+ {
+  "id": 1930,
+  "title": "Penguin Island",
+  "author": "France, Anatole",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "企鹅岛"
+ },
+ {
+  "id": 2356,
+  "title": "Tommy and Co.",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "汤米与伙伴们"
+ },
+ {
+  "id": 1628,
+  "title": "My Lady's Money",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "夫人的钱"
+ },
+ {
+  "id": 583,
+  "title": "The Woman in White",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "白衣女人"
+ },
+ {
+  "id": 1709,
+  "title": "New Grub Street",
+  "author": "Gissing, George",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "新格拉布街"
+ },
+ {
+  "id": 44,
+  "title": "The Song of the Lark",
+  "author": "Cather, Willa",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "云雀之歌"
+ },
+ {
+  "id": 2326,
+  "title": "His Own People",
+  "author": "Tarkington, Booth",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "自己人"
+ },
+ {
+  "id": 2353,
+  "title": "Tea-Table Talk",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "茶桌闲谈"
+ },
+ {
+  "id": 1646,
+  "title": "Roads of Destiny",
+  "author": "Henry, O.",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "命运之路"
+ },
+ {
+  "id": 2028,
+  "title": "The Yellow Claw",
+  "author": "Rohmer, Sax",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "黄爪"
+ },
+ {
+  "id": 1923,
+  "title": "The Poisoned Pen",
+  "author": "Reeve, Arthur B. (Arthur Benjamin)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "毒笔"
+ },
+ {
+  "id": 1624,
+  "title": "The Two Destinies",
+  "author": "Collins, Wilkie",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "两种命运"
+ },
+ {
+  "id": 222,
+  "title": "The Moon and Sixpence",
+  "author": "Maugham, W. Somerset (William Somerset)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "月亮与六便士"
+ },
+ {
+  "id": 1725,
+  "title": "Heart of the West",
+  "author": "Henry, O.",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "西部之心"
+ },
+ {
+  "id": 2574,
+  "title": "On the Frontier",
+  "author": "Harte, Bret",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "在边疆"
+ },
+ {
+  "id": 881,
+  "title": "Lemorne Versus Huell",
+  "author": "Stoddard, Elizabeth",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "勒莫恩诉休尔"
+ },
+ {
+  "id": 2844,
+  "title": "The Fatal Boots",
+  "author": "Thackeray, William Makepeace",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "致命的靴子"
+ },
+ {
+  "id": 1733,
+  "title": "The Red Cross Girl",
+  "author": "Davis, Richard Harding",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "红十字女孩"
+ },
+ {
+  "id": 332,
+  "title": "The Burial of the Guns",
+  "author": "Page, Thomas Nelson",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "埋葬大炮"
+ },
+ {
+  "id": 1472,
+  "title": "In a German Pension",
+  "author": "Mansfield, Katherine",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "在德国旅店"
+ },
+ {
+  "id": 1098,
+  "title": "The Turmoil: A Novel",
+  "author": "Tarkington, Booth",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "喧嚣"
+ },
+ {
+  "id": 1882,
+  "title": "The Young Forester",
+  "author": "Grey, Zane",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "年轻的护林员"
+ },
+ {
+  "id": 805,
+  "title": "This Side of Paradise",
+  "author": "Fitzgerald, F. Scott (Francis Scott)",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "人间天堂"
+ },
+ {
+  "id": 1983,
+  "title": "Monsieur Beaucaire",
+  "author": "Tarkington, Booth",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "博凯尔先生"
+ },
+ {
+  "id": 2775,
+  "title": "The Good Soldier",
+  "author": "Ford, Ford Madox",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "好兵"
+ },
+ {
+  "id": 2776,
+  "title": "The Four Million",
+  "author": "Henry, O.",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "四百万"
+ },
+ {
+  "id": 904,
+  "title": "Her Father's Daughter",
+  "author": "Stratton-Porter, Gene",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "父亲的女儿"
+ },
+ {
+  "id": 2827,
+  "title": "Aslauga's Knight",
+  "author": "La Motte-Fouqué, Friedrich Heinrich Karl, Freiherr de",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "阿斯劳加的骑士"
+ },
+ {
+  "id": 2595,
+  "title": "Ramsey Milholland",
+  "author": "Tarkington, Booth",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "拉姆齐·米尔霍兰"
+ },
+ {
+  "id": 125,
+  "title": "A Girl of the Limberlost",
+  "author": "Stratton-Porter, Gene",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "林白沼泽的女孩"
+ },
+ {
+  "id": 154,
+  "title": "The Rise of Silas Lapham",
+  "author": "Howells, William Dean",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "塞拉斯·拉帕姆的发迹"
+ },
+ {
+  "id": 2555,
+  "title": "Under the Redwoods",
+  "author": "Harte, Bret",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "红杉林下"
+ },
+ {
+  "id": 1168,
+  "title": "The Pool in the Desert",
+  "author": "Duncan, Sara Jeannette",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "沙漠中的水池"
+ },
+ {
+  "id": 2697,
+  "title": "The Guardian Angel",
+  "author": "Holmes, Oliver Wendell",
+  "category": "社会与人生",
+  "batch": 5,
+  "zh": "守护天使"
+ },
+ {
+  "id": 135,
+  "title": "Les Misérables",
+  "author": "Hugo, Victor",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "悲惨世界"
+ },
+ {
+  "id": 2600,
+  "title": "War and Peace",
+  "author": "Tolstoy, Leo, graf",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "战争与和平"
+ },
+ {
+  "id": 73,
+  "title": "The Red Badge of Courage: An Episode of the American Civil War",
+  "author": "Crane, Stephen",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "红色英勇勋章"
+ },
+ {
+  "id": 421,
+  "title": "Kidnapped",
+  "author": "Stevenson, Robert Louis",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "绑架"
+ },
+ {
+  "id": 1290,
+  "title": "Salammbo",
+  "author": "Flaubert, Gustave",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "萨朗波"
+ },
+ {
+  "id": 1374,
+  "title": "Vendetta",
+  "author": "Balzac, Honoré de",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "复仇"
+ },
+ {
+  "id": 2450,
+  "title": "Boyhood",
+  "author": "Tolstoy, Leo, graf",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "少年"
+ },
+ {
+  "id": 1606,
+  "title": "Kenilworth",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "肯尼尔沃思"
+ },
+ {
+  "id": 2142,
+  "title": "Childhood",
+  "author": "Tolstoy, Leo, graf",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "童年"
+ },
+ {
+  "id": 1433,
+  "title": "The Red Inn",
+  "author": "Balzac, Honoré de",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "红屋旅馆"
+ },
+ {
+  "id": 1377,
+  "title": "The Talisman",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "护身符"
+ },
+ {
+  "id": 2638,
+  "title": "The Idiot",
+  "author": "Dostoyevsky, Fyodor",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "白痴"
+ },
+ {
+  "id": 1237,
+  "title": "Father Goriot",
+  "author": "Balzac, Honoré de",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "高老头"
+ },
+ {
+  "id": 508,
+  "title": "Twice-Told Tales",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "重讲一遍的故事"
+ },
+ {
+  "id": 965,
+  "title": "The Black Tulip",
+  "author": "Dumas, Alexandre",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "黑郁金香"
+ },
+ {
+  "id": 1258,
+  "title": "Ten Years Later",
+  "author": "Dumas, Alexandre",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "十年后"
+ },
+ {
+  "id": 1460,
+  "title": "The Black Dwarf",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "黑矮人"
+ },
+ {
+  "id": 1454,
+  "title": "Maitre Cornelius",
+  "author": "Balzac, Honoré de",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "科尔内留斯师傅"
+ },
+ {
+  "id": 2590,
+  "title": "Guy Mannering",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "盖伊·曼纳林"
+ },
+ {
+  "id": 1259,
+  "title": "Twenty Years After",
+  "author": "Dumas, Alexandre",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "二十年后"
+ },
+ {
+  "id": 1257,
+  "title": "The Three Musketeers",
+  "author": "Dumas, Alexandre",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "三个火枪手"
+ },
+ {
+  "id": 1461,
+  "title": "A Legend of Montrose",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "蒙特罗斯传奇"
+ },
+ {
+  "id": 2828,
+  "title": "Under the Deodars",
+  "author": "Kipling, Rudyard",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "雪松林下"
+ },
+ {
+  "id": 2480,
+  "title": "Under Western Eyes",
+  "author": "Conrad, Joseph",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "在西方的目光下"
+ },
+ {
+  "id": 2610,
+  "title": "Notre-Dame de Paris",
+  "author": "Hugo, Victor",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "巴黎圣母院"
+ },
+ {
+  "id": 41,
+  "title": "The Legend of Sleepy Hollow",
+  "author": "Irving, Washington",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "睡谷传奇"
+ },
+ {
+  "id": 600,
+  "title": "Notes from the Underground",
+  "author": "Dostoyevsky, Fyodor",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "地下室手记"
+ },
+ {
+  "id": 376,
+  "title": "A Journal of the Plague Year",
+  "author": "Defoe, Daniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "瘟疫年纪事"
+ },
+ {
+  "id": 1837,
+  "title": "The Prince and the Pauper",
+  "author": "Twain, Mark",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "王子与贫儿"
+ },
+ {
+  "id": 1858,
+  "title": "Plain Tales from the Hills",
+  "author": "Kipling, Rudyard",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "山中故事"
+ },
+ {
+  "id": 2759,
+  "title": "The Man in the Iron Mask",
+  "author": "Dumas, Alexandre",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "铁面人"
+ },
+ {
+  "id": 2034,
+  "title": "Waverley; Or, 'Tis Sixty Years Since",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "威弗利"
+ },
+ {
+  "id": 848,
+  "title": "The Black Arrow: A Tale of the Two Roses",
+  "author": "Stevenson, Robert Louis",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "黑箭"
+ },
+ {
+  "id": 513,
+  "title": "The snow-image, and other twice-told tales",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "雪像及其他"
+ },
+ {
+  "id": 2516,
+  "title": "Redgauntlet: A Tale of the Eighteenth Century",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "雷德冈特莱特"
+ },
+ {
+  "id": 1916,
+  "title": "The Great Stone Face, and Other Tales of the White Mountains",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "大石脸及其他"
+ },
+ {
+  "id": 6407,
+  "title": "The Abbot",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "修道院院长"
+ },
+ {
+  "id": 3780,
+  "title": "The King's Highway",
+  "author": "James, G. P. R. (George Payne Rainsford)",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "国王大道"
+ },
+ {
+  "id": 6406,
+  "title": "The Monastery",
+  "author": "Scott, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "修道院"
+ },
+ {
+  "id": 9239,
+  "title": "Old News",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "旧闻"
+ },
+ {
+  "id": 8736,
+  "title": "Gaspar Ruiz",
+  "author": "Conrad, Joseph",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "加斯帕尔·鲁伊斯"
+ },
+ {
+  "id": 9236,
+  "title": "Main Street",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "大街"
+ },
+ {
+  "id": 7426,
+  "title": "Chicot the Jester",
+  "author": "Dumas, Alexandre",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "弄臣希科"
+ },
+ {
+  "id": 4537,
+  "title": "Sylvia's Lovers — Complete",
+  "author": "Gaskell, Elizabeth Cleghorn",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "西尔维娅的恋人"
+ },
+ {
+  "id": 9238,
+  "title": "Sylph Etherege",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "西尔芙·埃瑟里奇"
+ },
+ {
+  "id": 4761,
+  "title": "The Cossacks: A Tale of 1852",
+  "author": "Tolstoy, Leo, graf",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "哥萨克"
+ },
+ {
+  "id": 7079,
+  "title": "The Companions of Jehu",
+  "author": "Dumas, Alexandre",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "耶户的伙伴们"
+ },
+ {
+  "id": 9240,
+  "title": "The Man of Adamant",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "铁石心肠的人"
+ },
+ {
+  "id": 8525,
+  "title": "Eve's Diary, Complete",
+  "author": "Twain, Mark",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "夏娃日记"
+ },
+ {
+  "id": 9243,
+  "title": "The Wives of the Dead",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "死者之妻"
+ },
+ {
+  "id": 9244,
+  "title": "Little Daffydowndilly",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "小水仙"
+ },
+ {
+  "id": 12259,
+  "title": "Memoirs of a Cavalier",
+  "author": "Defoe, Daniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "骑士回忆录"
+ },
+ {
+  "id": 9241,
+  "title": "John Inglefield's Thanksgiving",
+  "author": "Hawthorne, Nathaniel",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "英格尔菲尔德的感恩节"
+ },
+ {
+  "id": 14961,
+  "title": "Sentimental Tommy",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "多情的汤米"
+ },
+ {
+  "id": 3733,
+  "title": "Bel Ami; Or, The History of a Scoundrel: A Novel",
+  "author": "Maupassant, Guy de",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "漂亮朋友"
+ },
+ {
+  "id": 13626,
+  "title": "The Forty-Five Guardsmen",
+  "author": "Dumas, Alexandre",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "四十五卫士"
+ },
+ {
+  "id": 17100,
+  "title": "Beatrix of Clare",
+  "author": "Scott, John Reed",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "克莱尔的碧翠丝"
+ },
+ {
+  "id": 5777,
+  "title": "Life's Handicap: Being Stories of Mine Own People",
+  "author": "Kipling, Rudyard",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "人生的重负"
+ },
+ {
+  "id": 12587,
+  "title": "The Man Who Laughs: A Romance of English History",
+  "author": "Hugo, Victor",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "笑面人"
+ },
+ {
+  "id": 3190,
+  "title": "1601: Conversation as it was by the Social Fireside in the Time of the Tudors",
+  "author": "Twain, Mark",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "一六〇一"
+ },
+ {
+  "id": 10094,
+  "title": "A Soldier of Virginia: A Tale of Colonel Washington and Braddock's Defeat",
+  "author": "Stevenson, Burton Egbert",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "弗吉尼亚士兵"
+ },
+ {
+  "id": 491,
+  "title": "Rezanov",
+  "author": "Atherton, Gertrude Franklin Horn",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "列赞诺夫"
+ },
+ {
+  "id": 24,
+  "title": "O Pioneers!",
+  "author": "Cather, Willa",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "啊，拓荒者！"
+ },
+ {
+  "id": 2029,
+  "title": "Lahoma",
+  "author": "Ellis, J. Breckenridge (John Breckenridge)",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "拉霍玛"
+ },
+ {
+  "id": 559,
+  "title": "Greenmantle",
+  "author": "Buchan, John",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "绿斗篷"
+ },
+ {
+  "id": 388,
+  "title": "The Crossing",
+  "author": "Churchill, Winston",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "跨越"
+ },
+ {
+  "id": 1261,
+  "title": "Betty Zane",
+  "author": "Grey, Zane",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "贝蒂·赞恩"
+ },
+ {
+  "id": 2708,
+  "title": "Colomba",
+  "author": "Mérimée, Prosper",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "科隆巴"
+ },
+ {
+  "id": 560,
+  "title": "Mr. Standfast",
+  "author": "Buchan, John",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "坚守先生"
+ },
+ {
+  "id": 1557,
+  "title": "Men of Iron",
+  "author": "Pyle, Howard",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "铁甲武士"
+ },
+ {
+  "id": 2472,
+  "title": "White Lies",
+  "author": "Reade, Charles",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "善意的谎言"
+ },
+ {
+  "id": 2369,
+  "title": "One of Ours",
+  "author": "Cather, Willa",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "我们中的一员"
+ },
+ {
+  "id": 1386,
+  "title": "Lady Baltimore",
+  "author": "Wister, Owen",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "巴尔的摩夫人"
+ },
+ {
+  "id": 1631,
+  "title": "A Monk of Fife",
+  "author": "Lang, Andrew",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "法夫的修士"
+ },
+ {
+  "id": 2068,
+  "title": "Keziah Coffin",
+  "author": "Lincoln, Joseph Crosby",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "凯齐娅·科芬"
+ },
+ {
+  "id": 287,
+  "title": "Remember the Alamo",
+  "author": "Barr, Amelia E.",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "铭记阿拉莫"
+ },
+ {
+  "id": 671,
+  "title": "Phil, the Fiddler",
+  "author": "Alger, Horatio, Jr.",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "小提琴手菲尔"
+ },
+ {
+  "id": 1235,
+  "title": "Captain Fracasse",
+  "author": "Gautier, Théophile",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "弗拉卡斯船长"
+ },
+ {
+  "id": 2462,
+  "title": "Doña Perfecta",
+  "author": "Pérez Galdós, Benito",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "完美夫人"
+ },
+ {
+  "id": 1033,
+  "title": "Rose o' the River",
+  "author": "Wiggin, Kate Douglas Smith",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "河畔玫瑰"
+ },
+ {
+  "id": 2766,
+  "title": "The Red Acorn",
+  "author": "McElroy, John",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "红橡子"
+ },
+ {
+  "id": 913,
+  "title": "A Hero of Our Time",
+  "author": "Lermontov, Mikhail Iurevich",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "当代英雄"
+ },
+ {
+  "id": 2070,
+  "title": "To the Last Man",
+  "author": "Grey, Zane",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "直到最后一人"
+ },
+ {
+  "id": 2573,
+  "title": "The Caged Lion",
+  "author": "Yonge, Charlotte M. (Charlotte Mary)",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "笼中狮"
+ },
+ {
+  "id": 2606,
+  "title": "The Pigeon Pie",
+  "author": "Yonge, Charlotte M. (Charlotte Mary)",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "鸽肉馅饼"
+ },
+ {
+  "id": 2735,
+  "title": "The Golden Dog",
+  "author": "Kirby, William",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "金犬"
+ },
+ {
+  "id": 2866,
+  "title": "Windsor Castle",
+  "author": "Ainsworth, William Harrison",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "温莎城堡"
+ },
+ {
+  "id": 2177,
+  "title": "Thankful Blossom",
+  "author": "Harte, Bret",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "桑克芙尔·布洛瑟姆"
+ },
+ {
+  "id": 778,
+  "title": "Five Children and It",
+  "author": "Nesbit, E. (Edith)",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "五个孩子和沙精"
+ },
+ {
+  "id": 2702,
+  "title": "The Lion's Skin",
+  "author": "Sabatini, Rafael",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "狮皮"
+ },
+ {
+  "id": 293,
+  "title": "Paul Prescott's Charge",
+  "author": "Alger, Horatio, Jr.",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "保罗·普雷斯科特的责任"
+ },
+ {
+  "id": 1896,
+  "title": "Under the Red Robe",
+  "author": "Weyman, Stanley John",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "红袍之下"
+ },
+ {
+  "id": 399,
+  "title": "Cast Upon the Breakers",
+  "author": "Alger, Horatio, Jr.",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "身陷险境"
+ },
+ {
+  "id": 467,
+  "title": "The Princess of Cleves",
+  "author": "La Fayette, Madame de (Marie-Madeleine Pioche de La Vergne)",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "克莱芙王妃"
+ },
+ {
+  "id": 2826,
+  "title": "The Two Captains",
+  "author": "La Motte-Fouqué, Friedrich Heinrich Karl, Freiherr de",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "两位队长"
+ },
+ {
+  "id": 1966,
+  "title": "The Path of the King",
+  "author": "Buchan, John",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "王者之路"
+ },
+ {
+  "id": 2399,
+  "title": "Imaginary Portraits",
+  "author": "Pater, Walter",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "想象的肖像"
+ },
+ {
+  "id": 2950,
+  "title": "The Midnight Queen",
+  "author": "Fleming, May Agnes",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "午夜女王"
+ },
+ {
+  "id": 2807,
+  "title": "To Have and to Hold",
+  "author": "Johnston, Mary",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "执子之手"
+ },
+ {
+  "id": 1036,
+  "title": "Joe Wilson and His Mates",
+  "author": "Lawson, Henry",
+  "category": "历史小说",
+  "batch": 6,
+  "zh": "乔·威尔逊和伙伴们"
+ },
+ {
+  "id": 2814,
+  "title": "Dubliners",
+  "author": "Joyce, James",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "都柏林人"
+ },
+ {
+  "id": 1081,
+  "title": "Dead Souls",
+  "author": "Gogol, Nikolai Vasilevich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "死魂灵"
+ },
+ {
+  "id": 119,
+  "title": "A Tramp Abroad",
+  "author": "Twain, Mark",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "海外浪游记"
+ },
+ {
+  "id": 877,
+  "title": "Little Britain",
+  "author": "Irving, Washington",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "小不列颠"
+ },
+ {
+  "id": 1999,
+  "title": "Crome Yellow",
+  "author": "Huxley, Aldous",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "克罗姆庄园"
+ },
+ {
+  "id": 1850,
+  "title": "Old Christmas",
+  "author": "Irving, Washington",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "昔日圣诞节"
+ },
+ {
+  "id": 2569,
+  "title": "The Day's Work",
+  "author": "Kipling, Rudyard",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "一日之功"
+ },
+ {
+  "id": 1197,
+  "title": "Taras Bulba, and Other Tales",
+  "author": "Gogol, Nikolai Vasilevich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "塔拉斯·布尔巴及其他故事"
+ },
+ {
+  "id": 1466,
+  "title": "Creatures That Once Were Men",
+  "author": "Gorky, Maksim",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "沦落的人们"
+ },
+ {
+  "id": 1883,
+  "title": "The Wife, and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "妻子及其他故事"
+ },
+ {
+  "id": 1338,
+  "title": "Selected Prose of Oscar Wilde",
+  "author": "Wilde, Oscar",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "王尔德散文选"
+ },
+ {
+  "id": 1944,
+  "title": "The Witch, and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "女巫及其他"
+ },
+ {
+  "id": 243,
+  "title": "The Forged Coupon, and Other Stories",
+  "author": "Tolstoy, Leo, graf",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "伪造的息票及其他"
+ },
+ {
+  "id": 2639,
+  "title": "Villa Rubein, and Other Stories",
+  "author": "Galsworthy, John",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "鲁宾别墅及其他"
+ },
+ {
+  "id": 689,
+  "title": "The Kreutzer Sonata and Other Stories",
+  "author": "Tolstoy, Leo, graf",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "克莱采奏鸣曲及其他"
+ },
+ {
+  "id": 1732,
+  "title": "The Schoolmistress, and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "女教师及其他"
+ },
+ {
+  "id": 2903,
+  "title": "Studies and Essays: The Inn of Tranquility, and Others",
+  "author": "Galsworthy, John",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "研究与随笔"
+ },
+ {
+  "id": 773,
+  "title": "Lord Arthur Savile's Crime; The Portrait of Mr. W.H., and Other Stories",
+  "author": "Wilde, Oscar",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "阿瑟·萨维尔勋爵的罪行"
+ },
+ {
+  "id": 3056,
+  "title": "Wessex Tales",
+  "author": "Hardy, Thomas",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "威塞克斯故事"
+ },
+ {
+  "id": 4788,
+  "title": "Mademoiselle Fifi",
+  "author": "Maupassant, Guy de",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "菲菲小姐"
+ },
+ {
+  "id": 4514,
+  "title": "Tales of Men and Ghosts",
+  "author": "Wharton, Edith",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "人与鬼的故事"
+ },
+ {
+  "id": 5265,
+  "title": "The Ball and the Cross",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "球与十字架"
+ },
+ {
+  "id": 5982,
+  "title": "Eeldrop and Appleplex",
+  "author": "Eliot, T. S. (Thomas Stearns)",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "伊尔德罗普与阿普尔普莱克斯"
+ },
+ {
+  "id": 7516,
+  "title": "Crucial Instances",
+  "author": "Wharton, Edith",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "关键时刻"
+ },
+ {
+  "id": 6447,
+  "title": "Proserpine and Midas",
+  "author": "Shelley, Mary Wollstonecraft",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "普洛塞耳皮娜与弥达斯"
+ },
+ {
+  "id": 4223,
+  "title": "The Mystery of a Hansom Cab",
+  "author": "Hume, Fergus",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "双轮马车之谜"
+ },
+ {
+  "id": 5872,
+  "title": "Cashel Byron's Profession",
+  "author": "Shaw, Bernard",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "卡舍尔·拜伦的职业"
+ },
+ {
+  "id": 8893,
+  "title": "Selections from Poe",
+  "author": "Poe, Edgar Allan",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "爱伦·坡选集"
+ },
+ {
+  "id": 4519,
+  "title": "The Descent of Man and Other Stories",
+  "author": "Wharton, Edith",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "人的由来及其他"
+ },
+ {
+  "id": 8696,
+  "title": "The Jew and Other Stories",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "犹太人及其他"
+ },
+ {
+  "id": 6157,
+  "title": "What Men Live By, and Other Tales",
+  "author": "Tolstoy, Leo, graf",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "人靠什么活着及其他"
+ },
+ {
+  "id": 15356,
+  "title": "Red Money",
+  "author": "Hume, Fergus",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "染血的钱"
+ },
+ {
+  "id": 13372,
+  "title": "The Gloved Hand",
+  "author": "Stevenson, Burton Egbert",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "戴手套的手"
+ },
+ {
+  "id": 8935,
+  "title": "Dream Tales and Prose Poems",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "梦的故事与散文诗"
+ },
+ {
+  "id": 8486,
+  "title": "Ghost Stories of an Antiquary",
+  "author": "James, M. R. (Montague Rhodes)",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "古物学家的鬼故事"
+ },
+ {
+  "id": 8141,
+  "title": "Mr. Hawkins' Humorous Adventures",
+  "author": "Franklin, Edgar",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "霍金斯先生趣事"
+ },
+ {
+  "id": 8571,
+  "title": "Wolfert's Roost, and Miscellanies",
+  "author": "Irving, Washington",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "沃尔弗特栖居地及杂篇"
+ },
+ {
+  "id": 7120,
+  "title": "Knock, Knock, Knock and Other Stories",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "敲，敲，敲及其他"
+ },
+ {
+  "id": 13514,
+  "title": "Tales of a Traveller",
+  "author": "Irving, Washington",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "旅行者的故事"
+ },
+ {
+  "id": 15859,
+  "title": "The Piazza Tales",
+  "author": "Melville, Herman",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "门廊故事集"
+ },
+ {
+  "id": 13414,
+  "title": "Love, and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "爱情及其他"
+ },
+ {
+  "id": 4533,
+  "title": "The Hermit and the Wild Woman, and Other Stories",
+  "author": "Wharton, Edith",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "隐士与野女人及其他"
+ },
+ {
+  "id": 3090,
+  "title": "Complete Original Short Stories of Guy De Maupassant",
+  "author": "Maupassant, Guy de",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "莫泊桑短篇小说集"
+ },
+ {
+  "id": 13725,
+  "title": "Stories from the Odyssey",
+  "author": "Homer",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "奥德赛故事"
+ },
+ {
+  "id": 13505,
+  "title": "The Duel and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "决斗及其他"
+ },
+ {
+  "id": 8871,
+  "title": "A Desperate Character and Other Stories",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "亡命之徒及其他"
+ },
+ {
+  "id": 13413,
+  "title": "The Party and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "命名日宴会及其他"
+ },
+ {
+  "id": 7114,
+  "title": "Une Vie, a Piece of String and Other Stories",
+  "author": "Maupassant, Guy de",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "一生、绳子及其他"
+ },
+ {
+  "id": 13419,
+  "title": "The Bishop and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "主教及其他"
+ },
+ {
+  "id": 13416,
+  "title": "The Darling and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "宝贝儿及其他"
+ },
+ {
+  "id": 7057,
+  "title": "David Poindexter's Disappearance, and Other Tales",
+  "author": "Hawthorne, Julian",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "戴维·波因德克斯特失踪记及其他"
+ },
+ {
+  "id": 13418,
+  "title": "The Chorus Girl and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "歌女及其他"
+ },
+ {
+  "id": 13412,
+  "title": "The Schoolmaster and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "男教师及其他"
+ },
+ {
+  "id": 13409,
+  "title": "The Horse-Stealers and Other Stories",
+  "author": "Chekhov, Anton Pavlovich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "偷马贼及其他"
+ },
+ {
+  "id": 9615,
+  "title": "The Diary of a Superfluous Man and Other Stories",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "多余人日记及其他"
+ },
+ {
+  "id": 7549,
+  "title": "Quotes and Images From The Short Stories of Maupassant",
+  "author": "Maupassant, Guy de",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "莫泊桑短篇摘句与插图"
+ },
+ {
+  "id": 14480,
+  "title": "Twenty-six and One, and Other Stories",
+  "author": "Gorky, Maksim",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "二十六个和一个及其他"
+ },
+ {
+  "id": 10067,
+  "title": "The Mystery of the Boule Cabinet: A Detective Story",
+  "author": "Stevenson, Burton Egbert",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "布尔式古柜之谜"
+ },
+ {
+  "id": 15994,
+  "title": "A Reckless Character, and Other Stories",
+  "author": "Turgenev, Ivan Sergeevich",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "莽汉及其他"
+ },
+ {
+  "id": 402,
+  "title": "Penrod",
+  "author": "Tarkington, Booth",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "彭罗德"
+ },
+ {
+  "id": 1182,
+  "title": "Dope",
+  "author": "Rohmer, Sax",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "毒品"
+ },
+ {
+  "id": 228,
+  "title": "The Aeneid",
+  "author": "Virgil",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "埃涅阿斯纪"
+ },
+ {
+  "id": 242,
+  "title": "My Antonia",
+  "author": "Cather, Willa",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "我的安东尼娅"
+ },
+ {
+  "id": 2287,
+  "title": "Havoc",
+  "author": "Oppenheim, E. Phillips (Edward Phillips)",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "浩劫"
+ },
+ {
+  "id": 1583,
+  "title": "Options",
+  "author": "Henry, O.",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "选择"
+ },
+ {
+  "id": 860,
+  "title": "Baby Mine",
+  "author": "Mayo, Margaret",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "我的宝贝"
+ },
+ {
+  "id": 489,
+  "title": "One Basket",
+  "author": "Ferber, Edna",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "一篮故事"
+ },
+ {
+  "id": 2185,
+  "title": "Maruja",
+  "author": "Harte, Bret",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "玛鲁哈"
+ },
+ {
+  "id": 1818,
+  "title": "The Spy",
+  "author": "Davis, Richard Harding",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "间谍"
+ },
+ {
+  "id": 1977,
+  "title": "Phaedra",
+  "author": "Racine, Jean",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "费德尔"
+ },
+ {
+  "id": 502,
+  "title": "Desert Gold",
+  "author": "Grey, Zane",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "沙漠黄金"
+ },
+ {
+  "id": 2019,
+  "title": "The Bat",
+  "author": "Rinehart, Mary Roberts",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "蝙蝠"
+ },
+ {
+  "id": 2802,
+  "title": "Ramona",
+  "author": "Jackson, Helen Hunt",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "拉莫娜"
+ },
+ {
+  "id": 938,
+  "title": "Good Indian",
+  "author": "Bower, B. M.",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "好印第安人"
+ },
+ {
+  "id": 1385,
+  "title": "Lin McLean",
+  "author": "Wister, Owen",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "林·麦克莱恩"
+ },
+ {
+  "id": 759,
+  "title": "James Pethel",
+  "author": "Beerbohm, Max, Sir",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "詹姆斯·佩塞尔"
+ },
+ {
+  "id": 761,
+  "title": "A. V. Laider",
+  "author": "Beerbohm, Max, Sir",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "莱德先生"
+ },
+ {
+  "id": 1159,
+  "title": "Fire-Tongue",
+  "author": "Rohmer, Sax",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "火舌"
+ },
+ {
+  "id": 1204,
+  "title": "Cabin Fever",
+  "author": "Bower, B. M.",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "木屋烦闷症"
+ },
+ {
+  "id": 1595,
+  "title": "Whirligigs",
+  "author": "Henry, O.",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "旋转木马"
+ },
+ {
+  "id": 1626,
+  "title": "After Dark",
+  "author": "Collins, Wilkie",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "天黑以后"
+ },
+ {
+  "id": 1296,
+  "title": "The Provost",
+  "author": "Galt, John",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "镇长"
+ },
+ {
+  "id": 1762,
+  "title": "The Consul",
+  "author": "Davis, Richard Harding",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "领事"
+ },
+ {
+  "id": 1231,
+  "title": "On the Track",
+  "author": "Lawson, Henry",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "在路上"
+ },
+ {
+  "id": 1987,
+  "title": "The Outlet",
+  "author": "Adams, Andy",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "赶牛出境"
+ },
+ {
+  "id": 2014,
+  "title": "The Lodger",
+  "author": "Lowndes, Marie Belloc",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "房客"
+ },
+ {
+  "id": 157,
+  "title": "Daddy-Long-Legs",
+  "author": "Webster, Jean",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "长腿叔叔"
+ },
+ {
+  "id": 2830,
+  "title": "Reginald",
+  "author": "Saki",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "雷金纳德"
+ },
+ {
+  "id": 1723,
+  "title": "Cow-Country",
+  "author": "Bower, B. M.",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "牧牛之乡"
+ },
+ {
+  "id": 1028,
+  "title": "The Professor",
+  "author": "Brontë, Charlotte",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "教师"
+ },
+ {
+  "id": 1822,
+  "title": "The Amateur",
+  "author": "Davis, Richard Harding",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "业余者"
+ },
+ {
+  "id": 705,
+  "title": "The Roadmender",
+  "author": "Fairless, Michael",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "修路人"
+ },
+ {
+  "id": 358,
+  "title": "The Scarlet Car",
+  "author": "Davis, Richard Harding",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "红汽车"
+ },
+ {
+  "id": 753,
+  "title": "Arizona Nights",
+  "author": "White, Stewart Edward",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "亚利桑那之夜"
+ },
+ {
+  "id": 2642,
+  "title": "Back Home",
+  "author": "Wood, Eugene",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "回到故乡"
+ },
+ {
+  "id": 428,
+  "title": "Frivolous Cupid",
+  "author": "Hope, Anthony",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "轻浮的丘比特"
+ },
+ {
+  "id": 1613,
+  "title": "Count Bunker",
+  "author": "Clouston, J. Storer (Joseph Storer)",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "邦克伯爵"
+ },
+ {
+  "id": 2536,
+  "title": "Amphitryon",
+  "author": "Molière",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "安菲特律翁"
+ },
+ {
+  "id": 1806,
+  "title": "The Frame Up",
+  "author": "Davis, Richard Harding",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "栽赃"
+ },
+ {
+  "id": 1820,
+  "title": "A Wasted Day",
+  "author": "Davis, Richard Harding",
+  "category": "故事与短篇",
+  "batch": 7,
+  "zh": "虚度的一天"
+ },
+ {
+  "id": 20,
+  "title": "Paradise Lost",
+  "author": "Milton, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "失乐园"
+ },
+ {
+  "id": 1727,
+  "title": "The Odyssey",
+  "author": "Homer",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "奥德赛"
+ },
+ {
+  "id": 6130,
+  "title": "The Iliad",
+  "author": "Homer",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "伊利亚特"
+ },
+ {
+  "id": 1065,
+  "title": "The Raven",
+  "author": "Poe, Edgar Allan",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "乌鸦"
+ },
+ {
+  "id": 1945,
+  "title": "Egmont",
+  "author": "Goethe, Johann Wolfgang von",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "埃格蒙特"
+ },
+ {
+  "id": 2490,
+  "title": "Lamia",
+  "author": "Keats, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "拉米亚"
+ },
+ {
+  "id": 887,
+  "title": "Intentions",
+  "author": "Wilde, Oscar",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "意图集"
+ },
+ {
+  "id": 943,
+  "title": "Misalliance",
+  "author": "Shaw, Bernard",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "不合适的婚姻"
+ },
+ {
+  "id": 791,
+  "title": "The Princess",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "公主"
+ },
+ {
+  "id": 2911,
+  "title": "Justice",
+  "author": "Galsworthy, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "正义"
+ },
+ {
+  "id": 2289,
+  "title": "Rosmersholm",
+  "author": "Ibsen, Henrik",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "罗斯莫庄"
+ },
+ {
+  "id": 58,
+  "title": "Paradise Regained",
+  "author": "Milton, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "复乐园"
+ },
+ {
+  "id": 1321,
+  "title": "The Waste Land",
+  "author": "Eliot, T. S. (Thomas Stearns)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "荒原"
+ },
+ {
+  "id": 885,
+  "title": "An Ideal Husband",
+  "author": "Wilde, Oscar",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "理想丈夫"
+ },
+ {
+  "id": 1322,
+  "title": "Leaves of Grass",
+  "author": "Whitman, Walt",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "草叶集"
+ },
+ {
+  "id": 1358,
+  "title": "Enoch Arden, &c.",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "伊诺克·阿登及其他"
+ },
+ {
+  "id": 610,
+  "title": "Idylls of the King",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "国王叙事诗"
+ },
+ {
+  "id": 2817,
+  "title": "Chamber Music",
+  "author": "Joyce, James",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "室内乐"
+ },
+ {
+  "id": 2915,
+  "title": "A Bit O' Love",
+  "author": "Galsworthy, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "一点爱"
+ },
+ {
+  "id": 875,
+  "title": "The Duchess of Padua",
+  "author": "Wilde, Oscar",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "帕多瓦公爵夫人"
+ },
+ {
+  "id": 574,
+  "title": "Poems of William Blake",
+  "author": "Blake, William",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "布莱克诗选"
+ },
+ {
+  "id": 2175,
+  "title": "You Never Can Tell",
+  "author": "Shaw, Bernard",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "难以预料"
+ },
+ {
+  "id": 2296,
+  "title": "Pillars of Society",
+  "author": "Ibsen, Henrik",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "社会支柱"
+ },
+ {
+  "id": 1728,
+  "title": "The Odyssey of Homer",
+  "author": "Homer",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "荷马的奥德赛"
+ },
+ {
+  "id": 1958,
+  "title": "Hermann and Dorothea",
+  "author": "Goethe, Johann Wolfgang von",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "赫尔曼与多萝泰"
+ },
+ {
+  "id": 854,
+  "title": "A Woman of No Importance",
+  "author": "Wilde, Oscar",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "无足轻重的女人"
+ },
+ {
+  "id": 301,
+  "title": "The Ballad of Reading Gaol",
+  "author": "Wilde, Oscar",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "雷丁监狱之歌"
+ },
+ {
+  "id": 1097,
+  "title": "Mrs. Warren's Profession",
+  "author": "Shaw, Bernard",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "华伦夫人的职业"
+ },
+ {
+  "id": 2446,
+  "title": "An Enemy of the People",
+  "author": "Ibsen, Henrik",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "人民公敌"
+ },
+ {
+  "id": 1031,
+  "title": "Charmides, and Other Poems",
+  "author": "Wilde, Oscar",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "卡尔弥德斯及其他"
+ },
+ {
+  "id": 1974,
+  "title": "The Poetics of Aristotle",
+  "author": "Aristotle",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "诗学"
+ },
+ {
+  "id": 1050,
+  "title": "The Dark Lady of the Sonnets",
+  "author": "Shaw, Bernard",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "十四行诗中的黑夫人"
+ },
+ {
+  "id": 2880,
+  "title": "A Blot in the 'Scutcheon",
+  "author": "Browning, Robert",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "盾徽上的污点"
+ },
+ {
+  "id": 651,
+  "title": "Phantasmagoria and Other Poems",
+  "author": "Carroll, Lewis",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "幻影及其他"
+ },
+ {
+  "id": 2002,
+  "title": "Sonnets from the Portuguese",
+  "author": "Browning, Elizabeth Barrett",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "葡萄牙人十四行诗"
+ },
+ {
+  "id": 1719,
+  "title": "The Ballad of the White Horse",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "白马谣"
+ },
+ {
+  "id": 1459,
+  "title": "Prufrock and Other Observations",
+  "author": "Eliot, T. S. (Thomas Stearns)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "普鲁弗洛克及其他观察"
+ },
+ {
+  "id": 1745,
+  "title": "The Poetical Works of John Milton",
+  "author": "Milton, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "弥尔顿诗集"
+ },
+ {
+  "id": 1934,
+  "title": "Songs of Innocence and of Experience",
+  "author": "Blake, William",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "天真与经验之歌"
+ },
+ {
+  "id": 397,
+  "title": "L'Allegro, Il Penseroso, Comus, and Lycidas",
+  "author": "Milton, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "快乐的人、沉思的人等四篇"
+ },
+ {
+  "id": 1001,
+  "title": "Divine Comedy, Longfellow's Translation, Hell",
+  "author": "Dante Alighieri",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "神曲·地狱篇（朗费罗译）"
+ },
+ {
+  "id": 1287,
+  "title": "The Poems of Goethe, Translated in the Original Metres",
+  "author": "Goethe, Johann Wolfgang von",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "歌德诗集（原格律英译）"
+ },
+ {
+  "id": 3825,
+  "title": "Pygmalion",
+  "author": "Shaw, Bernard",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "皮格马利翁"
+ },
+ {
+  "id": 4021,
+  "title": "Dear Brutus",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "亲爱的布鲁图斯"
+ },
+ {
+  "id": 4093,
+  "title": "Hedda Gabler",
+  "author": "Ibsen, Henrik",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "海达·高布乐"
+ },
+ {
+  "id": 5618,
+  "title": "Six Plays",
+  "author": "Darwin, Florence Henrietta Fisher, Lady",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "六剧集"
+ },
+ {
+  "id": 4530,
+  "title": "Precipitations",
+  "author": "Scott, Evelyn",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "凝结"
+ },
+ {
+  "id": 6074,
+  "title": "Lady Clare",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "克莱尔小姐"
+ },
+ {
+  "id": 4253,
+  "title": "Dramatic Romances",
+  "author": "Browning, Robert",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "戏剧传奇"
+ },
+ {
+  "id": 4070,
+  "title": "The Master Builder",
+  "author": "Ibsen, Henrik",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "建筑大师"
+ },
+ {
+  "id": 4696,
+  "title": "The Witch of Atlas",
+  "author": "Shelley, Percy Bysshe",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "阿特拉斯的女巫"
+ },
+ {
+  "id": 6670,
+  "title": "Christmas Eve",
+  "author": "Browning, Robert",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "圣诞前夜"
+ },
+ {
+  "id": 3735,
+  "title": "The Inspector-General",
+  "author": "Gogol, Nikolai Vasilevich",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "钦差大臣"
+ },
+ {
+  "id": 4782,
+  "title": "When We Dead Awaken",
+  "author": "Ibsen, Henrik",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "当我们死而复醒"
+ },
+ {
+  "id": 8209,
+  "title": "Poems 1817",
+  "author": "Keats, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "一八一七年诗集"
+ },
+ {
+  "id": 8801,
+  "title": "Drum-Taps",
+  "author": "Whitman, Walt",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "桴鼓集"
+ },
+ {
+  "id": 4697,
+  "title": "Peter Bell the Third",
+  "author": "Shelley, Percy Bysshe",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "彼得·贝尔第三"
+ },
+ {
+  "id": 7942,
+  "title": "Little Eyolf",
+  "author": "Ibsen, Henrik",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "小艾约夫"
+ },
+ {
+  "id": 7889,
+  "title": "Erotica Romana",
+  "author": "Goethe, Johann Wolfgang von",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "罗马哀歌"
+ },
+ {
+  "id": 4654,
+  "title": "The Daemon of the World",
+  "author": "Shelley, Percy Bysshe",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "世界之灵"
+ },
+ {
+  "id": 5654,
+  "title": "What Every Woman Knows",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "每个女人都知道的事"
+ },
+ {
+  "id": 9465,
+  "title": "Songs of Two",
+  "author": "Hardy, Arthur Sherburne",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "两人之歌"
+ },
+ {
+  "id": 6965,
+  "title": "Alice Sit-By-The-Fire",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "炉边的爱丽丝"
+ },
+ {
+  "id": 7782,
+  "title": "The Last Tournament",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "最后的比武大会"
+ },
+ {
+  "id": 8789,
+  "title": "The vision of hell.",
+  "author": "Dante Alighieri",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "地狱幻景"
+ },
+ {
+  "id": 9617,
+  "title": "Echoes of the War",
+  "author": "Barrie, J. M. (James Matthew)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "战争的回声"
+ },
+ {
+  "id": 8388,
+  "title": "Poems by Walt Whitman",
+  "author": "Whitman, Walt",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "惠特曼诗选"
+ },
+ {
+  "id": 13483,
+  "title": "The Drama",
+  "author": "Irving, Henry, Sir",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "论戏剧"
+ },
+ {
+  "id": 9162,
+  "title": "Becket and other plays",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "贝克特及其他剧作"
+ },
+ {
+  "id": 9176,
+  "title": "Queen Mary; and, Harold",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "玛丽女王"
+ },
+ {
+  "id": 6763,
+  "title": "Aristotle on the art of poetry",
+  "author": "Aristotle",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "论诗艺"
+ },
+ {
+  "id": 5428,
+  "title": "A Defence of Poetry and Other Essays",
+  "author": "Shelley, Percy Bysshe",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "为诗辩护及其他"
+ },
+ {
+  "id": 7275,
+  "title": "Ezra Pound: His Metric and Poetry",
+  "author": "Eliot, T. S. (Thomas Stearns)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "埃兹拉·庞德"
+ },
+ {
+  "id": 12137,
+  "title": "La Légende des Siècles",
+  "author": "Hugo, Victor",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "历代传说"
+ },
+ {
+  "id": 15368,
+  "title": "Fugitive Pieces",
+  "author": "Byron, George Gordon Byron, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "散篇"
+ },
+ {
+  "id": 9792,
+  "title": "Redemption and two other plays",
+  "author": "Tolstoy, Leo, graf",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "救赎及另两剧"
+ },
+ {
+  "id": 12841,
+  "title": "John Marr and Other Poems",
+  "author": "Melville, Herman",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "约翰·马尔及其他"
+ },
+ {
+  "id": 17393,
+  "title": "Men and Women",
+  "author": "Browning, Robert",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "男男女女"
+ },
+ {
+  "id": 15850,
+  "title": "Iphigenia in Tauris",
+  "author": "Goethe, Johann Wolfgang von",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "陶里斯的伊菲革涅亚"
+ },
+ {
+  "id": 16452,
+  "title": "The Iliad of Homer",
+  "author": "Homer",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "荷马的伊利亚特"
+ },
+ {
+  "id": 8601,
+  "title": "The Early Poems of Alfred Lord Tennyson",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "丁尼生早期诗歌"
+ },
+ {
+  "id": 12037,
+  "title": "The Wild Knight and Other Poems",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "狂野的骑士及其他"
+ },
+ {
+  "id": 15963,
+  "title": "May-Day, and Other Pieces",
+  "author": "Emerson, Ralph Waldo",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "五月节及其他"
+ },
+ {
+  "id": 16376,
+  "title": "Browning's Shorter Poems",
+  "author": "Browning, Robert",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "勃朗宁短诗选"
+ },
+ {
+  "id": 12384,
+  "title": "Battle-Pieces and Aspects of the War",
+  "author": "Melville, Herman",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "战场诗篇与战争面影"
+ },
+ {
+  "id": 12241,
+  "title": "Poems by Emily Dickinson, Third Series",
+  "author": "Dickinson, Emily",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "狄金森诗集·第三辑"
+ },
+ {
+  "id": 10031,
+  "title": "The Complete Poetical Works of Edgar Allan Poe",
+  "author": "Poe, Edgar Allan",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "爱伦·坡诗歌全集"
+ },
+ {
+  "id": 6929,
+  "title": "Poemata : Latin, Greek and Italian Poems by John Milton",
+  "author": "Milton, John",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "弥尔顿外文诗集"
+ },
+ {
+  "id": 4800,
+  "title": "The Complete Poetical Works of Percy Bysshe Shelley — Complete",
+  "author": "Shelley, Percy Bysshe",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "雪莱诗歌全集"
+ },
+ {
+  "id": 14952,
+  "title": "Selections from Wordsworth and Tennyson",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "华兹华斯与丁尼生选集"
+ },
+ {
+  "id": 7172,
+  "title": "Early Plays — Catiline, the Warrior's Barrow, Olaf Liljekrans",
+  "author": "Ibsen, Henrik",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "易卜生早期剧作"
+ },
+ {
+  "id": 14094,
+  "title": "The Suppressed Poems of Alfred Lord Tennyson",
+  "author": "Tennyson, Alfred Tennyson, Baron",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "丁尼生撤回的诗篇"
+ },
+ {
+  "id": 10541,
+  "title": "Children's Classics in Dramatic Form, A Reader for the Fourth Grade",
+  "author": "Stevenson, Augusta",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "儿童经典小剧场·四年级"
+ },
+ {
+  "id": 14706,
+  "title": "Greybeards at Play: Literature and Art for Old Gentlemen",
+  "author": "Chesterton, G. K. (Gilbert Keith)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "白胡子们的游戏"
+ },
+ {
+  "id": 703,
+  "title": "Lucasta",
+  "author": "Lovelace, Richard",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "露卡丝塔"
+ },
+ {
+  "id": 1852,
+  "title": "Lucile",
+  "author": "Lytton, Edward Robert Bulwer Lytton, Earl of",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "露西尔"
+ },
+ {
+  "id": 442,
+  "title": "Love Songs",
+  "author": "Teasdale, Sara",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "情歌"
+ },
+ {
+  "id": 2571,
+  "title": "Peace",
+  "author": "Aristophanes",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "和平"
+ },
+ {
+  "id": 941,
+  "title": "Just Folks",
+  "author": "Guest, Edgar A. (Edgar Albert)",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "普通人家"
+ },
+ {
+  "id": 232,
+  "title": "The Georgics",
+  "author": "Virgil",
+  "category": "诗歌与戏剧",
+  "batch": 8,
+  "zh": "农事诗"
+ },
+ {
+  "id": 1998,
+  "title": "Thus Spake Zarathustra: A Book for All and None",
+  "author": "Nietzsche, Friedrich Wilhelm",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "查拉图斯特拉如是说"
+ },
+ {
+  "id": 1228,
+  "title": "On the Origin of Species By Means of Natural Selection",
+  "author": "Darwin, Charles",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "物种起源"
+ },
+ {
+  "id": 1232,
+  "title": "The Prince",
+  "author": "Machiavelli, Niccolò",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "君主论"
+ },
+ {
+  "id": 360,
+  "title": "What is Property? An Inquiry into the Principle of Right and of Government",
+  "author": "Proudhon, P.-J. (Pierre-Joseph)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "什么是所有权"
+ },
+ {
+  "id": 4363,
+  "title": "Beyond Good and Evil",
+  "author": "Nietzsche, Friedrich Wilhelm",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "善恶的彼岸"
+ },
+ {
+  "id": 3207,
+  "title": "Leviathan",
+  "author": "Hobbes, Thomas",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "利维坦"
+ },
+ {
+  "id": 132,
+  "title": "The Art of War",
+  "author": "Sunzi, active 6th century B.C.",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "孙子兵法"
+ },
+ {
+  "id": 2680,
+  "title": "Meditations",
+  "author": "Marcus Aurelius, Emperor of Rome",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "沉思录"
+ },
+ {
+  "id": 7370,
+  "title": "Second Treatise of Government",
+  "author": "Locke, John",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "政府论下篇"
+ },
+ {
+  "id": 1643,
+  "title": "Meno",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "美诺篇"
+ },
+ {
+  "id": 1750,
+  "title": "Laws",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "法律篇"
+ },
+ {
+  "id": 1657,
+  "title": "Crito",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "克力同篇"
+ },
+ {
+  "id": 1022,
+  "title": "Walking",
+  "author": "Thoreau, Henry David",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "散步"
+ },
+ {
+  "id": 1658,
+  "title": "Phaedo",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "斐多篇"
+ },
+ {
+  "id": 1656,
+  "title": "Apology",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "申辩篇"
+ },
+ {
+  "id": 1672,
+  "title": "Gorgias",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "高尔吉亚篇"
+ },
+ {
+  "id": 1681,
+  "title": "Eryxias",
+  "author": "Plato (spurious and doubtful works)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "厄律克西亚斯篇"
+ },
+ {
+  "id": 1735,
+  "title": "Sophist",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "智者篇"
+ },
+ {
+  "id": 1616,
+  "title": "Cratylus",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "克拉底鲁篇"
+ },
+ {
+  "id": 1600,
+  "title": "Symposium",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "会饮篇"
+ },
+ {
+  "id": 1642,
+  "title": "Euthyphro",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "游叙弗伦篇"
+ },
+ {
+  "id": 1682,
+  "title": "Menexenus",
+  "author": "Plato",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "美涅克塞努篇"
+ },
+ {
+  "id": 1673,
+  "title": "Lesser Hippias",
+  "author": "Plato (spurious and doubtful works)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "小希庇阿斯篇"
+ },
+ {
+  "id": 2412,
+  "title": "The Categories",
+  "author": "Aristotle",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "范畴篇"
+ },
+ {
+  "id": 2445,
+  "title": "Letters on England",
+  "author": "Voltaire",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "英国书简"
+ },
+ {
+  "id": 2629,
+  "title": "Lectures on Evolution",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "进化论讲演"
+ },
+ {
+  "id": 2633,
+  "title": "Hasisadra's Adventure",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "哈西萨德拉历险记"
+ },
+ {
+  "id": 2929,
+  "title": "The Origin of Species",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "评《物种起源》"
+ },
+ {
+  "id": 2944,
+  "title": "Essays — First Series",
+  "author": "Emerson, Ralph Waldo",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "爱默生随笔·第一辑"
+ },
+ {
+  "id": 2627,
+  "title": "On the Method of Zadig",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "论查第格的方法"
+ },
+ {
+  "id": 2935,
+  "title": "On the Study of Zoology",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "论动物学研究"
+ },
+ {
+  "id": 2927,
+  "title": "The Darwinian Hypothesis",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "达尔文假说"
+ },
+ {
+  "id": 2631,
+  "title": "Mr. Gladstone and Genesis",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "格莱斯顿先生与创世记"
+ },
+ {
+  "id": 1315,
+  "title": "Autobiography and Selected Essays",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "自传与随笔选"
+ },
+ {
+  "id": 1319,
+  "title": "Increasing Human Efficiency in Business",
+  "author": "Scott, Walter Dill",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "提高商业中的工作效率"
+ },
+ {
+  "id": 2922,
+  "title": "The Past Condition of Organic Nature",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "有机界的过去"
+ },
+ {
+  "id": 2931,
+  "title": "Evidence as to Man's Place in Nature",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "人类在自然界中的位置"
+ },
+ {
+  "id": 2930,
+  "title": "Criticisms on \"The Origin of Species\"",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "论《物种起源》受到的批评"
+ },
+ {
+  "id": 2628,
+  "title": "The Rise and Progress of Palaeontology",
+  "author": "Huxley, Thomas Henry",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "古生物学的兴起与发展"
+ },
+ {
+  "id": 623,
+  "title": "The Battle of the Books, and other Short Pieces",
+  "author": "Swift, Jonathan",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "书战及其他"
+ },
+ {
+  "id": 1227,
+  "title": "The Expression of the Emotions in Man and Animals",
+  "author": "Darwin, Charles",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "人类和动物的表情"
+ },
+ {
+  "id": 2009,
+  "title": "The Origin of Species by Means of Natural Selection",
+  "author": "Darwin, Charles",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "物种起源（另一版本）"
+ },
+ {
+  "id": 2300,
+  "title": "The Descent of Man, and Selection in Relation to Sex",
+  "author": "Darwin, Charles",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "人类的由来及性选择"
+ },
+ {
+  "id": 621,
+  "title": "The Varieties of Religious Experience: A Study in Human Nature",
+  "author": "James, William",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "宗教经验之种种"
+ },
+ {
+  "id": 923,
+  "title": "A Sketch of the Life of Brig. Gen. Francis Marion and a History of His Brigade",
+  "author": "James, William Dobein",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "马里昂将军及其部队"
+ },
+ {
+  "id": 7355,
+  "title": "Texas",
+  "author": "Wharton, William H. (William Harris)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "得克萨斯"
+ },
+ {
+  "id": 9846,
+  "title": "Excursions",
+  "author": "Thoreau, Henry David",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "短途旅行"
+ },
+ {
+  "id": 4738,
+  "title": "Three Prayers and Sermons",
+  "author": "Swift, Jonathan",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "祈祷文与布道集"
+ },
+ {
+  "id": 4280,
+  "title": "The Critique of Pure Reason",
+  "author": "Kant, Immanuel",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "纯粹理性批判"
+ },
+ {
+  "id": 10378,
+  "title": "Autobiography",
+  "author": "Mill, John Stuart",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "密尔自传"
+ },
+ {
+  "id": 8438,
+  "title": "The Ethics of Aristotle",
+  "author": "Aristotle",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "伦理学"
+ },
+ {
+  "id": 7431,
+  "title": "Confessions and Criticisms",
+  "author": "Hawthorne, Julian",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "自白与批评"
+ },
+ {
+  "id": 5683,
+  "title": "The Critique of Practical Reason",
+  "author": "Kant, Immanuel",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "实践理性批判"
+ },
+ {
+  "id": 3631,
+  "title": "On the Significance of Science and Art",
+  "author": "Tolstoy, Leo, graf",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "论科学与艺术的意义"
+ },
+ {
+  "id": 5684,
+  "title": "The Metaphysical Elements of Ethics",
+  "author": "Kant, Immanuel",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "伦理学的形而上学要素"
+ },
+ {
+  "id": 6762,
+  "title": "Politics: A Treatise on Government",
+  "author": "Aristotle",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "政治学"
+ },
+ {
+  "id": 11984,
+  "title": "A Pluralistic Universe",
+  "author": "James, William",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "多元的宇宙"
+ },
+ {
+  "id": 4320,
+  "title": "An Enquiry Concerning the Principles of Morals",
+  "author": "Hume, David",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "道德原则研究"
+ },
+ {
+  "id": 12867,
+  "title": "The Banquet (Il Convito)",
+  "author": "Dante Alighieri",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "飨宴"
+ },
+ {
+  "id": 3332,
+  "title": "The Variation of Animals and Plants under Domestication",
+  "author": "Darwin, Charles",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "动物和植物在家养下的变异"
+ },
+ {
+  "id": 5682,
+  "title": "Fundamental Principles of the Metaphysic of Morals",
+  "author": "Kant, Immanuel",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "道德形而上学奠基"
+ },
+ {
+  "id": 9662,
+  "title": "An Enquiry Concerning Human Understanding",
+  "author": "Hume, David",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "人类理解研究"
+ },
+ {
+  "id": 16643,
+  "title": "Essays by Ralph Waldo Emerson",
+  "author": "Emerson, Ralph Waldo",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "爱默生随笔选"
+ },
+ {
+  "id": 12004,
+  "title": "Essays on some unsettled Questions of Political Economy",
+  "author": "Mill, John Stuart",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "政治经济学若干未决问题"
+ },
+ {
+  "id": 11136,
+  "title": "A Discourse Upon the Origin and the Foundation of the Inequality Among Mankind",
+  "author": "Rousseau, Jean-Jacques",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "论人类不平等的起源和基础"
+ },
+ {
+  "id": 16287,
+  "title": "Talks To Teachers On Psychology; And To Students On Some Of Life's Ideals",
+  "author": "James, William",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "给教师的心理学讲演"
+ },
+ {
+  "id": 855,
+  "title": "Clocks",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "钟表"
+ },
+ {
+  "id": 856,
+  "title": "Dreams",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "梦"
+ },
+ {
+  "id": 1946,
+  "title": "On War",
+  "author": "Clausewitz, Carl von",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "战争论"
+ },
+ {
+  "id": 857,
+  "title": "Evergreens",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "常青树"
+ },
+ {
+  "id": 858,
+  "title": "Stage-Land",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "舞台世界"
+ },
+ {
+  "id": 147,
+  "title": "Common Sense",
+  "author": "Paine, Thomas",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "常识"
+ },
+ {
+  "id": 2292,
+  "title": "Yet Again",
+  "author": "Beerbohm, Max, Sir",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "再谈"
+ },
+ {
+  "id": 2385,
+  "title": "Gala-Days",
+  "author": "Hamilton, Gail",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "欢庆的日子"
+ },
+ {
+  "id": 319,
+  "title": "The Ways of Men",
+  "author": "Gregory, Eliot",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "世人百态"
+ },
+ {
+  "id": 625,
+  "title": "Ponkapog Papers",
+  "author": "Aldrich, Thomas Bailey",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "庞卡波格札记"
+ },
+ {
+  "id": 744,
+  "title": "The Golden Mean",
+  "author": "Nemiroff, Robert J.",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "黄金分割数"
+ },
+ {
+  "id": 1956,
+  "title": "And Even Now",
+  "author": "Beerbohm, Max, Sir",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "直到如今"
+ },
+ {
+  "id": 1324,
+  "title": "Russia in 1919",
+  "author": "Ransome, Arthur",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "一九一九年的俄国"
+ },
+ {
+  "id": 1177,
+  "title": "The Memorabilia",
+  "author": "Xenophon",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "回忆苏格拉底"
+ },
+ {
+  "id": 814,
+  "title": "Hunting Sketches",
+  "author": "Trollope, Anthony",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "狩猎随笔"
+ },
+ {
+  "id": 1594,
+  "title": "Essays in Little",
+  "author": "Lang, Andrew",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "短论集"
+ },
+ {
+  "id": 1205,
+  "title": "The Colour of Life",
+  "author": "Meynell, Alice",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "生活的色彩"
+ },
+ {
+  "id": 379,
+  "title": "Worldly Ways & Byways",
+  "author": "Gregory, Eliot",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "人情世故"
+ },
+ {
+  "id": 414,
+  "title": "The Pageant of Summer",
+  "author": "Jefferies, Richard",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "夏日盛景"
+ },
+ {
+  "id": 1172,
+  "title": "The Cavalry General",
+  "author": "Xenophon",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "骑兵长官"
+ },
+ {
+  "id": 2033,
+  "title": "The Unknown Guest",
+  "author": "Maeterlinck, Maurice",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "未知的客人"
+ },
+ {
+  "id": 2298,
+  "title": "Great Astronomers",
+  "author": "Ball, Robert S. (Robert Stawell)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "伟大的天文学家"
+ },
+ {
+  "id": 2791,
+  "title": "Essays and Tales",
+  "author": "Addison, Joseph",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "随笔与故事"
+ },
+ {
+  "id": 2608,
+  "title": "Roundabout Papers",
+  "author": "Thackeray, William Makepeace",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "迂回随笔"
+ },
+ {
+  "id": 427,
+  "title": "The Great War Syndicate",
+  "author": "Stockton, Frank Richard",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "大战财团"
+ },
+ {
+  "id": 868,
+  "title": "The Philosopher's Joke",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "哲学家的玩笑"
+ },
+ {
+  "id": 880,
+  "title": "My Garden Acquaintance",
+  "author": "Lowell, James Russell",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "花园里的熟人"
+ },
+ {
+  "id": 1043,
+  "title": "The Story of Evolution",
+  "author": "McCabe, Joseph",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "进化的故事"
+ },
+ {
+  "id": 785,
+  "title": "On the Nature of Things",
+  "author": "Lucretius Carus, Titus",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "物性论"
+ },
+ {
+  "id": 533,
+  "title": "The Song of the Cardinal",
+  "author": "Stratton-Porter, Gene",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "红雀之歌"
+ },
+ {
+  "id": 1462,
+  "title": "Some Roundabout Papers",
+  "author": "Thackeray, William Makepeace",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "迂回随笔选"
+ },
+ {
+  "id": 2529,
+  "title": "The Analysis of Mind",
+  "author": "Russell, Bertrand",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "心的分析"
+ },
+ {
+  "id": 843,
+  "title": "The Life of Francis Marion",
+  "author": "Simms, William Gilmore",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "弗朗西斯·马里昂传"
+ },
+ {
+  "id": 448,
+  "title": "The Psychology of Revolution",
+  "author": "Le Bon, Gustave",
+  "category": "思想与科学",
+  "batch": 9,
+  "zh": "革命心理学"
+ },
+ {
+  "id": 23,
+  "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+  "author": "Douglass, Frederick",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "弗雷德里克·道格拉斯自传"
+ },
+ {
+  "id": 205,
+  "title": "Walden, and On The Duty Of Civil Disobedience",
+  "author": "Thoreau, Henry David",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "瓦尔登湖与论公民的不服从"
+ },
+ {
+  "id": 3296,
+  "title": "The Confessions of St. Augustine",
+  "author": "Augustine, Saint, Bishop of Hippo",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "忏悔录"
+ },
+ {
+  "id": 354,
+  "title": "The Story of a Pioneer",
+  "author": "Shaw, Anna Howard",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "一位先驱的故事"
+ },
+ {
+  "id": 202,
+  "title": "My Bondage and My Freedom",
+  "author": "Douglass, Frederick",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "我的奴役与自由"
+ },
+ {
+  "id": 446,
+  "title": "A Book of Remarkable Criminals",
+  "author": "Irving, H. B. (Henry Brodribb)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "奇案录"
+ },
+ {
+  "id": 2523,
+  "title": "The Memoirs of Victor Hugo",
+  "author": "Hugo, Victor",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "雨果回忆录"
+ },
+ {
+  "id": 148,
+  "title": "The Autobiography of Benjamin Franklin",
+  "author": "Franklin, Benjamin",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "富兰克林自传"
+ },
+ {
+  "id": 2376,
+  "title": "Up from Slavery: An Autobiography",
+  "author": "Washington, Booker T.",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "从奴隶到领袖"
+ },
+ {
+  "id": 2010,
+  "title": "The Autobiography of Charles Darwin",
+  "author": "Darwin, Charles",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "达尔文自传"
+ },
+ {
+  "id": 2394,
+  "title": "The Grand Canyon of Arizona: How to See It",
+  "author": "James, George Wharton",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "亚利桑那大峡谷"
+ },
+ {
+  "id": 6982,
+  "title": "Hawthorne and His Circle",
+  "author": "Hawthorne, Julian",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "霍桑和他的朋友圈"
+ },
+ {
+  "id": 7993,
+  "title": "Oliver Goldsmith: A Biography",
+  "author": "Irving, Washington",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "奥利弗·哥尔德斯密斯"
+ },
+ {
+  "id": 4232,
+  "title": "A Week on the Concord and Merrimack Rivers",
+  "author": "Thoreau, Henry David",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "康科德河与梅里马克河上的一周"
+ },
+ {
+  "id": 7007,
+  "title": "The True Story of My Life: A Sketch",
+  "author": "Andersen, H. C. (Hans Christian)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "我的人生真故事"
+ },
+ {
+  "id": 16521,
+  "title": "Fanny Goes to War",
+  "author": "Washington, Pat Beauchamp",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "范妮上战场"
+ },
+ {
+  "id": 3913,
+  "title": "The Confessions of Jean Jacques Rousseau — Complete",
+  "author": "Rousseau, Jean-Jacques",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "卢梭忏悔录"
+ },
+ {
+  "id": 16508,
+  "title": "American Men of Action",
+  "author": "Stevenson, Burton Egbert",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "美国行动人物传"
+ },
+ {
+  "id": 16931,
+  "title": "Four American Leaders",
+  "author": "Eliot, Charles William",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "四位美国领袖"
+ },
+ {
+  "id": 15644,
+  "title": "Thirteen Months in the Rebel Army",
+  "author": "Stevenson, William G.",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "南军中的十三个月"
+ },
+ {
+  "id": 14233,
+  "title": "Over Strand and Field: A Record of Travel through Brittany",
+  "author": "Flaubert, Gustave",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "海滨与田野之间"
+ },
+ {
+  "id": 5997,
+  "title": "Maximilian in Mexico: A Woman's Reminiscences of the French Intervention 1862-1867",
+  "author": "Stevenson, Sara Yorke",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "马克西米连在墨西哥"
+ },
+ {
+  "id": 1337,
+  "title": "Shelley",
+  "author": "Waterlow, Sydney",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "雪莱传"
+ },
+ {
+  "id": 326,
+  "title": "Steep Trails",
+  "author": "Muir, John",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "陡峭山径"
+ },
+ {
+  "id": 465,
+  "title": "The Mountains",
+  "author": "White, Stewart Edward",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "群山"
+ },
+ {
+  "id": 1334,
+  "title": "Paul Kelver",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "保罗·凯尔弗"
+ },
+ {
+  "id": 337,
+  "title": "Indian Boyhood",
+  "author": "Eastman, Charles A.",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "原住民的童年"
+ },
+ {
+  "id": 1224,
+  "title": "Sidney Lanier",
+  "author": "Mims, Edwin",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "西德尼·拉尼尔传"
+ },
+ {
+  "id": 412,
+  "title": "John Jacob Astor",
+  "author": "Hubbard, Elbert",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "约翰·雅各布·阿斯特"
+ },
+ {
+  "id": 1265,
+  "title": "Queen Victoria",
+  "author": "Strachey, Lytton",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "维多利亚女王"
+ },
+ {
+  "id": 415,
+  "title": "The Bible in Spain",
+  "author": "Borrow, George",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "圣经在西班牙"
+ },
+ {
+  "id": 488,
+  "title": "She Stands Accused",
+  "author": "MacClure, Victor",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "她被指控了"
+ },
+ {
+  "id": 2822,
+  "title": "London in 1731",
+  "author": "Gonzales, Manoel, Don",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "一七三一年的伦敦"
+ },
+ {
+  "id": 333,
+  "title": "Robert Louis Stevenson",
+  "author": "Raleigh, Walter Alexander, Sir",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "罗伯特·路易斯·史蒂文森"
+ },
+ {
+  "id": 886,
+  "title": "Letters from the Cape",
+  "author": "Duff Gordon, Lucie, Lady",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "好望角来信"
+ },
+ {
+  "id": 1066,
+  "title": "William the Conqueror",
+  "author": "Freeman, Edward A. (Edward Augustus)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "征服者威廉"
+ },
+ {
+  "id": 1085,
+  "title": "Life of John Sterling",
+  "author": "Carlyle, Thomas",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "约翰·斯特林传"
+ },
+ {
+  "id": 365,
+  "title": "The Land of Little Rain",
+  "author": "Austin, Mary",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "少雨之地"
+ },
+ {
+  "id": 1632,
+  "title": "A Book of Scoundrels",
+  "author": "Whibley, Charles",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "恶棍列传"
+ },
+ {
+  "id": 2447,
+  "title": "Eminent Victorians",
+  "author": "Strachey, Lytton",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "维多利亚时代名人传"
+ },
+ {
+  "id": 656,
+  "title": "Life of Robert Browning",
+  "author": "Sharp, William",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "罗伯特·勃朗宁传"
+ },
+ {
+  "id": 1436,
+  "title": "A Voyage to Abyssinia",
+  "author": "Lobo, Jerónimo",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "阿比西尼亚之旅"
+ },
+ {
+  "id": 2067,
+  "title": "Beasts, Men and Gods",
+  "author": "Ossendowski, Ferdynand Antoni",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "兽、人、神"
+ },
+ {
+  "id": 1378,
+  "title": "The Land of Footprints",
+  "author": "White, Stewart Edward",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "足迹之地"
+ },
+ {
+  "id": 1037,
+  "title": "The Life of John Bunyan",
+  "author": "Venables, Edmund",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "约翰·班扬传"
+ },
+ {
+  "id": 1225,
+  "title": "Faraday as a Discoverer",
+  "author": "Tyndall, John",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "作为发现者的法拉第"
+ },
+ {
+  "id": 497,
+  "title": "Tracks of a Rolling Stone",
+  "author": "Coke, Henry J. (Henry John)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "漂泊者的足迹"
+ },
+ {
+  "id": 2397,
+  "title": "The Story of My Life",
+  "author": "Keller, Helen",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "我的生活"
+ },
+ {
+  "id": 2024,
+  "title": "Diary of a Pilgrimage",
+  "author": "Jerome, Jerome K. (Jerome Klapka)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "朝圣日记"
+ },
+ {
+  "id": 1092,
+  "title": "The Description of Wales",
+  "author": "Giraldus, Cambrensis",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "威尔士志"
+ },
+ {
+  "id": 1491,
+  "title": "Letters to Dead Authors",
+  "author": "Lang, Andrew",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "致已故作家书"
+ },
+ {
+  "id": 1868,
+  "title": "Penelope's Postscripts",
+  "author": "Wiggin, Kate Douglas Smith",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "佩内洛普的补记"
+ },
+ {
+  "id": 377,
+  "title": "Kansas Women in Literature",
+  "author": "Barker, Nettie Garmer",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "堪萨斯女性文学志"
+ },
+ {
+  "id": 1082,
+  "title": "Voyage of the Paper Canoe",
+  "author": "Bishop, Nathaniel H. (Nathaniel Holmes)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "纸舟航行记"
+ },
+ {
+  "id": 1838,
+  "title": "A New Voyage to Carolina",
+  "author": "Lawson, John",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "卡罗来纳新游记"
+ },
+ {
+  "id": 1564,
+  "title": "Boswell's Life of Johnson",
+  "author": "Boswell, James",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "约翰逊传"
+ },
+ {
+  "id": 1236,
+  "title": "First Across the Continent",
+  "author": "Brooks, Noah",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "首次横穿大陆"
+ },
+ {
+  "id": 2184,
+  "title": "Unbeaten Tracks in Japan",
+  "author": "Bird, Isabella L. (Isabella Lucy)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "日本腹地纪行"
+ },
+ {
+  "id": 725,
+  "title": "Men of Invention and Industry",
+  "author": "Smiles, Samuel",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "发明家与实业家"
+ },
+ {
+  "id": 2993,
+  "title": "Samuel Butler: A Sketch",
+  "author": "Jones, Henry Festing",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "塞缪尔·巴特勒小传"
+ },
+ {
+  "id": 2045,
+  "title": "My Memories of Eighty Years",
+  "author": "Depew, Chauncey M. (Chauncey Mitchell)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "八十年回忆录"
+ },
+ {
+  "id": 820,
+  "title": "Edison: His Life and Inventions",
+  "author": "Martin, Thomas Commerford",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "爱迪生传"
+ },
+ {
+  "id": 1273,
+  "title": "The Autobiography of a Slander",
+  "author": "Lyall, Edna",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "一则谣言的自传"
+ },
+ {
+  "id": 2792,
+  "title": "My Ten Years' Imprisonment",
+  "author": "Pellico, Silvio",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "十年囚徒记"
+ },
+ {
+  "id": 2044,
+  "title": "The Education of Henry Adams",
+  "author": "Adams, Henry",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "亨利·亚当斯的教育"
+ },
+ {
+  "id": 435,
+  "title": "Miracle Mongers and Their Methods",
+  "author": "Houdini, Harry",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "奇迹表演者及其手法"
+ },
+ {
+  "id": 947,
+  "title": "The Life of Horatio, Lord Nelson",
+  "author": "Southey, Robert",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "纳尔逊传"
+ },
+ {
+  "id": 1408,
+  "title": "The Natural History of Selborne",
+  "author": "White, Gilbert",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "塞尔伯恩自然史"
+ },
+ {
+  "id": 336,
+  "title": "Indian Heroes and Great Chieftains",
+  "author": "Eastman, Charles A.",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "原住民英雄与大酋长"
+ },
+ {
+  "id": 2846,
+  "title": "The Life of Flavius Josephus",
+  "author": "Josephus, Flavius",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "约瑟夫斯自传"
+ },
+ {
+  "id": 1146,
+  "title": "The Journal of a Voyage to Lisbon",
+  "author": "Fielding, Henry",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "里斯本航海日志"
+ },
+ {
+  "id": 782,
+  "title": "The Travels of Sir John Mandeville",
+  "author": "Mandeville, John, Sir",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "曼德维尔游记"
+ },
+ {
+  "id": 1936,
+  "title": "Letters from England, 1846-1849",
+  "author": "Bancroft, Elizabeth Davis",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "英国来信（1846—1849）"
+ },
+ {
+  "id": 909,
+  "title": "The Adventures of Col. Daniel Boon",
+  "author": "Filson, John",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "丹尼尔·布恩上校历险记"
+ },
+ {
+  "id": 1674,
+  "title": "The Narrative of Sojourner Truth",
+  "author": "Gilbert, Olive",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "索杰纳·特鲁思口述自传"
+ },
+ {
+  "id": 2124,
+  "title": "A Record of Buddhistic Kingdoms",
+  "author": "Faxian",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "佛国记"
+ },
+ {
+  "id": 262,
+  "title": "The Collected Poems of Rupert Brooke",
+  "author": "Brooke, Rupert",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "鲁珀特·布鲁克诗集"
+ },
+ {
+  "id": 2528,
+  "title": "The Women of the French Salons",
+  "author": "Mason, Amelia Gere",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "法国沙龙中的女性"
+ },
+ {
+  "id": 1864,
+  "title": "Hero Tales from American History",
+  "author": "Lodge, Henry Cabot",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "美国历史英雄故事"
+ },
+ {
+  "id": 490,
+  "title": "Life and Adventures of Calamity Jane",
+  "author": "Calamity Jane",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "灾星简的生平与冒险"
+ },
+ {
+  "id": 585,
+  "title": "Running a Thousand Miles for Freedom",
+  "author": "Craft, William",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "为自由奔逃千里"
+ },
+ {
+  "id": 1815,
+  "title": "The Boys' Life of Abraham Lincoln",
+  "author": "Nicolay, Helen",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "少年林肯传"
+ },
+ {
+  "id": 712,
+  "title": "Thomas Jefferson, a Character Sketch",
+  "author": "Ellis, Edward Sylvester",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "托马斯·杰斐逊性格小传"
+ },
+ {
+  "id": 755,
+  "title": "A Lady's Life in the Rocky Mountains",
+  "author": "Bird, Isabella L. (Isabella Lucy)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "一位女士的落基山生活"
+ },
+ {
+  "id": 2311,
+  "title": "Travels through France and Italy",
+  "author": "Smollett, T. (Tobias)",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "法国和意大利游记"
+ },
+ {
+  "id": 813,
+  "title": "Reminiscences of Tolstoy, by His Son",
+  "author": "Tolstoi, Ilia Lvovich, graf",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "儿子回忆托尔斯泰"
+ },
+ {
+  "id": 838,
+  "title": "Jasmin: Barber, Poet, Philanthropist",
+  "author": "Smiles, Samuel",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "理发师诗人雅斯曼"
+ },
+ {
+  "id": 2036,
+  "title": "Eight Years' Wanderings in Ceylon",
+  "author": "Baker, Samuel White, Sir",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "锡兰漫游八年"
+ },
+ {
+  "id": 2049,
+  "title": "Liber Amoris, Or, The New Pygmalion",
+  "author": "Hazlitt, William",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "爱之书"
+ },
+ {
+  "id": 654,
+  "title": "Grace Abounding to the Chief of Sinners",
+  "author": "Bunyan, John",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "罪魁蒙恩记"
+ },
+ {
+  "id": 2988,
+  "title": "Mark Twain: A Biography. Complete",
+  "author": "Paine, Albert Bigelow",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "马克·吐温传"
+ },
+ {
+  "id": 2440,
+  "title": "The Naturalist on the River Amazons",
+  "author": "Bates, Henry Walter",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "亚马孙河上的博物学家"
+ },
+ {
+  "id": 2605,
+  "title": "Noto: An Unexplored Corner of Japan",
+  "author": "Lowell, Percival",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "能登"
+ },
+ {
+  "id": 476,
+  "title": "James Nasmyth, Engineer: An Autobiography",
+  "author": "Nasmyth, James",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "工程师内斯米斯自传"
+ },
+ {
+  "id": 2040,
+  "title": "Confessions of an English Opium-Eater",
+  "author": "De Quincey, Thomas",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "一个英国鸦片服用者的自白"
+ },
+ {
+  "id": 2843,
+  "title": "Little Travels and Roadside Sketches",
+  "author": "Thackeray, William Makepeace",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "短途旅行与路边速写"
+ },
+ {
+  "id": 2401,
+  "title": "The Memoirs of General Baron de Marbot",
+  "author": "Marbot, Jean-Baptiste-Antoine-Marcelin, baron de",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "马尔博将军回忆录"
+ },
+ {
+  "id": 939,
+  "title": "The Life of Thomas Telford, Civil Engineer",
+  "author": "Smiles, Samuel",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "土木工程师特尔福德传"
+ },
+ {
+  "id": 2317,
+  "title": "The Story of My Heart: An Autobiography",
+  "author": "Jefferies, Richard",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "心灵自传"
+ },
+ {
+  "id": 648,
+  "title": "Wild Wales: Its People, Language and Scenery",
+  "author": "Borrow, George",
+  "category": "传记与游记",
+  "batch": 10,
+  "zh": "荒野威尔士"
+ }
+]

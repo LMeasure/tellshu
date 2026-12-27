@@ -514,7 +514,7 @@ function BookImport({ onSaved }: { onSaved: () => void }) {
             .trim()
           let paraCursor = 0
           const chapters = group.map((e) => {
-            const chapter = { title: e.title, para: paraCursor }
+            const chapter = { title: e.title, para: paraCursor, ...(e.relationshipImage && {relationshipImage:e.relationshipImage}) }
             paraCursor += e.paras
             return chapter
           })

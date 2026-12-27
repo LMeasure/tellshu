@@ -47,6 +47,7 @@ export interface QueryContext {
   q: string
   /** 词形还原候选（已小写、去重、不含原词） */
   lemmas: string[]
+  distance?: (word: string) => number
 }
 
 export function buildQueryContext(query: string): QueryContext {
@@ -110,7 +111,7 @@ export function scoreMatch(ctx: QueryContext, word: SearchIndexWord): number {
 
   // ⑤ 拼写容错（仅 ≥4 字母查询；长度差 > 2 直接跳过 —— 距离上限的必然结论）
   if (q.length >= FUZZY_MIN_QLEN && Math.abs(lw.length - q.length) <= FUZZY_MAX_DIST) {
-    const d = levenshtein(lw, q, FUZZY_MAX_DIST)
+    const d = ctx.distance ? ctx.distance(lw) : levenshtein(lw, q, FUZZY_MAX_DIST)
     if (d <= FUZZY_MAX_DIST) {
       const ratio = Math.round((Math.min(lw.length, q.length) / Math.max(lw.length, q.length)) * 40)
       return SCORE.fuzzy - d * 80 + ratio
@@ -133,7 +134,10 @@ export function rankByScore(
   query: string,
   limit: number,
 ): SearchIndexWord[] {
-  const ctx = buildQueryContext(query)
+  return rankWithContext(words, buildQueryContext(query), limit)
+}
+
+function rankWithContext(words: SearchIndexWord[], ctx: QueryContext, limit: number) {
   if (!ctx.q) return []
   const scored: Array<{ w: SearchIndexWord; s: number }> = []
   for (const w of words) {
@@ -147,4 +151,70 @@ export function rankByScore(
       a.w.word.localeCompare(b.w.word),
   )
   return scored.slice(0, limit).map((x) => x.w)
+}
+
+/** 同一次打分共用一行编辑距离，避免为每个候选词的每个字符分配数组。 */
+function rankFullIndex(words: SearchIndexWord[], q: string, limit: number) {
+  const ctx = buildQueryContext(q)
+  if (q.length >= FUZZY_MIN_QLEN) {
+    const row = new Int32Array(q.length + 1)
+    ctx.distance = (word) => {
+      for (let j = 0; j <= q.length; j++) row[j] = j
+      for (let i = 1; i <= word.length; i++) {
+        let diagonal = row[0]
+        let best = i
+        row[0] = i
+        for (let j = 1; j <= q.length; j++) {
+          const above = row[j]
+          const cost = word.charCodeAt(i - 1) === q.charCodeAt(j - 1) ? 0 : 1
+          row[j] = Math.min(above + 1, row[j - 1] + 1, diagonal + cost)
+          diagonal = above
+          best = Math.min(best, row[j])
+        }
+        if (best > FUZZY_MAX_DIST) return FUZZY_MAX_DIST + 1
+      }
+      return row[q.length]
+    }
+  }
+  return rankWithContext(words, ctx, limit)
+}
+
+/** 绑定单份只读索引。前缀分高于其余匹配，前缀内部按词长和字母序即可。 */
+export function createSearchRanker(words: SearchIndexWord[]) {
+  const buckets: SearchIndexWord[][] = []
+  const recent = new Map<string, SearchIndexWord[]>()
+
+  function prefixTop(q: string, limit: number) {
+    if (!/^[a-z]+$/.test(q)) return null
+    if (!buckets.length) {
+      for (const row of words) {
+        const initial = row.word[0]?.toLowerCase()
+        if (!initial) continue
+        const key = initial.charCodeAt(0) - 97
+        if (key >= 0 && key < 26) (buckets[key] ??= []).push(row)
+      }
+    }
+    const bucket = buckets[q.charCodeAt(0) - 97]
+    if (!bucket || bucket.length < limit) return null
+    const hits = bucket.filter(row => row.word.toLowerCase().startsWith(q))
+    if (hits.length < limit) return null
+    hits.sort((a, b) => a.word.length - b.word.length || a.word.localeCompare(b.word))
+    return hits.slice(0, limit)
+  }
+
+  return (query: string, limit: number): SearchIndexWord[] => {
+    const q = query.trim().toLowerCase()
+    if (!q) return []
+    if (!Number.isInteger(limit) || limit <= 0 || limit > 256 || q.length > 128) {
+      return rankByScore(words, q, limit)
+    }
+    const key = limit + ':' + q
+    const cached = recent.get(key)
+    if (cached) return cached.slice()
+    // 不足时完整打分，保留词形、拼写容错、中文及原始同分次序。
+    const hits = prefixTop(q, limit) ?? rankFullIndex(words, q, limit)
+    if (recent.size >= 32) recent.delete(recent.keys().next().value!)
+    recent.set(key, hits)
+    return hits.slice()
+  }
 }

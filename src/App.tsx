@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { prefetchLookupData } from '@/data/prefetchLookup'
 import { AppShell } from '@/components/layout/AppShell'
@@ -28,6 +28,8 @@ import { Recitations } from '@/pages/Recitations'
 import { WordBank } from '@/pages/WordBank'
 import { WordDetail } from '@/pages/WordDetail'
 import { DictIngest } from '@/pages/DictIngest'
+
+const ClassicDetails = lazy(() => import('@/components/discover/ClassicGuide'))
 
 export default function App() {
   const darkMode = useAppStore((s) => s.settings.darkMode)
@@ -105,6 +107,14 @@ export default function App() {
           <AppShell>
             <Discover />
           </AppShell>
+        }
+      />
+      <Route
+        path="/discover/classics/:id"
+        element={
+            <Suspense fallback={<p role="status" className="p-6">正在打开书籍详情…</p>}>
+              <ClassicDetails />
+            </Suspense>
         }
       />
       <Route

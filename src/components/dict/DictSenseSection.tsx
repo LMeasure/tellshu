@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 /**
  * 词典扫描词条 · 义项分组展示（2026-10-06 新增）
  * ------------------------------------------------------------------
@@ -70,6 +71,7 @@ function DictEntryBlock({
       {/* 词条头：词 + 词性 + 音标 + 来源 */}
       <div className="flex flex-wrap items-baseline gap-2">
         <span className="text-lg font-bold text-foreground">{entry.word}</span>
+        <PracticeTools text={entry.word} />
         {entry.pos !== '' && (
           <span className="text-xs italic text-muted-foreground">{entry.pos}</span>
         )}

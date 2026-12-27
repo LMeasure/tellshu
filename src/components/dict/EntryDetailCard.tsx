@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 /**
  * 词条详情卡：音标 / 词性 / 英中释义 / 例句 / 同反义 / 短语 / 词根词缀 / 标签
  * ------------------------------------------------------------------
@@ -17,6 +18,7 @@ export function EntryDetailCard({ entry }: { entry: DictEntry }) {
         <div>
           <div className="flex items-baseline gap-2">
             <CardTitle className="text-xl">{entry.word}</CardTitle>
+            <PracticeTools text={entry.word} />
             {entry.pos !== '' && <span className="text-xs text-muted-foreground">{entry.pos}</span>}
           </div>
           {entry.phonetic !== null && entry.phonetic !== '' && (
@@ -54,6 +56,7 @@ export function EntryDetailCard({ entry }: { entry: DictEntry }) {
               {entry.examples.map((ex, i) => (
                 <li key={`${ex.en}-${i}`} className="text-sm">
                   <p className="text-foreground">{ex.en}</p>
+                  <PracticeTools text={ex.en} />
                   {ex.zh !== null && ex.zh !== '' && (
                     <p data-testid="example-zh" className="text-xs text-emerald-600 dark:text-emerald-400">
                       {ex.zh}

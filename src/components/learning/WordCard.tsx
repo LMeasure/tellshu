@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react'
+import { PracticeTools } from '@/components/word/PracticeTools'
+import { useMemo } from 'react'
 import {
-  Volume2,
-  Mic,
   Network,
   GitBranch,
   Contrast,
@@ -11,16 +10,8 @@ import {
 import type { ContentWord } from '@/data/types'
 import { useAppStore } from '@/store/useAppStore'
 import { IconExpandCrown, IconCollapseBars } from '@/components/icons/shushu'
-import { cn } from '@/lib/utils'
 import { parseDefinitionZh } from '@/lib/wordSense'
 import { WordCardExampleList } from '@/components/learning/WordCardExampleList'
-import {
-  speakFocused,
-  isSpeechSupported,
-  listen,
-  isRecognitionSupported,
-  pronunciationScore,
-} from '@/lib/speech'
 
 /**
  * 单词卡：渲染真实内容（OpenEtymology 字段），缺失字段静默降级。
@@ -61,41 +52,6 @@ export function WordCard({ word }: { word: ContentWord }) {
     : word.example_en
       ? [{ en: word.example_en, zh: word.example_zh ?? '' }]
       : []
-  const [speaking, setSpeaking] = useState(false)
-  const slow = settings.speed === 'slow'
-  const canSpeak = isSpeechSupported() || Boolean(word.audio_path)
-
-  const [listening, setListening] = useState(false)
-  const [followText, setFollowText] = useState('')
-  const [followScore, setFollowScore] = useState<number | null>(null)
-
-  function handleSpeak() {
-    if (word.audio_path) return
-    setSpeaking(true)
-    void speakFocused(word.word, slow).finally(() => setSpeaking(false))
-  }
-
-  async function handleFollow() {
-    if (!isRecognitionSupported()) {
-      setFollowText('当前浏览器不支持语音识别（可换 Chrome 试试）')
-      setFollowScore(null)
-      return
-    }
-    setListening(true)
-    setFollowScore(null)
-    setFollowText('')
-    try {
-      const text = await listen({ lang: 'en-US', onPartial: setFollowText })
-      setFollowText(text)
-      setFollowScore(pronunciationScore(word.word, text))
-    } catch {
-      setFollowText('识别失败，请重试')
-    } finally {
-      setListening(false)
-    }
-  }
-
-  const followOk = followScore !== null && followScore >= 70
 
   return (
     <div className="rounded-lg bg-card p-5 shadow-soft">
@@ -107,34 +63,7 @@ export function WordCard({ word }: { word: ContentWord }) {
           </div>
           {word.ipa && <div className="mt-1 text-sm text-muted-foreground">/{word.ipa}/</div>}
         </div>
-        <div className="flex items-center gap-1">
-          {canSpeak && (
-            <button
-              onClick={handleSpeak}
-              onAnimationEnd={() => setSpeaking(false)}
-              className={cn(
-                'flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-primary touch-target',
-                speaking && 'animate-pulse',
-              )}
-              aria-label="点读"
-              title={slow ? '慢速点读' : '点读'}
-            >
-              <Volume2 className="h-5 w-5" />
-            </button>
-          )}
-          <button
-            onClick={handleFollow}
-            disabled={listening}
-            className={cn(
-              'flex h-10 w-10 items-center justify-center rounded-full touch-target',
-              listening ? 'bg-accent text-white animate-pulse' : 'bg-secondary text-primary',
-            )}
-            aria-label="跟读"
-            title="跟读评测"
-          >
-            <Mic className="h-5 w-5" />
-          </button>
-        </div>
+        <PracticeTools text={word.word} />
       </div>
 
       {groups.length > 0 ? (
@@ -176,33 +105,6 @@ export function WordCard({ word }: { word: ContentWord }) {
         </div>
       )}
 
-      {listening && (
-        <div className="mt-3 rounded-md bg-accent/10 px-3 py-2 text-sm text-accent">
-          正在聆听，请跟读「{word.word}」…
-        </div>
-      )}
-      {!listening && followText && (
-        <div
-          className={cn(
-            'mt-3 rounded-md px-3 py-2 text-sm',
-            followScore === null
-              ? 'bg-secondary/60 text-secondary-foreground'
-              : followOk
-                ? 'bg-emerald-500/10 text-emerald-600'
-                : 'bg-amber-500/10 text-amber-600',
-          )}
-        >
-          {followScore === null ? (
-            <span>{followText}</span>
-          ) : (
-            <span>
-              你读的：{followText} ・ 相似度 <b>{followScore}%</b> ・
-              {followOk ? '很棒！' : '再试试'}
-            </span>
-          )}
-        </div>
-      )}
-
       {examples.length > 0 && (
         <details className="mt-3 group" open>
           <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-primary">
@@ -211,7 +113,7 @@ export function WordCard({ word }: { word: ContentWord }) {
             <IconCollapseBars className="hidden h-4 w-4 group-open:block" />
             {'双语例句'}（{examples.length}）
           </summary>
-          {/* 例句列表：英文可点词查词，中文翻译随「中文辅助」开关 */}
+          {/* 例句列表：英文可点词查词，中文翻译常驻显示 */}
           <WordCardExampleList examples={examples} />
         </details>
       )}

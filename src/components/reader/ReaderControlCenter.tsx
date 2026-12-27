@@ -99,7 +99,7 @@ export function ReaderControlCenter({
     <>
       {/* 底部导航栏：fixed 图标栏（无文字），点击正文才显示；不被内容顶起；点击内部不隐藏 */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-50 flex h-14 items-stretch border-t border-border/60 bg-card safe-bottom"
+        className="reader-controls fixed inset-x-0 bottom-0 z-50 mx-auto flex h-14 max-w-3xl items-stretch border-t border-border/60 bg-card safe-bottom lg:shadow-soft"
         {...{ [GESTURE_SHIELD_ATTR]: '' }}
         onClick={(e) => e.stopPropagation()}
         onPointerDown={(e) => e.stopPropagation()}
@@ -132,7 +132,7 @@ export function ReaderControlCenter({
       {/* 面板：仅当选了某个导航图标（tab !== null）才显示，fixed 在导航栏上方（bottom-14）；点击内部不关闭 */}
       {tab !== null && (
       <div
-        className="fixed inset-x-0 bottom-14 z-50 max-h-[76vh] select-text overflow-y-auto rounded-t-2xl bg-card shadow-soft animate-slide-up safe-bottom"
+        className="reader-controls-panel fixed inset-x-0 bottom-14 z-50 mx-auto max-h-[76vh] max-w-3xl select-text overflow-y-auto rounded-t-2xl bg-card shadow-soft animate-slide-up"
         {...{ [GESTURE_SHIELD_ATTR]: '' }}
         onClick={(e) => e.stopPropagation()}
         onPointerDown={(e) => e.stopPropagation()}
