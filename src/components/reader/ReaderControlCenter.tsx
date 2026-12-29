@@ -49,6 +49,7 @@ export interface TocPanelProps {
   bookmarks: ReadingBookmark[]
   pageBookmark: ReadingBookmark | undefined
   paraPreview: (para: number) => string
+  bookmarkBusy?: boolean
   onToggleBookmark: () => void
   onJumpPage: (page: number) => void
   onRemoveBookmark: (id: string) => void
@@ -171,6 +172,7 @@ function TocPanel({
   bookmarks,
   pageBookmark,
   paraPreview,
+  bookmarkBusy,
   onToggleBookmark,
   onJumpPage,
   onRemoveBookmark,
@@ -179,13 +181,14 @@ function TocPanel({
   return (
     <div className="space-y-3">
       <button
+        disabled={bookmarkBusy} aria-busy={bookmarkBusy}
         onClick={onToggleBookmark}
         className="flex w-full items-center gap-2 rounded-lg bg-secondary/60 px-3 py-2.5 text-left text-sm touch-target"
       >
         <Bookmark
           className={cn('h-4 w-4', pageBookmark ? 'fill-primary text-primary' : 'text-muted-foreground')}
         />
-        {pageBookmark ? '移除本页书签' : '给本页加书签（也可在页顶下拉）'}
+        {bookmarkBusy ? '正在保存…' : pageBookmark ? '移除本页书签' : '给本页加书签（也可在页顶下拉）'}
       </button>
 
       {sorted.length > 0 && (

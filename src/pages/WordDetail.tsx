@@ -124,11 +124,13 @@ function Section({
 
 /** 单词模块里的图标按钮：只有图标（需求 3），44×44 触摸目标 */
 function IconAction({
+  busy = false,
   label,
   onClick,
   className,
   children,
 }: {
+  busy?: boolean
   label: string
   onClick: () => void
   className?: string
@@ -137,6 +139,7 @@ function IconAction({
   return (
     <button
       type="button"
+      disabled={busy} aria-busy={busy}
       onClick={onClick}
       className={cn(
         'flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/75',
@@ -184,6 +187,9 @@ export function WordDetail() {
   const accent = useAppStore((s) => s.settings.accent)
   const slow = useAppStore((s) => s.settings.speed === 'slow')
 
+  const [playingWord, setPlayingWord] = useState(false)
+  const [speechHint, setSpeechHint] = useState('')
+  useEffect(() => { setSpeechHint('') }, [target])
   const [variant, setVariant] = useState<ContentWord | null>(null)
   const [word, setWord] = useState<ContentWord | undefined | null>(undefined)
   const [inVocab, setInVocab] = useState(false)
@@ -936,13 +942,21 @@ export function WordDetail() {
           )}
         </div>
 
+        {speechHint && <p role="status" className="text-xs">{speechHint}</p>}
         {/* 图标按钮组：只有图标（需求 3）+ 连续播放（需求 4） */}
         <div className="mt-2 flex items-center gap-2">
           <IconAction
             label="朗读这个单词"
-            onClick={() => void speakFocused(word?.word ?? target, slow, undefined, accent)}
+            busy={playingWord}
+            onClick={async () => {
+              setPlayingWord(true)
+              setSpeechHint('')
+              const ok = await speakFocused(word?.word ?? target, slow, undefined, accent).catch(() => false)
+              setPlayingWord(false)
+              if (!ok) setSpeechHint('无法朗读，请检查系统英语语音包或换用系统浏览器')
+            }}
           >
-            <Volume2 className="h-[18px] w-[18px]" />
+            {playingWord ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <Volume2 className="h-[18px] w-[18px]" />}
           </IconAction>
 
           <IconAction
