@@ -19,13 +19,14 @@ async function run(){
  const active=page.locator('.pf-track-page:nth-child(2) article, .page-flip-layer article').last()
  async function check(label){
   await settle()
-  await page.getByRole('status').filter({hasText:'正在排版'}).waitFor({state:'hidden'})
+  await page.locator('[data-layout-ready="true"]').waitFor()
   await settle()
   const s=await active.evaluate(el=>{
    const top=el.getBoundingClientRect().top
    const first=el.firstElementChild,last=el.lastElementChild
    const p=first.getBoundingClientRect()
-   const probe=document.querySelector('.measure-probe').getBoundingClientRect()
+   const style=getComputedStyle(el)
+   const probe={width:el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)}
    const bottom=last.getBoundingClientRect().bottom
    return {width:first.offsetWidth,mid:(p.left+p.right)/2,probe:probe.width,top:p.top-top,
     first:[first.dataset.para,first.dataset.paraStart],bottom,room:el.closest('.page-flip-stage').getBoundingClientRect().bottom-bottom,
@@ -57,7 +58,7 @@ async function run(){
    assert(box.width<=646 && Math.abs(box.x+box.width/2-width/2)<(width<1200?100:2),'details '+width+' '+JSON.stringify(box))
   }
   await page.locator('.classic-details .profile-cover').click()
-  await page.locator('.measure-probe[style]').waitFor({state:'attached'})
+  await page.locator('[data-layout-ready="true"]').waitFor()
   await active.waitFor()
   const start=await check('default')
   assert.equal(start.width,612)

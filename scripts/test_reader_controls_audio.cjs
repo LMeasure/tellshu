@@ -36,7 +36,7 @@ async function main() {
         await page.locator('.profile-cover').click()
         const active=page.locator('.pf-track-page').nth(1)
         await active.locator('p').first().waitFor()
-        await page.getByRole('status').filter({hasText:'正在排版'}).waitFor({state:'hidden'})
+        await page.locator('[data-layout-ready="true"]').waitFor()
         for(let i=0;i<6;i++) await page.keyboard.press('ArrowRight')
         const settings=page.getByRole('button',{name:'设置',exact:true})
         await active.tap({position:{x:5,y:100}})

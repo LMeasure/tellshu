@@ -16,7 +16,7 @@ async function run() {
       await page.goto(url+'discover/classics/201')
       await page.locator('.profile-cover').click()
       await page.waitForSelector('.pf-track-page:nth-child(2) p')
-      await page.getByRole('status').filter({hasText:'正在排版'}).waitFor({state:'hidden'})
+      await page.locator('[data-layout-ready="true"]').waitFor()
       for (let i=0;i<8;i++) await page.keyboard.press('ArrowRight')
       const cdp = await page.context().newCDPSession(page)
       await cdp.send('Emulation.setCPUThrottlingRate',{rate:Number(process.env.READER_CPU || 1)})
@@ -66,7 +66,7 @@ async function run() {
       if (process.env.READER_SCROLL) {
         await page.reload()
         await page.waitForSelector('.pf-track-page:nth-child(2) p')
-        await page.getByRole('status').filter({hasText:'正在排版'}).waitFor({state:'hidden'})
+        await page.locator('[data-layout-ready="true"]').waitFor()
         await page.locator('.pf-track-page').nth(1).tap({position:{x:5,y:138}})
         await page.getByRole('button',{name:'设置',exact:true}).click()
         await page.locator('button[title^="翻页"]').click()
