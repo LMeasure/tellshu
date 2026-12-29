@@ -1,4 +1,6 @@
-import { Volume2, Mic, Square, Loader2 } from 'lucide-react'
+import { useState } from 'react'
+import { FollowButtons } from './FollowButtons'
+import { Volume2, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { tokenize } from '@/lib/masking'
 import { stripWordPunct } from '@/lib/wordSense'
@@ -44,7 +46,10 @@ export function ExampleRow({
 }) {
   const slow = useAppStore((s) => s.settings.speed === 'slow')
   const accent = useAppStore((s) => s.settings.accent)
-  const { phase, msg, toggle } = useFollowMic(onScore, en)
+  const mic = useFollowMic(onScore, en)
+  const { phase, msg } = mic
+  const [hint, setHint] = useState('')
+  const [playing, setPlaying] = useState(false)
 
   const canSpeak = isSpeechSupported()
 
@@ -88,62 +93,29 @@ export function ExampleRow({
         </div>
 
         {/* 播放 / 录音：右侧、与例句同行（需求 11） */}
-        <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+        <div className="flex max-w-[94px] shrink-0 flex-wrap items-center gap-1.5 pt-0.5 sm:max-w-none">
           <button
             type="button"
-            onClick={() => void speakFocused(en, slow, undefined, accent)}
-            disabled={!canSpeak}
+            onClick={async () => {
+              setHint('')
+              if (!canSpeak) { setHint('当前浏览器不支持朗读，请用系统浏览器打开'); return }
+              setPlaying(true)
+              const ok = await speakFocused(en, slow, undefined, accent).catch(() => false)
+              setPlaying(false)
+              if (!ok) setHint('请检查系统英语语音包和声音权限')
+            }}
+            disabled={phase !== 'idle' || playing} aria-busy={playing}
             className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary disabled:opacity-40"
             aria-label={`播放第 ${index + 1} 句英文`}
             title="播放这句英文"
           >
-            <Volume2 className="h-[18px] w-[18px]" />
+            {playing ? <Loader2 className="animate-spin" size={18}/> : <Volume2 size={18}/>}
           </button>
-          <button
-            type="button"
-            onClick={() => void toggle(en)}
-            className={cn(
-              'flex h-11 w-11 items-center justify-center rounded-full',
-              phase === 'recording'
-                ? 'bg-destructive text-white'
-                : phase === 'recognizing'
-                  ? 'bg-primary text-white'
-                  : phase === 'replaying'
-                    ? 'bg-primary text-white'
-                    : 'bg-secondary text-primary',
-            )}
-            aria-label={
-              phase === 'recording'
-                ? '停止录音并回听'
-                : phase === 'recognizing'
-                  ? '正在识别'
-                  : phase === 'replaying'
-                    ? '停止回放'
-                    : `跟读第 ${index + 1} 句并评分`
-            }
-            title={
-              phase === 'recording'
-                ? '停止录音并回听'
-                : phase === 'recognizing'
-                  ? '正在识别'
-                  : phase === 'replaying'
-                    ? '停止回放'
-                    : '跟读这句并评分'
-            }
-          >
-            {phase === 'recognizing' ? (
-              <Loader2 className="h-[18px] w-[18px] animate-spin" />
-            ) : phase === 'recording' ? (
-              <Square className="h-4 w-4" />
-            ) : phase === 'replaying' ? (
-              <Volume2 className="h-[18px] w-[18px]" />
-            ) : (
-              <Mic className="h-[18px] w-[18px]" />
-            )}
-          </button>
+          <FollowButtons mic={mic} text={en} disabled={playing} onBegin={() => setHint('')} />
         </div>
       </div>
 
+      {hint && <p role="status" className="text-xs text-muted-foreground">{hint}</p>}
       {source && <p className="mt-1 break-words text-[10px] text-muted-foreground">{source}</p>}
       {score !== null ? (
         <div className="mt-1 flex items-center gap-2">

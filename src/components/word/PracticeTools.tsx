@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Loader2, Mic, Square, Volume2, X } from 'lucide-react'
+import { FollowButtons } from './FollowButtons'
+import { Loader2, Volume2, X } from 'lucide-react'
 import { useFollowMic } from '@/hooks/useFollowMic'
 import { speakFocused } from '@/lib/speech'
 import { useAppStore } from '@/store/useAppStore'
@@ -15,9 +16,10 @@ function Practice({ text, hidden }: { text: string; hidden: boolean }) {
   const [note, setNote] = useState('')
   const accent = useAppStore(s => s.settings.accent)
   const slow = useAppStore(s => s.settings.speed === 'slow')
-  const { phase, msg, heardText, toggle, clearMsg } = useFollowMic((score, real) => {
+  const mic = useFollowMic((score, real) => {
     if (real) setNote('跟读匹配度 ' + score + '%')
   })
+  const { phase, msg, heardText, clearMsg } = mic
   const [playing, setPlaying] = useState(false)
   const busy = phase !== 'idle'
   const status = phase === 'recording' ? '录音中，点方块结束' : phase === 'recognizing'
@@ -28,7 +30,7 @@ function Practice({ text, hidden }: { text: string; hidden: boolean }) {
     clearMsg()
     setPlaying(true)
     setNote('正在加载语音…')
-    const ok = await speakFocused(text, slow, undefined, accent, () => setNote('朗读中…')).catch(() => false)
+    const ok = await speakFocused(text, slow, undefined, accent, () => setNote('朗读中…'), () => setNote('正在加载本地英语语音…')).catch(() => false)
     setPlaying(false)
     setNote(ok ? '' : '无法朗读，请检查英语语音包或换用系统浏览器')
   }
@@ -37,16 +39,12 @@ function Practice({ text, hidden }: { text: string; hidden: boolean }) {
       className="inline-flex shrink-0 flex-col items-center align-middle"
       onMouseDown={e => e.preventDefault()} onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}
       onPointerDown={e => e.stopPropagation()} onPointerUp={e => e.stopPropagation()}>
-      <span className="inline-flex gap-1">
+      <span className="inline-flex flex-wrap gap-1">
         <button type="button" className={button} aria-busy={playing} disabled={busy || playing}
           aria-label={hidden ? '朗读当前单词' : '朗读 ' + text} title="朗读" onClick={() => void play()}>
           {playing ? <Loader2 className="animate-spin" size={17} /> : <Volume2 size={17} />}
         </button>
-        <button type="button" aria-label={busy ? status : hidden ? '跟读当前单词' : '跟读 ' + text} title={busy ? status : '跟读'}
-          disabled={playing || phase === 'recognizing'} className={button}
-          onClick={() => { setNote(''); void toggle(text) }}>
-          {busy ? <Square size={16} className="text-destructive" /> : <Mic size={17} />}
-        </button>
+        <FollowButtons mic={mic} text={text} disabled={playing} onBegin={() => setNote('')} />
       </span>
       {status && <span role="status" className="max-w-24 whitespace-normal text-center text-xs text-muted-foreground">{!hidden && note && heardText && <span className="block break-words">识别为 {heardText}</span>}{status}</span>}
     </span>

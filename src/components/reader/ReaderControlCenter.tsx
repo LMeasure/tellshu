@@ -59,6 +59,7 @@ export interface ProgressPanelProps {
   page: number
   pageCount: number
   onGoto: (page: number) => void
+  onFinish?: () => void
 }
 
 interface Props {
@@ -248,7 +249,7 @@ function TocPanel({
  * Bug 6 修复：改用 window 级 pointermove/up 监听 + touch-action:none，
  * 避免触摸设备把横向拖动识别为滚动手势、触发 pointercancel 导致拖不动。
  */
-function ProgressPanel({ page, pageCount, onGoto }: ProgressPanelProps) {
+function ProgressPanel({ page, pageCount, onGoto, onFinish }: ProgressPanelProps) {
   const [text, setText] = useState(String(page + 1))
   const draggingRef = useRef<{ x: number; page: number } | null>(null)
   const moveRef = useRef<(e: PointerEvent) => void>(() => {})
@@ -275,6 +276,7 @@ function ProgressPanel({ page, pageCount, onGoto }: ProgressPanelProps) {
     const n = Number(text)
     if (!Number.isFinite(n)) return
     onGoto(clamp(Math.round(n) - 1))
+    onFinish?.()
   }
 
   function onDown(e: React.PointerEvent) {
@@ -297,6 +299,7 @@ function ProgressPanel({ page, pageCount, onGoto }: ProgressPanelProps) {
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', up)
+      if (last !== page) onFinish?.()
     }
     moveRef.current = move
     upRef.current = up

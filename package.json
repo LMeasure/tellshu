@@ -39,6 +39,8 @@
     "test:local-translation": "tsx scripts/test_local_translation.ts"
   },
   "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@echogarden/flite-wasi": "0.1.1",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "compromise": "^14.17.0",

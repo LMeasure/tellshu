@@ -72,6 +72,7 @@ export interface ListenSessionOptions {
   pauseMs?: number
   onIndex?: (i: number) => void
   onEnd?: () => void
+  onSpeechFailure?: () => void
   /** 注入朗读实现（默认走 services/speech），单测用假实现验证抢占/恢复时序 */
   speak?: (unit: ListenUnit, plan: SpeakPlan) => Promise<void>
   /** 注入「中断合成」实现（默认走 services/speech 的 cancel） */
@@ -267,12 +268,14 @@ export class ListenSession {
       const plan: SpeakPlan = unit.natural
         ? { rate: this.opts.rate(), pitch: 1, natural: true }
         : { rate: unit.rate ?? this.opts.rate(), pitch: unit.pitch ?? 1, natural: false }
+      let failed = false
       const done = this.opts.speak
         ? this.opts.speak(unit, plan)
         : speechService.speakAsync(unit.text, {
             rate: plan.rate,
             pitch: plan.pitch,
             natural: plan.natural,
+            onSpeechError: () => { failed = true },
             lang: unit.lang ? langTag(unit.lang) : undefined,
           })
       await done
@@ -280,6 +283,12 @@ export class ListenSession {
       if (myGen !== this.gen) {
         // 这一句读到一半被抢占了：下标不动，恢复后从这句开头重读
         continue
+      }
+      if (failed) {
+        this.running = false
+        this.opts.onIndex?.(-1)
+        this.opts.onSpeechFailure?.()
+        return
       }
       // 「只读这一句」：先把下标推过去，判断越界就收尾（需求【5】）
       if (this.stopAt !== null && this.i >= this.stopAt) {

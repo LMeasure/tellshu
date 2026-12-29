@@ -273,6 +273,16 @@ const apiProxy = {
 
 export default defineConfig({
   plugins: [
+    {
+      name: 'local-speech-notices',
+      apply: 'build',
+      generateBundle() {
+        for (const [pkg, file] of [['@echogarden/flite-wasi','COPYING'], ['@bjorn3/browser_wasi_shim','LICENSE-MIT']]) {
+          this.emitFile({ type: 'asset', fileName: 'licenses/' + pkg.split('/')[1] + '.txt',
+            source: fs.readFileSync(path.resolve('node_modules', pkg, file)) })
+        }
+      },
+    },
     react(),
     localDataPlugin(),
     dataPreconnectPlugin(),

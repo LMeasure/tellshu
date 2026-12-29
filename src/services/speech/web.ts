@@ -19,6 +19,7 @@
  *      不设 rate/pitch，刻意退回浏览器默认 —— 挑嗓音在 Windows 等系统上常常挑歪。
  */
 
+import { canUseLocalEnglish, playEnglish, prepareEnglishAudio } from './localEnglish'
 import { resolvePitch, resolveRate, type ListenOptions, type SpeakOptions, type SpeechService } from './types'
 import { pickVoice, pickVoiceByTag, type VoicePref } from '../../lib/voicePicker'
 import { dominantLang, langTag } from '../../lib/textLang'
@@ -204,6 +205,9 @@ function normLangOf(lang: string): string {
   return lang.replace(/_/g, '-').toLowerCase()
 }
 
+let currentSpeech: AbortController | undefined
+let preferLocalUntil = 0
+
 export const webSpeechService: SpeechService = {
   driver: 'web',
 
@@ -211,7 +215,7 @@ export const webSpeechService: SpeechService = {
     const w = win()
     const ok = !!w && 'speechSynthesis' in w && typeof w.SpeechSynthesisUtterance === 'function'
     if (ok) hookVoicesChanged()
-    return ok
+    return ok || canUseLocalEnglish()
   },
 
   isRecognitionSupported(): boolean {
@@ -220,72 +224,98 @@ export const webSpeechService: SpeechService = {
 
   speak(text: string, options?: SpeakOptions): boolean {
     if (!text || !this.isSynthesisSupported()) return false
-    const w = win()!
-    try {
-      // 清队列：保证「点哪个念哪个」，而不是排队等上一条念完
-      w.speechSynthesis.cancel()
-      // 个别内核（部分 WebView / Safari）会把合成器停在 paused 态 → resume 一下再念
-      try {
-        w.speechSynthesis.resume()
-      } catch {
-        /* 忽略 */
-      }
-      const u = buildUtterance(text, options)
-      if (!u) return false
-      w.speechSynthesis.speak(u)
-      return true
-    } catch {
-      return false
-    }
+    void this.speakAsync(text, options)
+    return true
   },
 
   speakAsync(text: string, options?: SpeakOptions): Promise<void> {
-    return new Promise<void>((resolve) => {
-      if (!text || !this.isSynthesisSupported()) {
-        resolve()
-        return
-      }
-      const w = win()!
+    if (!text || !this.isSynthesisSupported()) {
+      options?.onSpeechError?.()
+      return Promise.resolve()
+    }
+    currentSpeech?.abort()
+    const task = new AbortController()
+    currentSpeech = task
+    const english = !/^zh/i.test(options?.lang ?? '') && /[a-z]/i.test(text) && !/[\u3400-\u9fff]/.test(text)
+    const context = english ? prepareEnglishAudio() : undefined
+    return new Promise<void>(resolve => {
       let settled = false
-      let timeout: ReturnType<typeof setTimeout> | undefined
-      const done = (failed = false) => {
+      let attempt = 0
+      let timer: ReturnType<typeof setTimeout> | undefined
+      const done = (ok: boolean) => {
         if (settled) return
         settled = true
-        clearTimeout(timeout)
-        if (failed) options?.onSpeechError?.()
+        clearTimeout(timer)
+        if (currentSpeech === task) currentSpeech = undefined
+        if (!ok && !task.signal.aborted) options?.onSpeechError?.()
         resolve()
       }
-      try {
-        const synth = w.speechSynthesis
-        if (synth.speaking || synth.pending) synth.cancel()
-        if (synth.paused) synth.resume()
-        const play = (fallback: boolean) => {
-          const u = buildUtterance(text, fallback ? { ...options, natural: true } : options)
-          if (!u) return done(true)
-          u.onstart = () => { if (!settled) options?.onSpeechStart?.() }
-          u.onend = () => done()
-          u.onerror = event => {
-            if (settled) return
-            if (!fallback && options?.onSpeechError && u.voice &&
-                ['voice-unavailable', 'language-unavailable', 'synthesis-failed', 'network'].includes(event.error)) {
-              try { play(true) } catch { done(true) }
-              return
-            }
-            done(true)
-          }
-          synth.speak(u)
-        }
-        timeout = setTimeout(() => done(true), Math.max(5000, text.length * 220))
-        play(false)
-      } catch {
-        done(true)
+      const native = win()?.speechSynthesis
+      task.signal.addEventListener('abort', () => {
+        done(false)
+        try { native?.cancel() } catch { /* unavailable */ }
+      }, { once: true })
+      const local = () => {
+        if (settled) return
+        ++attempt
+        clearTimeout(timer)
+        try { native?.cancel() } catch { /* unavailable */ }
+        if (!context) return done(false)
+        options?.onLocalSpeech?.()
+        void playEnglish(context, text, resolveRate(options), task.signal, options?.onSpeechStart)
+          .then(ok => {
+            if (ok) preferLocalUntil = Date.now() + 60000
+            done(ok)
+          }).catch(() => done(false))
       }
+      if (!native || (context && Date.now() < preferLocalUntil)) return local()
+      function play(useDefault: boolean) {
+        const id = ++attempt
+        let started = false
+        const valid = () => !settled && id === attempt
+        try {
+          const u = buildUtterance(text, useDefault ? { ...options, natural: true } : options)
+          if (!u || !native) return local()
+          const retry = () => {
+            if (!valid()) return
+            clearTimeout(timer)
+            if (started) return done(false)
+            if (!useDefault && u.voice) {
+              ++attempt
+              try { native.cancel() } catch { /* unavailable */ }
+              play(true)
+            } else local()
+          }
+          u.onstart = () => {
+            if (!valid()) return
+            started = true
+            clearTimeout(timer)
+            timer = setTimeout(() => {
+              if (!valid()) return
+              done(false)
+              try { native.cancel() } catch { /* unavailable */ }
+            }, Math.max(8000, text.length * 300 / resolveRate(options)))
+            options?.onSpeechStart?.()
+          }
+          u.onend = () => { if (valid()) done(true) }
+          u.onerror = e => {
+            if (!valid()) return
+            if (['canceled','interrupted','not-allowed'].includes(e.error)) return done(false)
+            retry()
+          }
+          timer = setTimeout(retry, 2500)
+          if (native.paused) native.resume()
+          native.speak(u)
+        } catch { if (valid()) local() }
+      }
+      play(false)
     })
   },
 
   playErrorTone,
 
   cancel(): void {
+    currentSpeech?.abort()
     const w = win()
     if (!w || !('speechSynthesis' in w)) return
     try {

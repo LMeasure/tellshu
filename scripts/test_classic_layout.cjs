@@ -123,10 +123,13 @@ async function run(){
    assert.equal((await check(mode)).width,612)
    if(mode==='scroll'){
     await page.locator('.page-flip-layer.reader-scroll').evaluate(el=>{el.scrollTop=el.scrollHeight})
+    await page.locator('.reader-controls').waitFor({state:'hidden'})
     const end=await check('scroll end')
     assert(end.room>=56 && end.room<100,'last line '+end.room)
     await page.locator('.page-flip-layer.reader-scroll').evaluate(el=>{el.scrollTop=0})
     await settle()
+    await page.mouse.click(bounds.x+15,bounds.y+165)
+    await setting.click()
    }
   }
   await setting.click()

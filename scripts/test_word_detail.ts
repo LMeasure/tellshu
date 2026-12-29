@@ -234,7 +234,7 @@ function main() {
   )
   assert(!page.includes('美音音标未收录'), '不再出现美音未收录占位（没有按钮就没有这个态）')
   assert(page.includes('内置词库音标来源为英音'), '有音标时标「英音」（内置词库来源即英音）')
-  assert(page.includes('speakFocused(word?.word ?? target, slow, undefined, accent)'), '朗读跟随口音设置（默认英音）')
+  assert(page.includes('speakFocused(word?.word ?? target, slow, undefined, accent,'), '朗读跟随口音设置（默认英音）')
 
   console.log('[需求3/4] 播放/录音/收藏纯图标 + 连续朗读例句（句间 0.5s）')
   assert(page.includes('IconStarMark') && page.includes('IconSeqPlay'), '收藏星与连续播放用自绘图标')
@@ -415,7 +415,9 @@ function main() {
   assert(
     fwCard.includes('<PracticeTools text={word.word}') &&
       src('components/word/PracticeTools.tsx').includes('speakFocused(text') &&
-      src('components/word/PracticeTools.tsx').includes('toggle(text)'),
+      src('components/word/PracticeTools.tsx').includes('<FollowButtons mic={mic} text={text}') &&
+      src('components/word/FollowButtons.tsx').includes('toggle(text, true)') &&
+      src('components/word/FollowButtons.tsx').includes('replayLastRecording'),
     '学习卡保留点读 / 跟读（删收藏不丢原功能）',
   )
   const fw = src('components/fx/FireworkBurst.tsx')

@@ -91,19 +91,33 @@ class WebRecordingSession implements RecordingSession {
 
     // getUserMedia 超时保护：夸克/UC 内核的伪 getUserMedia 可能不回调，
     // 8 秒内无响应视为不支持（参考 recorder 库的同类做法）
+    this.cancelled = false
     const stream = await getUserMediaWithTimeout({ audio: true }, 8000)
+    if (this.cancelled) {
+      stream.getTracks().forEach(track => track.stop())
+      throw new Error('cancelled')
+    }
     this.stream = stream
     this.chunks = []
-    this.cancelled = false
-    const mime = pickMime()
-    this.mime = mime ?? ''
-    const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream)
-    rec.ondataavailable = (e: BlobEvent) => {
-      if (e.data && e.data.size > 0) this.chunks.push(e.data)
+    try {
+      const mime = pickMime()
+      let rec: MediaRecorder
+      try {
+        rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream)
+      } catch {
+        rec = new MediaRecorder(stream)
+      }
+      this.mime = rec.mimeType || ''
+      rec.ondataavailable = (e: BlobEvent) => {
+        if (this.rec === rec && e.data?.size) this.chunks.push(e.data)
+      }
+      this.rec = rec
+      this.startedAt = Date.now()
+      rec.start()
+    } catch (err) {
+      this.cleanup()
+      throw err
     }
-    this.rec = rec
-    this.startedAt = Date.now()
-    rec.start()
   }
 
   stop(): Promise<Recording> {
@@ -120,7 +134,7 @@ class WebRecordingSession implements RecordingSession {
           return
         }
         const durationMs = Date.now() - this.startedAt
-        const type = this.mime || rec.mimeType || 'audio/webm'
+        const type = this.chunks[0]?.type || rec.mimeType || this.mime || 'audio/webm'
         const blob = new Blob(this.chunks, { type })
         this.cleanup()
         resolve({ blob, durationMs, mediaType: type })

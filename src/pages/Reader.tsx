@@ -13,6 +13,7 @@ import {
   BookOpen,
   ArrowLeft,
   Mic,
+  LoaderCircle,
   Play,
   Pause,
   Trash2,
@@ -324,7 +325,8 @@ export function Reader() {
 
   /* ---------------- 录音状态 ---------------- */
   const recorderRef = useRef<RecordingSession | null>(null)
-  const [recording, setRecording] = useState(false)
+  const [recPhase, setRecPhase] = useState<'idle' | 'starting' | 'recording' | 'saving'>('idle')
+  const recording = recPhase === 'recording'
   const [recSeconds, setRecSeconds] = useState(0)
   const [recs, setRecs] = useState<Recitation[]>([])
   const [recError, setRecError] = useState('')
@@ -658,7 +660,13 @@ export function Reader() {
     return () => window.clearInterval(t)
   }, [recording])
 
-  useEffect(() => () => recorderRef.current?.dispose(), [])
+  useEffect(() => {
+    setRecPhase('idle')
+    return () => {
+      recorderRef.current?.dispose()
+      recorderRef.current = null
+    }
+  }, [id, mode])
 
   useEffect(
     () => () => {
@@ -774,6 +782,10 @@ export function Reader() {
     const session = new ListenSession({
       rate: () => rateRef.current,
       onIndex: (i) => setActiveKey(i < 0 ? '' : unitKey(i)),
+      onSpeechFailure: () => {
+        stopListen()
+        showToast('朗读未能启动，请检查设备语音包和声音权限')
+      },
       onEnd: () => {
         audioBus.release(session.holder)
         sessionRef.current = null
@@ -918,7 +930,13 @@ export function Reader() {
     if (prefs.pageMode === 'scroll') flipRef.current?.scrollToPage(Math.min(Math.max(p, 0), Math.max(0, pages.length - 1)))
   }
 
+  function hideControls() {
+    setNavOpen(false)
+    setPanelTab(null)
+  }
+
   function handlePageCommit(p: number) {
+    if (p !== page) hideControls()
     setPage(p)
   }
 
@@ -936,9 +954,6 @@ export function Reader() {
     setPanelTab(null)
   }
 
-  function closePanel() {
-    setPanelTab(null)
-  }
 
   /** 全局弹窗关闭：清空导航栏 + 设置面板 + 划线菜单，恢复纯阅读（点空白处 / 遮罩触发） */
   function closeAllOverlays() {
@@ -961,8 +976,14 @@ export function Reader() {
         closeAllOverlays()
         return
       }
-      if (e.key === 'ArrowLeft' && page > 0) gotoPage(page - 1)
-      if (e.key === 'ArrowRight' && page < pages.length - 1) gotoPage(page + 1)
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      if (e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable=true],[role=slider]')) return
+      const delta = ['ArrowLeft', 'PageUp'].includes(e.key) ? -1 : ['ArrowRight', 'PageDown'].includes(e.key) ? 1 : 0
+      if (delta && page + delta >= 0 && page + delta < pages.length) {
+        e.preventDefault()
+        hideControls()
+        gotoPage(page + delta)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -1051,7 +1072,7 @@ export function Reader() {
     clearSelection()
     setPopup(null)
     showToast('正在准备朗读…')
-    void speakFocused(popup.text, false, undefined, tag, () => showToast('正在朗读…')).then(ok => {
+    void speakFocused(popup.text, false, undefined, tag, () => showToast('正在朗读…'), () => showToast('正在加载本地英语语音…')).then(ok => {
       if (!ok) showToast('无法朗读，请检查系统语音包或换用系统浏览器')
     }).catch(() => showToast('朗读失败，请重试'))
   }
@@ -1192,36 +1213,51 @@ export function Reader() {
   }, [loadRecs])
 
   async function startRec() {
+    if (recorderRef.current) return
     setRecError('')
+    stopListen()
+    cancelSpeech()
+    const rec = createRecorderSession()
+    recorderRef.current = rec
+    setRecPhase('starting')
     try {
-      if (!recorderRef.current) recorderRef.current = createRecorderSession()
-      await recorderRef.current.start()
+      await rec.start()
+      if (recorderRef.current !== rec) { rec.dispose(); return }
       setRecSeconds(0)
-      setRecording(true)
-    } catch (e: any) {
-      setRecError(e?.message ?? '无法开始录音')
+      setRecPhase('recording')
+    } catch (err) {
+      rec.dispose()
+      if (recorderRef.current !== rec) return
+      recorderRef.current = null
+      setRecPhase('idle')
+      setRecError(err instanceof Error && err.name === 'NotAllowedError' ? '请在浏览器中允许麦克风权限' : '无法开始录音，请检查麦克风')
     }
   }
 
   async function stopRec() {
     const rec = recorderRef.current
-    if (!rec) return
-    setRecording(false)
+    if (!rec || !recording || !doc) return
+    setRecPhase('saving')
     try {
       const { blob, durationMs, mediaType } = await rec.stop()
-      if (!doc) return
+      if (recorderRef.current !== rec) return
+      if (!blob.size) throw new Error('未录到声音，请重试')
       await addRecitation({
-        blob,
-        duration_ms: durationMs,
-        media_type: mediaType,
-        title: recitationTitle(durationMs),
-        doc_id: doc.id,
-        doc_title: doc.title,
-        page,
+        blob, duration_ms: durationMs, media_type: mediaType,
+        title: recitationTitle(durationMs), doc_id: doc.id, doc_title: doc.title, page,
       })
-      loadRecs()
-    } catch (e: any) {
-      if (e?.message !== 'cancelled') setRecError(e?.message ?? '录音保存失败')
+      if (recorderRef.current === rec) {
+        loadRecs()
+        showToast('录音已保存，点击下方播放键回听')
+      }
+    } catch (err) {
+      if (recorderRef.current === rec) setRecError(err instanceof Error ? err.message : '录音保存失败')
+    } finally {
+      rec.dispose()
+      if (recorderRef.current === rec) {
+        recorderRef.current = null
+        setRecPhase('idle')
+      }
     }
   }
 
@@ -1526,6 +1562,12 @@ export function Reader() {
           ref={stageRef}
           className="relative flex min-h-0 flex-1 flex-col"
           style={brightness}
+          onClickCapture={e => {
+            if (panelTab && !popup && mode === 'read' && !mapOpen) {
+              e.stopPropagation()
+              hideControls()
+            }
+          }}
           onContextMenu={(e) => {
             // 划词：屏蔽系统原生「复制 / 搜索」菜单，只允许自定义划词弹窗
             const t = e.target as HTMLElement
@@ -1543,14 +1585,13 @@ export function Reader() {
               pageCount={pages.length}
               gesturesDisabled={
                 mapOpen || popup !== null ||
-                panelTab !== null ||
-                navOpen ||
                 translateOpen ||
                 thoughtOpen ||
                 searchOpen ||
                 pop !== null
               }
               onPage={handlePageCommit}
+              onReadingScroll={navOpen ? hideControls : undefined}
               onTapCenter={togglePanel}
               renderPage={renderPageContent}
               renderScroll={renderScrollContent}
@@ -1683,13 +1724,18 @@ export function Reader() {
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-semibold">录音背诵</span>
                     {recording && (
-                      <span className="font-mono text-xs text-rose-600">
+                      <span className="font-mono text-xs text-rose-600 motion-safe:animate-pulse">
                         ● 录制中 {fmtDuration(recSeconds * 1000)}
                       </span>
                     )}
                   </div>
                   <div className="flex gap-2">
-                    {!recording ? (
+                    {recPhase === 'starting' || recPhase === 'saving' ? (
+                      <Button disabled aria-busy="true" size="sm" className="flex-1">
+                        <LoaderCircle size={16} className="animate-spin" />
+                        {recPhase === 'starting' ? '正在打开麦克风…' : '正在保存录音…'}
+                      </Button>
+                    ) : !recording ? (
                       <Button
                         variant="primary"
                         size="sm"
@@ -1710,7 +1756,8 @@ export function Reader() {
                         size="sm"
                         onClick={() => {
                           recorderRef.current?.cancel()
-                          setRecording(false)
+                          recorderRef.current = null
+                          setRecPhase('idle')
                         }}
                       >
                         取消
@@ -1750,7 +1797,10 @@ export function Reader() {
       </div>
 
       {/* 全局遮罩：点击空白处清空所有弹窗（导航栏 / 设置面板 / 划线菜单），恢复纯阅读 */}
-      {(panelTab !== null || popup !== null) && (
+      {panelTab && !popup && mode === 'read' && (
+        <div className="pointer-events-none fixed inset-0 z-40 bg-black/20" aria-hidden />
+      )}
+      {((panelTab !== null && mode !== 'read') || popup !== null) && (
         <div
           className="fixed inset-0 z-40 bg-black/30"
           {...{ [GESTURE_SHIELD_ATTR]: '' }}
@@ -1792,19 +1842,19 @@ export function Reader() {
           paraPreview: (p) => paragraphs[p]?.slice(0, 24) ?? `第 ${page + 1} 页`,
           bookmarkBusy,
           onToggleBookmark: () => void toggleBookmark(),
-          onJumpPage: (p) => gotoPage(p),
+          onJumpPage: (p) => { gotoPage(p); hideControls() },
           onRemoveBookmark: (id) => void deleteBookmark(id),
         }}
         notes={{
           annotations,
           onJump: (a) => {
             gotoPage(pageForPosition(pages, a, a.page))
-            closePanel()
+            hideControls()
           },
           onDelete: (aid) => void deleteAnnotation(aid).then(loadAnnotations),
           onUpdateThought: (aid, thought) => void updateAnnotation(aid, { thought }).then(loadAnnotations),
         }}
-        progress={{ page, pageCount: pages.length, onGoto: (p) => gotoPage(p) }}
+        progress={{ page, pageCount: pages.length, onGoto: gotoPage, onFinish: hideControls }}
         listen={{
           speechSupported: isSpeechSupported(),
           listening,
@@ -2043,7 +2093,7 @@ export function RecitationRow({ rec, onDelete }: { rec: Recitation; onDelete: ()
           <Trash2 className="h-3.5 w-3.5" />
         </button>
       </div>
-      {url && <audio ref={mediaRef} controls src={url} className="w-full" />}
+      {url && <audio aria-label={'回听' + rec.title} ref={mediaRef} controls preload="metadata" src={url} className="w-full" />}
     </li>
   )
 }
