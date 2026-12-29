@@ -247,32 +247,38 @@ export const webSpeechService: SpeechService = {
       }
       const w = win()!
       let settled = false
-      const done = () => {
+      let timeout: ReturnType<typeof setTimeout> | undefined
+      const done = (failed = false) => {
         if (settled) return
         settled = true
+        clearTimeout(timeout)
+        if (failed) options?.onSpeechError?.()
         resolve()
       }
       try {
-        w.speechSynthesis.cancel()
-        try {
-          w.speechSynthesis.resume()
-        } catch {
-          /* 忽略：个别内核需要 resume 才出声 */
+        const synth = w.speechSynthesis
+        if (synth.speaking || synth.pending) synth.cancel()
+        if (synth.paused) synth.resume()
+        const play = (fallback: boolean) => {
+          const u = buildUtterance(text, fallback ? { ...options, natural: true } : options)
+          if (!u) return done(true)
+          u.onstart = () => { if (!settled) options?.onSpeechStart?.() }
+          u.onend = () => done()
+          u.onerror = event => {
+            if (settled) return
+            if (!fallback && options?.onSpeechError && u.voice &&
+                ['voice-unavailable', 'language-unavailable', 'synthesis-failed', 'network'].includes(event.error)) {
+              try { play(true) } catch { done(true) }
+              return
+            }
+            done(true)
+          }
+          synth.speak(u)
         }
-        const u = buildUtterance(text, options)
-        if (!u) {
-          done()
-          return
-        }
-        u.onend = done
-        u.onerror = done
-        w.speechSynthesis.speak(u)
-        // 兜底：个别内核既不触发 onend 也不触发 onerror（如标签页被挂起），
-        // 用「文本长度 × 最慢语速」估一个上限，超时就放行，避免听书卡死。
-        const budget = Math.max(4000, text.length * 220)
-        setTimeout(done, budget)
+        timeout = setTimeout(() => done(true), Math.max(5000, text.length * 220))
+        play(false)
       } catch {
-        done()
+        done(true)
       }
     })
   },

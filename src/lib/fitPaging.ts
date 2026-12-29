@@ -18,6 +18,7 @@ export interface PageFrag {
 }
 
 export interface FitPage {
+  usedHeight?: number
   frags: PageFrag[]
 }
 
@@ -55,10 +56,13 @@ function maxFit(
 ): number {
   if (remain <= 0) return start
   // 整段（余下部分）放得下 → 直接收下，省掉二分
-  if (heightOf(para, start, text.length) <= remain) return text.length
+  let span = 1024
+  while (start + span < text.length && heightOf(para, start, start + span) <= remain) span *= 2
+  const limit = Math.min(text.length, start + span)
+  if (limit === text.length && heightOf(para, start, limit) <= remain) return limit
 
   let lo = start + 1
-  let hi = text.length
+  let hi = limit
   let best = start
   while (lo <= hi) {
     const mid = (lo + hi) >> 1
@@ -91,13 +95,25 @@ export function packByHeight(
   pageHeight: number,
   gap = PARA_GAP,
 ): FitPage[] {
+  const steps = paginateSteps(paragraphs, heightOf, pageHeight, gap)
+  let result = steps.next()
+  while (!result.done) result = steps.next()
+  return result.value
+}
+
+export function* paginateSteps(
+  paragraphs: string[],
+  heightOf: (para: number, start: number, end: number) => number,
+  pageHeight: number,
+  gap = PARA_GAP,
+): Generator<number, FitPage[]> {
   const pages: FitPage[] = []
   if (paragraphs.length === 0 || pageHeight <= 0) return pages
 
   let frags: PageFrag[] = []
   let used = 0
   const flush = () => {
-    if (frags.length) pages.push({ frags })
+    if (frags.length) pages.push({ frags, usedHeight: used })
     frags = []
     used = 0
   }
@@ -123,6 +139,7 @@ export function packByHeight(
       start = end
       // 本段没放完 → 立刻翻页（片段不与其他段落混排）
       if (start < full.length) flush()
+      yield para + start / full.length
     }
   }
   flush()

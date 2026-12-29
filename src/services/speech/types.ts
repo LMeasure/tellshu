@@ -28,6 +28,8 @@ export interface SpeakOptions {
    * 而浏览器默认嗓音是内核自己调过的、最稳的那一个。
    */
   natural?: boolean
+  onSpeechError?: () => void
+  onSpeechStart?: () => void
 }
 
 /** 一次跟读识别。onPartial 用于实时显示中间结果。 */

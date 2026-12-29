@@ -52,7 +52,7 @@ import { detectBilingual, detectLanguage, type LangKind } from '@/lib/textLang'
 import { createRecorderSession, isRecordingSupported, fmtDuration, recitationTitle } from '@/lib/recorder'
 import type { RecordingSession } from '@/services/recording'
 import { paginate } from '@/lib/paging'
-import { packByHeight, pageContains, pageForPosition, paraToPageMap, wholeParaPages, type FitPage } from '@/lib/fitPaging'
+import { paginateSteps, pageContains, pageForPosition, paraToPageMap, wholeParaPages, type FitPage } from '@/lib/fitPaging'
 import {
   DEFAULT_MASK_CONFIG,
   buildMaskPlan,
@@ -132,10 +132,6 @@ const FONT_STACKS: Record<ReaderPrefs['fontFamily'], string> = {
 /** 窄屏按边距排版，宽屏再限制每行字数。测量和展示共用同一组尺寸。 */
 const MARGIN_PX: Record<ReaderPrefs['margin'], number> = { sm: 16, md: 24, lg: 32 }
 const COLUMN_EM: Record<ReaderPrefs['margin'], number> = { sm: 41, md: 36, lg: 31 }
-const PAGE_BOTTOM = 32
-/** 分页安全余量：避免亚像素/字体度量误差导致最后一行被裁掉（需求 5：严禁截断） */
-/** 一页一屏：上下内边距之外再加一整行的安全余量——末行测高偏差/浏览器底栏都吃在这里 */
-const PAGE_SAFETY = 40
 /** 底部导航栏高度（h-14 = 56px）：分页预算预留，严防导航栏弹出时遮挡末行文字 */
 const NAV_RESERVE = 56
 /** 首行缩进宽度（与 tailwind indent-8 = 2rem 一致） */
@@ -301,6 +297,7 @@ export function Reader() {
   const lastColorRef = useRef<AnnotationColor>('yellow')
   /** 本次划词已创建过批注的 span key → annotation id，避免连续换色/线型时重复新建 */
   const annotatedKeysRef = useRef<Map<string, string>>(new Map())
+  const [bookmarkBusy, setBookmarkBusy] = useState(false)
   const savingBookmark = useRef(false)
 
   /* ---------------- 默写状态 ---------------- */
@@ -350,7 +347,8 @@ export function Reader() {
   const maxTextWidth = Math.min(800, COLUMN_EM[prefs.margin] * prefs.fontSize)
   const [avail, setAvail] = useState({ w: 0, h: 0, top: 16 })
   const contentW = Math.min(maxTextWidth, Math.max(0, avail.w - padX * 2))
-  const pageH = Math.max(prefs.fontSize * prefs.lineHeight + 1, avail.h - avail.top - PAGE_BOTTOM - PAGE_SAFETY - NAV_RESERVE)
+  const [layoutProgress, setLayoutProgress] = useState<number | null>(null)
+  const pageH = Math.max(prefs.fontSize * prefs.lineHeight + 1, avail.h - 2 * avail.top - NAV_RESERVE - 1)
   // 《平面国》的扉页是等宽字符画，始终完整保留在同一页。原文和持久化的段落坐标不变。
   const hasFrontispiece = doc?.source_site==='gutenberg' && doc.source_id==='201' &&
     paragraphs[2]?.replace(/\s+/g,' ')===flatlandTitle.replace(/\s+/g,' ')
@@ -407,9 +405,12 @@ export function Reader() {
     loadAnnotations()
   }, [loadAnnotations])
 
+  const toastTimer = useRef<number>()
+  useEffect(() => () => window.clearTimeout(toastTimer.current), [])
   function showToast(msg: string) {
+    window.clearTimeout(toastTimer.current)
     setToast(msg)
-    window.setTimeout(() => setToast(''), 2000)
+    toastTimer.current = window.setTimeout(() => setToast(''), 2400)
   }
 
   const docLang: LangKind = useMemo(() => detectLanguage(doc?.content ?? ''), [doc?.content])
@@ -420,7 +421,7 @@ export function Reader() {
     if (!el) return
     const read = () => {
       const w = el.clientWidth, h = el.clientHeight
-      const top = w >= 700 && h >= 540 ? 32 : 16
+      const top = h < 540 ? 12 : w >= 700 ? 32 : 16
       setAvail(prev => prev.w === w && prev.h === h && prev.top === top ? prev : { w, h, top })
     }
     read()
@@ -434,6 +435,7 @@ export function Reader() {
     const probe = measureRef.current
     const stage = stageRef.current
     if (!probe || !stage || contentW <= 0 || avail.h <= 0 || paragraphs.length === 0) {
+      setLayoutProgress(null)
       setFitPages(null)
       return
     }
@@ -455,14 +457,33 @@ export function Reader() {
       last = { para, start, end, height }
       return height
     }
-    const pages = packByHeight(paragraphs, heightOf, pageH)
-    probe.textContent = ''
-    const oldPage = doc?.last_page ?? doc?.dictation?.page ?? 0
-    const previous = positionRef.current
-    const anchor = previous && previous.id === doc?.id ? previous :
-      doc?.last_position ?? fallbackPages[oldPage]?.frags[0]
-    setPage(pageForPosition(pages, anchor ?? { para: -1, start: 0 }, oldPage))
-    setFitPages(pages)
+    const steps = paginateSteps(paragraphs, heightOf, pageH)
+    let timer = 0
+    setLayoutProgress(0)
+    function measureBatch() {
+      const deadline = performance.now() + 9
+      let result = steps.next()
+      while (!result.done && performance.now() < deadline) result = steps.next()
+      if (!result.done) {
+        setLayoutProgress(Math.min(99, Math.floor(100 * result.value / paragraphs.length)))
+        timer = window.setTimeout(measureBatch, 0)
+        return
+      }
+      const pages = result.value
+      probe!.textContent = ''
+      const oldPage = doc?.last_page ?? doc?.dictation?.page ?? 0
+      const previous = positionRef.current
+      const anchor = previous && previous.id === doc?.id ? previous :
+        doc?.last_position ?? fallbackPages[oldPage]?.frags[0]
+      setPage(pageForPosition(pages, anchor ?? { para: -1, start: 0 }, oldPage))
+      setFitPages(pages)
+      setLayoutProgress(null)
+    }
+    timer = window.setTimeout(measureBatch, 0)
+    return () => {
+      window.clearTimeout(timer)
+      probe.textContent = ''
+    }
   }, [
     paragraphs,
     doc?.id,
@@ -990,7 +1011,10 @@ export function Reader() {
     const tag = lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en-US' : undefined
     clearSelection()
     setPopup(null)
-    void speakFocused(popup.text, false, undefined, tag)
+    showToast('正在准备朗读…')
+    void speakFocused(popup.text, false, undefined, tag, () => showToast('正在朗读…')).then(ok => {
+      if (!ok) showToast('无法朗读，请检查系统语音包或换用系统浏览器')
+    }).catch(() => showToast('朗读失败，请重试'))
   }
 
   async function handleAnnotate(style: AnnotationStyle, color: AnnotationColor) {
@@ -1085,6 +1109,7 @@ export function Reader() {
   async function toggleBookmark() {
     if (!doc || savingBookmark.current || mapOpen) return
     savingBookmark.current = true
+    setBookmarkBusy(true)
     try {
       if (pageBookmark) {
         await deleteBookmark(pageBookmark.id)
@@ -1099,6 +1124,7 @@ export function Reader() {
       showToast('书签未能保存，请重试')
     } finally {
       savingBookmark.current = false
+      setBookmarkBusy(false)
     }
   }
 
@@ -1295,7 +1321,9 @@ export function Reader() {
     return (
       <article
         className="reader-page mx-auto w-full space-y-4"
-        style={{ ...columnStyle, paddingBottom: PAGE_BOTTOM }}
+        style={{ ...columnStyle, paddingTop: avail.top + (i < pages.length - 1 && pg.usedHeight
+          ? Math.max(0, (pageH - pg.usedHeight) / 2) : 0),
+          paddingBottom: NAV_RESERVE + avail.top }}
       >
         {pg.frags.map((f) => renderFragment(f, pageAnns))}
       </article>
@@ -1701,6 +1729,7 @@ export function Reader() {
           bookmarks,
           pageBookmark,
           paraPreview: (p) => paragraphs[p]?.slice(0, 24) ?? `第 ${page + 1} 页`,
+          bookmarkBusy,
           onToggleBookmark: () => void toggleBookmark(),
           onJumpPage: (p) => gotoPage(p),
           onRemoveBookmark: (id) => void deleteBookmark(id),
@@ -1912,6 +1941,14 @@ export function Reader() {
         />
       ) : null}
 
+      {layoutProgress !== null && (
+        <div role="status" className="pointer-events-none fixed inset-x-0 top-16 z-[120] flex justify-center">
+          <span className="flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm shadow-lg">
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+            正在排版 {layoutProgress}%
+          </span>
+        </div>
+      )}
       {toast && (
         <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-6">
           <div className="rounded-full bg-foreground/90 px-4 py-2 text-center text-xs text-background shadow-soft">

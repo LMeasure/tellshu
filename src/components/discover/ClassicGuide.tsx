@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Bookmark, ExternalLink } from 'lucide-react'
+import { ArrowLeft, Bookmark, ExternalLink, LoaderCircle } from 'lucide-react'
 import { authorFor, guideFor, levels } from '@/domain/classicReading'
 import books from '@/data/classics.json'
 import samples from '@/data/classicSamples.json'
@@ -96,8 +96,12 @@ export default function ClassicDetails({reading, onClose, onShelfChanged}: {read
       </nav>
       {temporary && <p role="status">想读记录仅在当前会话保留。</p>}
       <header className={book?'book-profile':'book-profile local-profile'}>
-        {book && <button className="profile-cover" aria-busy={pending===book.id}
-          aria-label={'打开《'+title+'》正文'} onClick={open}><EditionCover book={book}/></button>}
+        {book && <button className="profile-cover" disabled={pending===book.id} aria-busy={pending===book.id}
+          aria-label={'打开《'+title+'》正文'} onClick={open}><EditionCover book={book}/>
+          {pending===book.id && <span className="cover-loading" role="status">
+            <LoaderCircle size={18}/><span className="sr-only">正在打开正文</span>
+          </span>}
+        </button>}
         <div className="min-w-0">
           <h1 tabIndex={-1}>{title}</h1>
           {book?.title && book.title!==title && <p className="profile-title" lang="en">{book.title}</p>}
