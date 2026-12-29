@@ -40,6 +40,7 @@ interface Props {
   gesturesDisabled?: boolean
   /** 动画提交 & scroll 模式滚动反算都会回调 */
   onPage: (page: number) => void
+  onReadingScroll?: () => void
   /** 点击中间 1/2 区域（呼出工具栏） */
   onTapCenter: () => void
   /** 渲染第 i 页内容（分页模式） */
@@ -64,6 +65,7 @@ export function PageFlipContainer({
   pageCount,
   gesturesDisabled = false,
   onPage,
+  onReadingScroll,
   onTapCenter,
   renderPage,
   renderScroll,
@@ -78,6 +80,7 @@ export function PageFlipContainer({
   const scrollerRef = useRef<HTMLDivElement>(null)
   /** scroll 模式：最近一次由滚动反算出的页码（避免 page prop 回流触发 scrollTo 循环） */
   const lastCalcRef = useRef(page)
+  const requestedScrollTop = useRef<number | null>(null)
 
   /* ---------------- slide 模式：三页轨道 + 跟手拖动 ---------------- */
   const slideStageRef = useRef<HTMLDivElement>(null)
@@ -176,6 +179,7 @@ export function PageFlipContainer({
         lastCalcRef.current = clamped
         const ratio = pageCount <= 1 ? 0 : clamped / (pageCount - 1)
         el.scrollTop = ratio * (el.scrollHeight - el.clientHeight)
+        requestedScrollTop.current = el.scrollTop
       },
     }),
     [pageCount],
@@ -361,6 +365,10 @@ export function PageFlipContainer({
     if (pageMode !== 'scroll') return
     const el = scrollerRef.current
     if (!el || pageCount <= 1) return
+    const requested = requestedScrollTop.current
+    requestedScrollTop.current = null
+    if (requested !== null && Math.abs(requested - el.scrollTop) < 1) return
+    onReadingScroll?.()
     const max = el.scrollHeight - el.clientHeight
     const ratio = max > 0 ? el.scrollTop / max : 0
     const calc = Math.max(0, Math.min(pageCount - 1, Math.round(ratio * (pageCount - 1))))

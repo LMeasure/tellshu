@@ -102,12 +102,13 @@ export async function speakFocused(
   rate?: number,
   lang?: string,
   onSpeechStart?: () => void,
+  onLocalSpeech?: () => void,
 ): Promise<boolean> {
   if (!isSpeechSupported() || !text) return false
   audioBus.claim(oneShotHolder)
   try {
     let failed = false
-    await speechService.speakAsync(text, { slow, rate, lang, onSpeechStart, onSpeechError: () => { failed = true } })
+    await speechService.speakAsync(text, { slow, rate, lang, onSpeechStart, onLocalSpeech, onSpeechError: () => { failed = true } })
     return !failed
   } finally {
     audioBus.release(oneShotHolder)

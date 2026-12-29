@@ -10,6 +10,7 @@
  * `speechService.isRecognitionSupported()`。
  */
 
+import { canUseLocalEnglish } from './localEnglish'
 import { webSpeechService } from './web'
 import { noopSpeechService } from './noop'
 import type { SpeechService } from './types'
@@ -22,7 +23,7 @@ function pickDriver(): SpeechService {
     typeof window !== 'undefined' &&
     'speechSynthesis' in window &&
     typeof window.SpeechSynthesisUtterance === 'function'
-  return hasSynthesis ? webSpeechService : noopSpeechService
+  return hasSynthesis || canUseLocalEnglish() ? webSpeechService : noopSpeechService
 }
 
 export const speechService: SpeechService = pickDriver()

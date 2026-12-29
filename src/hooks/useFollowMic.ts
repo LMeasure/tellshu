@@ -22,7 +22,7 @@ import { useAppStore } from '@/store/useAppStore'
  * 状态不进 store：跟读是瞬时交互，不跨页保留。
  */
 
-export type FollowPhase = 'idle' | 'recognizing' | 'recording' | 'replaying'
+export type FollowPhase = 'idle' | 'starting' | 'stopping' | 'recognizing' | 'recording' | 'replaying'
 
 let activeMic: symbol | null = null
 
@@ -37,6 +37,7 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
 
   const accent = useAppStore((s) => s.settings.accent)
   const [phase, setPhase] = useState<FollowPhase>('idle')
+  const [hasRecording, setHasRecording] = useState(false)
   const [msg, setMsg] = useState('')
   const sessionRef = useRef<RecordingSession | null>(null)
   /** 上一次录音的产物（用于手动重听） */
@@ -46,26 +47,15 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
     setPhase('idle')
     setMsg('')
     lastRecordingRef.current = null
+    setHasRecording(false)
+    recognitionFailed.current = false
     setHeardText('')
     return () => {
       controller.current?.abort()
       if (activeMic === owner.current) activeMic = null
       sessionRef.current?.dispose()
       sessionRef.current = null
-      // 清理回放资源（避免 ObjectURL 泄漏 + audioBus 残留挂起）
-      if (replayAudioRef.current) {
-        try {
-          replayAudioRef.current.pause()
-        } catch {
-          /* 已停止 */
-        }
-      }
-      if (replayHolderRef.current) {
-        audioBus.release(replayHolderRef.current)
-      }
-      if (replayUrlRef.current) {
-        URL.revokeObjectURL(replayUrlRef.current)
-      }
+      cleanupReplay()
     }
   }, [targetKey])
 
@@ -96,16 +86,19 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
       audioBus.claim(holder)
       setPhase('replaying')
       audio.onended = () => {
+        if (replayAudioRef.current !== audio) return
         cleanupReplay()
         setPhase('idle')
         setMsg('回放完成')
       }
       audio.onerror = () => {
+        if (replayAudioRef.current !== audio) return
         cleanupReplay()
         setPhase('idle')
         setMsg('录音回放失败（浏览器不支持该音频格式）')
       }
       void audio.play().catch(() => {
+        if (replayAudioRef.current !== audio) return
         cleanupReplay()
         setPhase('idle')
         setMsg('录音回放失败，可能浏览器限制了自动播放')
@@ -121,6 +114,7 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
   function cleanupReplay() {
     if (replayAudioRef.current) {
       try {
+        replayAudioRef.current.onended = replayAudioRef.current.onerror = null
         replayAudioRef.current.pause()
       } catch {
         /* 已停止 */
@@ -139,10 +133,10 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
 
   /** 手动重听上一次录音 */
   const replayLastRecording = useCallback(() => {
-    if (lastRecordingRef.current) {
+    if (phase === 'idle' && !activeMic && lastRecordingRef.current) {
       playRecording(lastRecordingRef.current)
     }
-  }, [playRecording])
+  }, [phase, playRecording])
 
   /** 无识别时只回放真实录音。 */
   const stopRecording = useCallback(async () => {
@@ -152,12 +146,14 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
       return
     }
     try {
+      setPhase('stopping')
       const rec = await s.stop()
       if (sessionRef.current !== s) return
       setPhase('idle')
       setMsg(rec.blob?.size ? '录了 ' + formatSeconds(rec.durationMs) + '，正在回放你的录音…' : '未录到声音，请重试')
       if (rec.blob && rec.blob.size > 0) {
         lastRecordingRef.current = rec
+        setHasRecording(true)
         playRecording(rec)
       }
     } catch {
@@ -175,7 +171,7 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
 
   /** 点一下开始 / 再点一下结束 */
   const toggle = useCallback(
-    async (target: string) => {
+    async (target: string, recordOnly = false) => {
       const text = (target ?? '').trim()
       if (!text) return
       // 回放中点一下 → 停止回放（不开始新录音，避免抢麦）
@@ -185,8 +181,13 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
         setMsg('')
         return
       }
-      // 识别进行中点不动：这时没有 MediaRecorder 会话，只能等它自己结束
-      if (phase === 'recognizing') return
+      if (phase === 'starting' || phase === 'stopping') return
+      if (phase === 'recognizing') {
+        controller.current?.abort()
+        if (activeMic === owner.current) activeMic = null
+        setPhase('idle')
+        return
+      }
       if (phase === 'recording') {
         await stopRecording()
         return
@@ -202,7 +203,7 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
       const task = new AbortController()
       controller.current = task
       // 路线一：能识别就走真实比对（不碰 MediaRecorder）
-      if (isRecognitionSupported() && !recognitionFailed.current) {
+      if (isRecognitionSupported() && !recordOnly && !recognitionFailed.current) {
         setPhase('recognizing')
         try {
           const heard = await listen({ lang: accent, signal: task.signal })
@@ -225,7 +226,7 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
         }
         return
       }
-      // 路线二：不能识别 → 真录音 + 模拟分
+      // 用户主动录音或无法识别时，仅保存真实音频供回听。
       if (!isRecordingSupported()) {
         activeMic = null
         // 检测夸克/UC 浏览器，给出针对性提示（不是 HTTPS 问题而是浏览器内核限制）
@@ -238,7 +239,9 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
         )
         return
       }
+      setPhase('starting')
       const session = recordingService.createSession()
+      sessionRef.current = session
       try {
         await session.start()
         if (task.signal.aborted) { session.dispose(); return }
@@ -248,11 +251,13 @@ export function useFollowMic(onScore: (score: number, real: boolean) => void, ta
         session.dispose()
         if (task.signal.aborted) return
         activeMic = null
-        setMsg(err instanceof Error ? err.message : '打不开麦克风')
+        sessionRef.current = null
+        setPhase('idle')
+        setMsg(err instanceof Error && err.name === 'NotAllowedError' ? '请允许麦克风权限后再试' : '无法启动录音，请检查麦克风和浏览器权限')
       }
     },
     [accent, phase, stopRecording],
   )
 
-  return { phase, msg, heardText, toggle, clearMsg: () => setMsg(''), replayLastRecording }
+  return { phase, msg, heardText, toggle, hasRecording, canScore: isRecognitionSupported() && !recognitionFailed.current, clearMsg: () => setMsg(''), replayLastRecording }
 }

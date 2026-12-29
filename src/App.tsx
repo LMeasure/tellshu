@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { prefetchLookupData } from '@/data/prefetchLookup'
 import { AppShell } from '@/components/layout/AppShell'
 import { useAppStore } from '@/store/useAppStore'
@@ -31,6 +31,32 @@ import { DictIngest } from '@/pages/DictIngest'
 
 const ClassicDetails = lazy(() => import('@/components/discover/ClassicGuide'))
 
+// 系统和网页播放器都不可用时，保留本次英文合成结果供用户主动下载。
+function SpeechRecovery() {
+  const [url, setUrl] = useState('')
+  const location = useLocation()
+  useEffect(() => {
+    const show = (event: Event) => {
+      const blob = (event as CustomEvent).detail
+      if (blob instanceof Blob) setUrl(URL.createObjectURL(blob))
+    }
+    window.addEventListener('reader-audio-unavailable', show)
+    return () => window.removeEventListener('reader-audio-unavailable', show)
+  }, [])
+  useEffect(() => { setUrl('') }, [location.key])
+  useEffect(() => {
+    if (!url) return
+    const timer = window.setTimeout(() => setUrl(''), 60000)
+    return () => { window.clearTimeout(timer); URL.revokeObjectURL(url) }
+  }, [url])
+  if (!url) return null
+  return <aside role="status" className="fixed inset-x-3 top-12 z-[150] mx-auto flex max-w-md items-center gap-3 rounded-xl bg-card p-3 text-sm shadow-lg">
+    <span>浏览器无法播放英文语音</span>
+    <a className="ml-auto shrink-0 text-primary underline" href={url} download="shushu-english.wav">下载语音</a>
+    <button type="button" className="shrink-0 p-2" onClick={() => setUrl('')}>关闭</button>
+  </aside>
+}
+
 export default function App() {
   const darkMode = useAppStore((s) => s.settings.darkMode)
 
@@ -44,6 +70,8 @@ export default function App() {
   }, [])
 
   return (
+    <>
+    <SpeechRecovery />
     <Routes>
       {/* 前置门：启动 / 登录（Phase 0 mock 游客） */}
       <Route path="/start" element={<StartLogin />} />
@@ -231,5 +259,6 @@ export default function App() {
 
       <Route path="*" element={<Navigate to="/start" replace />} />
     </Routes>
+    </>
   )
 }

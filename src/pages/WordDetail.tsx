@@ -35,6 +35,7 @@ import { ExampleRow } from '@/components/word/ExampleRow'
 import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import { WordPopover } from '@/components/word/WordPopover'
 import { DictSenseSection } from '@/components/dict/DictSenseSection'
+import { FollowButtons } from '@/components/word/FollowButtons'
 import { useFollowMic } from '@/hooks/useFollowMic'
 import {
   IconBack,
@@ -956,14 +957,15 @@ export function WordDetail() {
 
         {speechHint && <p role="status" className="text-xs">{speechHint}</p>}
         {/* 图标按钮组：只有图标（需求 3）+ 连续播放（需求 4） */}
-        <div className="mt-2 flex items-center gap-2">
+        <div className="mt-2 flex flex-wrap items-center gap-2">
           <IconAction
             label="朗读这个单词"
-            busy={playingWord}
+            busy={playingWord || wordMic.phase !== 'idle'}
             onClick={async () => {
               setPlayingWord(true)
               setSpeechHint('')
-              const ok = await speakFocused(word?.word ?? target, slow, undefined, accent).catch(() => false)
+              const ok = await speakFocused(word?.word ?? target, slow, undefined, accent,
+                () => setSpeechHint(''), () => setSpeechHint('正在加载本地英语语音…')).catch(() => false)
               setPlayingWord(false)
               if (!ok) setSpeechHint('无法朗读，请检查系统英语语音包或换用系统浏览器')
             }}
@@ -971,37 +973,7 @@ export function WordDetail() {
             {playingWord ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <Volume2 className="h-[18px] w-[18px]" />}
           </IconAction>
 
-          <IconAction
-            label={
-              wordMic.phase === 'recording'
-                ? '停止录音并回听'
-                : wordMic.phase === 'recognizing'
-                  ? '正在识别'
-                  : wordMic.phase === 'replaying'
-                    ? '停止回放'
-                    : '跟读这个单词并评分'
-            }
-            onClick={() => void wordMic.toggle(word?.word ?? target)}
-            className={cn(
-              wordMic.phase === 'recording'
-                ? 'bg-destructive text-white'
-                : wordMic.phase === 'recognizing'
-                  ? 'bg-primary text-white'
-                  : wordMic.phase === 'replaying'
-                    ? 'bg-primary text-white'
-                    : '',
-            )}
-          >
-            {wordMic.phase === 'recognizing' ? (
-              <Loader2 className="h-[18px] w-[18px] animate-spin" />
-            ) : wordMic.phase === 'recording' ? (
-              <Square className="h-4 w-4" />
-            ) : wordMic.phase === 'replaying' ? (
-              <Volume2 className="h-[18px] w-[18px]" />
-            ) : (
-              <Mic className="h-[18px] w-[18px]" />
-            )}
-          </IconAction>
+          <FollowButtons mic={wordMic} text={word?.word ?? target} disabled={playingWord} onBegin={() => setSpeechHint('')} />
 
           <IconAction
             label={seqPlaying ? '停止连续播放' : '连续朗读全部例句'}

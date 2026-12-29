@@ -30,6 +30,7 @@ export interface SpeakOptions {
   natural?: boolean
   onSpeechError?: () => void
   onSpeechStart?: () => void
+  onLocalSpeech?: () => void
 }
 
 /** 一次跟读识别。onPartial 用于实时显示中间结果。 */
