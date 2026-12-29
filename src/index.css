@@ -413,8 +413,8 @@
   from { transform: translateX(0); }
   to { transform: translateX(100%); }
 }
-.pf-cover-in { animation: pf-cover-in 0.32s cubic-bezier(0.25, 0.8, 0.35, 1) both; box-shadow: -8px 0 24px rgb(0 0 0 / 0.18); z-index: 2; }
-.pf-cover-out { animation: pf-cover-out 0.32s cubic-bezier(0.25, 0.8, 0.35, 1) both; box-shadow: -8px 0 24px rgb(0 0 0 / 0.18); z-index: 2; }
+.pf-cover-in { animation: pf-cover-in 0.22s cubic-bezier(0.25, 0.8, 0.35, 1) both; box-shadow: -8px 0 24px rgb(0 0 0 / 0.18); z-index: 2; }
+.pf-cover-out { animation: pf-cover-out 0.22s cubic-bezier(0.25, 0.8, 0.35, 1) both; box-shadow: -8px 0 24px rgb(0 0 0 / 0.18); z-index: 2; }
 /* 仿书本：当前页绕左缘翻出（3D），下一页在底下露出 */
 @keyframes pf-book-next {
   from { transform: rotateY(0deg); }
@@ -425,8 +425,8 @@
   to { transform: rotateY(0deg); }
 }
 .pf-book-stage { perspective: 1600px; }
-.pf-book-next { animation: pf-book-next 0.4s ease-in-out both; transform-origin: left center; transform-style: preserve-3d; z-index: 2; backface-visibility: hidden; }
-.pf-book-prev { animation: pf-book-prev 0.4s ease-in-out both; transform-origin: left center; transform-style: preserve-3d; z-index: 2; }
+.pf-book-next { animation: pf-book-next 0.29s ease-in-out both; transform-origin: left center; transform-style: preserve-3d; z-index: 2; backface-visibility: hidden; }
+.pf-book-prev { animation: pf-book-prev 0.29s ease-in-out both; transform-origin: left center; transform-style: preserve-3d; z-index: 2; }
 /* 系统减少动态效果：翻页直接切换 */
 @media (prefers-reduced-motion: reduce) {
   .pf-cover-in, .pf-cover-out, .pf-book-next, .pf-book-prev {
@@ -572,4 +572,23 @@ input[type='range'].tick-range::-moz-range-thumb {
   background-repeat: repeat-x;
   background-position: 0 100%;
   padding-bottom: 2px;
+}
+
+
+/* 即时按压反馈，保持控件的布局、手势和已有 transform 不变。 */
+@layer base {
+  :where(button, a[href], [role="button"]) {
+    touch-action: manipulation;
+  }
+  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+    opacity: .78;
+  }
+  :where(button, [role="button"])[aria-busy="true"] {
+    cursor: progress;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+      scale: .98;
+    }
+  }
 }

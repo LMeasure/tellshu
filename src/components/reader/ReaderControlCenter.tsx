@@ -279,14 +279,20 @@ function ProgressPanel({ page, pageCount, onGoto }: ProgressPanelProps) {
 
   function onDown(e: React.PointerEvent) {
     e.stopPropagation()
+    if (draggingRef.current || !e.isPrimary || e.button !== 0) return
     draggingRef.current = { x: e.clientX, page }
+    let last = page
     const move = (ev: PointerEvent) => {
       const d = draggingRef.current
-      if (!d) return
+      if (!d || ev.pointerId !== e.pointerId) return
       const delta = Math.round((ev.clientX - d.x) / 22)
-      onGoto(clamp(d.page + delta))
+      const next = clamp(d.page + delta)
+      if (next === last) return
+      last = next
+      onGoto(next)
     }
-    const up = () => {
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== e.pointerId) return
       draggingRef.current = null
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', up)

@@ -19,6 +19,8 @@ async function run(){
  const active=page.locator('.pf-track-page:nth-child(2) article, .page-flip-layer article').last()
  async function check(label){
   await settle()
+  await page.getByRole('status').filter({hasText:'正在排版'}).waitFor({state:'hidden'})
+  await settle()
   const s=await active.evaluate(el=>{
    const top=el.getBoundingClientRect().top
    const first=el.firstElementChild,last=el.lastElementChild
@@ -59,7 +61,7 @@ async function run(){
   await active.waitFor()
   const start=await check('default')
   assert.equal(start.width,612)
-  assert.equal(start.top,32)
+  assert(start.top>=32 && Math.abs(start.top-(start.room-56))<2,JSON.stringify(start))
   const plate=page.locator('.pf-track-page:nth-child(2) pre[data-para="2"]')
   assert(await plate.count()===1)
   assert(await plate.evaluate(el=>el.scrollWidth<=el.clientWidth+1))

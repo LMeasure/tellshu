@@ -32,11 +32,21 @@ export function isGestureShieldTarget(target: EventTarget | null): boolean {
  * 在捕获阶段吞掉紧接着的这一下。
  */
 export function swallowFollowingClick(): void {
-  const swallow = (ev: Event) => {
+  // 只拦截本次手势补发的 click。新的按下或键盘激活不属于这次关闭。
+  const clear = () => {
+    window.clearTimeout(timer)
+    window.removeEventListener('click', swallow, true)
+    window.removeEventListener('pointerdown', clear, true)
+    window.removeEventListener('keydown', clear, true)
+  }
+  const swallow = (ev: MouseEvent) => {
+    clear()
+    if (ev.detail === 0) return
     ev.stopPropagation()
     ev.preventDefault()
-    window.removeEventListener('click', swallow, true)
   }
+  const timer = window.setTimeout(clear, 400)
   window.addEventListener('click', swallow, true)
-  window.setTimeout(() => window.removeEventListener('click', swallow, true), 400)
+  window.addEventListener('pointerdown', clear, true)
+  window.addEventListener('keydown', clear, true)
 }
