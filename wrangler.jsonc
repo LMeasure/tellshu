@@ -4,5 +4,13 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "tallshu.com/*",
+      "zone_name": "tallshu.com"
+    }
+  ]
 }
