@@ -11,6 +11,10 @@
     {
       "pattern": "tallshu.com/*",
       "zone_name": "tallshu.com"
+    },
+    {
+      "pattern": "www.tallshu.com/*",
+      "zone_name": "tallshu.com"
     }
   ]
 }
