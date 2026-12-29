@@ -53,7 +53,8 @@ import { detectBilingual, detectLanguage, type LangKind } from '@/lib/textLang'
 import { createRecorderSession, isRecordingSupported, fmtDuration, recitationTitle } from '@/lib/recorder'
 import type { RecordingSession } from '@/services/recording'
 import { paginate } from '@/lib/paging'
-import { paginateSteps, pageContains, pageForPosition, paraToPageMap, wholeParaPages, type FitPage } from '@/lib/fitPaging'
+import { bookMetrics, bookParagraphs, FONT_STACKS, hasTitlePlate, layoutBook, NAV_RESERVE, stageTop } from '@/lib/bookLayout'
+import { pageContains, pageForPosition, paraToPageMap, wholeParaPages, type FitPage } from '@/lib/fitPaging'
 import {
   DEFAULT_MASK_CONFIG,
   buildMaskPlan,
@@ -124,20 +125,6 @@ function unitLabel(lang: LangKind, n: number): string {
   return `${n} ${lang === 'zh' ? '字' : lang === 'en' ? '词' : '字词'}`
 }
 
-const FONT_STACKS: Record<ReaderPrefs['fontFamily'], string> = {
-  kai: '"Kaiti SC", KaiTi, STKaiti, "Noto Serif SC", serif',
-  sans: 'system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
-  serif: '"Songti SC", SimSun, "Noto Serif SC", Georgia, serif',
-}
-
-/** 窄屏按边距排版，宽屏再限制每行字数。测量和展示共用同一组尺寸。 */
-const MARGIN_PX: Record<ReaderPrefs['margin'], number> = { sm: 16, md: 24, lg: 32 }
-const COLUMN_EM: Record<ReaderPrefs['margin'], number> = { sm: 41, md: 36, lg: 31 }
-/** 底部导航栏高度（h-14 = 56px）：分页预算预留，严防导航栏弹出时遮挡末行文字 */
-const NAV_RESERVE = 56
-/** 首行缩进宽度（与 tailwind indent-8 = 2rem 一致） */
-const INDENT_PX = 32
-
 function IconAction({
   label,
   onClick,
@@ -206,7 +193,6 @@ export function Reader() {
   const location = useLocation()
   const rootRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
-  const measureRef = useRef<HTMLDivElement>(null)
   const flipRef = useRef<PageFlipHandle>(null)
 
   const speechRate = useAppStore((s) => s.settings.speechRate)
@@ -332,14 +318,7 @@ export function Reader() {
   const [recError, setRecError] = useState('')
 
   /* ---------------- 分页（按真实高度） ---------------- */
-  const paragraphs = useMemo(
-    () =>
-      (doc?.content ?? '')
-        .split(/\n+/)
-        .map((s) => s.trim())
-        .filter(Boolean),
-    [doc?.content],
-  )
+  const paragraphs = useMemo(() => bookParagraphs(doc?.content ?? ''), [doc?.content])
 
   const relations = useMemo(() => relationshipMap(doc, paragraphs),
     [doc?.id, doc?.chapters, doc?.type, doc?.source_id, doc?.source_site, paragraphs])
@@ -354,16 +333,12 @@ export function Reader() {
     setPop(null)
     navigate('#relationships', {state:{fromPage:true}})
   }
-  const padX = MARGIN_PX[prefs.margin]
-  const maxTextWidth = Math.min(800, COLUMN_EM[prefs.margin] * prefs.fontSize)
   const [avail, setAvail] = useState({ w: 0, h: 0, top: 16 })
-  const contentW = Math.min(maxTextWidth, Math.max(0, avail.w - padX * 2))
-  const [layoutProgress, setLayoutProgress] = useState<number | null>(null)
-  const pageH = Math.max(prefs.fontSize * prefs.lineHeight + 1, avail.h - 2 * avail.top - NAV_RESERVE - 1)
-  // 《平面国》的扉页是等宽字符画，始终完整保留在同一页。原文和持久化的段落坐标不变。
-  const hasFrontispiece = doc?.source_site==='gutenberg' && doc.source_id==='201' &&
-    paragraphs[2]?.replace(/\s+/g,' ')===flatlandTitle.replace(/\s+/g,' ')
-  const plateSize = Math.min(14,contentW/41,pageH/22)
+  const metrics = useMemo(() => bookMetrics(prefs, avail.w, avail.h),
+    [prefs.margin, prefs.fontSize, prefs.lineHeight, avail.w, avail.h])
+  const { padX, maxTextWidth, contentW, pageH, plateSize, paperWidth } = metrics
+  const hasFrontispiece = hasTitlePlate(doc, paragraphs)
+  const [layoutReady, setLayoutReady] = useState(false)
   const columnStyle = {
     maxWidth: maxTextWidth + padX * 2,
     paddingInline: padX,
@@ -432,7 +407,7 @@ export function Reader() {
     if (!el) return
     const read = () => {
       const w = el.clientWidth, h = el.clientHeight
-      const top = h < 540 ? 12 : w >= 700 ? 32 : 16
+      const top = stageTop(w, h)
       setAvail(prev => prev.w === w && prev.h === h && prev.top === top ? prev : { w, h, top })
     }
     read()
@@ -441,82 +416,26 @@ export function Reader() {
     return () => ro.disconnect()
   }, [doc?.id])
 
-  // 按真实高度分页：测量探针与正文同字号/行距/字体/宽度（字体就绪后重测一次）
+  // 入架预排与打开后的阅读共用任务。尺寸或偏好变化时，旧任务不能覆盖新页。
   useLayoutEffect(() => {
-    const probe = measureRef.current
-    const stage = stageRef.current
-    if (!probe || !stage || contentW <= 0 || avail.h <= 0 || paragraphs.length === 0) {
-      setLayoutProgress(null)
-      setFitPages(null)
-      return
-    }
-    // 一页一屏：总可用高度扣除上下内边距 + 安全余量 + 底部导航栏高度
-    // （导航栏为 fixed 浮层，弹出时会盖住底部，故分页末行必须预留其高度，严禁被遮挡/截断）
-    probe.style.width = `${contentW}px`
-    probe.style.fontSize = `${prefs.fontSize}px`
-    probe.style.lineHeight = String(prefs.lineHeight)
-    probe.style.fontFamily = FONT_STACKS[prefs.fontFamily]
-    let last = { para: -1, start: 0, end: 0, height: 0 }
-    const heightOf = (para: number, start: number, end: number) => {
-      if (hasFrontispiece && para===2) return plateSize * 22
-      if (para === last.para && start === last.start && end === last.end) return last.height
-      probe.style.textIndent = prefs.indent && start === 0 ? `${INDENT_PX}px` : '0'
-      // 必须测量**真实渲染出来的字符串**：正文按分句渲染、句间以一个空格拼接
-      const raw = (paragraphs[para] ?? '').slice(start, end)
-      probe.textContent = `${splitSentences(raw, { crossLanguage: true }).join(' ')} `
-      const height = probe.getBoundingClientRect().height
-      last = { para, start, end, height }
-      return height
-    }
-    const steps = paginateSteps(paragraphs, heightOf, pageH)
-    let timer = 0
-    let nextIndicator = 0
-    setLayoutProgress(0)
-    function measureBatch() {
-      const deadline = performance.now() + 6
-      let result = steps.next()
-      while (!result.done && performance.now() < deadline) result = steps.next()
-      if (!result.done) {
-        if (performance.now() >= nextIndicator) {
-          setLayoutProgress(Math.min(99, Math.floor(100 * result.value / paragraphs.length)))
-          nextIndicator = performance.now() + 100
-        }
-        timer = window.setTimeout(measureBatch, 0)
-        return
-      }
-      const pages = result.value
-      probe!.textContent = ''
-      const oldPage = doc?.last_page ?? doc?.dictation?.page ?? 0
+    setLayoutReady(false)
+    if (!doc || !contentW || !avail.h || !paragraphs.length || !fontsReady) return
+    const task = new AbortController()
+    void layoutBook(doc, paragraphs, prefs, metrics, task.signal).then(pages => {
+      if (task.signal.aborted || !pages.length) return
+      const oldPage = doc.last_page ?? doc.dictation?.page ?? 0
       const previous = positionRef.current
-      const anchor = previous && previous.id === doc?.id ? previous :
-        doc?.last_position ?? fallbackPages[oldPage]?.frags[0]
+      const anchor = previous?.id === doc.id ? previous :
+        doc.last_position ?? fallbackPages[oldPage]?.frags[0]
       setPage(pageForPosition(pages, anchor ?? { para: -1, start: 0 }, oldPage))
       setFitPages(pages)
-      setLayoutProgress(null)
-    }
-    timer = window.setTimeout(measureBatch, 0)
-    return () => {
-      window.clearTimeout(timer)
-      probe.textContent = ''
-    }
-  }, [
-    paragraphs,
-    doc?.id,
-    doc?.last_page,
-    doc?.last_position?.para,
-    doc?.last_position?.start,
-    doc?.dictation?.page,
-    fallbackPages,
-    prefs.fontSize,
-    prefs.lineHeight,
-    prefs.margin,
-    prefs.fontFamily,
-    prefs.indent,
-    contentW,
-    avail.top,
-    avail.h,
-    fontsReady,
-  ])
+      setLayoutReady(true)
+    }).catch(() => {
+      if (!task.signal.aborted) setFitPages(null)
+    })
+    return () => task.abort()
+  }, [paragraphs, doc?.id, doc?.on_shelf, doc?.source_id, doc?.source_site,
+      prefs.fontFamily, prefs.indent, metrics, fontsReady, fallbackPages])
 
   const pages = fitPages && fitPages.length > 0 ? fitPages : fallbackPages
   const pageCount = pages.length
@@ -1475,8 +1394,9 @@ export function Reader() {
       ref={rootRef}
       className={cn('reader-surface flex h-[100dvh] flex-col', doc.type==='book' && 'book-reading', `reader-theme-${prefs.theme}`)}
       data-testid="reader-root"
+      data-layout-ready={layoutReady}
     >
-      <div className={cn('reader-paper', mapOpen && 'map-open')} style={doc.type==='book'?{maxWidth:Math.max(776,maxTextWidth+padX*2+96)}:undefined}>
+      <div className={cn('reader-paper', mapOpen && 'map-open')} style={doc.type==='book'?{maxWidth:paperWidth}:undefined}>
         <BookmarkRibbon marked={!!pageBookmark} scroll={prefs.pageMode==='scroll'}
           enabled={mode==='read' && !mapOpen && location.hash!=='#details' && !panelTab && !popup && !pop &&
             !searchOpen && !thoughtOpen && !translateOpen && !noteDetail}
@@ -1575,7 +1495,6 @@ export function Reader() {
             e.preventDefault()
           }}
         >
-          <div ref={measureRef} className="measure-probe" aria-hidden />
           {mapOpen && relations && <RelationshipPage map={relations}/>}
 
           {mode === 'read' ? (
@@ -2052,14 +1971,6 @@ export function Reader() {
         />
       ) : null}
 
-      {layoutProgress !== null && (
-        <div role="status" className="pointer-events-none fixed inset-x-0 top-16 z-[120] flex justify-center">
-          <span className="flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm shadow-lg">
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-            正在排版 {layoutProgress}%
-          </span>
-        </div>
-      )}
       {toast && (
         <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-6">
           <div className="rounded-full bg-foreground/90 px-4 py-2 text-center text-xs text-background shadow-soft">

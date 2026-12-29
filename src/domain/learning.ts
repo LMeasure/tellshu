@@ -334,6 +334,13 @@ function countWords(text: string): number {
   return en + zh
 }
 
+function scheduleShelfLayout(doc: ReadingDoc) {
+  if (typeof document === 'undefined' || doc.type !== 'book' || !doc.on_shelf || !doc.content) return
+  void Promise.all([import('../lib/bookLayout'), import('../store/useAppStore')])
+    .then(([layout, store]) => layout.prepareShelfBook(doc, store.useAppStore.getState().settings.readerPrefs))
+    .catch(() => { /* 预排不可用时，入架和阅读仍可继续。 */ })
+}
+
 /** 保存一篇导入素材；返回带 id 的记录。已存在同 id 则覆盖更新。 */
 export async function saveReading(input: {
   title: string
@@ -422,6 +429,7 @@ export async function saveReading(input: {
     owner: prev ? normalizeOwner(prev.owner) : owner,
   }
   await T.readings.put(doc)
+  scheduleShelfLayout(doc)
   return doc
 }
 
@@ -503,7 +511,9 @@ export async function isBookShelved(source_site: string, source_id: string): Pro
 export async function setOnShelf(id: string, on_shelf: boolean): Promise<void> {
   const doc = await ownedReading(id, await getCurrentOwner())
   if (!doc) return
-  await T.readings.put({ ...doc, on_shelf })
+  const updated = { ...doc, on_shelf }
+  await T.readings.put(updated)
+  scheduleShelfLayout(updated)
 }
 
 /** 置顶 / 取消置顶（书架多选操作）；返回置顶后的新状态。 */
