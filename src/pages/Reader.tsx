@@ -1,7 +1,7 @@
 import flatlandTitle from '@/data/flatlandFrontispiece.json'
 import { relationshipMap, RelationshipPage } from '@/components/reader/RelationshipPage'
 import { ReaderBookTitle } from '@/components/reader/ReaderBookTitle'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   Network,
@@ -189,6 +189,15 @@ function MemoTimer({
     </button>
   )
 }
+
+type TextChunk = Pick<FitPage, 'frags'>
+const TextBlock = memo(function TextBlock({ chunk, active, render }: {
+  chunk: TextChunk
+  active: string
+  render: (frag: TextChunk['frags'][number], active: string) => React.ReactNode
+}) {
+  return <>{chunk.frags.map(f => render(f, active))}</>
+})
 
 export function Reader() {
   const { id } = useParams()
@@ -459,13 +468,17 @@ export function Reader() {
     }
     const steps = paginateSteps(paragraphs, heightOf, pageH)
     let timer = 0
+    let nextIndicator = 0
     setLayoutProgress(0)
     function measureBatch() {
-      const deadline = performance.now() + 9
+      const deadline = performance.now() + 6
       let result = steps.next()
       while (!result.done && performance.now() < deadline) result = steps.next()
       if (!result.done) {
-        setLayoutProgress(Math.min(99, Math.floor(100 * result.value / paragraphs.length)))
+        if (performance.now() >= nextIndicator) {
+          setLayoutProgress(Math.min(99, Math.floor(100 * result.value / paragraphs.length)))
+          nextIndicator = performance.now() + 100
+        }
         timer = window.setTimeout(measureBatch, 0)
         return
       }
@@ -528,8 +541,8 @@ export function Reader() {
 
   /** 全文搜索索引：按当前分页方案拼每页文本，不额外存一份数据 */
   const pageTexts = useMemo(
-    () => pages.map((pg) => pg.frags.map((f) => paragraphs[f.para] ?? '').join('\n')),
-    [pages, paragraphs],
+    () => searchOpen ? pages.map(pg => pg.frags.map(f => paragraphs[f.para]?.slice(f.start, f.end) ?? '').join('\n')) : [],
+    [searchOpen, pages, paragraphs],
   )
   const searchHits = useMemo(
     () => (searchOpen ? searchPages(pageTexts, searchQuery) : []),
@@ -537,6 +550,20 @@ export function Reader() {
   )
   const basePara = pageParas[0] ?? 0
   const lastPara = pageParas[pageParas.length - 1] ?? 0
+
+  // 连续滑动时合并进度写入。离开、切换书籍或进入后台时立即保存最后位置。
+  const pendingSave = useRef<(() => void) | null>(null)
+  useLayoutEffect(() => {
+    const flush = () => pendingSave.current?.()
+    const onVisibility = () => { if (document.hidden) flush() }
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVisibility)
+      flush()
+    }
+  }, [doc?.id])
 
   useLayoutEffect(() => {
     const first = fitPages?.[page]?.frags[0]
@@ -546,7 +573,14 @@ export function Reader() {
     const saved = prev?.id === doc.id ? prev : doc.last_position
     const { para, start } = saved && pageContains(fitPages[page], saved) ? saved : first
     positionRef.current = { id: doc.id, para, start }
-    void updateReadingPage(doc.id, page, { para, start })
+    const save = () => {
+      if (pendingSave.current !== save) return
+      pendingSave.current = null
+      void updateReadingPage(doc.id, page, { para, start }).catch(() => showToast('阅读进度保存失败'))
+    }
+    pendingSave.current = save
+    const timer = window.setTimeout(save, 180)
+    return () => window.clearTimeout(timer)
   }, [doc?.id, page, fitPages])
 
   useLayoutEffect(() => {
@@ -644,20 +678,25 @@ export function Reader() {
     [pageParagraphs],
   )
 
-  const pageAnns = useMemo(() => {
-    if (annotations === null) return [] as ReadingAnnotation[]
-    return annotations.filter((a) => a.para >= basePara && a.para <= lastPara)
-  }, [annotations, basePara, lastPara])
+  const annotationsByPara = useMemo(() => {
+    const map = new Map<number, ReadingAnnotation[]>()
+    for (const ann of annotations ?? []) {
+      const bucket = map.get(ann.para)
+      if (bucket) bucket.push(ann)
+      else map.set(ann.para, [ann])
+    }
+    return map
+  }, [annotations])
 
   const isBilingual = useMemo(() => detectBilingual(paragraphs), [paragraphs])
 
   const hidden = useMemo(
-    () => buildMaskPlan(pageParagraphs, maskConfig, manualKeys, seed, docLang),
-    [pageParagraphs, maskConfig, manualKeys, seed, docLang],
+    () => mode === 'read' ? new Set<string>() : buildMaskPlan(pageParagraphs, maskConfig, manualKeys, seed, docLang),
+    [mode, pageParagraphs, maskConfig, manualKeys, seed, docLang],
   )
   const slots = useMemo(
-    () => collectSlots(pageParagraphs, hidden, docLang),
-    [pageParagraphs, hidden, docLang],
+    () => mode === 'read' ? [] : collectSlots(pageParagraphs, hidden, docLang),
+    [mode, pageParagraphs, hidden, docLang],
   )
 
   const prefix = `${page}:`
@@ -1198,7 +1237,17 @@ export function Reader() {
    * 坐标：段内偏移以**整段**为准（ann 用整段偏移；片段渲染时平移 -start），
    * `data-para-start` 记下片段起点，selectionCapture 据此还原整段坐标。
    */
-  function renderFragment(frag: { para: number; start: number; end: number }, anns: ReadingAnnotation[]) {
+  // 操作始终使用当前页的听书与查词状态，已排好的正文可以跨页复用。
+  const actions = useRef({ pageParas, replaySentence, toggleListen, openWordPopover, togglePanel, listening })
+  useLayoutEffect(() => {
+    actions.current = { pageParas, replaySentence, toggleListen, openWordPopover, togglePanel, listening }
+  })
+  const activePara = activeKey ? pageParas[Number(activeKey.split(':')[0])] : undefined
+  const activeSentence = activePara === undefined ? '' : activePara + ':' + activeKey.split(':')[1]
+  function highlightFor(chunk: TextChunk) {
+    return activeSentence && chunk.frags.some(f => f.para === activePara) ? activeSentence : ''
+  }
+  const renderFragment = useCallback((frag: TextChunk['frags'][number], highlight: string) => {
     if(hasFrontispiece && frag.para===2) return (
       <pre key="title-plate" data-para={2} data-para-start="0" className="mx-auto w-fit max-w-full"
         style={{fontSize:plateSize,lineHeight:1.2,whiteSpace:'pre',height:plateSize*22}}>{flatlandTitle}</pre>
@@ -1207,8 +1256,7 @@ export function Reader() {
     const text = full.slice(frag.start, frag.end)
     const sents = splitSentences(text, { crossLanguage: true })
     const base = frag.start
-    const pi = pageParas.indexOf(frag.para)
-    const paraAnns = anns.filter((a) => a.para === frag.para)
+    const paraAnns = annotationsByPara.get(frag.para) ?? []
 
     // 句子在片段坐标系中的起始偏移（每句后跟一个空格）
     const sentOffsets: number[] = []
@@ -1229,17 +1277,21 @@ export function Reader() {
         )}
       >
         {sents.map((s, si) => {
-          const active = activeKey === `${pi}:${si}`
+          const active = highlight === `${frag.para}:${si}`
           return (
             <span
               key={`${frag.para}:${frag.start}:${si}`}
               onClick={(e) => {
-                if (active && listening) {
+                if (active && actions.current.listening) {
                   e.stopPropagation()
-                  toggleListen()
+                  actions.current.toggleListen()
                 }
               }}
-              onDoubleClick={() => isSpeechSupported() && replaySentence(pi, si)}
+              onDoubleClick={() => {
+                const current = actions.current
+                const pi = current.pageParas.indexOf(frag.para)
+                if (pi >= 0 && isSpeechSupported()) current.replaySentence(pi, si)
+              }}
               title="双击整句从这句开始朗读"
               className={cn('rounded transition-colors', active ? 'bg-accent/25' : 'hover:bg-secondary/60')}
             >
@@ -1250,7 +1302,7 @@ export function Reader() {
         })}
       </p>
     )
-  }
+  }, [paragraphs, annotationsByPara, docLang, prefs.indent, hasFrontispiece, plateSize])
 
   /** 渲染一句的 token 流，并把划线区间叠到 token 上（区间为整段坐标，渲染时平移 base） */
   function renderTokens(
@@ -1265,7 +1317,7 @@ export function Reader() {
     return tokenize(display, docLang).map((tk, j) => {
       const tokStart = sentOffset + tokAcc
       tokAcc += tk.t.length
-      const ranges = paraAnns
+      const ranges = !paraAnns.length ? [] : paraAnns
         .map((a) => ({ start: a.start - base - tokStart, end: a.end - base - tokStart, ann: a }))
         .filter((r) => r.end > 0 && r.start < tk.t.length)
 
@@ -1296,13 +1348,13 @@ export function Reader() {
         <span
           key={j}
           onClick={(e) => {
-            if (activeSentence && listening) return
+            if (activeSentence && actions.current.listening) return
             e.stopPropagation()
             // 单击英文单词 → 弹出查词窗（查词 + 查看详情入口），与全局体验统一
             if (raw) {
-              openWordPopover(raw, e.currentTarget.getBoundingClientRect())
+              actions.current.openWordPopover(raw, e.currentTarget.getBoundingClientRect())
             } else {
-              togglePanel()
+              actions.current.togglePanel()
             }
           }}
           className="cursor-pointer rounded transition-colors hover:bg-primary/15 active:bg-primary/25"
@@ -1325,22 +1377,31 @@ export function Reader() {
           ? Math.max(0, (pageH - pg.usedHeight) / 2) : 0),
           paddingBottom: NAV_RESERVE + avail.top }}
       >
-        {pg.frags.map((f) => renderFragment(f, pageAnns))}
+        <TextBlock chunk={pg} active={highlightFor(pg)} render={renderFragment} />
       </article>
     )
   }
 
   /** 滚动模式：渲染整篇（整段不拆；页码按滚动位置反算） */
+  const scrollChunks = useMemo(() => {
+    const blocks: TextChunk[] = []
+    if (prefs.pageMode === 'scroll') {
+      paragraphs.forEach((text, para) => {
+        if (para % 32 === 0) blocks.push({ frags: [] })
+        blocks[blocks.length - 1].frags.push({ para, start: 0, end: text.length })
+      })
+    }
+    return blocks
+  }, [paragraphs, prefs.pageMode])
   function renderScrollContent() {
-    const all = annotations ?? []
     return (
       <article
         className="reader-scroll mx-auto w-full space-y-4"
         style={{ ...columnStyle, paddingBottom: NAV_RESERVE + avail.top }}
       >
-        {paragraphs.map((_, idx) =>
-          renderFragment({ para: idx, start: 0, end: paragraphs[idx].length }, all),
-        )}
+        {scrollChunks.map((chunk, idx) => (
+          <TextBlock key={idx} chunk={chunk} active={highlightFor(chunk)} render={renderFragment} />
+        ))}
       </article>
     )
   }

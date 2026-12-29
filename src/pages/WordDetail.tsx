@@ -394,20 +394,32 @@ export function WordDetail() {
   }, [pop])
 
   /* ---- 树冠交顶（需求 6）：滚动进度 0→1，树冠圆角变大并盖住音标 / 按键行 ---- */
-  const [crown, setCrown] = useState(0)
+  const crownRef = useRef<HTMLDivElement>(null)
+  const scrollFrame = useRef<number | null>(null)
+  useEffect(() => () => {
+    if (scrollFrame.current !== null) cancelAnimationFrame(scrollFrame.current)
+  }, [])
   const coveredRef = useRef<HTMLDivElement | null>(null)
   const popRef = useRef(pop)
   popRef.current = pop
 
   const handleScroll = useCallback((e: React.UIEvent<HTMLElement>) => {
-    const covered = coveredRef.current?.offsetHeight ?? 0
-    const p =
-      covered > 0 ? Math.min(1, Math.max(0, e.currentTarget.scrollTop / covered)) : 0
-    setCrown((prev) => (Math.abs(prev - p) < 0.01 ? prev : p))
+    const el = e.currentTarget
+    if (scrollFrame.current === null) {
+      scrollFrame.current = requestAnimationFrame(() => {
+        scrollFrame.current = null
+        const covered = coveredRef.current?.offsetHeight ?? 0
+        const p = covered ? Math.min(1, Math.max(0, el.scrollTop / covered)) : 0
+        const crownRadius = 28 + Math.round(16 * p) + 'px'
+        const card = crownRef.current
+        if (card && card.style.borderTopLeftRadius !== crownRadius) {
+          card.style.borderTopLeftRadius = card.style.borderTopRightRadius = crownRadius
+        }
+      })
+    }
     if (popRef.current) setPop(null) // 滚动时收起释义弹窗（坐标会失效）
   }, [])
-  /** 树冠圆角随滚动变大：28px → 44px */
-  const crownRadius = 28 + Math.round(16 * crown)
+
 
   /* ---- 连续朗读全部例句（需求 4） ---- */
   const [seqPlaying, setSeqPlaying] = useState(false)
@@ -1033,10 +1045,8 @@ export function WordDetail() {
       {/* ===== 详情模块：乳白 + 树冠圆角（需求 6 / 7 / 8） ===== */}
       <div
         className="relative z-20 flex-1 bg-cream pb-10"
-        style={{
-          borderTopLeftRadius: crownRadius,
-          borderTopRightRadius: crownRadius,
-        }}
+        ref={crownRef}
+        style={{ borderTopLeftRadius: 28, borderTopRightRadius: 28 }}
       >
         {/* 分区顺序可编辑（需求 8） */}
         <div className="flex items-center justify-between px-4 pb-1 pt-3">

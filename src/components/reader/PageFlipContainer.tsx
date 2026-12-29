@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react'
+import { useEffect, useMemo, useLayoutEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react'
 import { isGestureShieldTarget } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 
@@ -81,7 +81,11 @@ export function PageFlipContainer({
 
   /* ---------------- slide 模式：三页轨道 + 跟手拖动 ---------------- */
   const slideStageRef = useRef<HTMLDivElement>(null)
-  const [dragPx, setDragPx] = useState(0)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const paintedDrag = useRef(0)
+  const dragFrame = useRef<number | null>(null)
+  const pageCallback = useRef(onPage)
+  useLayoutEffect(() => { pageCallback.current = onPage }, [onPage])
   const dragPxRef = useRef(0)
   const [snap, setSnap] = useState<'next' | 'prev' | 'back' | null>(null)
   const snapRef = useRef<'next' | 'prev' | 'back' | null>(null)
@@ -92,26 +96,57 @@ export function PageFlipContainer({
   live.current.pageCount = pageCount
   live.current.disabled = gesturesDisabled
 
-  // 弹层打开时如果跟手平移还停在半路，立刻收回，避免下层页卡住
-  useEffect(() => {
-    if (!gesturesDisabled || snapRef.current) return
-    if (dragPxRef.current === 0) return
-    dragPxRef.current = 0
-    setDragPx(0)
-  }, [gesturesDisabled])
+  // 手指移动只更新轨道，不重新分词、生成三页 React 元素。
+  function paintDrag() {
+    dragFrame.current = null
+    const track = trackRef.current
+    if (!track) return
+    paintedDrag.current = dragPxRef.current
+    // 直接写 transform，避免可继承的自定义属性使三页的所有词节点重算样式。
+    track.style.transform = `translate3d(calc(-100% / 3 + ${paintedDrag.current}px), 0, 0)`
+  }
 
   function setDrag(v: number) {
     dragPxRef.current = v
-    setDragPx(v)
+    if (v === 0) {
+      if (dragFrame.current !== null) cancelAnimationFrame(dragFrame.current)
+      paintDrag()
+    } else if (dragFrame.current === null) {
+      dragFrame.current = requestAnimationFrame(paintDrag)
+    }
   }
+
+  useLayoutEffect(() => {
+    if (gesturesDisabled && !snapRef.current) setDrag(0)
+  }, [gesturesDisabled])
+
+  useLayoutEffect(() => {
+    setSnap(null)
+    snapRef.current = null
+    live.current.animating = false
+    setDrag(0)
+    setFlip(null)
+    return () => {
+      if (dragFrame.current !== null) cancelAnimationFrame(dragFrame.current)
+      dragFrame.current = null
+      if (snapTimerRef.current !== null) window.clearTimeout(snapTimerRef.current)
+    }
+  }, [pageMode, page, pageCount])
 
   /** 开始吸附动画（翻页或回弹），transitionend 或兜底定时器都会收尾 */
   function beginSnap(target: 'next' | 'prev' | 'back') {
     snapRef.current = target
     live.current.animating = true
+    if (dragFrame.current !== null) cancelAnimationFrame(dragFrame.current)
+    dragFrame.current = null
+    if ((target === 'back' && !paintedDrag.current) ||
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      finishSnap()
+      return
+    }
     setSnap(target)
     if (snapTimerRef.current !== null) window.clearTimeout(snapTimerRef.current)
-    snapTimerRef.current = window.setTimeout(finishSnap, 450)
+    snapTimerRef.current = window.setTimeout(finishSnap, 310)
   }
 
   /** 吸附收尾：幂等（transitionend 与兜底定时器二选一） */
@@ -128,7 +163,7 @@ export function PageFlipContainer({
     live.current.animating = false
     if (target === 'back') return
     const to = target === 'next' ? live.current.page + 1 : live.current.page - 1
-    onPage(to)
+    if (to >= 0 && to < live.current.pageCount) pageCallback.current(to)
   }
 
   useImperativeHandle(
@@ -144,14 +179,6 @@ export function PageFlipContainer({
       },
     }),
     [pageCount],
-  )
-
-  // 卸载时清掉兜底定时器
-  useEffect(
-    () => () => {
-      if (snapTimerRef.current !== null) window.clearTimeout(snapTimerRef.current)
-    },
-    [],
   )
 
   /** slide：原生触摸监听（touchmove 需要 passive:false 才能拦住纵向滚动） */
@@ -179,7 +206,7 @@ export function PageFlipContainer({
     }
     const onMove = (e: TouchEvent) => {
       if (!dragging) return
-      if (live.current.disabled || isGestureShieldTarget(e.target)) {
+      if (e.touches.length !== 1 || live.current.disabled || isGestureShieldTarget(e.target)) {
         setDrag(0)
         dragging = false
         axis = null
@@ -235,15 +262,21 @@ export function PageFlipContainer({
       beginSnap(target)
     }
 
+    const onCancel = () => {
+      dragging = false
+      axis = null
+      tapRef.current = null
+      setDrag(0)
+    }
     el.addEventListener('touchstart', onStart, { passive: true })
     el.addEventListener('touchmove', onMove, { passive: false })
     el.addEventListener('touchend', onEnd)
-    el.addEventListener('touchcancel', onEnd)
+    el.addEventListener('touchcancel', onCancel)
     return () => {
       el.removeEventListener('touchstart', onStart)
       el.removeEventListener('touchmove', onMove)
       el.removeEventListener('touchend', onEnd)
-      el.removeEventListener('touchcancel', onEnd)
+      el.removeEventListener('touchcancel', onCancel)
     }
   }, [pageMode])
 
@@ -263,14 +296,26 @@ export function PageFlipContainer({
     if (!flip || committedRef.current) return
     committedRef.current = true
     lastCalcRef.current = flip.to
-    onPage(flip.to)
+    pageCallback.current(flip.to)
     setFlip(null)
   }
+
+  // 切到后台或系统取消动画时，避免翻页控件一直处于动画中。
+  useEffect(() => {
+    if (!flip) return
+    const timer = window.setTimeout(commit, 380)
+    return () => window.clearTimeout(timer)
+  }, [flip])
 
   /**
    * 单击（V3.0 需求一/三）：只负责 Toggle 控制中心，不再做「左右 1/4 翻页」。
    * 加时间阈值（长按选词不算单击）与位移阈值（滑动翻页不算单击）防误触。
    */
+  function resetPointerTap() {
+    suppressClickRef.current = false
+    tapRef.current = null
+  }
+
   function handleClick(e: React.MouseEvent<HTMLDivElement>) {
     if (flip || snap || suppressClickRef.current) {
       suppressClickRef.current = false
@@ -292,6 +337,7 @@ export function PageFlipContainer({
     if (e.touches.length !== 1) return
     if (gesturesDisabled || isGestureShieldTarget(e.target)) return
     const t = e.touches[0]
+    suppressClickRef.current = false
     touchStart.current = { x: t.clientX, y: t.clientY }
     tapRef.current = { t: Date.now(), x: t.clientX, y: t.clientY }
   }
@@ -317,7 +363,7 @@ export function PageFlipContainer({
     if (!el || pageCount <= 1) return
     const max = el.scrollHeight - el.clientHeight
     const ratio = max > 0 ? el.scrollTop / max : 0
-    const calc = Math.min(pageCount - 1, Math.round(ratio * (pageCount - 1)))
+    const calc = Math.max(0, Math.min(pageCount - 1, Math.round(ratio * (pageCount - 1))))
     if (calc !== lastCalcRef.current) {
       lastCalcRef.current = calc
       onPage(calc)
@@ -346,13 +392,21 @@ export function PageFlipContainer({
     }
   }
 
+  // 吸附开始时保持已绘制的三页，翻页完成后按真实页码复用相邻节点。
+  const trackPages = useMemo(() => pageMode !== 'slide' ? null :
+    [page - 1, page, page + 1].map(i => (
+      <div key={i} className="pf-track-page reader-nobar">
+        {i >= 0 && i < pageCount ? renderPage(i) : null}
+      </div>
+    )), [pageMode, page, pageCount, renderPage])
+
   /* ---------------- scroll 模式渲染 ---------------- */
   if (pageMode === 'scroll') {
     return (
       <div
         className="page-flip-stage min-h-0 flex-1"
         style={{ touchAction: 'auto' }}
-        onClick={handleClick}
+        onPointerDownCapture={resetPointerTap} onClick={handleClick}
         onTouchStart={handleTouchStart}
         data-testid="page-flip-scroll"
       >
@@ -369,30 +423,27 @@ export function PageFlipContainer({
 
   /* ---------------- slide 模式渲染：三页连排轨道 ---------------- */
   if (pageMode === 'slide') {
-    const showPrev = page - 1 >= 0
-    const showNext = page + 1 < pageCount
-    const transition = snap ? 'transform 0.32s cubic-bezier(0.25, 0.8, 0.35, 1)' : 'none'
+    const transition = snap ? 'transform 0.21s cubic-bezier(0.25, 0.8, 0.35, 1)' : 'none'
     const translate =
-      snap === 'next' ? '-66.6667%' : snap === 'prev' ? '0%' : `calc(-33.3333% + ${dragPx}px)`
+      snap === 'next' ? 'calc(-200% / 3)' : snap === 'prev' ? '0%' : snap === 'back' ? 'calc(-100% / 3)' : 'calc(-100% / 3 + 0px)'
     return (
         <div
           ref={slideStageRef}
           className="page-flip-stage min-h-0 flex-1"
           style={{ touchAction: 'none' }}
-          onClick={handleClick}
+          onPointerDownCapture={resetPointerTap} onClick={handleClick}
           onTouchStart={handleTouchStart}
           data-testid="page-flip-slide"
         >
         <div
+          ref={trackRef}
           className="pf-track"
-          style={{ transform: `translateX(${translate})`, transition }}
+          style={{ transform: `translate3d(${translate}, 0, 0)`, transition }}
           onTransitionEnd={(e) => {
             if (e.target === e.currentTarget && e.propertyName === 'transform') finishSnap()
           }}
         >
-          <div className="pf-track-page reader-nobar">{showPrev ? renderPage(page - 1) : null}</div>
-          <div className="pf-track-page reader-nobar">{renderPage(page)}</div>
-          <div className="pf-track-page reader-nobar">{showNext ? renderPage(page + 1) : null}</div>
+          {trackPages}
         </div>
       </div>
     )
@@ -403,7 +454,7 @@ export function PageFlipContainer({
       <div
         className={cn('page-flip-stage min-h-0 flex-1', pageMode === 'book' && 'pf-book-stage')}
         style={{ touchAction: 'none' }}
-        onClick={handleClick}
+        onPointerDownCapture={resetPointerTap} onClick={handleClick}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         data-testid={`page-flip-${pageMode}`}
@@ -412,13 +463,13 @@ export function PageFlipContainer({
         <>
           <div
             className={cn('page-flip-layer pf-fit reader-nobar', layerClasses(flip).out)}
-            onAnimationEnd={commit}
+            onAnimationEnd={e => { if (e.target === e.currentTarget) commit() }}
           >
             {renderPage(flip.from)}
           </div>
           <div
             className={cn('page-flip-layer pf-fit reader-nobar', layerClasses(flip).in)}
-            onAnimationEnd={commit}
+            onAnimationEnd={e => { if (e.target === e.currentTarget) commit() }}
           >
             {renderPage(flip.to)}
           </div>
