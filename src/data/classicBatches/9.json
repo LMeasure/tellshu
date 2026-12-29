@@ -1,0 +1,1029 @@
+{
+ "1998": {
+  "guide": "骆驼、狮子和孩子各象征哪种精神变化？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1998.txt",
+  "repo": "GITenberg/Thus-Spake-Zarathustra--A-Book-for-All-and-None_1998",
+  "sha": "f7265f12cd1a9f02d0d84a37032c0b06aa2d303e",
+  "unique": 9840,
+  "words": 111964
+ },
+ "1228": {
+  "guide": "达尔文怎样从家鸽的差异引出自然选择？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1228.txt",
+  "repo": "GITenberg/On-the-Origin-of-Species-By-Means-of-Natural-Selection--13-Or-the-Preservation-of-Favoured-Rac__1228",
+  "sha": "ba607432fcfb41f70921a39aa06bca9a72463c27",
+  "unique": 7250,
+  "words": 154675
+ },
+ "1232": {
+  "guide": "读到爱戴与畏惧时，找出作者给权力设的界限。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1232.txt",
+  "repo": "GITenberg/The-Prince_1232",
+  "sha": "505d4f2d8658b0ade4a9c670fc53fbda476c79c0",
+  "unique": 5154,
+  "words": 49428
+ },
+ "360": {
+  "guide": "占有和所有在书中如何区分？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "360.txt",
+  "repo": "GITenberg/What-is-Property--An-Inquiry-into-the-Principle-of-Right-and-of-Government_360",
+  "sha": "f250e1462c091cf83863add30dc3cd64fc983e97",
+  "unique": 11351,
+  "words": 154042
+ },
+ "4363": {
+  "guide": "尼采如何追问哲学家偏爱的价值从何而来？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4363.txt",
+  "repo": "GITenberg/Beyond-Good-and-Evil_4363",
+  "sha": "9d09eebd9d29b814d91858572b49abdf0bb805d1",
+  "unique": 8029,
+  "words": 63484
+ },
+ "3207": {
+  "guide": "人们为什么愿意交出部分自由换取安全？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3207.txt",
+  "repo": "GITenberg/Leviathan_3207",
+  "sha": "d14c9c60c844671e23afec710f58946d0101dfcb",
+  "unique": 9686,
+  "words": 212272
+ },
+ "132": {
+  "guide": "比较英译本中势与形的措辞。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "132.txt",
+  "repo": "GITenberg/The-Art-of-War_132",
+  "sha": "43ca671c7408a29533c53705b50293095f99d707",
+  "unique": 6465,
+  "words": 53485
+ },
+ "2680": {
+  "guide": "皇帝如何劝自己面对难以相处的人？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2680.txt",
+  "repo": "GITenberg/Meditations_2680",
+  "sha": "cb9f6fa4a0ac4b62ab3d860a26a7730adcd15843",
+  "unique": 6211,
+  "words": 71893
+ },
+ "7370": {
+  "guide": "同意在政府合法性中起什么作用？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "7370.txt",
+  "repo": "GITenberg/Second-Treatise-of-Government_7370",
+  "sha": "1d3da7f8c8acdfad62801ca173aa7f1de54ccce0",
+  "unique": 4498,
+  "words": 56219
+ },
+ "1643": {
+  "guide": "一个几何问题怎样进入德性能否教会的争论？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1643.txt",
+  "repo": "GITenberg/Meno_1643",
+  "sha": "99b4589228321264aa66098cd05494242142bf96",
+  "unique": 2545,
+  "words": 22244
+ },
+ "1750": {
+  "guide": "立法者为什么要为法律写序言？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1750.txt",
+  "repo": "GITenberg/Laws_1750",
+  "sha": "688f8c23fec863924a295e3cf30103d3cd76c3be",
+  "unique": 10152,
+  "words": 239303
+ },
+ "1657": {
+  "guide": "苏格拉底如何回应朋友的越狱建议？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of this Project Gutenberg Etext of Crito, by Plato"
+  ],
+  "p": "1657.txt",
+  "repo": "GITenberg/Crito_1657",
+  "sha": "13b4f127b246bafecdbd64fcb775364fae02d225",
+  "unique": 1191,
+  "words": 6619
+ },
+ "1022": {
+  "guide": "梭罗为什么把散步与自由放在一起？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1022.txt",
+  "repo": "GITenberg/Walking_1022",
+  "sha": "5cd5445c54affb47d6c0660741b15d24b935edaa",
+  "unique": 2876,
+  "words": 12208
+ },
+ "1658": {
+  "guide": "同伴怎样反驳关于灵魂的第一轮论证？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1658.txt",
+  "repo": "GITenberg/Phaedo_1658",
+  "sha": "b28ee6373aec114fa5f93382cf500e7d2ddc76fb",
+  "unique": 4076,
+  "words": 42952
+ },
+ "1656": {
+  "guide": "苏格拉底如何解释自己所说的智慧？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1656.txt",
+  "repo": "GITenberg/Apology_1656",
+  "sha": "506c01c0f1a5fe2d8bb67fb2761ee50421ab98e3",
+  "unique": 2245,
+  "words": 16189
+ },
+ "1672": {
+  "guide": "说服别人为何未必让对方获得知识？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1672.txt",
+  "repo": "GITenberg/Gorgias_1672",
+  "sha": "df43d0faf5dd894178e13303b4b224d8c221c418",
+  "unique": 4855,
+  "words": 59555
+ },
+ "1681": {
+  "guide": "占有许多无用的东西算富有吗？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1681.txt",
+  "repo": "GITenberg/Eryxias_1681",
+  "sha": "f3b940fb4cba008f0f04d29b0f8cf34eb2ad07af",
+  "unique": 1293,
+  "words": 7138
+ },
+ "1735": {
+  "guide": "陌生人怎样一步步缩小智者的定义？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1735.txt",
+  "repo": "GITenberg/Sophist_1735",
+  "sha": "e14f1d163bc3bdaa804a827b337f623e824816e9",
+  "unique": 4131,
+  "words": 45383
+ },
+ "1616": {
+  "guide": "名称的正确性来自约定还是事物本身？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1616.txt",
+  "repo": "GITenberg/Cratylus_1616",
+  "sha": "cc6a828bc7371bacd0e8a9246647e6d4cf256b1c",
+  "unique": 5093,
+  "words": 52979
+ },
+ "1600": {
+  "guide": "不同发言者说爱时想要的东西相同吗？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1600.txt",
+  "repo": "GITenberg/Symposium_1600",
+  "sha": "c052ca5294da4e1bb9fb46fe236fbb079392ebb7",
+  "unique": 3884,
+  "words": 32718
+ },
+ "1642": {
+  "guide": "众神喜爱某事和某事本身虔敬，谁是原因？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1642.txt",
+  "repo": "GITenberg/Euthyphro_1642",
+  "sha": "0b923db0a9e029f07a97581d34011c146b66108d",
+  "unique": 1333,
+  "words": 9239
+ },
+ "1682": {
+  "guide": "颂扬城邦的演说如何处理历史中的失败？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1682.txt",
+  "repo": "GITenberg/Menexenus_1682",
+  "sha": "06b177e7586558aba4ab534a8d63a4ad054d25c1",
+  "unique": 1946,
+  "words": 10154
+ },
+ "1673": {
+  "guide": "故意答错和无意答错谁更有能力？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1673.txt",
+  "repo": "GITenberg/Lesser-Hippias_1673",
+  "sha": "6f602b1e04d63b8a01c82d5a410b48eac69d389b",
+  "unique": 1548,
+  "words": 9418
+ },
+ "2412": {
+  "guide": "试给一个苹果的颜色、数量和位置分类。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2412.txt",
+  "repo": "GITenberg/The-Categories_2412",
+  "sha": "0323ae800fff358963c0f17016eacc09e64badfb",
+  "unique": 1268,
+  "words": 14479
+ },
+ "2445": {
+  "guide": "伏尔泰借英格兰的哪些制度反观法国？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2445.txt",
+  "repo": "GITenberg/Letters-on-England_2445",
+  "sha": "026f490158ca3b9325577ab1b58cc36f8cb795bb",
+  "unique": 5811,
+  "words": 37810
+ },
+ "2629": {
+  "guide": "赫胥黎如何用马的化石说明演化？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2629.txt",
+  "repo": "GITenberg/Lectures-on-Evolution--13-Essay--3-from--Science-and-Hebrew-Tradition-_2629",
+  "sha": "1bf81c6ce6ef4769541091963e93f2b20d48f0b2",
+  "unique": 2850,
+  "words": 20599
+ },
+ "2633": {
+  "guide": "洪水传说中哪些细节可与地质证据对照？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2633.txt",
+  "repo": "GITenberg/Hasisadra-s-Adventure--13-Essay--7-from--Science-and-Hebrew-Tradition-_2633",
+  "sha": "9781072330fadca780103a91581708c6815cd69a",
+  "unique": 2647,
+  "words": 11709
+ },
+ "2929": {
+  "guide": "赫胥黎如何向读者介绍达尔文的主张？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2929.txt",
+  "repo": "GITenberg/The-Origin-of-Species--13-From-The-Westminster-Review-April-1860_2929",
+  "sha": "0194030ce1a59523378bcaf2544ddc00e804cd3f",
+  "unique": 2892,
+  "words": 14066
+ },
+ "2944": {
+  "guide": "自立意味着如何对待自己昨天的意见？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2944.txt",
+  "repo": "GITenberg/Essays---First-Series_2944",
+  "sha": "a92be8ba5b3511a003a22ba31523c14397aaa83a",
+  "unique": 9047,
+  "words": 74401
+ },
+ "2627": {
+  "guide": "如何从看得见的痕迹推断未见的动物？",
+  "level": 2,
+  "digest": "792ed8945d7e293e23e176105b17e4c403962f144fc883deb8aa30737083273e",
+  "enc": "utf-8",
+  "local": true,
+  "p": "2627.txt",
+  "repo": "GITenberg/On-the-Method-of-Zadig--13-Essay--1-from--Science-and-Hebrew-Tradition-_2627",
+  "sha": "626549fccf6c02df7ab8c2e4c5596437015633e1",
+  "unique": 1576,
+  "words": 5735
+ },
+ "2935": {
+  "guide": "研究一种动物怎样通向整个动物学？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2935.txt",
+  "repo": "GITenberg/On-the-Study-of-Zoology_2935",
+  "sha": "9f29b3efbbda0679bccb4b6cf9e96b4aee62a356",
+  "unique": 1773,
+  "words": 8072
+ },
+ "2927": {
+  "guide": "作者区分了哪些事实与待验证的解释？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.07.00*END*",
+   "End of The Project Gutenberg Etext of The Darwinian Hypothesis"
+  ],
+  "p": "2927.txt",
+  "repo": "GITenberg/The-Darwinian-Hypothesis_2927",
+  "sha": "452d0bed956ce5403421cb82667166847560ead2",
+  "unique": 1558,
+  "words": 5271
+ },
+ "2631": {
+  "guide": "比较经文次序与化石记录的差异。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2631.txt",
+  "repo": "GITenberg/Mr.-Gladstone-and-Genesis--13-Essay--5-from--Science-and-Hebrew-Tradition-_2631",
+  "sha": "1f88f57b8171da02366ae7a4eeaf265907e7ac90",
+  "unique": 2050,
+  "words": 9459
+ },
+ "1315": {
+  "guide": "赫胥黎如何回忆自己的科学训练？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1315.txt",
+  "repo": "GITenberg/Autobiography-and-Selected-Essays_1315",
+  "sha": "2b0f507b546a243682f1629d038637719d69a633",
+  "unique": 6918,
+  "words": 54194
+ },
+ "1319": {
+  "guide": "作者怎样解释休息对工作表现的影响？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext Increasing Human Efficiency In Business"
+  ],
+  "p": "1319.txt",
+  "repo": "GITenberg/Increasing-Human-Efficiency-in-Business-a-contribution-to-the-psychology-of-business_1319",
+  "sha": "203344d5d3c04c733eaf4238beca27ad04ad5019",
+  "unique": 6373,
+  "words": 58816
+ },
+ "2922": {
+  "guide": "化石为什么只能保存部分历史？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2922.txt",
+  "repo": "GITenberg/The-Past-Condition-of-Organic-Nature--13-Lecture-II.--of-VI.---Lectures-to-Working-Men--at-the__2922",
+  "sha": "4985363b820127ed1f963b5e5c93068e7e19e5c9",
+  "unique": 1376,
+  "words": 6746
+ },
+ "2931": {
+  "guide": "比较解剖怎样帮助确定人和猿的关系？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2931.txt",
+  "repo": "GITenberg/Evidence-as-to-Man-s-Place-in-Nature_2931",
+  "sha": "f863eecd47a0ef28213071b299d2a4c15f736cf1",
+  "unique": 3396,
+  "words": 17127
+ },
+ "2930": {
+  "guide": "哪些异议针对证据，哪些针对推论？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2930.txt",
+  "repo": "GITenberg/Criticisms-on--The-Origin-of-Species---13-From-The-Natural-History-Review-1864_2930",
+  "sha": "7a2ea73cc82ecb17e96f4b763cd3f9f6711ffc82",
+  "unique": 1708,
+  "words": 6524
+ },
+ "2628": {
+  "guide": "人们如何逐渐承认物种会灭绝？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2628.txt",
+  "repo": "GITenberg/The-Rise-and-Progress-of-Palaeontology--13-Essay--2-from--Science-and-Hebrew-Tradition-_2628",
+  "sha": "04c3e03e63d537626ebe662fbbc54b06e87bf787",
+  "unique": 1364,
+  "words": 5246
+ },
+ "623": {
+  "guide": "蜜蜂和蜘蛛分别替古人和今人辩护什么？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "623.txt",
+  "repo": "GITenberg/The-Battle-of-the-Books-and-other-Short-Pieces_623",
+  "sha": "a47433cde12951ff6895a78822a77e9bece296e4",
+  "unique": 6261,
+  "words": 40379
+ },
+ "1227": {
+  "guide": "达尔文如何比较不同物种的恐惧反应？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1227.txt",
+  "repo": "GITenberg/The-Expression-of-the-Emotions-in-Man-and-Animals_1227",
+  "sha": "9d343d080c392fe9eadd75bb16518a1ffaf0b8e8",
+  "unique": 7733,
+  "words": 108266
+ },
+ "2009": {
+  "guide": "与同批另一版本对读，比较作者怎样回应质疑。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2009.txt",
+  "repo": "GITenberg/The-Origin-of-Species-by-Means-of-Natural-Selection--13-Or-the-Preservation-of-Favoured-Races-__2009",
+  "sha": "a7ec66380600291b826f6ead4244deac9252da52",
+  "unique": 9317,
+  "words": 207437
+ },
+ "2300": {
+  "guide": "为什么有些性状不利生存却依然延续？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2300.txt",
+  "repo": "GITenberg/The-Descent-of-Man-and-Selection-in-Relation-to-Sex_2300",
+  "sha": "b9b56fddb1f327c5f674db0d6c1560cd99c303fe",
+  "unique": 14572,
+  "words": 303946
+ },
+ "621": {
+  "guide": "詹姆斯怎样借个人自述研究信仰？",
+  "level": 3,
+  "enc": "windows-1252",
+  "p": "621.txt",
+  "repo": "GITenberg/The-Varieties-of-Religious-Experience--A-Study-in-Human-Nature_621",
+  "sha": "d310c03efa3940acadc988974ae6ff3d085c321f",
+  "unique": 13913,
+  "words": 184836
+ },
+ "923": {
+  "guide": "亲历者如何解释小部队的行动优势？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "923.txt",
+  "repo": "GITenberg/A-Sketch-of-the-Life-of-Brig.-Gen.-Francis-Marion-and-a-History-of-His-Brigade_923",
+  "sha": "7163b57ce02b642824ca2c032a63fe9d72b38bc6",
+  "unique": 6146,
+  "words": 62227
+ },
+ "7355": {
+  "guide": "作者用哪些理由为独立诉求辩护？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "7355.txt",
+  "repo": "GITenberg/Texas--13-A-Brief-Account-of-the-Origin-Progress-and-Present-State-of-the-Colonial-Settlements__7355",
+  "sha": "03848b7ce841a7782a022c737eaf0559acaef38e",
+  "unique": 1617,
+  "words": 5979
+ },
+ "9846": {
+  "guide": "梭罗在步行途中怎样观察植物的更替？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "9846.txt",
+  "repo": "GITenberg/Excursions_9846",
+  "sha": "3746e79aa64391b47dbdf0ec9356e9485a575984",
+  "unique": 9290,
+  "words": 71784
+ },
+ "4738": {
+  "guide": "祈祷者的自省如何转成对听众的劝告？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4738-0.txt",
+  "repo": "GITenberg/Three-Prayers-and-Sermons_4738",
+  "sha": "58bee877bbf40fe20070bbbbf9847f45d3979385",
+  "unique": 2096,
+  "words": 11348
+ },
+ "4280": {
+  "guide": "康德怎样区分经验的材料与认识的条件？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4280.txt",
+  "repo": "GITenberg/The-Critique-of-Pure-Reason_4280",
+  "sha": "7932c9d36bab367acef954db4594400589be285c",
+  "unique": 6659,
+  "words": 209173
+ },
+ "10378": {
+  "guide": "严格的早教给密尔留下了什么困惑？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "10378.txt",
+  "repo": "GITenberg/Autobiography_10378",
+  "sha": "7fabe8f837a2a3da7aa751e3bd27a717671a025b",
+  "unique": 6969,
+  "words": 75140
+ },
+ "8438": {
+  "guide": "幸福为什么需要一生的实践？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "8438-8.txt",
+  "repo": "GITenberg/The-Ethics-of-Aristotle_8438",
+  "sha": "891a22d0cb2b45afd7a1026572b3e4bd5bbadc20",
+  "unique": 6775,
+  "words": 112607
+ },
+ "7431": {
+  "guide": "个人经历怎样进入作者的文学评价？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "7431.txt",
+  "repo": "GITenberg/Confessions-and-Criticisms_7431",
+  "sha": "ffdcb8fd0a51ae403e086c7ddee769dce6b1d893",
+  "unique": 7421,
+  "words": 53719
+ },
+ "5683": {
+  "guide": "服从道德法则怎样与自由相容？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "5683.txt",
+  "repo": "GITenberg/The-Critique-of-Practical-Reason_5683",
+  "sha": "fca50dbdb4eb68ba189d78051b44308029fe7890",
+  "unique": 4036,
+  "words": 62841
+ },
+ "3631": {
+  "guide": "托尔斯泰追问谁能享用知识创造的成果？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3631.txt",
+  "repo": "GITenberg/On-the-Significance-of-Science-and-Art_3631",
+  "sha": "37086ddad2f321316f8379e53e546c8e643e4d06",
+  "unique": 3233,
+  "words": 23740
+ },
+ "5684": {
+  "guide": "对自己和对他人的义务如何区分？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "5684.txt",
+  "repo": "GITenberg/The-Metaphysical-Elements-of-Ethics_5684",
+  "sha": "4576f51b7ce36333b3c2b61d7bbcc0cced50c143",
+  "unique": 1776,
+  "words": 13083
+ },
+ "6762": {
+  "guide": "亚里士多德怎样按受益者区分政体？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "6762.txt",
+  "repo": "GITenberg/Politics--A-Treatise-on-Government_6762",
+  "sha": "06f76cc8d95d82ec4c6a5653a9a1d1176d8fa534",
+  "unique": 5528,
+  "words": 101701
+ },
+ "11984": {
+  "guide": "多个经验视角能否拼成一个整体？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "11984.txt",
+  "repo": "GITenberg/A-Pluralistic-Universe--13-Hibbert-Lectures-at-Manchester-College-on-the-Present-Situation-in__11984",
+  "sha": "0e9b25e097cfaf2fa9b380da8960b0621d604c75",
+  "unique": 7545,
+  "words": 74280
+ },
+ "4320": {
+  "guide": "休谟怎样从赞许感谈公共利益？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4320.txt",
+  "repo": "GITenberg/An-Enquiry-Concerning-the-Principles-of-Morals_4320",
+  "sha": "a98b1ec79e3720f3c7efae75006ed6ada9abedc2",
+  "unique": 5554,
+  "words": 48215
+ },
+ "12867": {
+  "guide": "但丁为何用日常语言解释自己的诗？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "12867.txt",
+  "repo": "GITenberg/The-Banquet--Il-Convito-_12867",
+  "sha": "168cfbcba5ffbd4cc40a1a94bfa0a219b18d2f63",
+  "unique": 5405,
+  "words": 83779
+ },
+ "3332": {
+  "guide": "选一种家养动物追踪人工选育留下的差异。",
+  "level": 0,
+  "reason": "missing"
+ },
+ "5682": {
+  "guide": "如果人人都按同一准则行事，会发生什么？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "5682.txt",
+  "repo": "GITenberg/Fundamental-Principles-of-the-Metaphysic-of-Morals_5682",
+  "sha": "1711352a7cab78b88425de1d3397ba19589600a6",
+  "unique": 2633,
+  "words": 30810
+ },
+ "9662": {
+  "guide": "反复看见两件事相继发生能证明因果吗？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "9662.txt",
+  "repo": "GITenberg/An-Enquiry-Concerning-Human-Understanding_9662",
+  "sha": "06aac20b17aef5df37ad24e64a31f988042ee3b8",
+  "unique": 4796,
+  "words": 57241
+ },
+ "16643": {
+  "guide": "在自然景物中找出一次由观察转向自省的时刻。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "16643.txt",
+  "repo": "GITenberg/Essays-by-Ralph-Waldo-Emerson_16643",
+  "sha": "26ab0d1bbc3ae40105dbf4976be0c7c00d86b2ca",
+  "unique": 10911,
+  "words": 91939
+ },
+ "12004": {
+  "guide": "两国之间的贸易利益怎样分配？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "12004.txt",
+  "repo": "GITenberg/Essays-on-some-unsettled-Questions-of-Political-Economy_12004",
+  "sha": "417e9c4bf7af450207fc08a1d5dc0d6e3fe99546",
+  "unique": 3892,
+  "words": 49693
+ },
+ "11136": {
+  "guide": "卢梭怎样区分身体差异与制度性不平等？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "11136.txt",
+  "repo": "GITenberg/A-Discourse-Upon-the-Origin-and-the-Foundation-of-the-Inequality-Among-Mankind_11136",
+  "sha": "e142d40a538cfe1475cc11003a3d7b980bf1c214",
+  "unique": 3834,
+  "words": 26839
+ },
+ "16287": {
+  "guide": "一个课堂习惯怎样从反复练习中形成？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "16287.txt",
+  "repo": "GITenberg/Talks-To-Teachers-On-Psychology--And-To-Students-On-Some-Of-Life-s-Ideals_16287",
+  "sha": "0a2aada99ac3adf06408a4002a34b7c875118d60",
+  "unique": 7544,
+  "words": 62346
+ },
+ "855": {
+  "guide": "一只钟为什么偏在最需要时不准？",
+  "level": 3,
+  "digest": "bc11bda4f3e62cdc92844380d15ac552471887b7ffe6288824e202d882ff0437",
+  "enc": "utf-8",
+  "local": true,
+  "p": "855.txt",
+  "repo": "GITenberg/Clocks_855",
+  "sha": "d3e9ccbc55f814ba6fd8eba00d02339a9d4a565f",
+  "unique": 1177,
+  "words": 3869
+ },
+ "856": {
+  "guide": "清醒后的解释如何把梦变成笑话？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "856.txt",
+  "repo": "GITenberg/Dreams_856",
+  "sha": "cf1ec04d28c16e0efe3c46753b88b584fa0de61e",
+  "unique": 1676,
+  "words": 6663
+ },
+ "1946": {
+  "guide": "理论计划为何会被现实中的摩擦改变？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*** START OF THIS PROJECT GUTENBERG EBOOK ON WAR ***",
+   "*** END OF THIS PROJECT GUTENBERG EBOOK ON WAR ***"
+  ],
+  "p": "1946.txt",
+  "repo": "GITenberg/On-War---Volume-1_1946",
+  "sha": "d26757f629374f66381306967ac61b177eb50259",
+  "unique": 6864,
+  "words": 107251
+ },
+ "857": {
+  "guide": "哪种常被重复的事物仍能给人新鲜感？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "857.txt",
+  "repo": "GITenberg/Evergreens_857",
+  "sha": "797a2882e9063c016a48714e4bd17c292edc8c41",
+  "unique": 1566,
+  "words": 5898
+ },
+ "858": {
+  "guide": "舞台上的英雄和坏人有哪些固定动作？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "858.txt",
+  "repo": "GITenberg/Stage-Land_858",
+  "sha": "bb42f494d95ec2eaa958f77194b57d3869c40df7",
+  "unique": 3175,
+  "words": 19081
+ },
+ "147": {
+  "guide": "潘恩怎样用家庭比喻讨论殖民地独立？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "147.txt",
+  "repo": "GITenberg/Common-Sense_147",
+  "sha": "1dff273a7f9b84de854ba67d399d82c2a8fd5bbd",
+  "unique": 3465,
+  "words": 21587
+ },
+ "2292": {
+  "guide": "比尔博姆何时借自嘲改变议论方向？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2292.txt",
+  "repo": "GITenberg/Yet-Again_2292",
+  "sha": "7b910295521fb4b5d4b8fd17e5b99905342f448f",
+  "unique": 9378,
+  "words": 62685
+ },
+ "2385": {
+  "guide": "一次闲游如何打乱日常的时间感？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2385.txt",
+  "repo": "GITenberg/Gala-Days_2385",
+  "sha": "2da91876adf389fdc1ee44232cc0a5c487342609",
+  "unique": 12823,
+  "words": 101773
+ },
+ "319": {
+  "guide": "社交中的小习惯怎样显出身份差别？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "319-0.txt",
+  "repo": "GITenberg/The-Ways-of-Men_319",
+  "sha": "5cddc07b8bfebd8abcde681dd6d644a66f1c6493",
+  "unique": 9572,
+  "words": 64425
+ },
+ "625": {
+  "guide": "哪件身边小事引出意料之外的联想？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "625.txt",
+  "repo": "GITenberg/Ponkapog-Papers_625",
+  "sha": "2f2b6be0aad213961a81518f299c430209ed3c79",
+  "unique": 6589,
+  "words": 29507
+ },
+ "744": {
+  "guide": "这是数值资料，适合观察小数位的排列方式。",
+  "level": 0,
+  "reason": "short"
+ },
+ "1956": {
+  "guide": "回忆怎样改变作者对昔日风尚的评价？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1956.txt",
+  "repo": "GITenberg/And-Even-Now_1956",
+  "sha": "8ba2c7d411bd898c60b76617868aca07a0de4ce0",
+  "unique": 8719,
+  "words": 65122
+ },
+ "1324": {
+  "guide": "区分记者亲眼所见与访谈对象的主张。",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of Russia in 1919, by Arthur Ransome"
+  ],
+  "p": "1324.txt",
+  "repo": "GITenberg/Russia-in-1919_1324",
+  "sha": "0d3cb06f0dd9af67bcb5f9f544d8d2bd7a2e4c7b",
+  "unique": 5144,
+  "words": 41762
+ },
+ "1177": {
+  "guide": "色诺芬怎样用生活片段为老师辩护？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1177.txt",
+  "repo": "GITenberg/The-Memorabilia_1177",
+  "sha": "08a3de8eabe74a6f89c02f551faa427cda15ad1c",
+  "unique": 7582,
+  "words": 68565
+ },
+ "814": {
+  "guide": "猎场上哪些礼节最能看出骑手的身份？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "814.txt",
+  "repo": "GITenberg/Hunting-Sketches_814",
+  "sha": "c11ba928960d40c72620d4c70b5595523b30ce56",
+  "unique": 2939,
+  "words": 19054
+ },
+ "1594": {
+  "guide": "一篇短评如何从读书趣味引出判断？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1594.txt",
+  "repo": "GITenberg/Essays-in-Little_1594",
+  "sha": "30ac1c217f9b8479f123b90db395666a84e5fa3c",
+  "unique": 8904,
+  "words": 58131
+ },
+ "1205": {
+  "guide": "梅内尔怎样从光影变化写到人的感受？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1205.txt",
+  "repo": "GITenberg/The-Colour-of-Life_1205",
+  "sha": "a8219d21e3a81d93fca4d472584abaa62ed88543",
+  "unique": 3745,
+  "words": 19537
+ },
+ "379": {
+  "guide": "礼貌何时成了维持社交距离的手段？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "379.txt",
+  "repo": "GITenberg/Worldly-Ways--amp--Byways_379",
+  "sha": "0a9cf7d7f0c4e7046062cdbbacdb08bc29d04531",
+  "unique": 8514,
+  "words": 64344
+ },
+ "414": {
+  "guide": "同一片田野在不同感官里怎样变化？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "414.txt",
+  "repo": "GITenberg/The-Pageant-of-Summer_414",
+  "sha": "6a84b23dc34308d428f2001c3d15f425955cdfb0",
+  "unique": 1801,
+  "words": 7173
+ },
+ "1172": {
+  "guide": "指挥者怎样赢得部下的信任？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1172.txt",
+  "repo": "GITenberg/The-Cavalry-General_1172",
+  "sha": "c521f6e177e69359e9bc1ded0e5dee6eb4a89718",
+  "unique": 2788,
+  "words": 13234
+ },
+ "2033": {
+  "guide": "面对无法解释的经验，作者怎样表达不确定？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext The Unknown Guest, by Maurice Maeterlinck"
+  ],
+  "p": "2033.txt",
+  "repo": "GITenberg/The-Unknown-Guest_2033",
+  "sha": "bc26683d7102ca5d173f9e7f36231620db34d410",
+  "unique": 6804,
+  "words": 58371
+ },
+ "2298": {
+  "guide": "观测工具的改进怎样改变天文学家的结论？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2298.txt",
+  "repo": "GITenberg/Great-Astronomers_2298",
+  "sha": "44126b458090cc5d83f3a5f0bd7b1bc030944c93",
+  "unique": 7519,
+  "words": 90976
+ },
+ "2791": {
+  "guide": "虚构人物如何替作者评论社会风气？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2791.txt",
+  "repo": "GITenberg/Essays-and-Tales_2791",
+  "sha": "f296f7b823847360e6f61a4ce243d513690106e8",
+  "unique": 6342,
+  "words": 45318
+ },
+ "2608": {
+  "guide": "萨克雷怎样从一次闲谈绕回自己的主题？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2608.txt",
+  "repo": "GITenberg/Roundabout-Papers_2608",
+  "sha": "66a6ce88ce8d1f9736c400fc9a993f4ee9d87440",
+  "unique": 13027,
+  "words": 121589
+ },
+ "427": {
+  "guide": "假如战争交给公司承包，胜负如何计算？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "427.txt",
+  "repo": "GITenberg/The-Great-War-Syndicate_427",
+  "sha": "b07754bce3586b0ae190dbe5b0beb6b6160e2b5d",
+  "unique": 3753,
+  "words": 35720
+ },
+ "868": {
+  "guide": "重新选择人生的人怎样看待旧决定？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "868.txt",
+  "repo": "GITenberg/The-Philosopher-s-Joke_868",
+  "sha": "06a536b95b5bf948649706831ebd21d490958d6b",
+  "unique": 1569,
+  "words": 6530
+ },
+ "880": {
+  "guide": "鸟类访客怎样改变园主观察花园的方式？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "880.txt",
+  "repo": "GITenberg/My-Garden-Acquaintance_880",
+  "sha": "ebe09ee3b21d71ae9437c6cdd37547fa810d3cb7",
+  "unique": 2290,
+  "words": 7539
+ },
+ "1043": {
+  "guide": "作者如何把地球历史压缩成可理解的时间线？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1043.txt",
+  "repo": "GITenberg/The-Story-of-Evolution_1043",
+  "sha": "0f23916e6a1b5cb20f292cbdfa149bf8fb5ddb55",
+  "unique": 8399,
+  "words": 106248
+ },
+ "785": {
+  "guide": "诗人怎样用尘埃解释肉眼看不见的运动？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "785.txt",
+  "repo": "GITenberg/On-the-Nature-of-Things_785",
+  "sha": "4e659705f1d119018947e51eacb0749869fc40bb",
+  "unique": 7921,
+  "words": 74090
+ },
+ "533": {
+  "guide": "鸟鸣在求偶和守护领地时有何不同？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "533.txt",
+  "repo": "GITenberg/The-Song-of-the-Cardinal_533",
+  "sha": "8bf70983c3c77181782b591b4931e38db4983754",
+  "unique": 4125,
+  "words": 25298
+ },
+ "1462": {
+  "guide": "与同批另一选本对照，找出重收的篇目。",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Some Roundabout Papers, by Thackeray"
+  ],
+  "p": "1462.txt",
+  "repo": "GITenberg/Some-Roundabout-Papers_1462",
+  "sha": "10c417ee93118fee3ccfa088b533c4683cf87679",
+  "unique": 2664,
+  "words": 9893
+ },
+ "2529": {
+  "guide": "罗素怎样区分感觉、意象与记忆？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2529.txt",
+  "repo": "GITenberg/The-Analysis-of-Mind_2529",
+  "sha": "c565d8f9b7768c159ed78e733a05095439be845f",
+  "unique": 5481,
+  "words": 88990
+ },
+ "843": {
+  "guide": "与参战者的记述对读同一场战斗。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "843.txt",
+  "repo": "GITenberg/The-Life-of-Francis-Marion_843",
+  "sha": "eb7d285841506213d20e9438e7188138dd49e8be",
+  "unique": 8606,
+  "words": 107443
+ },
+ "448": {
+  "guide": "勒庞如何解释群体情绪，哪些判断仍需证据？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of The Psychology of Revolution"
+  ],
+  "p": "448.txt",
+  "repo": "GITenberg/The-Psychology-of-Revolution_448",
+  "sha": "161f8a620b3de30341965352282fcbfb57020a78",
+  "unique": 7308,
+  "words": 78771
+ }
+}

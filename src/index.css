@@ -329,6 +329,22 @@
 .reader-surface .reader-muted {
   color: var(--rsecondary);
 }
+.reader-toolbar { --action-ink: #145942 }
+.reader-theme-dark .reader-toolbar { --action-ink: #96d8ba }
+.reader-toolbar > button:not(.bg-accent), .reader-toolbar a {
+  color:var(--action-ink);
+  background-color:transparent;
+}
+.reader-toolbar a { padding-block:3px; font-size:13px }
+.reader-toolbar > button:not(.bg-accent):hover { background:color-mix(in srgb, var(--action-ink) 9%, transparent) }
+@media(max-width:639px){
+  .reader-toolbar button:has(> .lucide-library) {
+    font-size:0;
+    padding-inline:0;
+    gap:0;
+    width:44px;
+  }
+}
 .reader-theme-white {
   --rbg: #ffffff;
   --rfg: #1c221e;
@@ -382,7 +398,8 @@
   will-change: transform;
 }
 .pf-track-page {
-  width: 33.3333%;
+  flex: 1 0 0;
+  min-width: 0;
   height: 100%;
   overflow: hidden;
   background: var(--rbg, #ffffff);
@@ -453,24 +470,6 @@ input[type='range'].range-primary::-moz-range-thumb {
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
 }
 
-/* ===== 书签柳条（需求 6）：从顶部垂下的绿色柳叶条 ===== */.bookmark-ribbon {
-  position: absolute;
-  top: 0;
-  width: 26px;
-  height: 96px;
-  z-index: 15;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.15));
-}
-/* 添加/移除时的垂下与收回动画 */
-@keyframes ribbon-drop {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(0); }
-}
-.bookmark-ribbon.animate {
-  animation: ribbon-drop 0.45s cubic-bezier(0.34, 1.3, 0.64, 1) both;
-}
-
 /* ===== 阅读器：非滚动模式不显示内置滚动条（需求：除上下滚动外不要滚动条） ===== */
 .reader-nobar {
   scrollbar-width: none;
@@ -518,6 +517,10 @@ input[type='range'].range-primary::-moz-range-thumb {
 /* ===== 阅读器文本选择：原生选择底色隐藏，改由自绘高亮（只染文字、不含行距） =====
    自绘矩形由 Reader 用 range.getClientRects() 计算，纵向收紧到文字本体高度。 */
 .reader-surface ::selection {
+  background: transparent;
+}
+/* PDF 文本层的原生选区行盒比字形大，视觉改由字形盒自绘，这里只是兜底。 */
+.pdf-text-layer ::selection {
   background: transparent;
 }
 .reader-sel-hl {

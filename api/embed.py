@@ -21,6 +21,7 @@ embed.py —— query 编码后端
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 import os
@@ -135,7 +136,10 @@ class OnnxBackend:
 
     name = "onnx"
 
-    def __init__(self, model_path: str, model_name: str, dim: int, threads: int = 4):
+    def __init__(
+        self, model_path: str, model_name: str, dim: int, threads: int = 4,
+        providers: tuple[str, ...] = ("CPUExecutionProvider",), expected_sha256: str = "",
+    ):
         os.environ.setdefault("HF_HUB_OFFLINE", "1")
         os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
@@ -160,20 +164,61 @@ class OnnxBackend:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
         opts.inter_op_num_threads = 1
-        t0 = time.perf_counter()
-        self.session = ort.InferenceSession(
-            str(path), opts, providers=["CPUExecutionProvider"]
-        )
+        opts.enable_cpu_mem_arena = False
+        opts.enable_mem_pattern = False
+        self.providers = tuple(providers) or ("CPUExecutionProvider",)
+        self.active_providers: tuple[str, ...] = ()
+        self.fallback_used = False
+        self.last_error: str | None = None
+        self.expected_sha256 = expected_sha256
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        self.model_sha256 = h.hexdigest()
+        if expected_sha256 and self.model_sha256 != expected_sha256:
+            raise RuntimeError(
+                f"ONNX 模型版本锁定失败：期望 {expected_sha256}，实得 {self.model_sha256}"
+            )
+
         # 同一个本地快照取 tokenizer —— 与 torch 后端、与导出脚本同源
         self.tokenizer = AutoTokenizer.from_pretrained(model_name, local_files_only=True)
+
+        t0 = time.perf_counter()
+        try:
+            self.session = ort.InferenceSession(str(path), opts, providers=list(self.providers))
+            # 启动预热：真实跑一次，暴露 CUDA 缺库/算子不支持；失败则安全回退 CPU。
+            self._warmup()
+            self.active_providers = tuple(self.session.get_providers())
+        except Exception as exc:
+            self.last_error = f"{type(exc).__name__}: {exc}"
+            log.error("ONNX 首选 provider 失败，回退 CPUExecutionProvider：%s", self.last_error)
+            self.fallback_used = True
+            if "CPUExecutionProvider" not in self.providers:
+                raise RuntimeError("ONNX 会话初始化失败且未配置 CPU 回退") from exc
+            self.session = ort.InferenceSession(
+                str(path), opts, providers=["CPUExecutionProvider"]
+            )
+            self._warmup()
+            self.active_providers = tuple(self.session.get_providers())
         self.load_ms = (time.perf_counter() - t0) * 1000
 
         self.input_names = [i.name for i in self.session.get_inputs()]
-        self.model_id = f"onnx:{path.name} (tokenizer={model_name})"
-        log.info(
-            "ONNX 模型已加载：%s  输入=%s  线程=%d（%.0f ms）",
-            path.name, self.input_names, threads, self.load_ms,
+        self.model_id = (
+            f"onnx:{path.name} (tokenizer={model_name}, providers={','.join(self.active_providers)})"
         )
+        log.info(
+            "ONNX 模型已加载：%s  输入=%s  线程=%d（%.0f ms）  providers=%s  fallback=%s  sha256=%s",
+            path.name, self.input_names, threads, self.load_ms,
+            self.active_providers, self.fallback_used, self.model_sha256,
+        )
+
+    def _warmup(self) -> None:
+        """用固定短句走完整 tokenizer + session.run，暴露 provider 初始化问题。"""
+        input_names = [i.name for i in self.session.get_inputs()]
+        tok = self.tokenizer(["warmup"], return_tensors="np", truncation=True, max_length=16)
+        feed = {k: v.astype(self.np.int64) for k, v in tok.items() if k in input_names}
+        self.session.run(None, feed)
 
     def encode_sync(self, text: str) -> list[float]:
         np = self.np
@@ -234,7 +279,10 @@ def build_embedder(cfg: Config) -> Embedder:
         return Embedder(RemoteBackend(cfg.embedding_service_url, cfg.embed_dim))
     if cfg.embed_backend == "onnx":
         return Embedder(
-            OnnxBackend(cfg.onnx_model_path, cfg.embed_model, cfg.embed_dim, cfg.onnx_threads)
+            OnnxBackend(
+                cfg.onnx_model_path, cfg.embed_model, cfg.embed_dim, cfg.onnx_threads,
+                providers=cfg.onnx_providers, expected_sha256=cfg.onnx_model_sha256,
+            )
         )
     raise RuntimeError(f"未实现的编码后端：{cfg.embed_backend}")
 
@@ -250,4 +298,8 @@ def describe(embedder: Embedder) -> dict[str, Any]:
     if embedder.name == "onnx":
         info["onnx_model_path"] = getattr(embedder.backend, "model_path", None)
         info["threads"] = getattr(embedder.backend, "threads", None)
+        info["onnx_providers"] = list(getattr(embedder.backend, "active_providers", ()))
+        info["onnx_fallback_used"] = getattr(embedder.backend, "fallback_used", None)
+        info["onnx_last_error"] = getattr(embedder.backend, "last_error", None)
+        info["onnx_model_sha256"] = getattr(embedder.backend, "model_sha256", None)
     return info

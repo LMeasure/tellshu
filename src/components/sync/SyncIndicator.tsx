@@ -27,7 +27,7 @@ const META: Record<SyncStatus, { icon: typeof Cloud; label: string; cls: string 
  * 全局同步状态胶囊：常驻右上角，点击可手动「立即同步」。
  * 挂载在 AppShell，所有主路由都可见（见 Phase D 接线）。
  */
-export function SyncIndicator() {
+export function SyncIndicator({ inline = false }: { inline?: boolean }) {
   const { status, lastSyncAt, syncNow } = useSyncStatus()
   const meta = META[status]
   const Icon = meta.icon
@@ -35,7 +35,7 @@ export function SyncIndicator() {
   const ago = status === 'synced' ? fmtAgo(lastSyncAt) : ''
 
   return (
-    <div className="pointer-events-none fixed right-2 top-2 z-30">
+    <div className={inline ? 'flex justify-center pb-4' : 'pointer-events-none fixed right-2 top-2 z-30'}>
       <button
         type="button"
         onClick={() => syncNow()}
@@ -44,6 +44,7 @@ export function SyncIndicator() {
         className={cn(
           'pointer-events-auto flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium shadow-sm backdrop-blur transition-colors',
           meta.cls,
+          inline && 'touch-target',
           spinning && 'cursor-default',
         )}
       >

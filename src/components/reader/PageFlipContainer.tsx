@@ -1,4 +1,5 @@
 import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react'
+import { isGestureShieldTarget } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 
 /**
@@ -91,6 +92,14 @@ export function PageFlipContainer({
   live.current.pageCount = pageCount
   live.current.disabled = gesturesDisabled
 
+  // 弹层打开时如果跟手平移还停在半路，立刻收回，避免下层页卡住
+  useEffect(() => {
+    if (!gesturesDisabled || snapRef.current) return
+    if (dragPxRef.current === 0) return
+    dragPxRef.current = 0
+    setDragPx(0)
+  }, [gesturesDisabled])
+
   function setDrag(v: number) {
     dragPxRef.current = v
     setDragPx(v)
@@ -157,6 +166,8 @@ export function PageFlipContainer({
 
     const onStart = (e: TouchEvent) => {
       if (live.current.disabled || live.current.animating || e.touches.length !== 1) return
+      // 弹层上的按下拖动（选字 / 点按钮）不能带动下面的翻页
+      if (isGestureShieldTarget(e.target)) return
       // 正在划词（非折叠选区）时不抢占为翻页手势，交还浏览器处理文本选择
       const sel = window.getSelection()
       if (sel && !sel.isCollapsed) return
@@ -168,6 +179,12 @@ export function PageFlipContainer({
     }
     const onMove = (e: TouchEvent) => {
       if (!dragging) return
+      if (live.current.disabled || isGestureShieldTarget(e.target)) {
+        setDrag(0)
+        dragging = false
+        axis = null
+        return
+      }
       // 长按划词过程中选区已激活：放弃翻页手势，绝不再 preventDefault（否则会掐断选区）
       const sel = window.getSelection()
       if (sel && !sel.isCollapsed) {
@@ -194,8 +211,11 @@ export function PageFlipContainer({
     const onEnd = () => {
       if (!dragging) return
       dragging = false
-      if (axis !== 'x') {
+      const sel = window.getSelection()
+      // 这次其实是在选字，或弹层已经打开：只收回位移，不翻页
+      if (live.current.disabled || (sel && !sel.isCollapsed) || axis !== 'x') {
         setDrag(0)
+        axis = null
         return
       }
       const w = el.clientWidth || 1
@@ -270,6 +290,7 @@ export function PageFlipContainer({
 
   function handleTouchStart(e: React.TouchEvent) {
     if (e.touches.length !== 1) return
+    if (gesturesDisabled || isGestureShieldTarget(e.target)) return
     const t = e.touches[0]
     touchStart.current = { x: t.clientX, y: t.clientY }
     tapRef.current = { t: Date.now(), x: t.clientX, y: t.clientY }
@@ -279,6 +300,7 @@ export function PageFlipContainer({
     const start = touchStart.current
     touchStart.current = null
     if (!start || flip || gesturesDisabled || pageMode === 'scroll' || pageMode === 'slide') return
+    if (isGestureShieldTarget(e.target)) return
     const t = e.changedTouches[0]
     const dx = t.clientX - start.x
     const dy = t.clientY - start.y

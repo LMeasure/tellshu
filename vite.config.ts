@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin, type ProxyOptions } from 'vite'
+import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
@@ -13,7 +13,8 @@ import type { ServerResponse } from 'node:http'
  * 但开发与本地预览仍需要能读到它，所以在这里把同源路径
  * `/data/linguabase/v1/**` 直接映射到本地数据目录。
  *
- * 生产环境不走这里：由 VITE_DATA_BASE_URL 指向 Cloudflare R2 等对象存储。
+ * 生产环境不走这里：由 VITE_DATA_BASE_URL 指向对象存储。
+ * 目标是 Cloudflare 代理的 https://data.tallshu.com/linguabase/v1/ 。
  * 自托管（把 data/ 一起放到站点根目录）时，交给 Nginx / 静态服务器处理，
  * 与本中间件路径完全一致，因此行为一致。
  */
@@ -22,6 +23,9 @@ import type { ServerResponse } from 'node:http'
 const DATA_VERSION = process.env.VITE_DATA_VERSION || 'v1'
 const DATA_URL_PREFIX = `/data/linguabase/${DATA_VERSION}/`
 const DATA_DIR = fileURLToPath(new URL(`./data/linguabase/${DATA_VERSION}`, import.meta.url))
+/** 本地翻译语料：与词库同样外置，不参与打包。生产基址是 VITE_TRANSLATION_BASE_URL。 */
+const TRANSLATION_URL_PREFIX = '/data/translation/'
+const TRANSLATION_DIR = fileURLToPath(new URL('./data/translation', import.meta.url))
 
 function localDataPlugin(): Plugin {
   /** 注册到 dev server / preview server 的同一个处理函数。 */
@@ -35,11 +39,16 @@ function localDataPlugin(): Plugin {
     next: () => void,
   ): void => {
     const url = req.url ?? ''
-    if (!url.startsWith(DATA_URL_PREFIX)) {
+    const matched = url.startsWith(DATA_URL_PREFIX)
+      ? { prefix: DATA_URL_PREFIX, dir: DATA_DIR }
+      : url.startsWith(TRANSLATION_URL_PREFIX)
+        ? { prefix: TRANSLATION_URL_PREFIX, dir: TRANSLATION_DIR }
+        : null
+    if (!matched) {
       next()
       return
     }
-    const raw = url.slice(DATA_URL_PREFIX.length).split('?')[0] ?? ''
+    const raw = url.slice(matched.prefix.length).split('?')[0] ?? ''
     let rel: string
     try {
       rel = decodeURIComponent(raw)
@@ -49,16 +58,16 @@ function localDataPlugin(): Plugin {
       return
     }
     // 目录穿越防护：解析后必须仍在数据目录内
-    const file = path.resolve(DATA_DIR, rel)
-    if (file !== DATA_DIR && !file.startsWith(DATA_DIR + path.sep)) {
+    const file = path.resolve(matched.dir, rel)
+    if (file !== matched.dir && !file.startsWith(matched.dir + path.sep)) {
       res.statusCode = 403
       res.end('forbidden')
       return
     }
     fs.stat(file, (err, stat) => {
       if (err || !stat.isFile()) {
-        res.statusCode = 404
-        res.end('not found')
+        // 本地没有这份分片时交给下面的同源代理，浏览器不再直连 data.tallshu.com。
+        next()
         return
       }
       res.statusCode = 200
@@ -86,12 +95,57 @@ function localDataPlugin(): Plugin {
 }
 
 /**
+ * 生产构建若没带上 VITE_DATA_BASE_URL，产物会请求同源
+ * `/data/linguabase/<version>/`。Cloudflare Pages 上这条路径不存在，
+ * SPA 回落成 index.html，词库与学习页就停在「待接入」。
+ * 只警告、不让构建失败：本地自托管可以把 data/ 放到站点根，同源回退是合法的。
+ */
+/**
+ * 词库基址和页面不同源时，在 HTML 壳里插入 dns-prefetch / preconnect。
+ * 构建期把 VITE_DATA_BASE_URL 写进 index.html 的占位符；运行时再和 location.origin 比较。
+ * 翻译语料的 VITE_TRANSLATION_BASE_URL 不在这里预连接。
+ */
+function dataPreconnectPlugin(): Plugin {
+  let dataBase = ''
+  return {
+    name: 'shushu-data-preconnect',
+    configResolved(config) {
+      const value = config.env.VITE_DATA_BASE_URL
+      dataBase = typeof value === 'string' ? value : ''
+    },
+    transformIndexHtml(html) {
+      const literal = JSON.stringify(dataBase)
+      return html.replace('"" /* shushu-data-base */', `${literal} /* shushu-data-base */`)
+    },
+  }
+}
+
+function warnIfProductionDataBaseMissing(): Plugin {
+  return {
+    name: 'shushu-data-base-warning',
+    configResolved(config) {
+      if (config.command !== 'build') return
+      const configured = config.env.VITE_DATA_BASE_URL
+      if (typeof configured === 'string' && configured.trim()) return
+      config.logger.warn(
+        '\n[shushu] 这次生产构建没有 VITE_DATA_BASE_URL。' +
+          '浏览器会去同源 /data/linguabase/<version>/ 拉词库；' +
+          'Cloudflare Pages 上该路径会回落成首页 HTML，学习页与「词库 → 按主题」会停在「待接入」。' +
+          '请在构建环境设为 linguabase/v1 公开前缀（末尾带 /）后重新部署。' +
+          '自定义域名就绪后用 https://data.tallshu.com/linguabase/v1/ 。' +
+          'Vite 在构建期把这个值写进产物，只改 Pages 的运行时变量、不重新构建不会生效。\n',
+      )
+    },
+  }
+}
+
+/**
  * PWA 配置（P1）
  * ------------------------------------------------------------------
  * 目标：可「添加到主屏幕」，离线打开已加载过的内容。
  *
  * ⚠️ 绝不 precache 410MB 数据。数据走 runtimeCaching 按需入缓存：
- *   - 稳定小索引（index/manifest/catalog/themes|bank 的 index.json）→ NetworkFirst
+ *   - 稳定小索引（index/manifest/catalog/themes|bank|words 的 index.json）→ NetworkFirst
  *     联网优先拿最新，断网回退缓存，避免版本更新后读到旧索引
  *   - 版本化分片（books/ themes/<id>.json bank/L*.json defs/*.json）→ CacheFirst
  *     路径里带 v1，内容不可变，命中即回缓存，最省流量
@@ -111,7 +165,7 @@ function localDataPlugin(): Plugin {
  */
 const DATA_SHARD_RE = /\/linguabase\/v\d+\//
 const DATA_INDEX_RE =
-  /\/linguabase\/v\d+\/(?:index|manifest|catalog)\.json$|\/linguabase\/v\d+\/(?:themes|bank)\/index\.json$/
+  /\/linguabase\/v\d+\/(?:index|manifest|catalog)\.json$|\/linguabase\/v\d+\/(?:themes|bank|words|search-slices)\/index\.json$/
 
 /**
  * /api 反向代理（2026-10-07）：
@@ -168,7 +222,45 @@ function withProxyErrorHandler(entry: ProxyOptions): ProxyOptions {
   }
 }
 
+const envDir = fileURLToPath(new URL('.', import.meta.url))
+const envFromFiles = {
+  ...loadEnv('development', envDir, ''),
+  ...loadEnv('production', envDir, ''),
+}
+/** 本地没有词库文件时，dev / preview 把同源 /data/linguabase/v1/ 转到这里。生产构建不经过这条代理。 */
+const REMOTE_DATA_BASE = (
+  process.env.VITE_DATA_BASE_URL ||
+  envFromFiles.VITE_DATA_BASE_URL ||
+  'https://data.tallshu.com/linguabase/v1/'
+).trim()
+
+function linguabaseProxy(): Record<string, ProxyOptions> {
+  let remote: URL
+  try {
+    remote = new URL(REMOTE_DATA_BASE)
+  } catch {
+    return {}
+  }
+  if (remote.protocol !== 'http:' && remote.protocol !== 'https:') return {}
+  const remotePath = remote.pathname.replace(/\/$/, '')
+  const mount = DATA_URL_PREFIX.replace(/\/$/, '')
+  return {
+    [mount]: withProxyErrorHandler({
+      target: remote.origin,
+      changeOrigin: true,
+      secure: true,
+      rewrite: (requestPath) => {
+        const rest = requestPath.startsWith(DATA_URL_PREFIX)
+          ? requestPath.slice(DATA_URL_PREFIX.length)
+          : requestPath.replace(/^\//, '')
+        return `${remotePath}/${rest}`
+      },
+    }),
+  }
+}
+
 const apiProxy = {
+  ...linguabaseProxy(),
   '/api/discover': withProxyErrorHandler({
     target: DISCOVER_API_PROXY_TARGET,
     changeOrigin: false, // 同机转发，保持 Host 即可
@@ -183,6 +275,8 @@ export default defineConfig({
   plugins: [
     react(),
     localDataPlugin(),
+    dataPreconnectPlugin(),
+    warnIfProductionDataBaseMissing(),
     VitePWA({
       registerType: 'autoUpdate',
       // 不配 includeAssets：public/ 下的 ico/png 已被 globPatterns 覆盖，
@@ -196,7 +290,7 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         theme_color: '#45b649',
         background_color: '#ffffff',
         categories: ['education'],
@@ -213,14 +307,37 @@ export default defineConfig({
       },
       workbox: {
         // 只预缓存应用外壳（js/css/html/图标），data/ 已不在 public 下
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
-        globIgnores: ['**/data/**'], // 双保险：万一有数据漏进产物也不进 precache
+        // mjs：pdf.js 的本地 worker（?url 导入产物为 .mjs），必须进 precache 才能离线打开 PDF
+        globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff2}'],
+        globIgnores: ['**/data/**','**/classics/original/**','**/classics/covers/**'], // 书籍资源按需获取
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: 'index.html',
+        // 书城里的 HTML 是独立原书页，不能用应用入口接管导航。
+        navigateFallbackDenylist: [/^\/classics\/[^?]*\.html(?:\?|$)/],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
         runtimeCaching: [
+          {
+            // 仅缓存实际打开过的同源版本，更新原文时优先使用联网结果。
+            urlPattern: /\/classics\/(?:original\/\d+\.html|source\.html\?id=\d+|\d+\.txt)$/,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'shushu-classic-editions',
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 48, maxAgeSeconds: 30 * 24 * 60 * 60, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            urlPattern: /\/classics\/covers\/\d+\.jpg$/,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'shushu-classic-covers',
+              expiration: { maxEntries: 120, maxAgeSeconds: 30 * 24 * 60 * 60, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             urlPattern: DATA_INDEX_RE,
             handler: 'NetworkFirst',
@@ -240,6 +357,22 @@ export default defineConfig({
                 maxEntries: 60,
                 maxAgeSeconds: 90 * 24 * 60 * 60,
                 purgeOnQuotaError: true, // 配额吃紧时优先丢数据缓存，别把外壳挤掉
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // 必须是正则字面量。同源 `/data/translation/v1/` 与对象存储
+            // 前缀 `translation/v1/`（如 data.tallshu.com）都含 `/translation/vN/`。
+            // 不预缓存分片；首次加载后 CacheFirst，离线可再读。
+            urlPattern: /\/translation\/v\d+\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'shushu-translation',
+              expiration: {
+                maxEntries: 30,
+                maxAgeSeconds: 90 * 24 * 60 * 60,
+                purgeOnQuotaError: true,
               },
               cacheableResponse: { statuses: [0, 200] },
             },

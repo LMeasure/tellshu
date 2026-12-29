@@ -311,7 +311,17 @@ export const webSpeechService: SpeechService = {
       let finalText = ''
       let settled = false
 
+      const signal = options?.signal
+      function abort() {
+        if (settled) return
+        settled = true
+        try { rec.abort() } catch { /* already stopped */ }
+        reject(new Error('aborted'))
+      }
+      if (signal?.aborted) return abort()
+      signal?.addEventListener('abort', abort, { once: true })
       rec.onresult = (e) => {
+        if (settled) return
         let text = ''
         for (let i = 0; i < e.results.length; i += 1) {
           text += e.results[i][0].transcript
@@ -321,18 +331,21 @@ export const webSpeechService: SpeechService = {
       }
       rec.onerror = (e) => {
         if (settled) return
+        signal?.removeEventListener('abort', abort)
         settled = true
         reject(new Error(e?.error ?? 'recognition-error'))
       }
       rec.onend = () => {
         if (settled) return
         settled = true
+        signal?.removeEventListener('abort', abort)
         resolve(finalText.trim())
       }
       try {
         rec.start()
       } catch (err) {
         if (settled) return
+        signal?.removeEventListener('abort', abort)
         settled = true
         reject(err instanceof Error ? err : new Error('recognition-start-failed'))
       }

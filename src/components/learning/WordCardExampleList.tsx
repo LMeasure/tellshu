@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { ContentWord } from '@/data/types'
@@ -107,6 +108,7 @@ export function WordCardExampleList({ examples }: { examples: ExampleItem[] }) {
                 {ex.zh}
               </p>
             )}
+            <div className="mt-1 flex justify-end"><PracticeTools text={ex.en} /></div>
           </li>
         ))}
       </ul>

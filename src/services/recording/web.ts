@@ -6,6 +6,11 @@
  * 编码格式按浏览器能力择优，而不是写死一个：
  *   Chrome/Edge/Firefox → audio/webm;codecs=opus（体积最小）
  *   Safari(iOS/macOS)   → audio/mp4（Safari 不支持 webm，写死会导致录不出文件）
+ *
+ * 夸克/UC 浏览器兼容（2026-12-08）：
+ *   安卓夸克/UC 基于 UC 内核，会**伪造** WebRTC 特性（MediaRecorder / getUserMedia
+ *   都存在但调用后静默失败或不回调），导致 `isSupported()` 误判为 true。
+ *   这里在 UA 层面提前拦截，避免用户点了麦克风后卡住。
  */
 
 import type { Recording, RecordingService, RecordingSession } from './types'
@@ -38,6 +43,28 @@ function isSecureContext(): boolean {
   return window.isSecureContext === true
 }
 
+/**
+ * 检测夸克 / UC 浏览器（UC 内核）。
+ * 这些浏览器在安卓上会**伪造** WebRTC 特性：MediaRecorder 和 getUserMedia 都存在，
+ * 但调用后静默失败或不回调。提前检测避免用户点了麦克风后卡住。
+ * iOS 上夸克/UC 是 WKWebView 套壳，录音能力取决于系统 WebKit，不受此限制。
+ */
+function isUCKernelBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false
+  const ua = navigator.userAgent
+  // 安卓夸克：UA 含 "Quark" 且含 "Android"
+  // UC 浏览器：UA 含 "UCBrowser" 或 "UCWEB"
+  // 阿里系其它壳：含 "AliApp" 的安卓浏览器
+  const isAndroid = /Android/i.test(ua)
+  const isQuark = /Quark/i.test(ua)
+  const isUC = /UCBrowser|UCWEB/i.test(ua)
+  const isAliApp = /AliApp/i.test(ua)
+  return isAndroid && (isQuark || isUC || isAliApp)
+}
+
+/** 夸克/UC 浏览器的专用提示 */
+const UC_BROWSER_HINT = '夸克/UC 浏览器不支持录音，请用 Chrome / Edge / Safari 打开本页再试'
+
 class WebRecordingSession implements RecordingSession {
   private rec: MediaRecorder | null = null
   private chunks: Blob[] = []
@@ -53,13 +80,18 @@ class WebRecordingSession implements RecordingSession {
   async start(): Promise<void> {
     if (!isRecordingSupported()) {
       throw new Error(
-        isSecureContext()
-          ? '当前浏览器不支持录音'
-          : '录音需要安全上下文（https 或 localhost），当前页面不满足',
+        isUCKernelBrowser()
+          ? UC_BROWSER_HINT
+          : isSecureContext()
+            ? '当前浏览器不支持录音'
+            : '录音需要安全上下文（https 或 localhost），当前页面不满足',
       )
     }
     if (this.rec) throw new Error('录音已在进行中')
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+
+    // getUserMedia 超时保护：夸克/UC 内核的伪 getUserMedia 可能不回调，
+    // 8 秒内无响应视为不支持（参考 recorder 库的同类做法）
+    const stream = await getUserMediaWithTimeout({ audio: true }, 8000)
     this.stream = stream
     this.chunks = []
     this.cancelled = false
@@ -128,7 +160,47 @@ class WebRecordingSession implements RecordingSession {
   }
 }
 
+/**
+ * getUserMedia 带超时保护。
+ * 夸克/UC 内核的伪 getUserMedia 可能永远不回调（不 resolve 也不 reject），
+ * 超时后主动抛错，避免界面永久卡在「正在录音」状态。
+ */
+function getUserMediaWithTimeout(
+  constraints: MediaStreamConstraints,
+  timeoutMs: number,
+): Promise<MediaStream> {
+  return new Promise<MediaStream>((resolve, reject) => {
+    let settled = false
+    const timer = window.setTimeout(() => {
+      if (settled) return
+      settled = true
+      reject(new Error(UC_BROWSER_HINT))
+    }, timeoutMs)
+
+    navigator.mediaDevices
+      .getUserMedia(constraints)
+      .then((stream) => {
+        if (settled) {
+          // 超时后才回调：主动释放拿到的流，避免资源泄漏
+          stream.getTracks().forEach((t) => t.stop())
+          return
+        }
+        settled = true
+        window.clearTimeout(timer)
+        resolve(stream)
+      })
+      .catch((err) => {
+        if (settled) return
+        settled = true
+        window.clearTimeout(timer)
+        reject(err)
+      })
+  })
+}
+
 function isRecordingSupported(): boolean {
+  // 夸克/UC 内核提前拦截：它们伪造 WebRTC 特性但实际不工作
+  if (isUCKernelBrowser()) return false
   return (
     typeof window !== 'undefined' &&
     typeof MediaRecorder !== 'undefined' &&

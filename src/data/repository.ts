@@ -4,7 +4,8 @@
  * 只读内容访问层。真实内容来自 OpenEtymology 五个词本 + Linguabase 全量词库，
  * 经 `scripts/*.py` 解析后产出**分片**的 bundle（现存放于仓库根 data/linguabase/v1/）：
  *   index.json                  # 极小索引（~1KB，首屏加载）
- *   books/<BOOK>.json           # 单本词包（2-8MB，按需懒加载）
+ *   words/index.json + <前缀>.json  # 单词微词分片（详情页按词读取，不拉整本）
+ *   books/<BOOK>.json           # 单本词包（2-8MB；仅在微词分片未发布时回退）
  *   themes/index.json + <id>.json  # 45 个日常主题
  *   bank/index.json + L*.json   # 难度档（L3 百万级按首字母分片）
  *   defs/<shard>.json           # 英文释义（353MB，一律懒加载）
@@ -18,9 +19,16 @@
  */
 
 import { fetchData } from './dataClient'
+import {
+  loadPrefixSlices,
+  loadSearchSliceManifest,
+  prefixSliceSearchReady,
+  resetSearchSliceCache,
+} from './searchSlice'
+import { loadWordShardManifest, readWordShard, resetWordShardCache } from './wordShard'
 import { buildDiagnostics } from '../lib/diagnostic'
 import { mergeSearchHits, rankSearchMatches } from '../lib/search'
-import { rankByScore } from '../lib/searchRank'
+import { createSearchRanker, rankByScore } from '../lib/searchRank'
 import type { SearchHit, SearchIndexWord } from '../lib/search'
 import type {
   BookMeta,
@@ -65,6 +73,11 @@ export interface ContentRepository {
   searchAllWords(query: string, limit?: number): Promise<SearchHit[]>
   /** 相似度排序版全词库搜索（全局搜索浮层用，打分规则见 lib/searchRank.ts） */
   searchRanked(query: string, limit?: number): Promise<SearchHit[]>
+  /**
+   * 词首切片已经返回之后，再读整份 search-index.json，补跨前缀的包含匹配和中文释义。
+   * 这次查询本来就走了全量索引，或词首命中已经填满 limit 时，返回 null（不必再下 4MB）。
+   */
+  completeSearchIndex(query: string, limit?: number, kind?: 'tiered' | 'ranked'): Promise<SearchHit[] | null>
   /** 学习路径目录（词本 × 难度档统计，几 KB 预计算产物） */
   getCatalog(): Promise<CatalogBook[]>
   /* ---- 全量词库层（Linguabase 百万级，主题 + 难度双层） ---- */
@@ -197,31 +210,40 @@ export const repository: ContentRepository = {
     }
   },
   async searchAllWords(query: string, limit = 60) {
-    const q = query.trim().toLowerCase()
-    if (!q) return []
-    const idx = await loadIndex()
-    if (!idx) return []
-    const words = await loadSearchIndex()
-    const nameOf = new Map<string, string>(idx.books.map((b) => [b.id, b.name]))
-    // 每档多取一些留出归并余量（同一单词可能被多本收录）
-    const candidates = rankSearchMatches(words, q, limit * 3)
-    return mergeSearchHits(candidates, nameOf, limit)
+    return runSearch(query, limit, 'tiered', 'auto')
   },
   /**
    * 相似度排序版搜索（全局搜索浮层用，2026-10-21）：打分规则见 lib/searchRank.ts
    * （精确 > 前缀 > 包含 > 拼写容错 > 词形还原 > 中文释义），归并逻辑与
    * searchAllWords 完全一致，只是候选取自打分排序而非三档截取。
+   * 拉丁词首查询先读前缀切片；词本 index.json 与切片并行，索引缺失时用词本 id 当名字。
    */
   async searchRanked(query: string, limit = 30) {
+    return runSearch(query, limit, 'ranked', 'auto')
+  },
+  async completeSearchIndex(query: string, limit = 60, kind: 'tiered' | 'ranked' = 'tiered') {
     const q = query.trim().toLowerCase()
-    if (!q) return []
-    const idx = await loadIndex()
-    if (!idx) return []
-    const words = await loadSearchIndex()
-    const nameOf = new Map<string, string>(idx.books.map((b) => [b.id, b.name]))
-    // 多取一倍留归并余量（同一单词被多本收录时只展示一条）
-    const candidates = rankByScore(words, q, limit * 2)
-    return mergeSearchHits(candidates, nameOf, limit)
+    if (!q) return null
+    // 中文查询、或切片清单未发布时，第一次搜索已经读过全量索引。
+    if (!prefixSliceSearchReady(q)) {
+      const state = await loadSearchSliceManifest()
+      if (state !== 'ready' || !prefixSliceSearchReady(q)) return null
+    }
+    // 词首命中已占满 limit 时，包含 / 中文释义排不进前几条，不必再读 4MB。
+    if (await prefixResultFills(q, limit)) {
+      // 冷启动时短词的精确命中也可能只存在于扩展词库。
+      if (!searchIndexReady && /^[a-z]{2,}$/i.test(q)) {
+        const prefix = await loadPrefixSlices(q)
+        if (prefix.state === 'prefix' && !prefix.words.some(row => row.word.toLowerCase() === q)) {
+          const exact = await readWordShard(q)
+          if (exact.state === 'hit') return runSearch(q, limit, kind, 'exact')
+        }
+      }
+      return null
+    }
+    const hits = await runSearch(q, limit, kind, 'full')
+    if (!searchIndexReady) return null
+    return hits
   },
   async getCatalog() {
     const c = await loadCatalog()
@@ -252,15 +274,93 @@ export const repository: ContentRepository = {
  * ------------------------------------------------------------------ */
 
 let searchIndexCache: Promise<SearchIndexWord[]> | null = null
+/** 本会话已经成功读到整份 search-index.json。失败的空数组不会把这个标成 true。 */
+let searchIndexReady = false
+const fullRankers = new WeakMap<SearchIndexWord[], ReturnType<typeof createSearchRanker>>()
 
-/** 加载全词搜索索引（约 4MB，gzip 后 ~1.2MB）；失败返回空数组，不编造。 */
+/**
+ * 加载全词搜索索引（约 4MB，gzip 后约 738KB）。
+ * 失败返回空数组，并且不把这次失败钉死——预取撞上断网后，下一次输入还要能再拉。
+ * 拉丁词首查询优先走 search-slices/；这里留给中文释义、包含匹配，以及切片尚未上传时的回退。
+ */
 export function loadSearchIndex(): Promise<SearchIndexWord[]> {
-  if (!searchIndexCache) {
-    searchIndexCache = fetchData<{ words?: unknown } | null>('search-index.json', null).then((d) =>
-      Array.isArray(d?.words) ? (d.words as SearchIndexWord[]) : [],
-    )
+  if (searchIndexCache) return searchIndexCache
+  let pending: Promise<SearchIndexWord[]>
+  pending = fetchData<{ words?: unknown } | null>('search-index.json', null).then((d) => {
+    if (!d || !Array.isArray(d.words)) {
+      if (searchIndexCache === pending) searchIndexCache = null
+      return []
+    }
+    if (searchIndexCache === pending) {
+      searchIndexReady = true
+      const rows = d.words as SearchIndexWord[]
+      fullRankers.set(rows, createSearchRanker(rows))
+    }
+    return d.words as SearchIndexWord[]
+  })
+  searchIndexCache = pending
+  return pending
+}
+
+function bookNameMap(idx: WordBundleIndex | null): Map<string, string> {
+  return new Map((idx?.books ?? []).map((b) => [b.id, b.name]))
+}
+
+/**
+ * 词首切片里以查询开头的不同词已经不少于 limit 时，全量索引改不了前 limit 条
+ * （包含 / 模糊 / 中文释义的分数都低于词首），就不必再下那 4MB。
+ */
+async function prefixResultFills(query: string, limit: number): Promise<boolean> {
+  const prefix = await loadPrefixSlices(query)
+  if (prefix.state !== 'prefix') return false
+  const q = query.trim().toLowerCase()
+  const seen = new Set<string>()
+  for (const row of prefix.words) {
+    const lw = row.word.toLowerCase()
+    if (!lw.startsWith(q)) continue
+    seen.add(lw)
+    if (seen.size >= limit) return true
   }
-  return searchIndexCache
+  return false
+}
+
+/** 拉丁词首走切片；切片未发布或这次要补全量时再读 search-index.json。词本目录与检索并行。 */
+async function wordsForQuery(query: string, coverage: 'auto' | 'full'): Promise<SearchIndexWord[]> {
+  if (coverage === 'full' || searchIndexReady) return loadSearchIndex()
+  const prefix = await loadPrefixSlices(query)
+  if (prefix.state === 'prefix') return prefix.words
+  return loadSearchIndex()
+}
+
+async function runSearch(
+  query: string,
+  limit: number,
+  kind: 'tiered' | 'ranked',
+  coverage: 'auto' | 'full' | 'exact',
+): Promise<SearchHit[]> {
+  const q = query.trim().toLowerCase()
+  if (!q) return []
+  const [idx, words] = await Promise.all([loadIndex(), wordsForQuery(q, coverage === 'exact' ? 'auto' : coverage)])
+  const nameOf = bookNameMap(idx)
+  const rank = fullRankers.get(words)
+  const candidates = kind === 'tiered'
+    ? rankSearchMatches(words, q, limit * 3)
+    : rank ? rank(q, limit * 2) : rankByScore(words, q, limit * 2)
+  const hits = mergeSearchHits(candidates, nameOf, limit)
+  // 仅全量补查时检索长尾词，避免每次输入都下载一个额外分片。
+  if ((rank || coverage === 'exact') && limit > 0 && /^[a-z][a-z’' -]{1,79}$/.test(q) &&
+      !hits.some(hit => hit.word.toLowerCase() === q)) {
+    const result = await readWordShard(q)
+    if (result.state === 'hit') {
+      const w = result.word
+      const name = w.book ?? '扩展词库'
+      hits.unshift({ id: w.id, word: w.word, ipa: w.ipa ?? null, pos: w.pos ?? null,
+        zh: w.definition_zh ?? null, en: w.definition_en, book: name, bookName: name,
+        bookNames: [name], dl: w.difficulty_level, tid: w.topic_id ?? '' })
+      hits.length = Math.min(limit, hits.length)
+    }
+  }
+  return hits
 }
 
 let catalogCache: Promise<{ books: CatalogBook[] } | null> | null = null
@@ -300,24 +400,41 @@ function tupleToWord(t: LinguaWordTuple, topicId: string): ContentWord {
   }
 }
 
-/** 主题清单（约 8KB）。 */
+/**
+ * 主题清单（约 8KB）。
+ * 只缓存真正读到的清单。拉取失败（404、超时、站点把 `/data/...` 回落成 HTML）
+ * 不能把空数组钉死在本会话里 —— 否则词库页会一直停在「主题词库待接入」，
+ * 即使下一次请求已经能拿到 Linguabase categories。
+ * 清单本身是空数组时照实缓存：那是数据缺失，不编造主题。
+ */
 export function loadLinguaThemes(): Promise<LinguaTheme[]> {
-  if (!linguaThemesCache) {
-    linguaThemesCache = fetchData<{ themes?: unknown } | null>('themes/index.json', null).then((d) =>
-      Array.isArray(d?.themes) ? (d.themes as LinguaTheme[]) : [],
-    )
-  }
-  return linguaThemesCache
+  if (linguaThemesCache) return linguaThemesCache
+  const pending = fetchData<{ themes?: unknown } | null>('themes/index.json', null).then((d) => {
+    if (!d || !Array.isArray(d.themes)) {
+      if (linguaThemesCache === pending) linguaThemesCache = null
+      return []
+    }
+    return d.themes as LinguaTheme[]
+  })
+  linguaThemesCache = pending
+  return pending
 }
 
-/** 难度档清单（约 1KB）。 */
+/**
+ * 难度档清单（约 1KB）。失败不缓存，理由同 `loadLinguaThemes`。
+ * 读到的 `bank: []` 是真实空档，保留缓存。
+ */
 export function loadLinguaBank(): Promise<LinguaBankLevel[]> {
-  if (!linguaBankCache) {
-    linguaBankCache = fetchData<{ bank?: unknown } | null>('bank/index.json', null).then((d) =>
-      Array.isArray(d?.bank) ? (d.bank as LinguaBankLevel[]) : [],
-    )
-  }
-  return linguaBankCache
+  if (linguaBankCache) return linguaBankCache
+  const pending = fetchData<{ bank?: unknown } | null>('bank/index.json', null).then((d) => {
+    if (!d || !Array.isArray(d.bank)) {
+      if (linguaBankCache === pending) linguaBankCache = null
+      return []
+    }
+    return d.bank as LinguaBankLevel[]
+  })
+  linguaBankCache = pending
+  return pending
 }
 
 /**
@@ -331,10 +448,15 @@ export function loadLinguaTuples(
 ): Promise<ContentWord[]> {
   let p = linguaTupleCache.get(file)
   if (!p) {
-    p = fetchData<unknown>(file, null).then((d) =>
-      Array.isArray(d) ? (d as LinguaWordTuple[]).map((t) => tupleToWord(t, topicId)) : [],
-    )
-    linguaTupleCache.set(file, p)
+    const pending = fetchData<unknown>(file, null).then((d) => {
+      if (!Array.isArray(d)) {
+        if (linguaTupleCache.get(file) === pending) linguaTupleCache.delete(file)
+        return []
+      }
+      return (d as LinguaWordTuple[]).map((t) => tupleToWord(t, topicId))
+    })
+    p = pending
+    linguaTupleCache.set(file, pending)
   }
   return p.then((all) => (limit > 0 ? all.slice(0, limit) : all))
 }
@@ -343,10 +465,15 @@ export function loadLinguaTuples(
 export function loadLinguaDefs(shard: string): Promise<Record<string, string>> {
   let p = linguaDefsCache.get(shard)
   if (!p) {
-    p = fetchData<unknown>(`defs/${shard}.json`, null).then((d) =>
-      d && typeof d === 'object' ? (d as Record<string, string>) : {},
-    )
-    linguaDefsCache.set(shard, p)
+    const pending = fetchData<unknown>(`defs/${shard}.json`, null).then((d) => {
+      if (!d || typeof d !== 'object' || Array.isArray(d)) {
+        if (linguaDefsCache.get(shard) === pending) linguaDefsCache.delete(shard)
+        return {}
+      }
+      return d as Record<string, string>
+    })
+    p = pending
+    linguaDefsCache.set(shard, pending)
   }
   return p
 }
@@ -417,6 +544,18 @@ export type { DifficultyLevel }
  */
 let wordMapCache: Promise<Map<string, ContentWord>> | null = null
 
+/** 测试用：清掉仓库层缓存（dataClient 的内存 / Cache API 另清）。 */
+export function resetContentCaches(): void {
+  indexCache = null
+  bookCache.clear()
+  searchIndexCache = null
+  searchIndexReady = false
+  wordMapCache = null
+  readerLexiconPromise = null
+  resetWordShardCache()
+  resetSearchSliceCache()
+}
+
 export function getWordMap(): Promise<Map<string, ContentWord>> {
   if (!wordMapCache) {
     wordMapCache = (async () => {
@@ -431,20 +570,23 @@ export function getWordMap(): Promise<Map<string, ContentWord>> {
   return wordMapCache
 }
 
-/** 按单词（大小写不敏感）查词库条目；命中返回 ContentWord，否则 null。 */
+/**
+ * 按单词（大小写不敏感）查词库条目。阅读器点词走这里。
+ * 优先微词分片；分片未发布时才按搜索索引加载那一本，不再 Promise.all 五本。
+ */
 export async function lookupWord(word: string): Promise<ContentWord | null> {
-  const m = await getWordMap()
-  return m.get(word.toLowerCase()) ?? null
+  return loadWordDetail(word, { fullScan: false })
 }
 
 /**
- * 按单词加载**完整**词条（单词详情页用）。
+ * 按单词加载**完整**词条（单词详情页 / 阅读器查词）。
  *
- * 路径：先用搜索索引定位所属词本 → 只加载那本（2-8MB）。
- * 不走 `getWordMap` 是因为它会 `Promise.all` 五本全量（约 19MB），
- * 详情页这种一次只看一个词的场景没必要。
+ * 热路径：`words/<前缀>.json`（多数几十 KB，最大约 750KB），不下载整本词书。
+ * 分片清单不存在（还没上传）时，才退回「搜索索引定位一本词书」。
+ * 分片清单在、词不在分片里 → null（未收录），不再为了确认缺失去拉 5–10MB。
  *
- * @param opts.fullScan 索引里查不到时，是否回退到全量建 Map（默认 true）
+ * @param opts.fullScan 分片与单本都不可用时，是否再全量建 Map（默认 true）。
+ *   阅读器与词形还原的便宜路径传 false，避免一上来就五本全量。
  */
 export async function loadWordDetail(
   word: string,
@@ -452,6 +594,9 @@ export async function loadWordDetail(
 ): Promise<ContentWord | null> {
   const q = word.trim().toLowerCase()
   if (!q) return null
+  const shard = await readWordShard(q)
+  if (shard.state === 'hit') return shard.word
+  if (shard.state === 'absent') return null
   const hits = await repository.searchAllWords(q, 20).catch(() => [] as SearchHit[])
   const exact = hits.find((h) => h.word.toLowerCase() === q)
   if (exact) {
@@ -460,26 +605,88 @@ export async function loadWordDetail(
     if (full) return full
   }
   if (opts?.fullScan === false) return null
-  return lookupWord(q)
+  const m = await getWordMap()
+  return m.get(q) ?? null
+}
+
+/**
+ * 选区翻译会按词顺序各查一次。第一次把带中文释义的搜索索引读进内存，
+ * 后面的词不再各下一份微词分片。索引没读到时才退回分片。
+ * 分片请求中断或超时不算「未收录」。
+ */
+let readerLexiconPromise: Promise<Map<string, ContentWord>> | null = null
+
+function readerLexicon(): Promise<Map<string, ContentWord>> {
+  if (!readerLexiconPromise) {
+    const pending = loadSearchIndex().then((words) => {
+      const map = new Map<string, ContentWord>()
+      for (const row of words) {
+        const key = row.word.trim().toLowerCase()
+        const zh = row.zh?.trim()
+        if (!key || !zh || map.has(key)) continue
+        map.set(key, {
+          id: row.id,
+          word: row.word,
+          ipa: row.ipa ?? undefined,
+          pos: row.pos ?? undefined,
+          definition_zh: zh,
+          book: row.book,
+          difficulty_level: row.dl,
+          topic_id: row.tid,
+        })
+      }
+      // 断网得到的空索引不能阻止下一次选词重试。
+      if (!map.size && readerLexiconPromise === pending) readerLexiconPromise = null
+      return map
+    })
+    readerLexiconPromise = pending
+  }
+  return readerLexiconPromise
 }
 
 /**
  * 依次尝试一组候选词形（例句中点击的常是 books / went 这类屈折形式）。
- * 先走便宜的索引路径，全部落空才做一次全量建 Map。
- * 查不到就返回 null，由 UI 如实显示「词库未收录」——不猜释义。
+ * 先走已经带中文释义的搜索索引。索引里没有释义时再看微词分片。
+ * 分片请求失败不当成词库未收录。
  */
 export async function lookupWordVariants(
   candidates: readonly string[],
 ): Promise<ContentWord | null> {
+  const lexicon = await readerLexicon().catch(() => new Map<string, ContentWord>())
+  if (lexicon.size > 0) {
+    for (const c of candidates) {
+      const hit = lexicon.get(c.trim().toLowerCase())
+      if (hit) return hit
+    }
+    let unavailable = false
+    let fallback: ContentWord | null = null
+    for (const candidate of candidates) {
+      const shard = await readWordShard(candidate)
+      if (shard.state === 'unavailable') unavailable = true
+      if (shard.state !== 'hit') continue
+      if (shard.word.definition_zh || shard.word.definition_en) return shard.word
+      fallback ??= shard.word
+    }
+    if (!fallback && unavailable) throw new Error('词库请求没有完成')
+    return fallback
+  }
+  let unavailable = false
   for (const c of candidates) {
     const hit = await loadWordDetail(c, { fullScan: false })
-    if (hit) return hit
+    if (hit && (hit.definition_zh || hit.definition_en)) return hit
+    if (!hit) {
+      const shard = await readWordShard(c)
+      if (shard.state === 'unavailable') unavailable = true
+    }
   }
+  if (unavailable) throw new Error('词库请求没有完成')
+  if (lexicon.size > 0) return null
+  if ((await loadWordShardManifest()) === 'ready') return null
   const m = await getWordMap().catch(() => null)
   if (!m) return null
   for (const c of candidates) {
     const hit = m.get(c.toLowerCase())
-    if (hit) return hit
+    if (hit && (hit.definition_zh || hit.definition_en)) return hit
   }
   return null
 }

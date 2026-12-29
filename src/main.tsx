@@ -1,3 +1,4 @@
+import { SelectionPractice } from './components/word/PracticeTools'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
@@ -55,7 +56,10 @@ initStorage()
       <React.StrictMode>
         <BrowserRouter>
           <App />
+          <SelectionPractice />
         </BrowserRouter>
       </React.StrictMode>,
     )
   })
+
+import './components/discover/treeShelf.css'

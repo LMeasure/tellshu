@@ -1,0 +1,148 @@
+import first from '@/data/first100.json'
+import batches from '@/data/classicBatches'
+import authors from '@/data/classicAuthors.json'
+import { getReading, saveReading } from '@/domain/learning'
+import { scopeKey, getCurrentOwner } from '@/domain/owner'
+import { parseTxtBook } from '@/lib/epub'
+
+export type Classic = {id:number; title:string; zh:string; author:string}
+export type Guide = {
+  level:number; guide:string; local?:boolean; repo?:string; p?:string; words?:number; unique?:number
+  enc?:string; sha?:string; digest?:string; reason?:string; lines?:boolean
+  markers?:string[]; keepLast?:boolean; multilingual?:boolean
+}
+const guides: Record<number,Guide> = Object.assign({},first,...batches)
+export const guideFor = (id:number): Guide | undefined => guides[id]
+export const sourceKind = (g?:Guide) => g?.local ? 'local' : g?.words ? 'remote' : 'link'
+export function sourceNote(g:Guide){
+  if(g.reason==='short')return '英文正文过短，保留原书资料页。'
+  if(g.reason==='boundary'||g.reason==='id')return '正文起止标记或书号未通过核验，暂仅提供原书页。'
+  if(g.reason==='missing'||g.reason==='error')return '暂未取得可核验的镜像，点击书名查看原书页。'
+  return '镜像版本标有版权限制，仅提供书名外链。'
+}
+export const authorFor = (author:string) => (authors as Record<string,string[]>)[author]
+export const levels = ['全部难度','入门挑战','进阶阅读','文学挑战']
+
+export function extractClassic(id:number, raw:string) {
+  const text=raw.replace(/\r/g,'')
+  const start=id===1448 ? /^\*END THE SMALL PRINT!.*END\*$/m : /^\*\*\*\s*START OF (?:THIS|THE) PROJECT GUTENBERG.*$/im
+  const end=id===1448 ? /^End of The Project Gutenberg Etext of Heidi/m : /^\*\*\*\s*END OF (?:THIS|THE) PROJECT GUTENBERG.*$/im
+  const g=guideFor(id)
+  const a=start.exec(text), b=end.exec(text)
+  // For pinned legacy files only, match the exact two lines verified for that edition.
+  const first=g?.markers ? text.indexOf(g.markers[0]) : a?.index ?? -1
+  const last=g?.markers ? text.lastIndexOf(g.markers[1]) : b?.index ?? -1
+  const offset=first+(g?.markers?.[0].length ?? a?.[0].length ?? 0)
+  if(first<0 || last<=offset) throw Error('版本标记不符')
+  const header=text.slice(0,first)
+  if(/COPYRIGHTED Project Gutenberg|copyrighted material|permission of the copyright holder/i.test(header)) throw Error('版本受限')
+  if(guideFor(id)?.sha && !new RegExp('(?:#|no\\.?|number)\\s*0*'+id+'\\b','i').test(header)) throw Error('书号不符')
+  return text.slice(offset,last+(g?.keepLast ? g.markers![1].length : 0)).trim()
+}
+export function prepareClassic(id:number,body:string){
+  const guide=guideFor(id)
+  const words=body.match(/[a-z]+(?:['’-][a-z]+)*/gi)??[]
+  if(!guide?.words || words.length!==guide.words || /[\uFFFD\x00-\x08\x0E-\x1F\x80-\x9F]|â€|Ã[\u0080-\u00bf]|Â /.test(body)) throw Error('正文与核验版本不符')
+  const blocks=body.trim().split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean)
+  const paragraphs=blocks.map(t=>guide.lines || id===136 || /\n[ \t]{3,}/.test(t) ? t : t.replace(/\s*\n\s*/g,' '))
+  const parsed=parseTxtBook(paragraphs.join('\n\n'))
+  const lines=parsed.content.split('\n\n')
+  const chapters:{title:string;para:number}[]=[]
+  lines.forEach((line,para)=>{
+    const next=lines[para+1]||''
+    if((id===135 && /^CHAPTER [IVXL]+--/.test(line)) ||
+       (id===201 && /^Section \d+\./.test(line)) ||
+       (id===84 && /^(?:Letter|Chapter) \d+$/.test(line))) chapters.push({title:line,para})
+    if(id===21 && /^[A-Z][a-zA-Z -]{3,65}$/.test(line) && next.length>80) chapters.push({title:line,para})
+    if((id===120||id===146)&&/^\d{1,2}$/.test(line)&&next.length<80) chapters.push({title:line+' '+next,para})
+    if(id===343 && /^[IVXL]+\.?--/.test(line)) chapters.push({title:line,para})
+  })
+  if(id===55) {
+    const numbered = new Map<number,{title:string;para:number}>()
+    lines.forEach((line,para)=>{
+      const m=line.match(/^(\d+)\.\s+\D/)
+      if(m && line.length<80) numbered.set(Number(m[1]),{title:line,para})
+    })
+    chapters.splice(0,chapters.length,...[...numbered.values()].sort((a,b)=>a.para-b.para))
+  }
+  const patterns:Record<number,RegExp>={
+    45:/^CHAPTER [IVXL]+\./,809:/^PART [IV]+\./,
+    902:/^The (Happy Prince|Nightingale and the Rose|Selfish Giant|Devoted Friend|Remarkable Rocket)\.$/i,
+    1332:/^(Peter Pan|The Thrush's Nest|The Little House|Lock-out Time)$/i,
+  }
+  if(patterns[id]){
+    const sections=new Map<string,{title:string;para:number}>()
+    lines.forEach((line,para)=>{
+      if(patterns[id].test(line))sections.set(line.toLowerCase(),{title:line,para})
+    })
+    chapters.push(...[...sections.values()].sort((a,b)=>a.para-b.para))
+  }
+  if(id===136)lines.forEach((line,para)=>{
+    if(/^[IVXL]+$/.test(line)&&lines[para+1]?.length<70)chapters.push({title:lines[para+1],para})
+  })
+  if(chapters.length>1) parsed.chapters=chapters
+  return parsed
+}
+const opening=new Map<string,Promise<string>>()
+
+// Git's blob ID covers the header and raw file bytes, before decoding or trimming.
+export async function decodeClassic(id:number, bytes:ArrayBuffer) {
+  const g=guideFor(id)
+  if(!g?.words)throw Error('暂未接入')
+  const raw=g.enc==='cp437' ? decodeMarbot(new Uint8Array(bytes)) :
+    new TextDecoder(g.enc ?? (id===5314?'windows-1252':'utf-8'),{fatal:true}).decode(bytes)
+  const body=g.local ? raw.replace(/\r\n/g,'\n') : extractClassic(id,raw)
+  const expected=g.local ? g.digest : g.sha
+  if(expected){
+    const encoder=new TextEncoder()
+    const content=g.local ? encoder.encode(body) : new Uint8Array(bytes)
+    const head=g.local ? new Uint8Array() : encoder.encode('blob '+bytes.byteLength+'\0')
+    const input=new Uint8Array(head.length+content.length)
+    input.set(head)
+    input.set(content,head.length)
+    const hash=await crypto.subtle.digest(g.local?'SHA-256':'SHA-1',input)
+    const actual=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')
+    if(actual!==expected)throw Error('正文与核验版本不符')
+  }
+  return body
+}
+// The pinned #2401 edition uses just six non-ASCII CP437 bytes. Browsers lack
+// that decoder. Reject other bytes instead of silently inserting replacements.
+function decodeMarbot(bytes:Uint8Array){
+  const accent:Record<number,string>={133:'à',135:'ç',136:'ê',137:'ë',139:'ï',148:'ö'}
+  let raw=''
+  for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192))
+  return raw.replace(/[\x80-\xff]/g,c=>accent[c.charCodeAt(0)] ?? '�')
+}
+export async function startClassic(book:Classic) {
+  const owner=await getCurrentOwner()
+  const id=scopeKey(owner,'classic-gutenberg-'+book.id)
+  const pending=opening.get(id)
+  if(pending)return pending
+  const run=async()=>{
+    const old=await getReading(id)
+    if(old?.content) return old.id
+    const g=guideFor(book.id)
+    if(!g?.repo||!g.p) throw Error('暂未接入')
+    const url=g.local ? (import.meta.env?.BASE_URL ?? '/')+'classics/'+book.id+'.txt' :
+      'https://raw.githubusercontent.com/'+g.repo+'/master/'+g.p
+    const abort=new AbortController()
+    const timer=setTimeout(()=>abort.abort(),25000)
+    let body:string
+    try{
+      const res=await fetch(url,{signal:abort.signal,credentials:'omit'})
+      if(!res.ok)throw Error('无法读取原文')
+      body=await decodeClassic(book.id,await res.arrayBuffer())
+    }finally{clearTimeout(timer)}
+    const parsed=prepareClassic(book.id,body)
+    if(await getCurrentOwner()!==owner)throw Error('账号已切换')
+    const existing=await getReading(id)
+    if(existing?.content)return existing.id
+    const saved=await saveReading({id,title:book.zh+' · '+book.title,type:'book',...parsed,
+      author:book.author,on_shelf:true,source_site:'gutenberg',source_id:String(book.id)})
+    return saved.id
+  }
+  const task=run()
+  opening.set(id,task)
+  try{return await task}finally{opening.delete(id)}
+}

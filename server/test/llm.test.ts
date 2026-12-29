@@ -566,7 +566,11 @@ function buildAiApp(ai: AiConfig, fetchImpl?: typeof fetch): express.Express {
     adminApiKey: 'test-admin-key',
     corsOrigins: [],
     ocrPublicEnabled: false,
-    translate: { url: null, apiKey: null },
+    translate: {
+      provider: null,
+      libre: { url: null, apiKey: null },
+      baidu: { appId: null, secret: null },
+    },
     asr: {
       provider: null,
       pythonPath: null,

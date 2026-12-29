@@ -5,16 +5,18 @@
 
 import path from 'node:path';
 import { config as loadDotenv } from 'dotenv';
+import { translateSettingsFromEnv, type TranslateSettings } from './translate/settings';
 
 loadDotenv();
 
 /** server/ 目录（编译后 __dirname 为 dist/src，源码运行时为 src，均上溯两级）。 */
 export const SERVER_ROOT = path.resolve(__dirname, '..', '..');
 
-export interface TranslateConfig {
-  url: string | null;
-  apiKey: string | null;
-}
+/**
+ * 在线翻译。LibreTranslate 兼容服务与百度通用文本翻译二选一（或只配一种）。
+ * 选择规则见 translate/settings.ts。密钥只来自环境变量。
+ */
+export type TranslateConfig = TranslateSettings;
 
 /**
  * ASR 配置（Phase 1.5：本地自建 faster-whisper sidecar）。
@@ -64,6 +66,25 @@ export interface AiConfig {
   maxSegments: number;
 }
 
+/**
+ * 邮箱验证码（阿里云邮件推送 DirectMail）。
+ * 四项凭据任一缺失 = 邮件服务未接入：发码接口如实 503，不发假验证码。
+ * accessKeyId/secret 只进 .env 与进程内存，不进日志/前端。
+ */
+export interface MailConfig {
+  accessKeyId: string | null;
+  accessKeySecret: string | null;
+  region: string;
+  fromAddress: string;
+  fromName: string;
+  /** 验证码有效期（毫秒），默认 5 分钟 */
+  codeTtlMs: number;
+  /** 同一邮箱两次发码最小间隔（毫秒），默认 60 秒，防刷 */
+  resendCooldownMs: number;
+  /** 单个验证码最多校验次数，默认 5 次 */
+  maxVerifyAttempts: number;
+}
+
 export interface AppConfig {
   port: number;
   databaseUrl: string;
@@ -81,6 +102,7 @@ export interface AppConfig {
   storageDir: string;
   convert: ConvertConfig;
   ai: AiConfig;
+  mail: MailConfig;
 }
 
 function required(name: string): string {
@@ -137,6 +159,30 @@ function parseMaxSegments(raw: string | null): number {
   return value;
 }
 
+/** MAIL_CODE_TTL_MS：越界回退 5 分钟（下限 30s，上限 30min）。 */
+function parseMailTtl(raw: string | null): number {
+  if (raw === null) return 300_000;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 30_000 || value > 1_800_000) return 300_000;
+  return value;
+}
+
+/** MAIL_RESEND_COOLDOWN_MS：越界回退 60 秒（下限 10s，上限 10min）。 */
+function parseMailCooldown(raw: string | null): number {
+  if (raw === null) return 60_000;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 10_000 || value > 600_000) return 60_000;
+  return value;
+}
+
+/** MAIL_MAX_VERIFY_ATTEMPTS：越界回退 5 次（1~20）。 */
+function parseMailAttempts(raw: string | null): number {
+  if (raw === null) return 5;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1 || value > 20) return 5;
+  return value;
+}
+
 function parseSidecarPort(raw: string | null): number {
   if (raw === null) return 8177;
   const value = Number(raw);
@@ -164,10 +210,7 @@ export function loadConfig(): AppConfig {
     adminApiKey: required('ADMIN_API_KEY'),
     corsOrigins: parseOrigins(optional('CORS_ORIGIN')),
     ocrPublicEnabled: parseBool(optional('OCR_PUBLIC_ENABLED')),
-    translate: {
-      url: optional('TRANSLATE_API_URL'),
-      apiKey: optional('TRANSLATE_API_KEY'),
-    },
+    translate: translateSettingsFromEnv(process.env),
     asr: {
       provider: optional('ASR_PROVIDER'),
       // 相对路径按 server/ 根解析（.env.example 的 asr_service/venv/... 即此口径）
@@ -209,6 +252,17 @@ export function loadConfig(): AppConfig {
       firstTokenMs: parseTimeout(optional('AI_FIRST_TOKEN_TIMEOUT_MS'), 30_000),
       streamMs: parseTimeout(optional('AI_STREAM_TIMEOUT_MS'), 120_000),
       maxSegments: parseMaxSegments(optional('AI_MAX_SEGMENTS')),
+    },
+    mail: {
+      // 三项凭据齐备才启用；任一缺失 → 发码接口 503「邮件服务未接入」
+      accessKeyId: optional('MAIL_ACCESS_KEY_ID'),
+      accessKeySecret: optional('MAIL_ACCESS_KEY_SECRET'),
+      region: optional('MAIL_REGION') ?? 'cn-hangzhou',
+      fromAddress: optional('MAIL_FROM_ADDRESS') ?? '',
+      fromName: optional('MAIL_FROM_NAME') ?? '述树',
+      codeTtlMs: parseMailTtl(optional('MAIL_CODE_TTL_MS')),
+      resendCooldownMs: parseMailCooldown(optional('MAIL_RESEND_COOLDOWN_MS')),
+      maxVerifyAttempts: parseMailAttempts(optional('MAIL_MAX_VERIFY_ATTEMPTS')),
     },
   };
 }

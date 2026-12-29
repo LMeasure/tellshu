@@ -29,6 +29,7 @@
 import { storage } from '../services/storage'
 import { AtomicAbortError } from '../services/storage/types'
 import { uuid } from '../lib/uuid'
+import { getCurrentOwner, rowOwnedBy, rowsOwnedBy } from './owner'
 import {
   TAB_ID,
   assertLockInTransaction,
@@ -120,9 +121,10 @@ export class SpellingSessionError extends Error {
  * 读取
  * ------------------------------------------------------------------ */
 
-/** 全部会话，按开始时间倒序（历史列表 / 冲突提示 / SRS 补交扫描用）。会话量级是个位到几十，全表取即可 */
+/** 全部会话，按开始时间倒序（历史列表 / 冲突提示 / SRS 补交扫描用）。只返回当前 owner 的会话 */
 export async function getAllSessions(): Promise<SpellingSession[]> {
-  const rows = await SESSIONS.toArray().catch(() => [] as SpellingSession[])
+  const owner = await getCurrentOwner()
+  const rows = rowsOwnedBy(await SESSIONS.toArray().catch(() => [] as SpellingSession[]), owner)
   return rows.sort((a, b) => b.started_at - a.started_at)
 }
 
@@ -136,8 +138,10 @@ export async function listHistory(limit = 20): Promise<SpellingSession[]> {
  * 返回**最新**的一份，其余交由 getActiveSessions 暴露给 UI。
  */
 export async function getActiveSession(): Promise<SpellingSession | null> {
-  const rows = await SESSIONS.whereIndex('status', 'IN_PROGRESS').catch(
-    () => [] as SpellingSession[],
+  const owner = await getCurrentOwner()
+  const rows = rowsOwnedBy(
+    await SESSIONS.whereIndex('status', 'IN_PROGRESS').catch(() => [] as SpellingSession[]),
+    owner,
   )
   if (rows.length === 0) return null
   return rows.sort((a, b) => b.started_at - a.started_at)[0]
@@ -145,8 +149,10 @@ export async function getActiveSession(): Promise<SpellingSession | null> {
 
 /** 全部 IN_PROGRESS 会话（并发冲突时 UI 让用户二选一） */
 export async function getActiveSessions(): Promise<SpellingSession[]> {
-  const rows = await SESSIONS.whereIndex('status', 'IN_PROGRESS').catch(
-    () => [] as SpellingSession[],
+  const owner = await getCurrentOwner()
+  const rows = rowsOwnedBy(
+    await SESSIONS.whereIndex('status', 'IN_PROGRESS').catch(() => [] as SpellingSession[]),
+    owner,
   )
   return rows.sort((a, b) => b.started_at - a.started_at)
 }
@@ -156,17 +162,22 @@ export async function getActiveSessions(): Promise<SpellingSession[]> {
  * 「暂停超 7 天」的判定由 UI 调 spelling.isSessionStale 做，本层不吞掉历史。
  */
 export async function getResumableSession(): Promise<SpellingSession | null> {
+  const owner = await getCurrentOwner()
   const [active, paused] = await Promise.all([
     SESSIONS.whereIndex('status', 'IN_PROGRESS').catch(() => [] as SpellingSession[]),
     SESSIONS.whereIndex('status', 'PAUSED').catch(() => [] as SpellingSession[]),
   ])
-  const all = [...active, ...paused].sort((a, b) => b.started_at - a.started_at)
+  const all = rowsOwnedBy([...active, ...paused], owner).sort(
+    (a, b) => b.started_at - a.started_at,
+  )
   return all[0] ?? null
 }
 
 export async function getSessionById(id: string): Promise<SpellingSession | null> {
+  const owner = await getCurrentOwner()
   const row = await SESSIONS.get(id).catch(() => undefined)
-  return row ?? null
+  if (!row || !rowOwnedBy(row, owner)) return null
+  return row
 }
 
 /* ------------------------------------------------------------------
@@ -609,16 +620,21 @@ export async function createSession(input: {
   }
 
   const now = input.now ?? Date.now()
-  const [vocab, reviewLogs] = await Promise.all([VOCAB.toArray(), LOGS.toArray()])
-  // 过滤只发生在 createSessionDraft 内部一次：这里必须传**全量** entries，
+  const owner = input.owner ?? (await getCurrentOwner())
+  // 只取当前 owner 的词与答题日志：游客词不会被账号抽中，反之亦然。
+  // 过滤只发生在 createSessionDraft 内部一次：这里必须传该 owner 的**全量** entries，
   // 否则 dropped（被排除的词）会被提前过滤掉，用户看不到为什么少了几个词。
+  const [vocab, reviewLogs] = await Promise.all([
+    VOCAB.toArray().then((rows) => rowsOwnedBy(rows, owner)),
+    LOGS.toArray().then((rows) => rowsOwnedBy(rows, owner)),
+  ])
   const { session, dropped, requested, available } = createSessionDraft({
     entries: vocab,
     review_logs: reviewLogs,
     mode: input.mode,
     count: input.count,
     target_correct: input.target_correct,
-    owner: input.owner ?? DEFAULT_OWNER,
+    owner,
     now,
     id: input.id ?? uuid(),
   })

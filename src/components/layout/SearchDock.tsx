@@ -1,11 +1,15 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Camera, Clock, Loader2, Mic, Search, X } from 'lucide-react'
 import { repository, type SearchHit } from '@/data/repository'
+import { prefetchLookupData } from '@/data/prefetchLookup'
 import { speechService } from '@/services/speech'
 import { useAppStore, MAX_SEARCH_HISTORY } from '@/store/useAppStore'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
+import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
+import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 
 /**
@@ -14,7 +18,7 @@ import { cn } from '@/lib/utils'
  * 层级高于 Tab 栏 / 同步角标；键盘弹起时层底贴在键盘上沿）。
  *
  * 功能与规则（用户 2026-10-21 定稿）：
- *  - 输入任意字符 300ms 尾延迟防抖自动查询；竞态序号丢旧响应；
+ *  - 输入任意字符 120ms 尾延迟防抖自动查询；竞态序号丢旧响应；
  *  - onSubmit / Enter 判 isComposing：中文拼音组词期间按回车只确认候选词，
  *    不触发全页搜索跳转；
  *  - 排序与贴底：匹配度最高的结果固定在**最下方**（紧贴输入框），越往上越低；
@@ -30,8 +34,8 @@ import { cn } from '@/lib/utils'
  *    为键盘导航加的，这里按用户要求对文本输入框显式豁免）。
  */
 
-/** 防抖时长（ms）：输入停下 300ms 才查询，避免每键一次全库扫描 */
-const DEBOUNCE_MS = 300
+/** 防抖时长（ms）：输入停下 120ms 再查。词首走前缀切片，不必再等 300ms。 */
+const DEBOUNCE_MS = 120
 /** 结果最多展示几条（全页结果区可滚动） */
 const PANEL_LIMIT = 30
 
@@ -74,7 +78,19 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
       .then((r) => {
         if (seq !== reqRef.current) return
         setHits(r)
-        setLoading(false)
+        // 词首切片已经有结果就先画。空结果先保持「搜索中」，等全量索引补完包含 / 中文释义。
+        if (r.length > 0) setLoading(false)
+        return repository
+          .completeSearchIndex(query, PANEL_LIMIT, 'ranked')
+          .then((wider) => {
+            if (seq !== reqRef.current) return
+            if (wider) setHits(wider)
+            setLoading(false)
+          })
+          .catch(() => {
+            if (seq !== reqRef.current) return
+            setLoading(false)
+          })
       })
       .catch(() => {
         if (seq !== reqRef.current) return
@@ -86,6 +102,7 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
   // 防抖后的查询执行（空查询清空结果并放行同一词再次搜索）
   useEffect(() => {
     if (!q) {
+      reqRef.current++
       lastQueryRef.current = ''
       setHits([])
       setLoading(false)
@@ -123,6 +140,7 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
 
   function openOverlay(withVoice = false) {
     setOpen(true)
+    prefetchLookupData({ immediate: true })
     if (withVoice) startVoice()
   }
 
@@ -157,6 +175,7 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
     setRaw('')
     setHits([])
     setLoading(false)
+    reqRef.current++
     lastQueryRef.current = ''
     inputRef.current?.focus()
   }
@@ -176,12 +195,17 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
       {open &&
         createPortal(
           <div
-            className="fixed inset-x-0 top-0 z-50 flex flex-col bg-card"
-            style={{ bottom: 'var(--kb-inset, 0px)' }}
+            className="fixed inset-x-0 top-0 z-50 flex select-text flex-col bg-card"
+            style={{ bottom: 'var(--kb-inset, 0px)', touchAction: 'auto', overscrollBehavior: 'contain' }}
             role="dialog"
             aria-modal="true"
             aria-label="全局搜索"
             data-testid="search-overlay"
+            {...{ [GESTURE_SHIELD_ATTR]: '' }}
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerMove={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onPointerCancel={(e) => e.stopPropagation()}
           >
             {/* 顶栏：标题 + 收起 */}
             <div className="flex h-12 shrink-0 items-center justify-between border-b border-border/60 px-4">
@@ -211,11 +235,14 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
                       </li>
                     )}
                     {!loading && hits.length === 0 && (
-                      <li className="px-4 py-6 text-center text-sm text-muted-foreground">该词暂未收录</li>
+                      <li className="px-4 py-6 text-center text-sm text-muted-foreground">
+                        该词暂未收录
+                        <OnlineWordTranslation text={q} />
+                      </li>
                     )}
                     {!loading &&
                       shown.map((h) => (
-                        <li key={h.word.toLowerCase()}>
+                        <li className="flex items-center pr-2" key={h.word.toLowerCase()}>
                           <button
                             onClick={() => {
                               // 历史唯一写入点：真跳详情了才记一次访问
@@ -223,9 +250,9 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
                               closeOverlay()
                               navigate(`/word/${encodeURIComponent(h.word)}`)
                             }}
-                            className="flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-secondary/60 active:bg-secondary"
+                            className="flex min-w-0 flex-1 items-center gap-2 px-3 py-3 text-left transition-colors hover:bg-secondary/60 active:bg-secondary"
                           >
-                            <span className="shrink-0 text-[15px] font-semibold text-foreground">
+                            <span className="truncate text-[15px] font-semibold text-foreground">
                               {h.word}
                             </span>
                             {h.pos && (
@@ -234,9 +261,10 @@ export function SearchDock({ variant = 'dock' }: { variant?: 'dock' | 'topbar' }
                               </span>
                             )}
                             <span className="ml-auto line-clamp-1 max-w-[52%] text-right text-xs text-muted-foreground">
-                              {h.zh ?? h.bookName}
+                              {h.zh ?? h.en ?? h.bookName}
                             </span>
                           </button>
+                          <PracticeTools text={h.word} />
                         </li>
                       ))}
                   </ul>

@@ -17,12 +17,13 @@ import { useAppStore } from '@/store/useAppStore'
  *  - 按钮 44×44，符合触摸目标下限。
  * 交互：
  *  - 喇叭：播放这句英文（走 audioBus 抢占，正在听书时先让位；口音跟随设置）；
- *  - 麦克风：跟读评分，逻辑见 hooks/useFollowMic（真实识别优先，降级标注「模拟」）；
+ *  - 麦克风：跟读评分，逻辑见 hooks/useFollowMic（识别不可用时录音回听）；
  *  - 句子里每个单词可点：交给父组件弹释义窗。
  */
 export function ExampleRow({
   en,
   zh,
+  source,
   index,
   score,
   realScore,
@@ -32,6 +33,7 @@ export function ExampleRow({
 }: {
   en: string
   zh?: string
+  source?: string
   index: number
   score: number | null
   /** true = 真实识别分；false = 模拟分（UI 必须标注） */
@@ -42,7 +44,7 @@ export function ExampleRow({
 }) {
   const slow = useAppStore((s) => s.settings.speed === 'slow')
   const accent = useAppStore((s) => s.settings.accent)
-  const { phase, msg, toggle } = useFollowMic(onScore)
+  const { phase, msg, toggle } = useFollowMic(onScore, en)
 
   const canSpeak = isSpeechSupported()
 
@@ -106,27 +108,35 @@ export function ExampleRow({
                 ? 'bg-destructive text-white'
                 : phase === 'recognizing'
                   ? 'bg-primary text-white'
-                  : 'bg-secondary text-primary',
+                  : phase === 'replaying'
+                    ? 'bg-primary text-white'
+                    : 'bg-secondary text-primary',
             )}
             aria-label={
               phase === 'recording'
-                ? '停止录音并评分'
+                ? '停止录音并回听'
                 : phase === 'recognizing'
                   ? '正在识别'
-                  : `跟读第 ${index + 1} 句并评分`
+                  : phase === 'replaying'
+                    ? '停止回放'
+                    : `跟读第 ${index + 1} 句并评分`
             }
             title={
               phase === 'recording'
-                ? '停止录音并评分'
+                ? '停止录音并回听'
                 : phase === 'recognizing'
                   ? '正在识别'
-                  : '跟读这句并评分'
+                  : phase === 'replaying'
+                    ? '停止回放'
+                    : '跟读这句并评分'
             }
           >
             {phase === 'recognizing' ? (
               <Loader2 className="h-[18px] w-[18px] animate-spin" />
             ) : phase === 'recording' ? (
               <Square className="h-4 w-4" />
+            ) : phase === 'replaying' ? (
+              <Volume2 className="h-[18px] w-[18px]" />
             ) : (
               <Mic className="h-[18px] w-[18px]" />
             )}
@@ -134,6 +144,7 @@ export function ExampleRow({
         </div>
       </div>
 
+      {source && <p className="mt-1 break-words text-[10px] text-muted-foreground">{source}</p>}
       {score !== null ? (
         <div className="mt-1 flex items-center gap-2">
           <span
@@ -159,6 +170,9 @@ export function ExampleRow({
       ) : null}
       {phase === 'recognizing' ? (
         <p className="mt-1.5 text-xs text-primary">正在听你读…</p>
+      ) : null}
+      {phase === 'replaying' ? (
+        <p className="mt-1.5 text-xs text-primary">正在回放你的录音…点击停止</p>
       ) : null}
     </div>
   )

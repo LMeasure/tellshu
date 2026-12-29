@@ -30,6 +30,15 @@
   python scripts/upload_data.py --jobs 16      # 调并发
   python scripts/upload_data.py --prefix x/y   # 换前缀（配合多版本数据）
 
+断点续传与重试（2026-12-09 加）
+------------------------------
+  409MB 走公网/代理时中途断线是常态，原先「一个对象失败就整轮中止」会导致
+  永远传不完。现在：
+    * 逐对象重试（--retries，默认 3，指数退避）
+    * 已存在且大小一致的对象直接跳过（--no-resume 可关掉强制重传）
+    * 单个对象最终失败不再中止整轮，末尾汇总失败清单并以非零码退出
+  因为路径带版本号且分片 immutable，「大小一致即视为同一内容」是安全的。
+
 缓存策略（这是本脚本的核心价值，比裸 rsync 重要的地方）
 ------------------------------------------------------
   * 版本化分片（books/ themes/<id>.json bank/L*.json defs/*.json）
@@ -40,14 +49,21 @@
       允许短缓存，改词库时不至于让用户长时间读到旧目录
   * 另：分片带 immutable 也**不影响** PWA 的 Service Worker 更新
       —— SW 的缓存名带版本，且由 sw.js 自身控制失效。
+  * 检索索引、search-slices/ 前缀切片与 words/ 微词分片默认 Content-Encoding: gzip
+      （r2.dev 不会替 application/json 做传输压缩）。浏览器 fetch 自动解压。
+      `--no-gzip` 可关掉。不要对已经带 Content-Encoding 的对象再开一层压缩。
+      公开读地址优先用 Cloudflare 代理的自定义域名（如 https://data.tallshu.com/linguabase/v1/），
+      前端只改 VITE_DATA_BASE_URL 并重新构建。翻译语料是另一条基址，不要写进这个前缀。
 """
 
 from __future__ import annotations
 
 import argparse
 import concurrent.futures as futures
+import gzip
 import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,12 +83,31 @@ SHORT_CACHE_NAMES = {
 SHORT_CACHE_REL = {
     'themes/index.json',
     'bank/index.json',
+    'words/index.json',
+    'search-slices/index.json',
+}
+
+# 这些 JSON 在 r2.dev 上目前是明文（实测 search-index.json 无 Content-Encoding，
+# Content-Length 等于未压缩体积）。上传时加上 Content-Encoding: gzip，
+# 浏览器 fetch 会自动解压，回源体积立刻下降。已经带 Content-Encoding 的对象
+# 不要再套一层 Cloudflare 压缩规则，否则会双重 gzip。
+# 整本词书和 defs 不在这里 gzip：体积大，且详情热路径已改为 words/ 微词分片。
+# search-slices/ 是搜索索引按两位前缀切开的小文件，和 words/ 一样要 gzip。
+# 若要让 books/ 与 defs/ 也压缩，把桶绑到走 Cloudflare 代理的自定义域名，
+# 并加一条只匹配「响应还没有 Content-Encoding」的压缩规则。
+GZIP_ROOT_NAMES = {
+    'search-index.json',
+    'index.json',
+    'catalog.json',
+    'manifest.json',
 }
 SHORT_CACHE_SECONDS = 300
 LONG_CACHE_SECONDS = 31536000  # 1 年
 
 
 def content_type_for(name: str) -> str:
+    if name.endswith('.md'):
+        return 'text/plain; charset=utf-8'
     if name.endswith('.json'):
         return 'application/json; charset=utf-8'
     if name.endswith('.png'):
@@ -80,6 +115,17 @@ def content_type_for(name: str) -> str:
     if name.endswith('.ico'):
         return 'image/x-icon'
     return 'application/octet-stream'
+
+
+def should_gzip(rel: str, enabled: bool) -> bool:
+    if not enabled or not rel.endswith('.json'):
+        return False
+    name = rel.rsplit('/', 1)[-1]
+    if rel in SHORT_CACHE_REL:
+        return True
+    if name in GZIP_ROOT_NAMES and '/' not in rel:
+        return True
+    return rel.startswith(('words/', 'search-slices/', 'foundation/'))
 
 
 def cache_control_for(rel: str) -> str:
@@ -90,7 +136,7 @@ def cache_control_for(rel: str) -> str:
     return f'public, max-age={LONG_CACHE_SECONDS}, immutable'
 
 
-def build_plan(prefix: str) -> list[dict]:
+def build_plan(prefix: str, gzip_lookup: bool) -> list[dict]:
     if not DATA_DIR.is_dir():
         sys.exit(
             f'找不到数据目录：{DATA_DIR}\n'
@@ -109,6 +155,7 @@ def build_plan(prefix: str) -> list[dict]:
                 'size': path.stat().st_size,
                 'content_type': content_type_for(path.name),
                 'cache_control': cache_control_for(rel),
+                'gzip': should_gzip(rel, gzip_lookup),
             }
         )
     return plan
@@ -126,8 +173,10 @@ def print_plan(plan: list[dict], prefix: str) -> None:
     total = sum(p['size'] for p in plan)
     print(f'数据目录 : {DATA_DIR}')
     print(f'对象前缀 : {prefix}/')
+    gzipped = [p for p in plan if p['gzip']]
     print(f'文件数   : {len(plan)}')
     print(f'总体积   : {human(total)}')
+    print(f'gzip 上传 : {len(gzipped)} 个检索 JSON（Content-Encoding: gzip）')
     print()
     print('缓存头分布：')
     buckets: dict[str, int] = {}
@@ -143,17 +192,67 @@ def print_plan(plan: list[dict], prefix: str) -> None:
         print(f'  ... 其余 {len(plan) - 5} 个')
 
 
-def upload_one(client, bucket: str, item: dict) -> tuple[str, int]:
-    client.upload_file(
-        str(item['local']),
-        bucket,
-        item['key'],
-        ExtraArgs={
-            'ContentType': item['content_type'],
-            'CacheControl': item['cache_control'],
-        },
-    )
-    return item['key'], item['size']
+def upload_body(item: dict) -> tuple[bytes | None, int]:
+    """gzip 对象返回压缩后的字节与长度；明文对象返回 (None, 本地大小)。"""
+    if item['gzip']:
+        payload = gzip.compress(Path(item['local']).read_bytes(), compresslevel=6)
+        return payload, len(payload)
+    return None, int(item['size'])
+
+
+def already_uploaded(client, bucket: str, item: dict, expected: int, gzipped: bool) -> bool:
+    """远端已有同名且大小一致的对象 → 视为同一内容（版本化路径 + immutable）。
+
+    gzip 对象比的是压缩后体积，并且必须已经带 Content-Encoding: gzip。
+    明文旧对象大小即使碰巧相等，也会重传成 gzip。
+    """
+    try:
+        head = client.head_object(Bucket=bucket, Key=item['key'])
+    except Exception:  # noqa: BLE001 - 不存在 / 无权限 / 网络抖动都按「未上传」处理
+        return False
+    try:
+        remote = int(head.get('ContentLength', -1))
+    except (TypeError, ValueError):
+        return False
+    if gzipped:
+        encoding = str(head.get('ContentEncoding') or '').lower()
+        if 'gzip' not in encoding:
+            return False
+    return remote == expected
+
+
+def upload_one(client, bucket: str, item: dict, retries: int = 3, resume: bool = True) -> tuple[str, int, str]:
+    payload, expected = upload_body(item)
+    if resume and already_uploaded(client, bucket, item, expected, payload is not None):
+        return item['key'], expected, 'skipped'
+    last: Exception | None = None
+    for attempt in range(max(1, retries)):
+        try:
+            if payload is not None:
+                client.put_object(
+                    Bucket=bucket,
+                    Key=item['key'],
+                    Body=payload,
+                    ContentType=item['content_type'],
+                    CacheControl=item['cache_control'],
+                    ContentEncoding='gzip',
+                )
+            else:
+                client.upload_file(
+                    str(item['local']),
+                    bucket,
+                    item['key'],
+                    ExtraArgs={
+                        'ContentType': item['content_type'],
+                        'CacheControl': item['cache_control'],
+                    },
+                )
+            return item['key'], expected, 'uploaded'
+        except Exception as exc:  # noqa: BLE001 - 交给上层汇总，不静默吞掉
+            last = exc
+            if attempt + 1 < max(1, retries):
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"{item['key']} 上传失败（重试 {max(1, retries)} 次）：{last}")
 
 
 def main() -> None:
@@ -163,9 +262,16 @@ def main() -> None:
         '--prefix', default=os.environ.get('S3_PREFIX', f'linguabase/{DATA_VERSION}')
     )
     ap.add_argument('--jobs', type=int, default=8, help='并发上传数，默认 8')
+    ap.add_argument(
+        '--no-gzip',
+        action='store_true',
+        help='检索索引、search-slices/ 与 words/ 也按明文上传（默认对这些 JSON 设置 Content-Encoding: gzip）',
+    )
+    ap.add_argument('--retries', type=int, default=3, help='单对象重试次数，默认 3')
+    ap.add_argument('--no-resume', action='store_true', help='不跳过已存在对象，强制重传')
     args = ap.parse_args()
 
-    plan = build_plan(args.prefix)
+    plan = build_plan(args.prefix, gzip_lookup=not args.no_gzip)
     print_plan(plan, args.prefix)
 
     if args.dry_run:
@@ -190,26 +296,45 @@ def main() -> None:
         region_name=os.environ.get('AWS_DEFAULT_REGION', 'auto'),
     )
 
-    print(f'\n开始上传到 {endpoint} / {bucket} （并发 {args.jobs}）…')
+    resume = not args.no_resume
+    print(
+        f'\n开始上传到 {endpoint} / {bucket} '
+        f'（并发 {args.jobs}，重试 {args.retries}，续传 {"开" if resume else "关"}）…'
+    )
     done = 0
-    total_bytes = 0
+    uploaded_bytes = 0
+    skipped = 0
+    failures: list[str] = []
     total = len(plan)
     with futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        tasks = [pool.submit(upload_one, client, bucket, item) for item in plan]
+        tasks = [
+            pool.submit(upload_one, client, bucket, item, args.retries, resume) for item in plan
+        ]
         for task in futures.as_completed(tasks):
             try:
-                _key, size = task.result()
-            except Exception as exc:  # noqa: BLE001 - 逐条报告后中断，避免静默半成品
-                print(f'\n上传失败：{exc}')
-                for t in tasks:
-                    t.cancel()
-                sys.exit(1)
+                _key, size, status = task.result()
+            except Exception as exc:  # noqa: BLE001 - 汇总后统一报告，不中止整轮
+                failures.append(str(exc))
+                done += 1
+                continue
             done += 1
-            total_bytes += size
+            if status == 'skipped':
+                skipped += 1
+            else:
+                uploaded_bytes += size
             if done % 20 == 0 or done == total:
-                print(f'  {done}/{total}  {human(total_bytes)}')
+                print(f'  {done}/{total}  已传 {human(uploaded_bytes)}  跳过 {skipped}')
 
-    print(f'\n完成：{done} 个对象，{human(total_bytes)}')
+    ok = total - len(failures)
+    print(f'\n完成：成功 {ok}/{total}（新传 {human(uploaded_bytes)}，跳过 {skipped}）')
+    if failures:
+        print(f'\n仍有 {len(failures)} 个对象失败，可直接重跑本脚本续传：')
+        for msg in failures[:20]:
+            print(f'  - {msg}')
+        if len(failures) > 20:
+            print(f'  ... 其余 {len(failures) - 20} 条')
+        sys.exit(1)
+
     print('下一步：把 VITE_DATA_BASE_URL 设为你的公开访问地址，例如')
     print(f'  VITE_DATA_BASE_URL=https://<你的域名>/{args.prefix}/')
 

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { Segmented } from '@/components/ui/segmented'
 import { Button } from '@/components/ui/button'
+import { GESTURE_SHIELD_ATTR, swallowFollowingClick } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 import {
   READER_BRIGHTNESS,
@@ -134,7 +135,7 @@ export function SettingsPanel({ mode, onModeChange, prefs, onChange, memo, onClo
       {/* 第一行：字体大小 + 首行缩进 */}
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <RowLabel trailing={`${prefs.fontSize}px`} />
+          <RowLabel text="字号" trailing={`${prefs.fontSize}px`} />
           <input
             type="range"
             aria-label="字体大小"
@@ -155,7 +156,7 @@ export function SettingsPanel({ mode, onModeChange, prefs, onChange, memo, onClo
       {/* 第二行：行距 + 边距 */}
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <RowLabel trailing={prefs.lineHeight.toFixed(1)} />
+          <RowLabel text="行距" trailing={prefs.lineHeight.toFixed(1)} />
           <input
             type="range"
             aria-label="行距"
@@ -168,7 +169,7 @@ export function SettingsPanel({ mode, onModeChange, prefs, onChange, memo, onClo
           />
         </div>
         <div>
-          <RowLabel trailing={MARGIN_SHORT[prefs.margin]} />
+          <RowLabel text="边距" trailing={MARGIN_SHORT[prefs.margin]} />
           <input
             type="range"
             aria-label="边距"
@@ -607,12 +608,40 @@ function CoverOverlay({
 }) {
   return (
     <>
-      <div className="fixed inset-0 z-[54] bg-black/40" onClick={onCloseAll} aria-hidden />
+      <div
+        className="fixed inset-0 z-[54] bg-black/40"
+        {...{ [GESTURE_SHIELD_ATTR]: '' }}
+        onPointerDown={(e) => {
+          e.stopPropagation()
+          e.preventDefault()
+        }}
+        onPointerUp={(e) => {
+          e.stopPropagation()
+          e.preventDefault()
+          swallowFollowingClick()
+          onCloseAll()
+        }}
+        onPointerCancel={(e) => {
+          e.stopPropagation()
+          swallowFollowingClick()
+          onCloseAll()
+        }}
+        onClick={(e) => {
+          e.stopPropagation()
+          onCloseAll()
+        }}
+        aria-hidden
+      />
       <div
         className={cn(
-          'fixed inset-x-0 bottom-0 z-[55] flex max-h-[68vh] flex-col overflow-hidden rounded-t-2xl bg-card shadow-soft safe-bottom',
+          'fixed inset-x-0 bottom-0 z-[55] mx-auto flex max-h-[68vh] max-w-3xl select-text flex-col overflow-hidden rounded-t-2xl bg-card shadow-soft safe-bottom',
           fromRight ? 'animate-drawer-in' : 'animate-slide-up',
         )}
+        {...{ [GESTURE_SHIELD_ATTR]: '' }}
+        onPointerDown={(e) => e.stopPropagation()}
+        onPointerMove={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+        onPointerCancel={(e) => e.stopPropagation()}
         onClick={onCloseAll}
       >
         <div

@@ -1,0 +1,232 @@
+{
+  "135": {
+    "repo": "GITenberg/Les-Mis-rables_135",
+    "path": "135-h/135-h.htm",
+    "source": "be440b8208394c6ec429768f80986b2f8c609a115243121f06b7ad456cd44aec",
+    "text": "525ab2d3e93e01cb9cfeb211f9ac1bbaeeba25abfd6d092c2b52e083fc42ed36",
+    "file": "70af50b61d87e43900f85f2fc3408c76d406459a0d79aa95eac7ff2bcf8548e3",
+    "images": [
+      {
+        "name": "images/1spinesTH.jpg",
+        "sha256": "e5a06bce932a73d5fdc3a83789596b437323d404135d72f3c70db3fd6ebe7b3d"
+      },
+      {
+        "name": "images/1coverTH.jpg",
+        "sha256": "677b568ef4e298c5c27c377bee4f2761e10369d81b5ae499b813b6bb573e4d85"
+      },
+      {
+        "name": "images/1frontpapersTH.jpg",
+        "sha256": "a98b7697c073467e988146c6054863b0b9b93441d9d48074078c76b0aad4457a"
+      },
+      {
+        "name": "images/1frontispieceTH.jpg",
+        "sha256": "b2b2904cb42f1c3e16a9eddf6c13c29513e2d1269c17dd32474c9a1ac13df6a2"
+      },
+      {
+        "name": "images/1titlepageTH.jpg",
+        "sha256": "c8724be1d5c1b9fb7cde2b5cd6d98344a4846ca6b23f884414b1cb79d7bfcde2"
+      },
+      {
+        "name": "images/1versoTH.jpg",
+        "sha256": "596be636bc2f78d3f2ad61ca1f6e5f9e425c976eb320f83dcca0319713f31f6e"
+      },
+      {
+        "name": "images/1b1-5-comfortorTH.jpg",
+        "sha256": "40bafe51e4990694d8f578101d0d77ccaecd9e89eb6361e82a285042e9c5bd89"
+      },
+      {
+        "name": "images/1b2-10-the-fallTH.jpg",
+        "sha256": "09ead637c73ee4d2cdc603975187c494bcd46c534a1d384e1ec077e98dc28b88"
+      },
+      {
+        "name": "images/1b2-11-awakenedTH.jpg",
+        "sha256": "ff75f7e5fcdba9172e7243adef849fc542eaa02cd4b0f5fe58ca26618e226795"
+      },
+      {
+        "name": "images/1b4-1-cossette-sweepingTH.jpg",
+        "sha256": "6c2e213d2a60f46be68b80e6538b2c4e690d070ee034aecaf98f79e78497d2e0"
+      },
+      {
+        "name": "images/1b7-3-into-the-fireTH.jpg",
+        "sha256": "cd1b71abdf2b956189bca1b7c9a68c07a4fcb2e0157746c4a03d6caf9ba886fa"
+      },
+      {
+        "name": "images/1b7-10-father-chapmathieuTH.jpg",
+        "sha256": "98a32afc8b02adebd718189b05d81e130e256aa910ffbc194054841ad381652a"
+      },
+      {
+        "name": "images/2frontispieceTH.jpg",
+        "sha256": "82480833b81e18d1d925f261768551273437db3e6262d36c4c9d576fc1c4493d"
+      },
+      {
+        "name": "images/2titlepageTH.jpg",
+        "sha256": "160bb58a3e67dc8d66d95da6264da9e1a25a4dd23abf91fceed3fd62929cde4a"
+      },
+      {
+        "name": "images/2b2-1-the-ship-orionTH.jpg",
+        "sha256": "48541973943ae731af07965f3c7b11dc55416eb9b39290450e7866cbd6998be3"
+      },
+      {
+        "name": "images/2b3-10-gorbeau-houseTH.jpg",
+        "sha256": "18a7ca0b71650d748f935ef6a528dca499057da3f75ae52ba56b5f5653fd0e5c"
+      },
+      {
+        "name": "images/2b5-1-black-huntTH.jpg",
+        "sha256": "6e04287ada7f29aaa9b291754a5966921524d2c6db4461bf03bf139b3c3fcaa2"
+      },
+      {
+        "name": "images/2b5-10-javert-on-the-huntTH.jpg",
+        "sha256": "d1c0e7c93fdbef2f5058d2ec6af4d1607e227cd0cf774242c71169bd23b2f4cb"
+      },
+      {
+        "name": "images/2b8-7-resurrectionTH.jpg",
+        "sha256": "653abff314001e6c4d9df4358a111ea66a89e2560b3093a88d34664f9d8820fe"
+      },
+      {
+        "name": "images/2b8-9-baknote.jpg",
+        "sha256": "d4b5173cb40e23ecc13d0e40a06c6a9ea5e56b001d481774b26b8a8f61594500"
+      },
+      {
+        "name": "images/3frontispieceTH.jpg",
+        "sha256": "6cab03a870602dab71d78cc7df672e6b279f78989b28dad053f3cad81ae0041b"
+      },
+      {
+        "name": "images/3titlepageTH.jpg",
+        "sha256": "687f78e6ab9497b1b34a60fd816bf7d2bd7e22155b067853102a3857fe567b22"
+      },
+      {
+        "name": "images/3b1-13-gavrocheTH.jpg",
+        "sha256": "b09e0755fcbac269d439119c810b1a69fc4f198b72cbe0dd3cdc7ee1254ed8b7"
+      },
+      {
+        "name": "images/3b4-1-abc-friendsTH.jpg",
+        "sha256": "e9ce0591358c28aa72e39f129693f1c1d13e81a0b7c092ee4fd3661b68e58a49"
+      },
+      {
+        "name": "images/3b5-1-misfortuneTH.jpg",
+        "sha256": "10d025e069137f94e4a26a76f0fe12fc91f224d5b03ad4efe341426e0da5bd30"
+      },
+      {
+        "name": "images/3b8-4-rose-in-miseryTH.jpg",
+        "sha256": "11de1b5c283c817efcf8f3d2a3642ab32b107860abe2b42f53aff754c9c315f9"
+      },
+      {
+        "name": "images/3b8-20-red-hot-chiselTH.jpg",
+        "sha256": "c32f7237b262fab647324c25e810853f4cfa9121c288dd687ae33c1bf9fdafc0"
+      },
+      {
+        "name": "images/3b8-21-paving-stoneTH.jpg",
+        "sha256": "a8f77c158e96e3305789aa12e94d0dd42b954525c4ec6624baa5b6b88e04b2bd"
+      },
+      {
+        "name": "images/4frontispieceTH.jpg",
+        "sha256": "a3ac42520ac847145a68c6f572f4466f8e414388ef2b3f55b798797574084fda"
+      },
+      {
+        "name": "images/4titlepageTH.jpg",
+        "sha256": "2ac54d9a445c7517466bbde51e577936b3857acdcb92a8f82a900a84346d669e"
+      },
+      {
+        "name": "images/4b1-5-street-oratorTH.jpg",
+        "sha256": "cfd27507cfac34e4258ca8d7384a2c3170fe01c59854d8041216e47316aaa8fc"
+      },
+      {
+        "name": "images/4b1-5-a-page26.jpg",
+        "sha256": "7e32e69fa133536ccc6d2f0a93fb07ba9fd7ffb08091aa26697dd7f659e3b995"
+      },
+      {
+        "name": "images/4b4-1-succor-from-belowTH.jpg",
+        "sha256": "75ca441810e9f9ef4742b6bc8078cdc539e1d0393686fc74fdcff288df003baf"
+      },
+      {
+        "name": "images/4b4-5-cossette-after-letterTH.jpg",
+        "sha256": "221e6d08aad31f59a73f74342eec2ea7dfd2306dc2c95d957c3e2fe977cfd2b0"
+      },
+      {
+        "name": "images/4b7-1-slangTH.jpg",
+        "sha256": "51c2058b4a926052e572ab91ed974787f01655aefcf879bc1ce1e66166a45d53"
+      },
+      {
+        "name": "images/4b14-1-grandeur-of-despairTH.jpg",
+        "sha256": "88c505aa2b3f3cb328df58d911e54db058287897c229d9a7c8d1ea14fbb4e95a"
+      },
+      {
+        "name": "images/5frontispieceTH.jpg",
+        "sha256": "e0099e4f72ebfa5f1a213626a433d947389cd1ca05d92d9c0d31ce5fb219954e"
+      },
+      {
+        "name": "images/5titlepageTH.jpg",
+        "sha256": "7bf8b5c963d4cc2756763ff304b5c5ae38b5a58ac1d694598e395665b485e5ba"
+      },
+      {
+        "name": "images/5b7-1-last-dropTH.jpg",
+        "sha256": "77364ec0b1b9e230bc22ff6e65aa718eff689789111989de90e4cf14f1e06734"
+      },
+      {
+        "name": "images/5b8-1-twilight-declineTH.jpg",
+        "sha256": "34b19640daf89642317f95a1995fb6315464943041cf54d63cd1b4f2cddd7d24"
+      },
+      {
+        "name": "images/5b9-1-darknessTH.jpg",
+        "sha256": "da544e074eb0ae68ab4093bbe02bd3728bf20b7d0bbc1e036a9f8491d11ede67"
+      }
+    ]
+  },
+  "201": {
+    "repo": "GITenberg/Flatland--A-Romance-of-Many-Dimensions--Illustrated-_201",
+    "path": "201-h/201-h.htm",
+    "source": "86b30eba92df1e71b895e0839a40d0d7d06b5fd263b859f35383c42d49f4ca1e",
+    "text": "5f3d5d59602454344468823b119d5418105faf2cdb491eb889e92b05e488fe1b",
+    "file": "197e345915856431958800deb88fd80c816c2859121c74076b69f2dfbf83f030",
+    "images": [
+      {
+        "name": "images/ill_intro.png",
+        "sha256": "c9e95b4cde3ec7a2ff8b399456850f23227272bec16fbd46f8e9f4a60f48e235"
+      },
+      {
+        "name": "images/ill_001.png",
+        "sha256": "cb77174faf73dfded1066ec87b53783a992ead8ce4501d314dcc8782d0bf0485"
+      },
+      {
+        "name": "images/ill_002.png",
+        "sha256": "546c99df6d917edd0836894f03c20c1be9782bf77c4a3d4ee426a572de8b13d7"
+      },
+      {
+        "name": "images/ill_003.png",
+        "sha256": "9eea754290747df736aed026231911265320abc50189fc371143becfdca5da61"
+      },
+      {
+        "name": "images/ill_004.png",
+        "sha256": "3177ca6f3f828cbf3c8e8042951fe8204fb12e4921326a30fcbf55bc6b88bb0b"
+      },
+      {
+        "name": "images/ill_005.png",
+        "sha256": "3f767b04d06186bff00ea713d56eb793122579192b868820bb2599977076ea7b"
+      },
+      {
+        "name": "images/ill_006.png",
+        "sha256": "ab23ef856def28c6da3eaca1c5a87837018a63d4e44b65db2d29e241b4d34cac"
+      },
+      {
+        "name": "images/ill_007.png",
+        "sha256": "94dd0ee97988b5fc7d3277669241d71cc00745c15c9719a3b4a0bbd6bc2357fd"
+      },
+      {
+        "name": "images/ill_008.png",
+        "sha256": "3497783d857da1fec13ab937d46b3b55f081badb60239cd64eea5dc7772e392f"
+      },
+      {
+        "name": "images/ill_009.png",
+        "sha256": "bcaebc0c5adcfbb044eccdd1adb9c9599d73a8c01109bc074e3875478767edc4"
+      },
+      {
+        "name": "images/ill_010.png",
+        "sha256": "aa7bf1722c95b4163608b08850378c91bed63171de489a5061588383f8a1ee89"
+      },
+      {
+        "name": "images/ill_ending.png",
+        "sha256": "55fa8278ff4739ee4150256ce9fff549bd60bfec7bd072d680d5fcef940a6318"
+      }
+    ]
+  }
+}

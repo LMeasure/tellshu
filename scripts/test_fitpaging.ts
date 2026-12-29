@@ -6,7 +6,7 @@
  * 不依赖浏览器测量，可稳定复现。
  */
 
-import { packByHeight, paraToPageMap, wholeParaPages, PARA_GAP } from '../src/lib/fitPaging'
+import { packByHeight, pageForPosition, paraToPageMap, wholeParaPages, PARA_GAP } from '../src/lib/fitPaging'
 import { paginate } from '../src/lib/paging'
 
 let failed = 0
@@ -32,6 +32,9 @@ console.log('[fitPaging] 超长段落按行拆成片段跨页（不溢出、不�
   const paras = ['a'.repeat(40)]
   const pages = packByHeight(paras, h10, 25, 5)
   eq(pages.length, 2, '40 字 / 每页 25px（≈20 字）→ 2 页')
+  eq(pageForPosition(pages, { para: 0, start: 19 }, 1), 0, '前一页最后一个字符')
+  eq(pageForPosition(pages, { para: 0, start: 20 }, 0), 1, '后一页首字符')
+  eq(pageForPosition(pages, { para: 10, start: 0 }, 99), 1, '过期位置回退到有效页码')
   const f0 = pages[0].frags[0]
   eq(f0.para, 0, '第 1 页片段属于第 0 段')
   eq(f0.start, 0, '第 1 页片段从 0 开始')

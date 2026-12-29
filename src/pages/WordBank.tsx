@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, BookOpen } from 'lucide-react'
@@ -154,8 +155,9 @@ export function WordBank() {
             {shown.map((w) => (
               <Card key={w.id}>
                 <CardBody>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-sm font-semibold">{w.word}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onClick={() => navigate("/word/" + encodeURIComponent(w.word))} className="break-all text-sm font-semibold text-primary">{w.word}</button>
+                    <PracticeTools text={w.word} />
                     <div className="flex shrink-0 items-center gap-1">
                       <Badge>L{w.difficulty_level}</Badge>
                       {typeof w.frequency_rank === 'number' && (

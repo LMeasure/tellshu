@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
@@ -715,6 +716,7 @@ export function Spelling() {
                   </span>
                 </div>
 
+                <PracticeTools text={word.word} hidden />
                 {word.pos && <div className="text-sm italic text-muted-foreground">{word.pos}</div>}
                 <div className="text-lg font-medium leading-relaxed">
                   {word.definition_zh || '（这个词没有中文释义）'}

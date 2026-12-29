@@ -311,12 +311,14 @@ async function main() {
   eq(firstUnitIndexOfSentence(units5, 0, 2), 2, '首单元下标定位正确')
   eq(lastUnitIndexOfSentence(units5, 0, 9), -1, '找不到的句子返回 -1（调用方据此放弃）')
 
-  /* ============ 需求【6】单击单词发音 ============ */
-  console.log('[需求6] 单击单词 → 弹窗 + 发音')
+  /* ============ 需求【6】单击单词 → 弹窗查词 + 查看详情 ============ */
+  console.log('[需求6] 单击单词 → 弹窗查词（WordPopover）')
   const readerSrc = readFileSync(new URL('../src/pages/Reader.tsx', import.meta.url), 'utf8')
-  const onWordIdx = readerSrc.indexOf('async function onWord(')
-  const onWordBlock = readerSrc.slice(onWordIdx, onWordIdx + 400)
-  assert(onWordBlock.includes('speakFocused'), '点词处理器里直接触发发音（不只是弹窗）')
+  // 2026-12-08 改版：单词单击从 togglePanel 改为 openWordPopover（弹 WordPopover 查词 + 查看详情入口）
+  assert(readerSrc.includes('openWordPopover'), '单词单击触发查词弹窗（openWordPopover）')
+  assert(readerSrc.includes('lookupWordVariants'), '查词走 lookupWordVariants（支持屈折形式还原）')
+  assert(readerSrc.includes('WordPopover'), '使用 WordPopover 组件（与学习卡/详情页同款）')
+  assert(readerSrc.includes('goWordDetail'), '弹窗有「查看详情」入口跳转 /word/:word')
   assert(readerSrc.includes('onDoubleClick'), '整句用 onDoubleClick 触发重读')
   assert(!readerSrc.includes('onClick={() => isSpeechSupported() && replaySentence'), '整句不再用 onClick（避免和点词冲突）')
   // 发音必须走 audioBus：正在听书时先让位，念完再续读

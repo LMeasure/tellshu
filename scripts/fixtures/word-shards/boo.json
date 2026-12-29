@@ -1,0 +1,908 @@
+[
+  {
+    "id": "oe-book",
+    "word": "book",
+    "ipa": "bʊk",
+    "definition_zh": "n. 书；书籍；本子；vt. 预订；登记",
+    "definition_en": null,
+    "example_en": "She lent me a book about ancient history.",
+    "example_zh": "她借给我一本关于古代历史的书。",
+    "examples": [
+      {
+        "en": "She lent me a book about ancient history.",
+        "zh": "她借给我一本关于古代历史的书。"
+      },
+      {
+        "en": "I need to book a hotel room for next week.",
+        "zh": "我需要为下周预订一间酒店房间。"
+      },
+      {
+        "en": "His name was booked in the official records.",
+        "zh": "他的名字被登记在官方记录中。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "book",
+    "morphemes": [
+      {
+        "form": "book",
+        "meaning": "书",
+        "note": "古英语 bōc（“书”或“书写材料”）"
+      }
+    ],
+    "etymology": "“book”是一个不可拆分的古英语词汇，其核心含义始终与“书写”或“记录”相关。最初指代山毛榉树皮（原始日耳曼语 bōks），因树皮曾被用作书写载体，词义逐渐抽象化为“文字记录”。现代英语中，“book”既指实体书籍，也衍生出“预订”（记录未来安排）的动词含义，体现了从具体到抽象的语义扩展。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 2,
+    "frequency_rank": 421,
+    "topic_id": "CET4",
+    "book": "CET4"
+  },
+  {
+    "id": "oe-boot",
+    "word": "boot",
+    "ipa": "buːt",
+    "definition_zh": "n. 靴子；长筒靴；n. （汽车后部的）行李箱（英式英语）；vt. 踢；启动（计算机系统）",
+    "definition_en": null,
+    "example_en": "She wore leather boots to hike in the mountains.",
+    "example_zh": "她穿着皮靴去山里徒步。",
+    "examples": [
+      {
+        "en": "She wore leather boots to hike in the mountains.",
+        "zh": "她穿着皮靴去山里徒步。"
+      },
+      {
+        "en": "Don't forget to check the boot for your luggage.",
+        "zh": "别忘了检查行李箱里的行李。（英式英语）"
+      },
+      {
+        "en": "The system will boot automatically after the update.",
+        "zh": "系统更新后将自动启动。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boot",
+    "morphemes": [
+      {
+        "form": "boot",
+        "meaning": "靴子/踢",
+        "note": null
+      }
+    ],
+    "etymology": "“boot”源自古法语“bote”（靴子），可能进一步源自日耳曼语族（如古诺尔斯语“bóti”）。作为不可拆分词，其核心含义始终与“脚部覆盖物”或“踢的动作”相关。现代英语中，词义扩展至计算机领域的“启动”（源自“bootstrap”的比喻用法）和汽车“行李箱”（因早期马车存放靴子的部位得名）。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 2,
+    "frequency_rank": 422,
+    "topic_id": "CET4",
+    "book": "CET4"
+  },
+  {
+    "id": "oe-booth",
+    "word": "booth",
+    "ipa": "buːð",
+    "definition_zh": "n. 临时摊位（如市集或展览中的小隔间）；n. 电话亭；投票间",
+    "definition_en": null,
+    "example_en": "She sells handmade jewelry at a booth in the flea market.",
+    "example_zh": "她在跳蚤市场的一个摊位卖手工珠宝。",
+    "examples": [
+      {
+        "en": "She sells handmade jewelry at a booth in the flea market.",
+        "zh": "她在跳蚤市场的一个摊位卖手工珠宝。"
+      },
+      {
+        "en": "He stepped into the voting booth to cast his ballot.",
+        "zh": "他走进投票间投下选票。"
+      },
+      {
+        "en": "The photo booth at the party was a big hit.",
+        "zh": "派对上的拍照亭大受欢迎。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "booth",
+    "morphemes": [
+      {
+        "form": "booth",
+        "meaning": "隔间/小屋",
+        "note": null
+      }
+    ],
+    "etymology": "“booth”一词的旅程始于北欧维京人的语言，最初指代简陋的临时庇护所或交易摊位。随着古北欧语词汇融入英语，其含义逐渐聚焦于小型封闭空间的功能性用途——从市集商贩的遮阳棚到现代电话亭的隐私隔间。词义演变体现了人类对“临时性小空间”需求的延续，而拼写与发音的稳定性（如保留“th”音）则标记了其日耳曼语言的血统。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 2,
+    "frequency_rank": 423,
+    "topic_id": "CET4",
+    "book": "CET4"
+  },
+  {
+    "id": "oe-booklet",
+    "word": "booklet",
+    "ipa": "ˈbʊklət",
+    "definition_zh": "n. 小册子；薄本书籍",
+    "definition_en": null,
+    "example_en": "The museum provides a free booklet about the exhibition.",
+    "example_zh": "博物馆免费提供展览小册子。",
+    "examples": [
+      {
+        "en": "The museum provides a free booklet about the exhibition.",
+        "zh": "博物馆免费提供展览小册子。"
+      },
+      {
+        "en": "She published her poems in a handmade booklet.",
+        "zh": "她将诗作印成手工小册子出版。"
+      },
+      {
+        "en": "The instruction booklet was missing from the package.",
+        "zh": "包装盒里缺少说明书小册子。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "book",
+    "morphemes": [
+      {
+        "form": "book",
+        "meaning": "书",
+        "note": null
+      },
+      {
+        "form": "let",
+        "meaning": "小",
+        "note": null
+      }
+    ],
+    "etymology": "\"booklet\" 是典型的名词复合词，由核心词 \"book\" 叠加缩小后缀 \"-let\" 构成。其逻辑直白：从“书”到“小书”，后缀精准传递了“体积缩减”的意象。16世纪后随印刷术普及，该词专指页数少、装订简易的印刷品，词义至今未变。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 217,
+    "topic_id": "CET6",
+    "book": "CET6"
+  },
+  {
+    "id": "oe-boom",
+    "word": "boom",
+    "ipa": "buːm",
+    "definition_zh": "n. 突然的增长或繁荣（如经济繁荣）；n. 低沉的回响（如爆炸声）；vi. 迅速发展；发出隆隆声",
+    "definition_en": null,
+    "example_en": "The tech industry is experiencing a boom.",
+    "example_zh": "科技行业正在蓬勃发展。",
+    "examples": [
+      {
+        "en": "The tech industry is experiencing a boom.",
+        "zh": "科技行业正在蓬勃发展。"
+      },
+      {
+        "en": "We heard a loud boom from the construction site.",
+        "zh": "我们听到建筑工地传来一声巨响。"
+      },
+      {
+        "en": "The city's population boomed after the gold rush.",
+        "zh": "淘金热后，这座城市人口激增。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boom",
+    "morphemes": [
+      {
+        "form": "boom",
+        "meaning": "不可拆分结构",
+        "note": null
+      }
+    ],
+    "etymology": "\"boom\" 最初是模拟低沉轰隆声的拟声词（如爆炸或雷声），16世纪进入英语。19世纪后，因工业革命中机械轰鸣与经济增长的关联，衍生出“经济腾飞”的比喻义，体现声音与规模扩张的意象联结。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 218,
+    "topic_id": "CET6",
+    "book": "CET6"
+  },
+  {
+    "id": "oe-booth",
+    "word": "booth",
+    "ipa": "buːð",
+    "definition_zh": "n. 临时摊位（如市集或展览中的小隔间）；n. 电话亭；投票间",
+    "definition_en": null,
+    "example_en": "She sells handmade jewelry at a booth in the flea market.",
+    "example_zh": "她在跳蚤市场的一个摊位卖手工珠宝。",
+    "examples": [
+      {
+        "en": "She sells handmade jewelry at a booth in the flea market.",
+        "zh": "她在跳蚤市场的一个摊位卖手工珠宝。"
+      },
+      {
+        "en": "He stepped into the voting booth to cast his ballot.",
+        "zh": "他走进投票间投下选票。"
+      },
+      {
+        "en": "The photo booth at the party was a big hit.",
+        "zh": "派对上的拍照亭大受欢迎。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "booth",
+    "morphemes": [
+      {
+        "form": "booth",
+        "meaning": "隔间/小屋",
+        "note": null
+      }
+    ],
+    "etymology": "“booth”一词的旅程始于北欧维京人的语言，最初指代简陋的临时庇护所或交易摊位。随着古北欧语词汇融入英语，其含义逐渐聚焦于小型封闭空间的功能性用途——从市集商贩的遮阳棚到现代电话亭的隐私隔间。词义演变体现了人类对“临时性小空间”需求的延续，而拼写与发音的稳定性（如保留“th”音）则标记了其日耳曼语言的血统。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 219,
+    "topic_id": "CET6",
+    "book": "CET6"
+  },
+  {
+    "id": "oe-boo",
+    "word": "boo",
+    "ipa": "buː",
+    "definition_zh": "n. 嘘声（表示不满或惊吓的声音）；vt. /vi. 发出嘘声；喝倒彩",
+    "definition_en": null,
+    "example_en": "The audience started to boo when the performer missed the note.",
+    "example_zh": "观众在表演者唱错音时开始喝倒彩。",
+    "examples": [
+      {
+        "en": "The audience started to boo when the performer missed the note.",
+        "zh": "观众在表演者唱错音时开始喝倒彩。"
+      },
+      {
+        "en": "\"Boo!\" she shouted, jumping out from behind the door.",
+        "zh": "\"嘘！\"她从门后跳出来喊道。"
+      },
+      {
+        "en": "The politician was met with boos during his controversial speech.",
+        "zh": "这位政治家在有争议的演讲中遭遇嘘声。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boo",
+    "morphemes": [
+      {
+        "form": "boo",
+        "meaning": "不可拆分结构",
+        "note": null
+      }
+    ],
+    "etymology": "\"boo\" 是一个典型的拟声词，直接模仿人发出的嘘声或惊吓声。最早记录于16世纪，最初用于驱赶动物（如吓走鸟类），后演变为表达不满或嘲笑的拟声词。其词义完全由声音联想决定，无词根结构，属于语言中最原始的词汇类型之一。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 347,
+    "topic_id": "TEM8",
+    "book": "TEM8"
+  },
+  {
+    "id": "oe-booby",
+    "word": "booby",
+    "ipa": "ˈbuːbi",
+    "definition_zh": "n. 蠢人，笨蛋；n. 鲣鸟（一种海鸟）；n. （非正式）女性乳房",
+    "definition_en": null,
+    "example_en": "He felt like a complete booby for forgetting his own birthday.",
+    "example_zh": "他觉得自己像个十足的傻瓜，竟然忘记了自己的生日。",
+    "examples": [
+      {
+        "en": "He felt like a complete booby for forgetting his own birthday.",
+        "zh": "他觉得自己像个十足的傻瓜，竟然忘记了自己的生日。"
+      },
+      {
+        "en": "The blue-footed booby is a seabird known for its clumsy mating dance.",
+        "zh": "蓝脚鲣鸟是一种以其笨拙求偶舞蹈而闻名的海鸟。"
+      },
+      {
+        "en": "The comedian's joke was full of childish booby humor.",
+        "zh": "那位喜剧演员的笑话充满了幼稚的傻气幽默。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": null,
+    "morphemes": null,
+    "etymology": "该词源自西班牙语“bobo”（意为傻瓜、小丑），可能最终源于拉丁语“balbus”（口吃的、结巴的），用以形容愚蠢或笨拙的行为。17世纪时，水手们用此词来称呼一种笨拙易捕的海鸟——鲣鸟（booby），从而衍生出“蠢人”的含义。其“女性乳房”的俚语用法则出现于20世纪，可能源于其“愚蠢、易受骗”的含义联想，或是对“booby prize”（安慰奖）一词的戏谑延伸。整个词的演变逻辑清晰地展示了从“生理缺陷”到“愚蠢特质”，再到“具体事物命名”及“俚语隐喻”的生动过程。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 348,
+    "topic_id": "TEM8",
+    "book": "TEM8"
+  },
+  {
+    "id": "oe-boon",
+    "word": "boon",
+    "ipa": "buːn",
+    "definition_zh": "n. 恩惠；益处；有用的东西",
+    "definition_en": null,
+    "example_en": "The new software proved to be a boon for small businesses.",
+    "example_zh": "这款新软件被证明是小企业的福音。",
+    "examples": [
+      {
+        "en": "The new software proved to be a boon for small businesses.",
+        "zh": "这款新软件被证明是小企业的福音。"
+      },
+      {
+        "en": "Clean energy is a boon to environmental protection.",
+        "zh": "清洁能源是环境保护的一大助力。"
+      },
+      {
+        "en": "His timely advice was an unexpected boon.",
+        "zh": "他及时的建议成了意外的收获。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boon",
+    "morphemes": [
+      {
+        "form": "boon",
+        "meaning": "恩惠",
+        "note": null
+      }
+    ],
+    "etymology": "boon源自北欧维京时代的语言馈赠。古北欧语bón本义为\"祈求\"，随着语言融合进入中古英语后，词义逐渐从\"请求之物\"升华为\"被慷慨赐予的恩惠\"。这一演变映射了北欧文化与英语社会的互动历史——从最初的\"索求\"到后来\"受赠的福祉\"，词义内核始终围绕\"获益\"展开。现代英语中，boon保留了这种正向语义，专指那些能带来显著便利或优势的事物（如\"a boon to researchers\"）。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 349,
+    "topic_id": "TEM8",
+    "book": "TEM8"
+  },
+  {
+    "id": "oe-boost",
+    "word": "boost",
+    "ipa": "buːst",
+    "definition_zh": "vt. 提高；推动；宣扬；n. 增长；推动力",
+    "definition_en": null,
+    "example_en": "The new policy will boost local employment.",
+    "example_zh": "新政策将促进当地就业。",
+    "examples": [
+      {
+        "en": "The new policy will boost local employment.",
+        "zh": "新政策将促进当地就业。"
+      },
+      {
+        "en": "She gave me a boost to reach the high shelf.",
+        "zh": "她托了我一把，让我够到高架子。"
+      },
+      {
+        "en": "Coffee can provide an energy boost in the morning.",
+        "zh": "咖啡能在早晨提供能量提升。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boo",
+    "morphemes": [
+      {
+        "form": "boo",
+        "meaning": "拟声/加强",
+        "note": null
+      },
+      {
+        "form": "st",
+        "meaning": "站立",
+        "note": null
+      }
+    ],
+    "etymology": "\"boost\" 源自19世纪美国英语，可能模仿突然的推动动作（如火箭升空声），或受方言词 \"boose\"（推）影响。虽无明确词根结构，但现代含义紧扣“向上推动”的核心意象，从物理推力延伸至抽象增长（如士气、经济）。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "vt.",
+    "difficulty_level": 3,
+    "frequency_rank": 350,
+    "topic_id": "TEM8",
+    "book": "TEM8"
+  },
+  {
+    "id": "oe-bootleg",
+    "word": "bootleg",
+    "ipa": "ˈbuːtleɡ",
+    "definition_zh": "n. 私货；走私货；非法制造或贩卖的物品；adj. 非法制造或贩卖的；盗版的；vt. 非法制造或贩卖",
+    "definition_en": null,
+    "example_en": "The police seized a large quantity of bootleg alcohol.",
+    "example_zh": "警方查获了大量私酿酒精。",
+    "examples": [
+      {
+        "en": "The police seized a large quantity of bootleg alcohol.",
+        "zh": "警方查获了大量私酿酒精。"
+      },
+      {
+        "en": "He was arrested for selling bootleg DVDs.",
+        "zh": "他因贩卖盗版DVD而被逮捕。"
+      },
+      {
+        "en": "In the 1920s, many people made a living by bootlegging.",
+        "zh": "在20世纪20年代，许多人以走私私酒为生。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boot",
+    "morphemes": [
+      {
+        "form": "boot",
+        "meaning": "靴子",
+        "note": null
+      },
+      {
+        "form": "leg",
+        "meaning": "腿",
+        "note": null
+      }
+    ],
+    "etymology": "该词起源于美国禁酒时期（1920-1933年）。当时，私酒贩子常将扁瓶装的威士忌藏于高筒靴的靴筒（boot leg）内以躲避检查。boot 和 leg 这两个简单词汇的组合，生动地描绘了这一藏匿动作的场景。随后，词义从“藏于靴筒的私酒”逐渐泛化，泛指一切“非法制造、运输或贩卖的商品”，并延伸出形容词和动词的用法，完美体现了词义从具体到抽象的演变逻辑。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 351,
+    "topic_id": "TEM8",
+    "book": "TEM8"
+  },
+  {
+    "id": "oe-booze",
+    "word": "booze",
+    "ipa": "buːz",
+    "definition_zh": "n. 酒精饮料（尤指烈酒）；vi. 豪饮",
+    "definition_en": null,
+    "example_en": "He stocked the fridge with booze for the party.",
+    "example_zh": "他为派对在冰箱里囤满了酒。",
+    "examples": [
+      {
+        "en": "He stocked the fridge with booze for the party.",
+        "zh": "他为派对在冰箱里囤满了酒。"
+      },
+      {
+        "en": "They boozed all night at the pub.",
+        "zh": "他们在酒吧豪饮整夜。"
+      },
+      {
+        "en": "Avoid cheap booze if you don't want a headache.",
+        "zh": "如果不想头疼，就别喝廉价烈酒。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "booze",
+    "morphemes": [
+      {
+        "form": "booze",
+        "meaning": "不可拆分结构",
+        "note": null
+      }
+    ],
+    "etymology": "\"booze\"源自中古荷兰语单词\"būsen\"（意为“饮酒过量”），可能通过拟声演变模仿饮酒时的声音。14世纪传入英语后，词义逐渐聚焦于酒精饮料本身。作为典型的口语化词汇，其拼写和发音保留了原始语言的直接感，现代用法仍带有非正式色彩。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 352,
+    "topic_id": "TEM8",
+    "book": "TEM8"
+  },
+  {
+    "id": "oe-boon",
+    "word": "boon",
+    "ipa": "buːn",
+    "definition_zh": "n. 恩惠；益处；有用的东西",
+    "definition_en": null,
+    "example_en": "The new software proved to be a boon for small businesses.",
+    "example_zh": "这款新软件被证明是小企业的福音。",
+    "examples": [
+      {
+        "en": "The new software proved to be a boon for small businesses.",
+        "zh": "这款新软件被证明是小企业的福音。"
+      },
+      {
+        "en": "Clean energy is a boon to environmental protection.",
+        "zh": "清洁能源是环境保护的一大助力。"
+      },
+      {
+        "en": "His timely advice was an unexpected boon.",
+        "zh": "他及时的建议成了意外的收获。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boon",
+    "morphemes": [
+      {
+        "form": "boon",
+        "meaning": "恩惠",
+        "note": null
+      }
+    ],
+    "etymology": "boon源自北欧维京时代的语言馈赠。古北欧语bón本义为\"祈求\"，随着语言融合进入中古英语后，词义逐渐从\"请求之物\"升华为\"被慷慨赐予的恩惠\"。这一演变映射了北欧文化与英语社会的互动历史——从最初的\"索求\"到后来\"受赠的福祉\"，词义内核始终围绕\"获益\"展开。现代英语中，boon保留了这种正向语义，专指那些能带来显著便利或优势的事物（如\"a boon to researchers\"）。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 380,
+    "topic_id": "TOEFL",
+    "book": "TOEFL"
+  },
+  {
+    "id": "oe-boom",
+    "word": "boom",
+    "ipa": "buːm",
+    "definition_zh": "n. 突然的增长或繁荣（如经济繁荣）；n. 低沉的回响（如爆炸声）；vi. 迅速发展；发出隆隆声",
+    "definition_en": null,
+    "example_en": "The tech industry is experiencing a boom.",
+    "example_zh": "科技行业正在蓬勃发展。",
+    "examples": [
+      {
+        "en": "The tech industry is experiencing a boom.",
+        "zh": "科技行业正在蓬勃发展。"
+      },
+      {
+        "en": "We heard a loud boom from the construction site.",
+        "zh": "我们听到建筑工地传来一声巨响。"
+      },
+      {
+        "en": "The city's population boomed after the gold rush.",
+        "zh": "淘金热后，这座城市人口激增。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boom",
+    "morphemes": [
+      {
+        "form": "boom",
+        "meaning": "不可拆分结构",
+        "note": null
+      }
+    ],
+    "etymology": "\"boom\" 最初是模拟低沉轰隆声的拟声词（如爆炸或雷声），16世纪进入英语。19世纪后，因工业革命中机械轰鸣与经济增长的关联，衍生出“经济腾飞”的比喻义，体现声音与规模扩张的意象联结。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 2983,
+    "topic_id": "TOEFL",
+    "book": "TOEFL"
+  },
+  {
+    "id": "oe-boost",
+    "word": "boost",
+    "ipa": "buːst",
+    "definition_zh": "vt. 提高；推动；宣扬；n. 增长；推动力",
+    "definition_en": null,
+    "example_en": "The new policy will boost local employment.",
+    "example_zh": "新政策将促进当地就业。",
+    "examples": [
+      {
+        "en": "The new policy will boost local employment.",
+        "zh": "新政策将促进当地就业。"
+      },
+      {
+        "en": "She gave me a boost to reach the high shelf.",
+        "zh": "她托了我一把，让我够到高架子。"
+      },
+      {
+        "en": "Coffee can provide an energy boost in the morning.",
+        "zh": "咖啡能在早晨提供能量提升。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boo",
+    "morphemes": [
+      {
+        "form": "boo",
+        "meaning": "拟声/加强",
+        "note": null
+      },
+      {
+        "form": "st",
+        "meaning": "站立",
+        "note": null
+      }
+    ],
+    "etymology": "\"boost\" 源自19世纪美国英语，可能模仿突然的推动动作（如火箭升空声），或受方言词 \"boose\"（推）影响。虽无明确词根结构，但现代含义紧扣“向上推动”的核心意象，从物理推力延伸至抽象增长（如士气、经济）。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "vt.",
+    "difficulty_level": 3,
+    "frequency_rank": 2984,
+    "topic_id": "TOEFL",
+    "book": "TOEFL"
+  },
+  {
+    "id": "oe-boom",
+    "word": "boom",
+    "ipa": "buːm",
+    "definition_zh": "n. 突然的增长或繁荣（如经济繁荣）；n. 低沉的回响（如爆炸声）；vi. 迅速发展；发出隆隆声",
+    "definition_en": null,
+    "example_en": "The tech industry is experiencing a boom.",
+    "example_zh": "科技行业正在蓬勃发展。",
+    "examples": [
+      {
+        "en": "The tech industry is experiencing a boom.",
+        "zh": "科技行业正在蓬勃发展。"
+      },
+      {
+        "en": "We heard a loud boom from the construction site.",
+        "zh": "我们听到建筑工地传来一声巨响。"
+      },
+      {
+        "en": "The city's population boomed after the gold rush.",
+        "zh": "淘金热后，这座城市人口激增。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boom",
+    "morphemes": [
+      {
+        "form": "boom",
+        "meaning": "不可拆分结构",
+        "note": null
+      }
+    ],
+    "etymology": "\"boom\" 最初是模拟低沉轰隆声的拟声词（如爆炸或雷声），16世纪进入英语。19世纪后，因工业革命中机械轰鸣与经济增长的关联，衍生出“经济腾飞”的比喻义，体现声音与规模扩张的意象联结。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 661,
+    "topic_id": "GRE8000",
+    "book": "GRE8000"
+  },
+  {
+    "id": "oe-boon",
+    "word": "boon",
+    "ipa": "buːn",
+    "definition_zh": "n. 恩惠；益处；有用的东西",
+    "definition_en": null,
+    "example_en": "The new software proved to be a boon for small businesses.",
+    "example_zh": "这款新软件被证明是小企业的福音。",
+    "examples": [
+      {
+        "en": "The new software proved to be a boon for small businesses.",
+        "zh": "这款新软件被证明是小企业的福音。"
+      },
+      {
+        "en": "Clean energy is a boon to environmental protection.",
+        "zh": "清洁能源是环境保护的一大助力。"
+      },
+      {
+        "en": "His timely advice was an unexpected boon.",
+        "zh": "他及时的建议成了意外的收获。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boon",
+    "morphemes": [
+      {
+        "form": "boon",
+        "meaning": "恩惠",
+        "note": null
+      }
+    ],
+    "etymology": "boon源自北欧维京时代的语言馈赠。古北欧语bón本义为\"祈求\"，随着语言融合进入中古英语后，词义逐渐从\"请求之物\"升华为\"被慷慨赐予的恩惠\"。这一演变映射了北欧文化与英语社会的互动历史——从最初的\"索求\"到后来\"受赠的福祉\"，词义内核始终围绕\"获益\"展开。现代英语中，boon保留了这种正向语义，专指那些能带来显著便利或优势的事物（如\"a boon to researchers\"）。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 662,
+    "topic_id": "GRE8000",
+    "book": "GRE8000"
+  },
+  {
+    "id": "oe-boor",
+    "word": "boor",
+    "ipa": "bʊə(r)",
+    "definition_zh": "n. 粗野无礼的人；乡下人；农民",
+    "definition_en": null,
+    "example_en": "His table manners were so appalling that he was regarded as a complete boor.",
+    "example_zh": "他的餐桌礼仪如此糟糕，被大家视为一个十足的粗人。",
+    "examples": [
+      {
+        "en": "His table manners were so appalling that he was regarded as a complete boor.",
+        "zh": "他的餐桌礼仪如此糟糕，被大家视为一个十足的粗人。"
+      },
+      {
+        "en": "Don't be such a boor; hold the door open for the next person.",
+        "zh": "别这么没礼貌，为后面的人扶着门。"
+      },
+      {
+        "en": "The old farmer was mistaken for a boor by the city folk, though he was wise and kind.",
+        "zh": "这位老农夫被城里人误认为是个粗野的乡巴佬，尽管他既智慧又善良。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boor",
+    "morphemes": [
+      {
+        "form": "boor",
+        "meaning": "农民",
+        "note": null
+      }
+    ],
+    "etymology": "boor 的故事始于田野乡间。它直接借自中古荷兰语“boer”（农民），而“boer”又与古英语“gebur”（农民）同源，共同指向了“土地上的居住者与耕种者”这一本源意义。这个词最初是一个中性的职业称谓。然而，当它进入英语后，其语义在城市文化与乡村文化的对比中发生了微妙的演变。由于当时城市精英常将乡下人视为未开化、不懂礼仪的代表，“boor”便逐渐吸纳了这种偏见，从其本义“农民”中衍生出“粗野之人”、“乡巴佬”的贬义，生动体现了语言对社会阶层和刻板印象的反映。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 663,
+    "topic_id": "GRE8000",
+    "book": "GRE8000"
+  },
+  {
+    "id": "oe-boost",
+    "word": "boost",
+    "ipa": "buːst",
+    "definition_zh": "vt. 提高；推动；宣扬；n. 增长；推动力",
+    "definition_en": null,
+    "example_en": "The new policy will boost local employment.",
+    "example_zh": "新政策将促进当地就业。",
+    "examples": [
+      {
+        "en": "The new policy will boost local employment.",
+        "zh": "新政策将促进当地就业。"
+      },
+      {
+        "en": "She gave me a boost to reach the high shelf.",
+        "zh": "她托了我一把，让我够到高架子。"
+      },
+      {
+        "en": "Coffee can provide an energy boost in the morning.",
+        "zh": "咖啡能在早晨提供能量提升。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boo",
+    "morphemes": [
+      {
+        "form": "boo",
+        "meaning": "拟声/加强",
+        "note": null
+      },
+      {
+        "form": "st",
+        "meaning": "站立",
+        "note": null
+      }
+    ],
+    "etymology": "\"boost\" 源自19世纪美国英语，可能模仿突然的推动动作（如火箭升空声），或受方言词 \"boose\"（推）影响。虽无明确词根结构，但现代含义紧扣“向上推动”的核心意象，从物理推力延伸至抽象增长（如士气、经济）。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "vt.",
+    "difficulty_level": 3,
+    "frequency_rank": 664,
+    "topic_id": "GRE8000",
+    "book": "GRE8000"
+  },
+  {
+    "id": "oe-bootless",
+    "word": "bootless",
+    "ipa": "ˈbuːtləs",
+    "definition_zh": "adj. 无用的；徒劳的",
+    "definition_en": null,
+    "example_en": "His protests were bootless against the firm decision.",
+    "example_zh": "他的抗议对坚定的决定毫无作用。",
+    "examples": [
+      {
+        "en": "His protests were bootless against the firm decision.",
+        "zh": "他的抗议对坚定的决定毫无作用。"
+      },
+      {
+        "en": "She realized her efforts were bootless and gave up.",
+        "zh": "她意识到自己的努力徒劳无功，于是放弃了。"
+      },
+      {
+        "en": "The negotiations proved bootless after hours of debate.",
+        "zh": "数小时辩论后，谈判被证明是徒劳的。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boot",
+    "morphemes": [
+      {
+        "form": "boot",
+        "meaning": "靴子；利益",
+        "note": "古英语 \"bōt\"（利益"
+      },
+      {
+        "form": "less",
+        "meaning": "无...的",
+        "note": null
+      }
+    ],
+    "etymology": "\"Bootless\" 最初指“无利益的”（boot 的古义），后因 \"boot\" 词义重心转向“靴子”，现代含义演化为“无用的”。词根逻辑清晰：由“缺乏实际利益”自然引申为“徒劳”。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "adj.",
+    "difficulty_level": 3,
+    "frequency_rank": 665,
+    "topic_id": "GRE8000",
+    "book": "GRE8000"
+  },
+  {
+    "id": "oe-boo",
+    "word": "boo",
+    "ipa": "buː",
+    "definition_zh": "n. 嘘声（表示不满或惊吓的声音）；vt. /vi. 发出嘘声；喝倒彩",
+    "definition_en": null,
+    "example_en": "The audience started to boo when the performer missed the note.",
+    "example_zh": "观众在表演者唱错音时开始喝倒彩。",
+    "examples": [
+      {
+        "en": "The audience started to boo when the performer missed the note.",
+        "zh": "观众在表演者唱错音时开始喝倒彩。"
+      },
+      {
+        "en": "\"Boo!\" she shouted, jumping out from behind the door.",
+        "zh": "\"嘘！\"她从门后跳出来喊道。"
+      },
+      {
+        "en": "The politician was met with boos during his controversial speech.",
+        "zh": "这位政治家在有争议的演讲中遭遇嘘声。"
+      }
+    ],
+    "audio_path": null,
+    "word_hint": null,
+    "root": "boo",
+    "morphemes": [
+      {
+        "form": "boo",
+        "meaning": "不可拆分结构",
+        "note": null
+      }
+    ],
+    "etymology": "\"boo\" 是一个典型的拟声词，直接模仿人发出的嘘声或惊吓声。最早记录于16世纪，最初用于驱赶动物（如吓走鸟类），后演变为表达不满或嘲笑的拟声词。其词义完全由声音联想决定，无词根结构，属于语言中最原始的词汇类型之一。",
+    "related": null,
+    "antonyms": null,
+    "relatives": null,
+    "pos": "n.",
+    "difficulty_level": 3,
+    "frequency_rank": 6302,
+    "topic_id": "GRE8000",
+    "book": "GRE8000"
+  }
+]

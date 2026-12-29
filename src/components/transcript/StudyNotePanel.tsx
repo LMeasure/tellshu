@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BookOpenCheck, Clock3, Plus, RotateCcw, Sparkles, X } from 'lucide-react'
@@ -193,7 +194,7 @@ export function StudyNotePanel({
 
   return (
     <Card>
-      <CardBody className="space-y-3">
+      <CardBody className="mx-auto w-full max-w-[44rem] space-y-3 break-words lg:px-8 lg:py-7">
         {/* 头部：标题 + 来源徽标 + 操作 */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -275,7 +276,7 @@ export function StudyNotePanel({
           />
         ) : (
           /* 四要素分区（乳白底 divide-y，无卡片阴影——对齐视觉样板） */
-          <div className="divide-y divide-border/60">
+          <div className="divide-y divide-border/60 lg:[&_section]:py-5 lg:[&_.leading-relaxed]:text-base lg:[&_.leading-relaxed]:leading-[1.9]">
             {note.summary !== '' && (
               <section className="py-3 first:pt-0">
                 <h3 className="mb-1 text-xs font-semibold text-muted-foreground">摘要</h3>
@@ -446,6 +447,7 @@ function VocabCard({
             {item.word}
           </button>
         )}
+        <PracticeTools text={item.word} />
         {item.pos !== '' && <span className="text-xs text-muted-foreground">{item.pos}</span>}
         <Badge className={fromDict && !missing ? 'bg-primary/10 text-primary' : 'bg-accent/15 text-accent'}>
           {fromDict && !missing ? '词库' : 'AI 生成'}
@@ -497,6 +499,7 @@ function VocabCard({
                 {entry.examples[0] !== undefined && (
                   <p className="text-sm text-muted-foreground">
                     {entry.examples[0].en}
+                    <PracticeTools text={entry.examples[0].en} />
                     {entry.examples[0].zh !== null && (
                       <span data-testid="example-zh" className="text-xs text-emerald-600 dark:text-emerald-400">
                         {' '}

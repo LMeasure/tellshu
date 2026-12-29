@@ -1,0 +1,1062 @@
+{
+ "1342": {
+  "guide": "达西来信让伊丽莎白修正了哪些初见时的判断？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1342.txt",
+  "repo": "GITenberg/Pride-and-Prejudice_1342",
+  "sha": "0a7d439c2f34b0dfacb88b7116429a9575b5735c",
+  "unique": 6467,
+  "words": 121830
+ },
+ "145": {
+  "guide": "多萝西娅和医生利德盖特各被怎样的婚姻困住？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "145.txt",
+  "repo": "GITenberg/Middlemarch_145",
+  "sha": "cf0cdbf8e55128e47dacb43f1f5c68d7adc40a01",
+  "unique": 16450,
+  "words": 318462
+ },
+ "158": {
+  "guide": "爱玛热心做媒时忽略了哈丽特自己的哪些话？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "158.txt",
+  "repo": "GITenberg/Emma_158",
+  "sha": "619ef5737aeac77910fb0c77716ec216a0b2c108",
+  "unique": 7393,
+  "words": 160435
+ },
+ "161": {
+  "guide": "两姐妹同样失望时，谁更擅长隐藏痛苦？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "161.txt",
+  "repo": "GITenberg/Sense-and-Sensibility_161",
+  "sha": "a7fa3b29acdf77acf6f85045ec0035897cf80460",
+  "unique": 6505,
+  "words": 119569
+ },
+ "1399": {
+  "guide": "交替读安娜与列文的故事，比较各自需要的归属。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1399.txt",
+  "repo": "GITenberg/Anna-Karenina_1399",
+  "sha": "3b2934d605aaf7062f5cba8d721d872b45e57781",
+  "unique": 13550,
+  "words": 350491
+ },
+ "2542": {
+  "guide": "娜拉出走前，丈夫称呼她的方式有何变化？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2542.txt",
+  "repo": "GITenberg/A-Doll-s-House---a-play_2542",
+  "sha": "368d9bcaca5debedd1906d89c07018c68607dabf",
+  "unique": 2472,
+  "words": 26776
+ },
+ "105": {
+  "guide": "八年前听从的劝告为何到今天仍让安妮为难？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "105.txt",
+  "repo": "GITenberg/Persuasion_105",
+  "sha": "a67e271e4fb1e9faf5116a1bb25647fe02c40cee",
+  "unique": 5955,
+  "words": 83329
+ },
+ "2804": {
+  "guide": "罗斯重回社交圈后怎样辨认真心？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2804.txt",
+  "repo": "GITenberg/Rose-in-Bloom--13-A-Sequel-to--Eight-Cousins-_2804",
+  "sha": "7f700e1464f49d848787e76ddca15b19ee045723",
+  "unique": 7557,
+  "words": 94278
+ },
+ "1023": {
+  "guide": "两位叙述者如何看待同一场遗产官司？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1023.txt",
+  "repo": "GITenberg/Bleak-House_1023",
+  "sha": "09c82395369584e5ee539fd162da95410b40813e",
+  "unique": 16290,
+  "words": 355467
+ },
+ "514": {
+  "guide": "四姐妹各自用第一笔钱满足了什么心愿？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "514.txt",
+  "repo": "GITenberg/Little-Women_514",
+  "sha": "c2d745afb9c9cd3a16346b0e905c7065684f1e3d",
+  "unique": 11199,
+  "words": 186217
+ },
+ "4300": {
+  "guide": "跟着布卢姆走过都柏林，留意街景怎样引发回忆。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4300.txt",
+  "repo": "GITenberg/Ulysses_4300",
+  "sha": "ef4266a6a1e3dc9f4f4fa2ca2c1122f00ed9872a",
+  "unique": 29788,
+  "words": 264370
+ },
+ "1524": {
+  "guide": "王子为何要用一场戏验证鬼魂的话？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "The End of Project Gutenberg Etext of Hamlet by Shakespeare"
+  ],
+  "p": "1524.txt",
+  "repo": "GITenberg/Hamlet-Prince-of-Denmark_1524",
+  "sha": "5e6aa8da85bdd846a74b8f36310e59246c6b7413",
+  "unique": 4810,
+  "words": 31862
+ },
+ "1514": {
+  "guide": "画出魔法花汁生效前后的爱慕关系。",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of A Midsummer Night's Dream by Shakespeare"
+  ],
+  "p": "1514.txt",
+  "repo": "GITenberg/A-Midsummer-Night-s-Dream_1514",
+  "sha": "c6cfc9a7aa800bab593717ca63412f5cc1488863",
+  "unique": 3047,
+  "words": 17228
+ },
+ "2267": {
+  "guide": "一方手帕如何从礼物变成指控的证据？",
+  "level": 3,
+  "enc": "utf-8",
+  "keepLast": true,
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "THE TRAGEDIE OF Othello, the Moore of Venice."
+  ],
+  "p": "2267.txt",
+  "repo": "GITenberg/Othello_2267",
+  "sha": "8da41c3459974d025496a24ca12726bc5516161c",
+  "unique": 4229,
+  "words": 28087
+ },
+ "768": {
+  "guide": "房客和管家谁亲眼见过希斯克利夫的童年？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "768.txt",
+  "repo": "GITenberg/Wuthering-Heights_768",
+  "sha": "e04c018ab153d806f0086832f07fe6a183a4fe61",
+  "unique": 9648,
+  "words": 116511
+ },
+ "1260": {
+  "guide": "简在什么时候把尊严看得比安稳更重？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1260.txt",
+  "repo": "GITenberg/Jane-Eyre_1260",
+  "sha": "39b00ea1c79ea3c894e3f0e8d7c934cfc8e80642",
+  "unique": 13362,
+  "words": 187282
+ },
+ "1952": {
+  "guide": "日记里的墙纸图案何时开始像一个人？",
+  "level": 2,
+  "digest": "fa808ea6c0f5758fa3e7555573c0be9b42a1fb7e23d772475f9dbe2d63bc59d9",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1952.txt",
+  "repo": "GITenberg/The-Yellow-Wallpaper_1952",
+  "sha": "3a2b5f55c6f1d13a7ae623282d38fde5a6ff352b",
+  "unique": 1234,
+  "words": 6143
+ },
+ "166": {
+  "guide": "夏丽蒂对山里的身世如何从回避转向追寻？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "166.txt",
+  "repo": "GITenberg/Summer_166",
+  "sha": "8496acf495b16a150554c7413f6cd55f384a4e4f",
+  "unique": 6278,
+  "words": 57496
+ },
+ "283": {
+  "guide": "一段旧情如何改变两位女子的未来？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "283.txt",
+  "repo": "GITenberg/The-Reef_283",
+  "sha": "5f13094cbc0e4d288e22473c5811351e841ec35a",
+  "unique": 8205,
+  "words": 96944
+ },
+ "1437": {
+  "guide": "母亲如何试图让女儿摆脱自己的命运？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1437.txt",
+  "repo": "GITenberg/Juana_1437",
+  "sha": "3506b8da256d31db53636d2814d8edf58137fe40",
+  "unique": 3939,
+  "words": 22134
+ },
+ "507": {
+  "guide": "对照木匠和乡绅对海蒂许下的希望。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "507.txt",
+  "repo": "GITenberg/Adam-Bede_507",
+  "sha": "314724dc2e7c831d044f213cf19057605230b510",
+  "unique": 12466,
+  "words": 215300
+ },
+ "506": {
+  "guide": "一对跨洋婚姻为何需要妹妹远道而来解围？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "506.txt",
+  "repo": "GITenberg/The-Shuttle_506",
+  "sha": "7d8828ef0a2938c892c1b8fa34c730716b95a53f",
+  "unique": 12295,
+  "words": 214518
+ },
+ "177": {
+  "guide": "纽曼的财富为何换不来贵族家庭的认可？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "177.txt",
+  "repo": "GITenberg/The-American_177",
+  "sha": "57e8d4445fde1f7ee0fb4721a61d8f9b958990e6",
+  "unique": 9236,
+  "words": 134509
+ },
+ "2453": {
+  "guide": "家庭义务与个人爱欲在哪一刻冲突？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2453.txt",
+  "repo": "GITenberg/Beyond_2453",
+  "sha": "e05bf34d96ecaf494bd40ce37f6963f1e2a7740a",
+  "unique": 9168,
+  "words": 116747
+ },
+ "1538": {
+  "guide": "信物怎样使流亡者错判妻子的忠诚？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Cymbeline by Shakespeare"
+  ],
+  "p": "1538.txt",
+  "repo": "GITenberg/Cymbeline_1538",
+  "sha": "883d29d710c2c002fe55f009263d0fc66c9be700",
+  "unique": 3202,
+  "words": 17669
+ },
+ "550": {
+  "guide": "女孩出现后，织工与邻居的关系怎样改变？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "550.txt",
+  "repo": "GITenberg/Silas-Marner_550",
+  "sha": "bfe1d6cc28be5f172cb6118d483fd973e44ee9eb",
+  "unique": 7285,
+  "words": 71490
+ },
+ "179": {
+  "guide": "欧洲来客怎样扰乱新英格兰亲戚的生活？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "179.txt",
+  "repo": "GITenberg/The-Europeans_179",
+  "sha": "ca1b4cd1797f2f577b2d1d3044ef7749b466b081",
+  "unique": 5363,
+  "words": 59721
+ },
+ "141": {
+  "guide": "范妮拒绝参演家庭戏剧时在担心什么？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "141.txt",
+  "repo": "GITenberg/Mansfield-Park_141",
+  "sha": "2d8f2ac0791def5c0c7b27f9b6880d6248067b9f",
+  "unique": 8096,
+  "words": 159927
+ },
+ "144": {
+  "guide": "海上旅行如何改变蕾切尔对婚姻的想象？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "144.txt",
+  "repo": "GITenberg/The-Voyage-Out_144",
+  "sha": "f08dc45c5d95fd3613b1a1359cc11b1a04bc38b2",
+  "unique": 9835,
+  "words": 136872
+ },
+ "267": {
+  "guide": "出售私信为何让一场婚姻蒙上阴影？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "267.txt",
+  "repo": "GITenberg/The-Touchstone_267",
+  "sha": "4657249de9af615cd545925dc768db172433b5d2",
+  "unique": 4395,
+  "words": 26809
+ },
+ "482": {
+  "guide": "受教育归来的格蕾丝为何很难再融入林地？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "482.txt",
+  "repo": "GITenberg/The-Woodlanders_482",
+  "sha": "2bf4c24795c9165bbff49a8215ccd798439412a5",
+  "unique": 11061,
+  "words": 135943
+ },
+ "1245": {
+  "guide": "两位女性如何在工作和婚约之间分配时间？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1245.txt",
+  "repo": "GITenberg/Night-and-Day_1245",
+  "sha": "260c223cab2b9930540bf3a5adf54b9aef58eb85",
+  "unique": 10787,
+  "words": 166887
+ },
+ "153": {
+  "guide": "大学的围墙把裘德挡在怎样的生活之外？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "153.txt",
+  "repo": "GITenberg/Jude-the-Obscure_153",
+  "sha": "1666bb6091ad5f4cf6f95824f723b722ae35a447",
+  "unique": 11315,
+  "words": 145448
+ },
+ "2153": {
+  "guide": "工厂停工怎样改变两个家庭的餐桌？",
+  "level": 3,
+  "enc": "utf-8",
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of The Project Gutenberg Etext of Mary Barton, by Elizabeth Gaskell"
+  ],
+  "p": "2153.txt",
+  "repo": "GITenberg/Mary-Barton_2153",
+  "sha": "9b63f05f86d7a5de45ded3b4b37166b5187e0321",
+  "unique": 10515,
+  "words": 161190
+ },
+ "2197": {
+  "guide": "轮盘前的独白与求爱时的语言有何相似？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2197.txt",
+  "repo": "GITenberg/The-Gambler_2197",
+  "sha": "31f5308d8f9017a0ed34537fbf71d8163b3bfe92",
+  "unique": 5759,
+  "words": 60784
+ },
+ "2684": {
+  "guide": "选择一篇，找出人物无法公开承认的欲望。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2684.txt",
+  "repo": "GITenberg/Five-Tales_2684",
+  "sha": "a5d67b41f653a0a28eafeca4922643e1ccc653d6",
+  "unique": 8844,
+  "words": 94542
+ },
+ "2773": {
+  "guide": "一家人怎样把对穷人的同情落实到行动？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2773.txt",
+  "repo": "GITenberg/Fraternity_2773",
+  "sha": "59b270ab60b0fe61def6f54b1876af5e0cb90674",
+  "unique": 8546,
+  "words": 95024
+ },
+ "33": {
+  "guide": "胸前的字母在镇民眼中怎样改变含义？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "33.txt",
+  "repo": "GITenberg/The-Scarlet-Letter_33",
+  "sha": "0eb484c952189bd80ba467ffbc7673032dd8f117",
+  "unique": 8949,
+  "words": 84377
+ },
+ "82": {
+  "guide": "比武场上的化名隐藏了什么身世？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "82.txt",
+  "repo": "GITenberg/Ivanhoe--A-Romance_82",
+  "sha": "ae902afdf6003b8b232234e91392ac8ddff22249",
+  "unique": 13925,
+  "words": 193250
+ },
+ "2309": {
+  "guide": "乡村土地纠纷为何分裂了这个家庭？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2309.txt",
+  "repo": "GITenberg/The-Freelands_2309",
+  "sha": "85fbe03c1015bc6c1db971e0107d6810a9b75055",
+  "unique": 8886,
+  "words": 100149
+ },
+ "2413": {
+  "guide": "艾玛买下的物品怎样回应她从小说学来的幻想？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2413.txt",
+  "repo": "GITenberg/Madame-Bovary_2413",
+  "sha": "b2f275a535ef3ff90f6367444828e89c7cf01842",
+  "unique": 10861,
+  "words": 115849
+ },
+ "2436": {
+  "guide": "女儿为何试图干涉父亲的再婚？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2436-0.txt",
+  "repo": "GITenberg/The-Marriages_2436",
+  "sha": "bdd6526d66b83eef32aba1ffb5c26829f267b3af",
+  "unique": 2353,
+  "words": 13126
+ },
+ "541": {
+  "guide": "纽约上流社会如何用礼貌表达排斥？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "541.txt",
+  "repo": "GITenberg/The-Age-of-Innocence_541",
+  "sha": "5fc62fd8ba1f8e8e6ba3129da0d50c7154a2a66d",
+  "unique": 9772,
+  "words": 102026
+ },
+ "1950": {
+  "guide": "女主人公如何重新理解当年的婚姻选择？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1950.txt",
+  "repo": "GITenberg/A-Woman-of-Thirty_1950",
+  "sha": "d697f5fdee213a97686cbff8a960c70e61c4bee7",
+  "unique": 7817,
+  "words": 70684
+ },
+ "790": {
+  "guide": "扇子被遗落在哪里，又是谁承担了嫌疑？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "790-0.txt",
+  "repo": "GITenberg/Lady-Windermere-s-Fan_790",
+  "sha": "baf4fba4f55d0742c82a25f510cacc0157b9cfa9",
+  "unique": 2139,
+  "words": 20041
+ },
+ "2694": {
+  "guide": "夫妻争论烟囱去留时各自在维护什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2694.txt",
+  "repo": "GITenberg/I-and-My-Chimney_2694",
+  "sha": "221cb6fa25689a1854b3b94048fd814242c65932",
+  "unique": 2723,
+  "words": 11424
+ },
+ "471": {
+  "guide": "家族仇恨怎样左右一段婚约？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "471.txt",
+  "repo": "GITenberg/The-Bride-of-Lammermoor_471",
+  "sha": "f3e8a4dfa413bf4e89c7f5df3aca671e05ce482c",
+  "unique": 11828,
+  "words": 126892
+ },
+ "122": {
+  "guide": "故乡荒原对归来者和想离开的人意味着什么？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "122.txt",
+  "repo": "GITenberg/The-Return-of-the-Native_122",
+  "sha": "36c17525d61e0ac36f1101e43876ff99a9a0f5b1",
+  "unique": 10723,
+  "words": 142425
+ },
+ "2772": {
+  "guide": "体面的家庭如何讨论一场离婚？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2772.txt",
+  "repo": "GITenberg/The-Country-House_2772",
+  "sha": "0995cd0ed05583da6924f287238f305e5e51f6b7",
+  "unique": 7532,
+  "words": 78843
+ },
+ "2864": {
+  "guide": "战争传闻怎样影响安妮的婚恋选择？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2864.txt",
+  "repo": "GITenberg/The-Trumpet-Major_2864",
+  "sha": "d6255459fc6bec89261276fa15a2bd9417599dc2",
+  "unique": 9751,
+  "words": 114311
+ },
+ "2870": {
+  "guide": "父亲以遗产施压后，凯瑟琳怎样作答？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2870-0.txt",
+  "repo": "GITenberg/Washington-Square_2870",
+  "sha": "26818b650cdeb07b931126851cccb9dd87d0a8c2",
+  "unique": 5552,
+  "words": 64261
+ },
+ "1556": {
+  "guide": "两位公证人怎样替双方家庭计算婚姻利益？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1556.txt",
+  "repo": "GITenberg/The-Marriage-Contract_1556",
+  "sha": "da73af334d583b4218b7e88f0c6c52c2e3d45ef9",
+  "unique": 5915,
+  "words": 49419
+ },
+ "1519": {
+  "guide": "两场偷听为何一场撮合情侣，一场拆散情侣？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of Much Ado About Nothing by Shakespeare"
+  ],
+  "p": "1519.txt",
+  "repo": "GITenberg/Much-Ado-about-Nothing_1519",
+  "sha": "37a45cf952d98b9a7dee041786898d4fa254f613",
+  "unique": 3014,
+  "words": 22545
+ },
+ "27": {
+  "guide": "三位追求者在牧场遇险时分别怎么做？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "27.txt",
+  "repo": "GITenberg/Far-from-the-Madding-Crowd_27",
+  "sha": "4bbd10c8099cc2ee8e49867bddb6cba0474ea860",
+  "unique": 12304,
+  "words": 137151
+ },
+ "1569": {
+  "guide": "写信人如何把爱慕寄托在花束上？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1569.txt",
+  "repo": "GITenberg/The-Lily-of-the-Valley_1569",
+  "sha": "37966b329c3db8ed076d8e0b22446087366b9cab",
+  "unique": 9246,
+  "words": 101352
+ },
+ "1508": {
+  "guide": "凯瑟丽娜最后的演说可以有几种表演方式？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of The Taming of the Shrew by Shakespeare"
+  ],
+  "p": "1508.txt",
+  "repo": "GITenberg/The-Taming-of-the-Shrew_1508",
+  "sha": "77c5299c498be0e189caa56b9ad9dd45816f76ab",
+  "unique": 3326,
+  "words": 22187
+ },
+ "1263": {
+  "guide": "借住朋友豪宅的夫妻如何计算爱情的成本？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1263.txt",
+  "repo": "GITenberg/The-Glimpses-of-the-Moon_1263",
+  "sha": "421aa27607ffe587e956c8b4df54aed6ccf98960",
+  "unique": 8414,
+  "words": 82586
+ },
+ "2765": {
+  "guide": "当选择权重回手中，大海的召唤如何变化？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2765.txt",
+  "repo": "GITenberg/The-Lady-from-the-Sea_2765",
+  "sha": "ad8674010a519de809eb766688ecb4c242829ade",
+  "unique": 2330,
+  "words": 26430
+ },
+ "1529": {
+  "guide": "海伦娜怎样满足看似不可能的婚姻条件？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   "*END*THE SMALL PRINT! FOR PUBLIC DOMAIN ETEXTS*Ver.04.29.93*END*",
+   "End of Project Gutenberg Etext of All's Well That Ends Well by Shakespeare"
+  ],
+  "p": "1529.txt",
+  "repo": "GITenberg/All-s-Well-That-Ends-Well_1529",
+  "sha": "5ad277e3a63f25e11f0ce48f720ae19310a01c29",
+  "unique": 3569,
+  "words": 24422
+ },
+ "77": {
+  "guide": "老宅保留了家族怎样的罪与债？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "77.txt",
+  "repo": "GITenberg/The-House-of-the-Seven-Gables_77",
+  "sha": "bf8a5676d1ab6ad25a85861029e6cfa68ef710a6",
+  "unique": 10446,
+  "words": 105930
+ },
+ "1517": {
+  "guide": "两封相同的情书怎样让收信人成为盟友？",
+  "level": 3,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1517.txt",
+  "repo": "GITenberg/The-Merry-Wives-of-Windsor_1517",
+  "sha": "2a049d4c417a77d3560bc6c3555983dfae91486c",
+  "unique": 3310,
+  "words": 23467
+ },
+ "280": {
+  "guide": "灯塔工地的日记如何记录潮汐对施工的限制？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "280.txt",
+  "repo": "GITenberg/Records-of-a-Family-of-Engineers_280",
+  "sha": "48b9626fc7d6a6ce7a6e2f93154d060fcd94ceec",
+  "unique": 7113,
+  "words": 65049
+ },
+ "1608": {
+  "guide": "比较旁观者和阿尔芒眼中的玛格丽特。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1608.txt",
+  "repo": "GITenberg/Camille--La-Dame-aux-Camilias-_1608",
+  "sha": "2310442d5d24447672cad2447d79af1ee4f51430",
+  "unique": 4641,
+  "words": 66482
+ },
+ "524": {
+  "guide": "一个女孩要独自在伦敦生活，首先得解决什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "524.txt",
+  "repo": "GITenberg/Ann-Veronica--A-Modern-Love-Story_524",
+  "sha": "52a11c9cb76c990bf5b37349ce76407e74164fb4",
+  "unique": 9451,
+  "words": 96807
+ },
+ "2715": {
+  "guide": "真正的贵族为什么未必是理想的绘画模特？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2715-0.txt",
+  "repo": "GITenberg/The-Real-Thing-and-Other-Tales_2715",
+  "sha": "05bfa555360dd9ab73a6dd297dbe77ecc27c215f",
+  "unique": 6899,
+  "words": 68483
+ },
+ "110": {
+  "guide": "新婚之夜的两次坦白为何换来不同的回应？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "110.txt",
+  "repo": "GITenberg/Tess-of-the-d-Urbervilles--a-Pure-Woman_110",
+  "sha": "7535866b54a57d84210addb491dc14fee6668934",
+  "unique": 12786,
+  "words": 149727
+ },
+ "380": {
+  "guide": "法官父亲与儿子如何看待一次公开处刑？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "380.txt",
+  "repo": "GITenberg/Weir-of-Hermiston--An-Unfinished-Romance_380",
+  "sha": "d3249d2418a313d645492449dc07a24624756a70",
+  "unique": 7197,
+  "words": 48234
+ },
+ "2467": {
+  "guide": "母亲竭力维护的家族名声掩盖了什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "2467.txt",
+  "repo": "GITenberg/Ghosts--A-Domestic-Tragedy-in-Three-Acts_2467",
+  "sha": "d5c1042dbe5691fc12c907176540c9f235063d1d",
+  "unique": 2451,
+  "words": 22781
+ },
+ "1756": {
+  "guide": "教授提出卖庄园时，谁多年的劳动被忽视？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "1756.txt",
+  "repo": "GITenberg/Uncle-Vanya--Scenes-from-Country-Life-in-Four-Acts_1756",
+  "sha": "e4f2faa12d39dd74c61833ce415c074b667f9e6a",
+  "unique": 2390,
+  "words": 16537
+ },
+ "2662": {
+  "guide": "教堂更换乐器怎样牵动乡村恋情？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2662.txt",
+  "repo": "GITenberg/Under-the-Greenwood-Tree--Or-The-Mellstock-Quire--13-A-Rural-Painting-of-the-Dutch-School_2662",
+  "sha": "8a205fa430de6a4700f427f52f9afbe25e0e6f49",
+  "unique": 7041,
+  "words": 58112
+ },
+ "4275": {
+  "guide": "人们知道露丝的过去之后，谁改变了态度？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4275.txt",
+  "repo": "GITenberg/Ruth_4275",
+  "sha": "fc19710df70dc269a13286146ea8bdc854c9489c",
+  "unique": 10060,
+  "words": 161891
+ },
+ "3817": {
+  "guide": "两家年轻人的恋情为何唤起旧日纠纷？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3817.txt",
+  "repo": "GITenberg/To-Let_3817",
+  "sha": "4df195bdf938f66c9a30981f3110133991917da4",
+  "unique": 8338,
+  "words": 89159
+ },
+ "4023": {
+  "guide": "牧师和诗人谁更需要康蒂妲的照顾？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "4023.txt",
+  "repo": "GITenberg/Candida_4023",
+  "sha": "b418f0b8197cccf648476d4516dc9c819a1d1101",
+  "unique": 3701,
+  "words": 22734
+ },
+ "3146": {
+  "guide": "天文塔怎样暂时消除两人的阶层差异？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3146.txt",
+  "repo": "GITenberg/Two-on-a-Tower_3146",
+  "sha": "e7ff9980332fa800c16bf9a2d5d763bf52effe71",
+  "unique": 9126,
+  "words": 94709
+ },
+ "4517": {
+  "guide": "冬日雪景如何预示伊坦的困境？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4517.txt",
+  "repo": "GITenberg/Ethan-Frome_4517",
+  "sha": "fdc62aa8b87736b736c2507493f71f8f7ab83896",
+  "unique": 4683,
+  "words": 34818
+ },
+ "3044": {
+  "guide": "女伴进入大宅后发现雇主隐藏了什么关系？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3044.txt",
+  "repo": "GITenberg/Desperate-Remedies_3044",
+  "sha": "dffedd6504677542b9a75a08e13a841fc22e806b",
+  "unique": 10791,
+  "words": 141648
+ },
+ "5071": {
+  "guide": "自称思想新潮的人怎样对待伴侣的自由？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5071.txt",
+  "repo": "GITenberg/The-Philanderer_5071",
+  "sha": "a69d49c17151b3994dbe7795b0438ef96f73d78b",
+  "unique": 3281,
+  "words": 25080
+ },
+ "7517": {
+  "guide": "母亲为何担心儿子会重复父亲的选择？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7517.txt",
+  "repo": "GITenberg/Sanctuary_7517",
+  "sha": "5c26c515ead98dab6efd01c7b36374b650968eb0",
+  "unique": 4127,
+  "words": 27190
+ },
+ "5604": {
+  "guide": "婚礼当天的争论暴露婚姻合同的哪些问题？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "5604.txt",
+  "repo": "GITenberg/Getting-Married_5604",
+  "sha": "c2bcdeb840203a59ea30a2159f95ea63e6c9243c",
+  "unique": 6445,
+  "words": 58378
+ },
+ "4274": {
+  "guide": "继母进门后莫莉要重新学习哪些相处规则？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4274.txt",
+  "repo": "GITenberg/Wives-and-Daughters_4274",
+  "sha": "371f217820f1c257492246e708cac227a445475b",
+  "unique": 12196,
+  "words": 272360
+ },
+ "3145": {
+  "guide": "作家的妻子为何不让儿子读父亲的作品？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3145-0.txt",
+  "repo": "GITenberg/The-Author-of-Beltraffio_3145",
+  "sha": "77779d57b99a16e15c3bcea3c1f39dab1818364c",
+  "unique": 3232,
+  "words": 19389
+ },
+ "3321": {
+  "guide": "出狱后重新生活的人如何应对旧伙伴的邀约？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3321.txt",
+  "repo": "GITenberg/Children-of-the-Whirlwind_3321",
+  "sha": "9dedde7c191e128182aa54153ce269d8dca470f7",
+  "unique": 7666,
+  "words": 97343
+ },
+ "7433": {
+  "guide": "女孩长大后哪些客厅谈话突然不便继续？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "7433.txt",
+  "repo": "GITenberg/The-Awkward-Age_7433",
+  "sha": "1d728214a2e30d7366fa79f6e454ff385f141bc8",
+  "unique": 7851,
+  "words": 138517
+ },
+ "7118": {
+  "guide": "孩子替离婚的父母传话时逐渐明白了什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7118.txt",
+  "repo": "GITenberg/What-Maisie-Knew_7118",
+  "sha": "6710f8c52657fa5fba109e11e0df3879b198a5ca",
+  "unique": 7289,
+  "words": 95787
+ },
+ "3544": {
+  "guide": "情诗被发现后，丈夫究竟为什么生气？",
+  "level": 2,
+  "digest": "c196ee80679a262c6aeb2f2ca4a83fd0896176b769cc62e4624b9692893a626b",
+  "enc": "utf-8",
+  "lines": true,
+  "local": true,
+  "p": "3544.txt",
+  "repo": "GITenberg/How-He-Lied-to-Her-Husband_3544",
+  "sha": "8467fa07837b6fee2704f05a2da18a779965f21e",
+  "unique": 1862,
+  "words": 8568
+ },
+ "7813": {
+  "guide": "美国来客如何解读法国婚姻中的忠诚？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "7813.txt",
+  "repo": "GITenberg/Madame-De-Mauves_7813",
+  "sha": "0830ce4acdfc3722ee76b0e256034acec07f4943",
+  "unique": 4794,
+  "words": 31909
+ },
+ "4264": {
+  "guide": "一只带裂纹的碗如何揭开两对夫妻的秘密？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "4264.txt",
+  "repo": "GITenberg/The-Golden-Bowl---Complete_4264",
+  "sha": "dce74466dc4be21a70797d7a444638719efa0695",
+  "unique": 10479,
+  "words": 207670
+ },
+ "4397": {
+  "guide": "家族成员怎样把占有财产的习惯带进婚姻？",
+  "level": 3,
+  "enc": "windows-1252",
+  "p": "4397.txt",
+  "repo": "GITenberg/The-Forsyte-Saga---Complete_4397",
+  "sha": "070241cbebfccd6c169f2b7829a04b9353f3d245",
+  "unique": 16790,
+  "words": 320163
+ },
+ "6688": {
+  "guide": "麦琪在哪些时刻仍渴望哥哥的认可？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "6688.txt",
+  "repo": "GITenberg/The-Mill-on-the-Floss_6688",
+  "sha": "bc07fada4d098569b2f6396197021b126c4c57a9",
+  "unique": 12802,
+  "words": 207751
+ },
+ "3258": {
+  "guide": "古堡的翻修如何牵出传统与现代的分歧？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3258.txt",
+  "repo": "GITenberg/A-Laodicean---A-Story-of-To-day_3258",
+  "sha": "1f6ce9462492e654a3b8cef70f9b17b88380b63c",
+  "unique": 11115,
+  "words": 139151
+ },
+ "4764": {
+  "guide": "父亲用什么理由干涉成年女儿的选择？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "markers": [
+   " *** START OF THIS PROJECT GUTENBERG EBOOK A FAMILY MAN (FIFTH SERIES PLAYS) ***",
+   " *** END OF THIS PROJECT GUTENBERG EBOOK A FAMILY MAN (FIFTH SERIES PLAYS) ***"
+  ],
+  "p": "4764.txt",
+  "repo": "GITenberg/A-Family-Man---in-three-acts_4764",
+  "sha": "edf5b434c1aa1089d824c9b800927c39b280f0f9",
+  "unique": 2844,
+  "words": 20623
+ },
+ "9487": {
+  "guide": "美国女孩无意间违反了英国小镇的哪些礼节？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "9487.txt",
+  "repo": "GITenberg/A-Fair-Barbarian_9487",
+  "sha": "3b79c788458a406b45b24c049fe60f73d7247b7f",
+  "unique": 4286,
+  "words": 41837
+ },
+ "11901": {
+  "guide": "作家汤米能分清真实感情和自我表演吗？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "11901.txt",
+  "repo": "GITenberg/Tommy-and-Grizel_11901",
+  "sha": "832fb72fe0999514cfa61ecbdc4c16c776eddadf",
+  "unique": 7667,
+  "words": 125665
+ },
+ "11354": {
+  "guide": "跨阶层婚姻里，谁更在意旁人的看法？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "11354.txt",
+  "repo": "GITenberg/The-Irrational-KnotBeing-the-Second-Novel-of-His-Nonage_11354",
+  "sha": "0ce25714e323073c0a4af84a1f25f468498a9f0c",
+  "unique": 9345,
+  "words": 120999
+ },
+ "11640": {
+  "guide": "青年的学习时间表怎样被恋爱打乱？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "11640.txt",
+  "repo": "GITenberg/Love-and-Mr.-Lewisham_11640",
+  "sha": "f61a6eb6f664c63e6f64c5c656aaade857ea5e03",
+  "unique": 7703,
+  "words": 65433
+ },
+ "15402": {
+  "guide": "战争年代的恋人怎样面对种族偏见？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "15402.txt",
+  "repo": "GITenberg/What-Answer-_15402",
+  "sha": "192e93e15a569e4afbdc7b0feb719e37d3bb2be9",
+  "unique": 7300,
+  "words": 66814
+ },
+ "3469": {
+  "guide": "女作家如何在社交场合隐瞒家庭出身？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3469.txt",
+  "repo": "GITenberg/The-Hand-of-Ethelberta--A-Comedy-in-Chapters_3469",
+  "sha": "4729f642a9cb00c53aba24060f269d518b4372d7",
+  "unique": 11127,
+  "words": 142340
+ },
+ "11052": {
+  "guide": "昂蒂娜每次进入新的社交圈都想得到什么？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "11052.txt",
+  "repo": "GITenberg/The-Custom-of-the-Country_11052",
+  "sha": "36e891357b21e613e365da4ae5c138dad67fd5bf",
+  "unique": 11432,
+  "words": 140085
+ },
+ "6033": {
+  "guide": "夫妻怎样把一件小事变成彼此的试探？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "6033.txt",
+  "repo": "GITenberg/Petty-Troubles-of-Married-Life-First-Part_6033",
+  "sha": "6441d28ce8df29a124e917cb7b3dad1a35e57498",
+  "unique": 4489,
+  "words": 26917
+ },
+ "9161": {
+  "guide": "莫泊桑怎样用一句对白拆穿夫妻间的默契？",
+  "level": 2,
+  "enc": "utf-8",
+  "lines": true,
+  "p": "9161.txt",
+  "repo": "GITenberg/Comedy-of-Marriage-and-Other-Tales_9161",
+  "sha": "bb16a89fac1d8d8663de169315679d5cd0d54639",
+  "unique": 5789,
+  "words": 59960
+ }
+}

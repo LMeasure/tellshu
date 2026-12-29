@@ -1,0 +1,1012 @@
+{
+ "1661": {
+  "guide": "华生记录贝克街的来客。每篇先列出三个异常细节，看看福尔摩斯怎样把它们串起来。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1661.txt",
+  "repo": "GITenberg/The-Adventures-of-Sherlock-Holmes_1661",
+  "sha": "70349ec04e577406123e9d89af4863cd610ccc1e",
+  "unique": 8245,
+  "words": 104598
+ },
+ "11": {
+  "guide": "荒诞的茶会与审判里，哪些争论源于一句话的两种理解？",
+  "level": 2,
+  "digest": "7e46d206dac6401ddaefea47420c7fdd5c0ce8a462e26f6f829133bb03481d18",
+  "enc": "utf-8",
+  "local": true,
+  "p": "11.txt",
+  "repo": "GITenberg/Alice-s-Adventures-in-Wonderland_11",
+  "sha": "9d73b1d7447b7ddc158b1b157f5f700d21bd2fb7",
+  "unique": 2667,
+  "words": 26563
+ },
+ "35": {
+  "guide": "时间旅行者如何从地上与地下的生活差异推断人类的未来？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "35.txt",
+  "repo": "GITenberg/The-Time-Machine_35",
+  "sha": "274f8365792e456d976f64578a4b3a71502db45e",
+  "unique": 4686,
+  "words": 32476
+ },
+ "12": {
+  "guide": "把爱丽丝的行程画成棋盘，观察镜中世界怎样颠倒日常规则。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "12.txt",
+  "repo": "GITenberg/Through-the-Looking-Glass_12",
+  "sha": "4a23d60bb40bda76bf4e5b208f7966adc424f094",
+  "unique": 2856,
+  "words": 29474
+ },
+ "46": {
+  "guide": "三位幽灵带斯克鲁奇穿过不同时间。哪一幅景象使他愿意改变？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "46.txt",
+  "repo": "GITenberg/A-Christmas-Carol_46",
+  "sha": "965b5e85a21b935941469b28dd525b9d89baed0d",
+  "unique": 4401,
+  "words": 28632
+ },
+ "84": {
+  "guide": "创造者和被创造者先后讲述往事。比较他们各自如何分配责任。",
+  "level": 2,
+  "digest": "599827ea9f266fd29fa58f62abfefc8b48f99b316e7843c21ed09a9bcbc49b19",
+  "enc": "utf-8",
+  "local": true,
+  "p": "84.txt",
+  "repo": "GITenberg/Frankenstein_84",
+  "sha": "176b1be39b6d925277c2d3bf413959a5dae8f095",
+  "unique": 7094,
+  "words": 75045
+ },
+ "126": {
+  "guide": "地球正穿越危险的宇宙区域。留意教授怎样从异常现象推断危机。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "126.txt",
+  "repo": "GITenberg/The-Poison-Belt_126",
+  "sha": "11688d7ad461b66ecbe67e5981ec44ccc87df403",
+  "unique": 4761,
+  "words": 29329
+ },
+ "174": {
+  "guide": "肖像替主人承担岁月的痕迹。道林何时从欣赏它变成害怕它？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "174.txt",
+  "repo": "GITenberg/The-Picture-of-Dorian-Gray_174",
+  "sha": "e3de9090fb56f2745adfe21bdf015a4e6e942354",
+  "unique": 7110,
+  "words": 79135
+ },
+ "244": {
+  "guide": "一间空屋里的命案通向遥远的往事。第二段故事怎样解释第一段留下的谜？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "244.txt",
+  "repo": "GITenberg/A-Study-in-Scarlet_244",
+  "sha": "d7e98a66be686f45b929629245adfaeebf1a2ef9",
+  "unique": 5893,
+  "words": 43902
+ },
+ "829": {
+  "guide": "在小人国和大人国各找一次进食场面，体型改变了谁的尊严？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "829.txt",
+  "repo": "GITenberg/Gulliver-s-Travels_829",
+  "sha": "78629d17190c7261e18378c3d69cc1201ec50b86",
+  "unique": 8343,
+  "words": 104251
+ },
+ "1497": {
+  "guide": "苏格拉底把正义问题放进一座想象的城邦。找出从个人转向城邦的理由。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1497.txt",
+  "repo": "GITenberg/The-Republic_1497",
+  "sha": "2d78af27d6614b8af2a49b70740795c31bc93d15",
+  "unique": 10487,
+  "words": 216770
+ },
+ "2097": {
+  "guide": "一份失踪的财宝牵连数人的命运。区分亲眼所见与家族转述的部分。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2097.txt",
+  "repo": "GITenberg/The-Sign-of-the-Four_2097",
+  "sha": "987fdb5b3ad269a95fc64caa7518ab9d7e062583",
+  "unique": 5564,
+  "words": 43135
+ },
+ "2554": {
+  "guide": "拉斯柯尔尼科夫试图用理论解释犯罪。哪些身体反应与他的自我辩护相冲突？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2554.txt",
+  "repo": "GITenberg/Crime-and-Punishment_2554",
+  "sha": "01a9752b86b94539ad572902b51b6449d672bd5f",
+  "unique": 9822,
+  "words": 204139
+ },
+ "2852": {
+  "guide": "沼泽里的传说给死亡蒙上阴影。列出同时具有自然与超自然解释的线索。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2852.txt",
+  "repo": "GITenberg/The-Hound-of-the-Baskervilles_2852",
+  "sha": "3ca30e64f07bdd25902e6cae1baa29a5c33fb3da",
+  "unique": 5702,
+  "words": 59256
+ },
+ "36": {
+  "guide": "火星人降临英国。追踪新闻、流言和目击之间的时间差。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "36.txt",
+  "repo": "GITenberg/The-War-of-the-Worlds_36",
+  "sha": "6552c05ab20acc98e6d6930de0821c663e2a8f96",
+  "unique": 6905,
+  "words": 60216
+ },
+ "43": {
+  "guide": "从门、钥匙和笔迹入手，看律师如何一步步接近朋友的秘密。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "43.txt",
+  "repo": "GITenberg/The-Strange-Case-of-Dr.-Jekyll-and-Mr.-Hyde_43",
+  "sha": "5ee15fcfada406ea1f3a359314ac9bca4a926d50",
+  "unique": 4002,
+  "words": 25678
+ },
+ "1064": {
+  "guide": "王公在封闭的城堡里举办舞会。钟声怎样一次次打断人们的欢笑？",
+  "level": 3,
+  "digest": "2043ab31828d2825666abc1ba2d8e32fe33388925560b56b82f37301711b1e81",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1064.txt",
+  "repo": "GITenberg/The-Masque-of-the-Red-Death_1064",
+  "sha": "d5c55103508b2021e72cb7010028588c7059b8b8",
+  "unique": 861,
+  "words": 2450
+ },
+ "139": {
+  "guide": "探险队试图证明高原上存在史前生物。什么样的证据才能让怀疑者信服？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "139.txt",
+  "repo": "GITenberg/The-Lost-World_139",
+  "sha": "033566a5f237be85e523a76f6eaa7cb64a42f398",
+  "unique": 8108,
+  "words": 76103
+ },
+ "164": {
+  "guide": "尼摩船长把海洋视作自由之地。潜艇对他的乘客又意味着什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "164.txt",
+  "repo": "GITenberg/Twenty-Thousand-Leagues-under-the-Sea_164",
+  "sha": "cb7cf84e834c1adb85e775bd913889d8547387da",
+  "unique": 8796,
+  "words": 102936
+ },
+ "201": {
+  "guide": "正方形用自己的世界解释维度。画出球体穿过平面时圆形截面怎样变化。",
+  "level": 2,
+  "digest": "8f919aafd1a0d9c2a61e3211914922fe236b3a8fa6d36ea95e04b184b6c677cd",
+  "enc": "utf-8",
+  "local": true,
+  "p": "201.txt",
+  "repo": "GITenberg/Flatland--A-Romance-of-Many-Dimensions--Illustrated-_201",
+  "sha": "015ba71d9cd928b490f0a866a8dda59ff8018656",
+  "unique": 4710,
+  "words": 34250
+ },
+ "345": {
+  "guide": "日记、信件和剪报拼出伯爵的行踪。试着按事件发生时间重排证据。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "345.txt",
+  "repo": "GITenberg/Dracula_345",
+  "sha": "b6f73c6a78878851adc88db05cf0f945b63853f7",
+  "unique": 9744,
+  "words": 161402
+ },
+ "1250": {
+  "guide": "一个只能用复数称呼自己的叙述者发现个人意志。注意代词何时发生变化。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1250.txt",
+  "repo": "GITenberg/Anthem_1250",
+  "sha": "307c21c8db5db65e5533a7ba4fa6dd4fe0167983",
+  "unique": 1975,
+  "words": 19081
+ },
+ "62": {
+  "guide": "约翰来到火星，发现重力改变了自己的行动能力。哪些优势来自环境？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "62.txt",
+  "repo": "GITenberg/A-Princess-of-Mars_62",
+  "sha": "7e8e719aa7313db03420efed2e427cc82fa54e0c",
+  "unique": 6623,
+  "words": 67444
+ },
+ "1155": {
+  "guide": "汤米与塔彭丝接下寻找失踪者的任务。他们如何识别真假委托人？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1155.txt",
+  "repo": "GITenberg/The-Secret-Adversary_1155",
+  "sha": "2d79ea2a6ab59ee053b50297bd788e278287d6c1",
+  "unique": 6834,
+  "words": 75824
+ },
+ "32": {
+  "guide": "三名探险者进入一个全由女性组成的社会。他们带去的哪些假设最先动摇？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "32.txt",
+  "repo": "GITenberg/Herland_32",
+  "sha": "47f82c022eb2d0c915fd54b2495d05e33bccf3cc",
+  "unique": 6058,
+  "words": 53065
+ },
+ "863": {
+  "guide": "庄园女主人中毒身亡。按时间记录药物、饮品与证人的行踪。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "863.txt",
+  "repo": "GITenberg/The-Mysterious-Affair-at-Styles_863",
+  "sha": "905f235f1ee26557ea3c277516421aab9e1fd2d1",
+  "unique": 5379,
+  "words": 56981
+ },
+ "289": {
+  "guide": "河岸和大路代表不同的生活选择。对比鼹鼠的好奇与蛤蟆的冲动。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "289.txt",
+  "repo": "GITenberg/The-Wind-in-the-Willows_289",
+  "sha": "e8c7bb10ab62c8002a2a8f6a3770e321f9f1ee32",
+  "unique": 6844,
+  "words": 58853
+ },
+ "310": {
+  "guide": "现代人的梦把他带回远古。留意叙述者何时在两个身份间切换。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "310.txt",
+  "repo": "GITenberg/Before-Adam_310",
+  "sha": "6cfbf789a7912c13adde2c1b46dd28e1ccf9bf34",
+  "unique": 4507,
+  "words": 39142
+ },
+ "1718": {
+  "guide": "一位古怪访客把平静的寄宿公寓搅乱。为何同一件事既像罪行又像游戏？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1718.txt",
+  "repo": "GITenberg/Manalive_1718",
+  "sha": "3057a0d61fbe6ac3c6c7f64b8a953e1608ac6595",
+  "unique": 7524,
+  "words": 58057
+ },
+ "718": {
+  "guide": "一种专利药带来财富。对照广告的承诺与配方的实际作用。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "718.txt",
+  "repo": "GITenberg/Tono-Bungay_718",
+  "sha": "215c948b29f8cb6852a7475a3ec82a5827098ab7",
+  "unique": 12882,
+  "words": 134924
+ },
+ "647": {
+  "guide": "几位年轻人在伦敦寻找奇遇。追踪同一身份如何出现在不同人的故事里。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "647.txt",
+  "repo": "GITenberg/The-Dynamiter_647",
+  "sha": "6ebbee8241428f487faadc51cc7555be3cc2d794",
+  "unique": 8340,
+  "words": 75802
+ },
+ "1164": {
+  "guide": "后世编者为一份革命手稿作注。哪些注释改变了你对叙述者的信任？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1164.txt",
+  "repo": "GITenberg/The-Iron-Heel_1164",
+  "sha": "c0e3e9761afd3d22722e28d8bcd4a4259ef050a6",
+  "unique": 8841,
+  "words": 87957
+ },
+ "121": {
+  "guide": "凯瑟琳用哥特小说理解陌生宅邸。她猜对了什么，又误解了什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "121.txt",
+  "repo": "GITenberg/Northanger-Abbey_121",
+  "sha": "f08ffbb727fd34b86e6a19c9e44b245bd305768d",
+  "unique": 6202,
+  "words": 77514
+ },
+ "459": {
+  "guide": "少女看见旁人看不到的人物。她如何逐渐意识到自己的经验与众不同？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "459.txt",
+  "repo": "GITenberg/The-White-People_459",
+  "sha": "52e932dd31ca4b36b5497c4b026c4d0e55ba994d",
+  "unique": 2261,
+  "words": 21498
+ },
+ "1307": {
+  "guide": "一块神奇皮革能实现愿望，却不断缩小。记录每次愿望背后的代价。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1307.txt",
+  "repo": "GITenberg/The-Magic-Skin_1307",
+  "sha": "abbf313d353bea52ee02567a22a695e8ebc3540d",
+  "unique": 10982,
+  "words": 97021
+ },
+ "620": {
+  "guide": "现实与仙境交替出现。哪些声音或词语成为两个世界的接缝？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "620.txt",
+  "repo": "GITenberg/Sylvie-and-Bruno_620",
+  "sha": "00cf4df820e964748c149da9a3efad714a197b8c",
+  "unique": 6481,
+  "words": 65381
+ },
+ "711": {
+  "guide": "探险家深入内陆寻找陌生国度。辨认叙述者如何解释不同的风俗。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "711.txt",
+  "repo": "GITenberg/Allan-Quatermain_711",
+  "sha": "f243e60413c567dfe780d15758a2696b6483b9e9",
+  "unique": 8760,
+  "words": 106665
+ },
+ "1190": {
+  "guide": "一个离乡多年的人重回旧宅。他寻找的是闯入者，还是另一种可能的人生？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1190.txt",
+  "repo": "GITenberg/The-Jolly-Corner_1190",
+  "sha": "09b1d45321ee2733cb94c4b557b664d08f2ba75e",
+  "unique": 2729,
+  "words": 14368
+ },
+ "2722": {
+  "guide": "古埃及背景下的权力与爱情相互牵制。留意神谕如何影响人的决定。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2722.txt",
+  "repo": "GITenberg/Morning-Star_2722",
+  "sha": "7ccfa443b1bdabff3a0219854767bae55b4fbd7c",
+  "unique": 5545,
+  "words": 85350
+ },
+ "2883": {
+  "guide": "一件女性用品出现在案发现场。谁最急于替这件物证下定义？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2883.txt",
+  "repo": "GITenberg/The-Gold-Bag_2883",
+  "sha": "774f0c21ac4481695ddc5e9981096d73f3318481",
+  "unique": 5072,
+  "words": 66495
+ },
+ "780": {
+  "guide": "普通青年被卷入空中战事。技术怎样让远离前线的人也失去安全感？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "780.txt",
+  "repo": "GITenberg/The-War-in-the-Air_780",
+  "sha": "6e87973db01dd1bb43470e0d204f0c82f51dc6d2",
+  "unique": 10545,
+  "words": 97543
+ },
+ "924": {
+  "guide": "旅人在暮色中交换怪谈。谈话里的中断和沉默如何增加不安？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "924-0.txt",
+  "repo": "GITenberg/To-Be-Read-at-Dusk_924",
+  "sha": "a886a38a92c8b8c059886ee31098b296f69762c1",
+  "unique": 1163,
+  "words": 4543
+ },
+ "557": {
+  "guide": "两个孩子遇见来自英国不同时代的讲述者。给每段回忆标出年代。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "557.txt",
+  "repo": "GITenberg/Puck-of-Pook-s-Hill_557",
+  "sha": "192b76bb201e11109bd768ab98058a2a89a84a02",
+  "unique": 6191,
+  "words": 58340
+ },
+ "2548": {
+  "guide": "一道诅咒回到施咒者亲近的人身上。注意人物何时认出彼此的关系。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2548-0.txt",
+  "repo": "GITenberg/The-Poor-Clare_2548",
+  "sha": "76bf5ae5ed32a82c2e18b7ce2bb0f72a38bd65ea",
+  "unique": 3582,
+  "words": 22737
+ },
+ "93": {
+  "guide": "哈克叙述一次乡间疑案。比较他的直觉与汤姆有意安排的戏剧效果。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "93.txt",
+  "repo": "GITenberg/Tom-Sawyer-Detective_93",
+  "sha": "d7c3fe81195bdead0de52886848107613d5f8375",
+  "unique": 2512,
+  "words": 23370
+ },
+ "209": {
+  "guide": "家庭教师相信宅邸里出现幽灵。哪些细节还有另一种合理的解释？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "209.txt",
+  "repo": "GITenberg/The-Turn-of-the-Screw_209",
+  "sha": "619115b147644821c1a8351325451d3a7c767746",
+  "unique": 4516,
+  "words": 42840
+ },
+ "355": {
+  "guide": "一名怀疑催眠术的学者开始记录异常行为。从日记里找出意志失控的迹象。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "355.txt",
+  "repo": "GITenberg/The-Parasite--A-Story_355",
+  "sha": "d168483aab28c68e1ee79ceed63f69d6cc2081a9",
+  "unique": 2831,
+  "words": 17805
+ },
+ "2721": {
+  "guide": "冰岛英雄卷入誓言与仇怨。哪些选择一旦公开就难以收回？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2721.txt",
+  "repo": "GITenberg/Eric-Brighteyes_2721",
+  "sha": "cf8edc4985c87d60a45cac257c546e9c85a7a663",
+  "unique": 5432,
+  "words": 108142
+ },
+ "1289": {
+  "guide": "铁路、房间和旧事都可能成为恐惧的来源。比较三篇制造悬念的方法。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1289-0.txt",
+  "repo": "GITenberg/Three-Ghost-Stories_1289",
+  "sha": "fcc4e4b4efbbfbfc58f4f9d482159517e739264e",
+  "unique": 3751,
+  "words": 21169
+ },
+ "1710": {
+  "guide": "一处封闭的庄园引来叙述者追问。不同证人分别补上了哪块拼图？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1710.txt",
+  "repo": "GITenberg/La-Grande-Breteche_1710",
+  "sha": "1417e0ec60275e82021373793fdc59341a555665",
+  "unique": 1943,
+  "words": 8179
+ },
+ "2841": {
+  "guide": "一次搜寻把猎人带入陌生的仪式世界。分清人物相信的神力与亲历的事件。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2841.txt",
+  "repo": "GITenberg/The-Ivory-Child_2841",
+  "sha": "74d1afad75b72857f065ee924e78247f88cee18f",
+  "unique": 7894,
+  "words": 112254
+ },
+ "1721": {
+  "guide": "奇异树木引发争论。谁借助科学解释，谁又诉诸地方传说？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1721.txt",
+  "repo": "GITenberg/The-Trees-of-Pride_1721",
+  "sha": "9ff0064a354e3ca91bff87cc770bc526f697550a",
+  "unique": 3812,
+  "words": 25076
+ },
+ "2868": {
+  "guide": "一具木乃伊的抵达伴随命案。梳理运输、接收和打开箱子的顺序。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2868.txt",
+  "repo": "GITenberg/The-Green-Mummy_2868",
+  "sha": "21d25ade33009e067b0ccb4329bd3c3ffd98055a",
+  "unique": 6866,
+  "words": 88392
+ },
+ "1368": {
+  "guide": "遇难者发现沉睡已久的人。留意古老知识怎样威胁眼前的世界。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1368.txt",
+  "repo": "GITenberg/When-the-World-Shook--13-Being-an-Account-of-the-Great-Adventure-of-Bastin-Bickley-and-Arbuthn__1368",
+  "sha": "39bddd80d04723d3d882b5b73130321b73405739",
+  "unique": 8676,
+  "words": 120379
+ },
+ "775": {
+  "guide": "一个人醒后发现自己掌握巨额财富。所有权为什么没有带来自由？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "775.txt",
+  "repo": "GITenberg/When-the-Sleeper-Wakes_775",
+  "sha": "ed4bbd7d7a7cbcdb7c13230d4e8038349147a861",
+  "unique": 8185,
+  "words": 82472
+ },
+ "1268": {
+  "guide": "漂流者从零开始建设住所。记录他们能解释的成果和无法解释的援助。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "1268.txt",
+  "repo": "GITenberg/The-Mysterious-Island_1268",
+  "sha": "cdab3e8697aef046431ba7b733c2b006f7cf510d",
+  "unique": 9930,
+  "words": 193422
+ },
+ "2763": {
+  "guide": "奥德修斯再度远行。古希腊英雄进入埃及故事后，追求的目标有何变化？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2763.txt",
+  "repo": "GITenberg/The-World-s-Desire_2763",
+  "sha": "fef05c83faf7170add2e7464bee9b2f1f130cf9f",
+  "unique": 5350,
+  "words": 86097
+ },
+ "1063": {
+  "guide": "叙述者借品酒邀请实施报复。每句关切为何听来都带有威胁？",
+  "level": 3,
+  "digest": "bbdb9e08e50d82fe6d5fdbca15f76ac15f2d85787d192c3f8fc2189b57e84efa",
+  "enc": "utf-8",
+  "local": true,
+  "p": "1063.txt",
+  "repo": "GITenberg/The-Cask-of-Amontillado_1063",
+  "sha": "ef24abe3ed1f289dfb47ec837e3b778e2ca19aa3",
+  "unique": 804,
+  "words": 2363
+ },
+ "223": {
+  "guide": "神父从日常行为判断人心。哪一处不起眼的习惯推翻了旁人的结论？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "223.txt",
+  "repo": "GITenberg/The-Wisdom-of-Father-Brown_223",
+  "sha": "555c2238d2549fddeb0dac68fba5317a307ba844",
+  "unique": 8122,
+  "words": 71895
+ },
+ "159": {
+  "guide": "岛上的生物学习服从人类制定的律法。语言如何划定人与兽的边界？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "159.txt",
+  "repo": "GITenberg/The-Island-of-Doctor-Moreau_159",
+  "sha": "e5c39a20aeb63f8de8ad6e0d1f89f586be6707b1",
+  "unique": 5499,
+  "words": 43823
+ },
+ "564": {
+  "guide": "青年在节日后失踪。小说未完成，请把原文证据与自己的推测分开。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "564.txt",
+  "repo": "GITenberg/The-Mystery-of-Edwin-Drood_564",
+  "sha": "7524e6bb780b12ba30e2f89c3f01e90938a7ca18",
+  "unique": 9686,
+  "words": 96052
+ },
+ "1013": {
+  "guide": "两名旅行者进入月球内部。比较商人与科学家对新发现的不同反应。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1013.txt",
+  "repo": "GITenberg/The-First-Men-in-the-Moon_1013",
+  "sha": "555a7e5ccb0479e47a16ceba456f78948e651263",
+  "unique": 7366,
+  "words": 68625
+ },
+ "518": {
+  "guide": "仙子变成凡人王子寻求冒险。失去魔法后，哪些困难才真正出现？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "518.txt",
+  "repo": "GITenberg/The-Enchanted-Island-of-Yew--13-Whereon-Prince-Marvel-Encountered-the-High-Ki-of-Twi-and-Other-__518",
+  "sha": "b1006d1ca43843dbfbfcd3035eede0f54d849f2a",
+  "unique": 4084,
+  "words": 37182
+ },
+ "537": {
+  "guide": "选两篇比较结尾，恐惧何时被理性解释，何时仍然存在？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "537.txt",
+  "repo": "GITenberg/Tales-of-Terror-and-Mystery_537",
+  "sha": "541d3fcf947bbd7a5b4d74c4b1220603abfdfca2",
+  "unique": 7707,
+  "words": 75342
+ },
+ "1696": {
+  "guide": "一群发明新职业的人制造了看似不可能的场面。猜猜他们靠什么谋生。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1696.txt",
+  "repo": "GITenberg/The-Club-of-Queer-Trades_1696",
+  "sha": "8301d90d15e5fcc80896dcc1e3978b8b9da14456",
+  "unique": 5668,
+  "words": 44213
+ },
+ "108": {
+  "guide": "重逢时华生误认了谁？留意后面的案件如何继续利用伪装。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "108.txt",
+  "repo": "GITenberg/The-Return-of-Sherlock-Holmes_108",
+  "sha": "6009b0b6103f816d6b213db50acdb6b602546146",
+  "unique": 8331,
+  "words": 112498
+ },
+ "204": {
+  "guide": "看似普通的神父频频识破诡计。留意他对犯罪动机的理解。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "204.txt",
+  "repo": "GITenberg/The-Innocence-of-Father-Brown_204",
+  "sha": "7fc31390b8ece503084da5535eec6a741192bf85",
+  "unique": 8209,
+  "words": 79109
+ },
+ "1720": {
+  "guide": "侦查者掌握真相却未必能公开。谁会因破案而失去权力？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1720.txt",
+  "repo": "GITenberg/The-Man-Who-Knew-Too-Much_1720",
+  "sha": "411bda6ef0c32a7750341200b2389a19dc9510ce",
+  "unique": 6481,
+  "words": 59770
+ },
+ "1743": {
+  "guide": "在一组奇思中挑出最小的假设变化，追踪它造成的连锁反应。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1743.txt",
+  "repo": "GITenberg/Twelve-Stories-and-a-Dream_1743",
+  "sha": "630d4bb7d3a731f9ac2fc71a6ee74ea567355b0d",
+  "unique": 8136,
+  "words": 73474
+ },
+ "2549": {
+  "guide": "一个家族预言笼罩父子关系。人物为逃避预言做了什么？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2549-0.txt",
+  "repo": "GITenberg/The-Doom-of-the-Griffiths_2549",
+  "sha": "d42072d9d067acbb9b54d5bb51fe0617a60df635",
+  "unique": 3132,
+  "words": 14495
+ },
+ "834": {
+  "guide": "从华生整理旧案的方式入手，看他如何预告最后一次交锋。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "834.txt",
+  "repo": "GITenberg/The-Memoirs-of-Sherlock-Holmes_834",
+  "sha": "c6e683b4947e9cbfa29ae355140ea5de000d120b",
+  "unique": 7472,
+  "words": 87728
+ },
+ "932": {
+  "guide": "老宅与兄妹的命运逐渐重合。圈出同时能形容建筑和人的词。",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "932.txt",
+  "repo": "GITenberg/The-Fall-of-the-House-of-Usher_932",
+  "sha": "5f5c75f6ca1b3781ab833d77e886aaa22c041cc4",
+  "unique": 2056,
+  "words": 7204
+ },
+ "2343": {
+  "guide": "一顿晚餐之后主人和仆人消失。对照请柬与第二天的现场。",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "2343.txt",
+  "repo": "GITenberg/The-Adventure-of-Wisteria-Lodge_2343",
+  "sha": "c3d1ee225eac41b92399d717f25ec7043465d2cf",
+  "unique": 2319,
+  "words": 11449
+ },
+ "2345": {
+  "guide": "租客坚持不与人见面。房东观察到的哪些生活细节泄露了换人的秘密？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "2345.txt",
+  "repo": "GITenberg/The-Adventure-of-the-Red-Circle_2345",
+  "sha": "9643874805a2f3c1edebbec9b43fcfc46cd59550",
+  "unique": 1648,
+  "words": 7361
+ },
+ "2048": {
+  "guide": "旅行随笔中穿插民间传奇。留意叙述者如何从眼前的风景转入旧闻。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "2048.txt",
+  "repo": "GITenberg/The-Sketch-Book-of-Geoffrey-Crayon_2048",
+  "sha": "5781bf7f8770ce924acea9d9ad1ba5c483c486a1",
+  "unique": 13699,
+  "words": 128771
+ },
+ "2134": {
+  "guide": "作者用夸张的未来社会批评当下。找出反语真正针对的对象。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2134.txt",
+  "repo": "GITenberg/Utopia-of-Usurers-and-Other-Essays_2134",
+  "sha": "4dd6fad959dcff1873a1862c988bb1021b7abb79",
+  "unique": 5130,
+  "words": 32777
+ },
+ "456": {
+  "guide": "一扇门通往令人眷恋的花园。主人公为什么一次次错过它？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "456.txt",
+  "repo": "GITenberg/The-Door-in-the-Wall-and-Other-Stories_456",
+  "sha": "1cee4e9da4505dc5a6596f5885b3aa9573e64c6d",
+  "unique": 5793,
+  "words": 43425
+ },
+ "644": {
+  "guide": "一个愿望抹去痛苦记忆。失去这些记忆后，同情心发生了什么变化？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "644-0.txt",
+  "repo": "GITenberg/The-Haunted-Man-and-the-Ghost-s-Bargain_644",
+  "sha": "a7bdaf7d0d327e61c932f638720e00d4604f94b5",
+  "unique": 4435,
+  "words": 33967
+ },
+ "1695": {
+  "guide": "以星期命名的秘密团体不断暴露新身份。请随阅读更新成员名单。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1695.txt",
+  "repo": "GITenberg/The-Man-Who-Was-Thursday--A-Nightmare_1695",
+  "sha": "696ad752cdf5ba2c181e869dc6055f6b21aa2152",
+  "unique": 6501,
+  "words": 58187
+ },
+ "86": {
+  "guide": "现代技术落入中世纪社会。观察叙述者怎样把知识转化成权力。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "86.txt",
+  "repo": "GITenberg/A-Connecticut-Yankee-in-King-Arthur-s-Court_86",
+  "sha": "a0bf2931c2a051fc827c1939fa51dda5d97618bb",
+  "unique": 10584,
+  "words": 118368
+ },
+ "1355": {
+  "guide": "苏格兰煤矿深处传来异常消息。矿工如何依靠熟悉的地形辨别危险？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1355.txt",
+  "repo": "GITenberg/The-Underground-City--Or-The-Black-Indies--13--Sometimes-Called-The-Child-of-the-Cavern-_1355",
+  "sha": "6a502b30afcc22bcc6d0ff8c85b5cdbf68f52afe",
+  "unique": 5022,
+  "words": 43710
+ },
+ "2764": {
+  "guide": "一场梦让猎物也有了发言权。把狩猎过程分别从人和野兔的立场复述。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2764.txt",
+  "repo": "GITenberg/The-Mahatma-and-the-Hare--A-Dream-Story_2764",
+  "sha": "936febba783eb965e4049ecfb9e9247b1196ea0a",
+  "unique": 2902,
+  "words": 22868
+ },
+ "83": {
+  "guide": "追踪发射计划中的计算，哪些难题在升空后才显现？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "83.txt",
+  "repo": "GITenberg/From-the-Earth-to-the-Moon--and-Round-the-Moon_83",
+  "sha": "a4523f8d13935cbe0f65173e89c00f736be04085",
+  "unique": 8313,
+  "words": 91229
+ },
+ "917": {
+  "guide": "骚乱把个人恩怨卷进群体暴力。追踪一则口号怎样改变街头气氛。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "917.txt",
+  "repo": "GITenberg/Barnaby-Rudge--A-Tale-of-the-Riots-of-Eighty_917",
+  "sha": "0c3a9ea9dda17b581d2365dfb8b825a0a43e9adf",
+  "unique": 13718,
+  "words": 255404
+ },
+ "1678": {
+  "guide": "政权更替使绑架案牵涉复杂的政治利益。谁拥有解释证据的权力？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1678.txt",
+  "repo": "GITenberg/An-Historical-Mystery--The-Gondreville-Mystery-_1678",
+  "sha": "1a6018a781caa90654e25d7e1e0a6f64af82ccdb",
+  "unique": 7436,
+  "words": 75443
+ },
+ "1353": {
+  "guide": "地球的一部分被带入太空。旅行者怎样从天文变化判断自己的位置？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "1353.txt",
+  "repo": "GITenberg/Off-on-a-Comet--a-Journey-through-Planetary-Space_1353",
+  "sha": "d16433ae9c72dbf0eb84d9dd2a278d5635fc85b7",
+  "unique": 9023,
+  "words": 100965
+ },
+ "2806": {
+  "guide": "一个挥之不去的身影反复出现。叙述者为什么害怕旁人不相信他？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "2806.txt",
+  "repo": "GITenberg/The-Phantom-Rickshaw-and-Other-Ghost-Stories_2806",
+  "sha": "a6bfdc632018bc85d230e7d7ee0b8c8c43d994b7",
+  "unique": 6124,
+  "words": 45995
+ },
+ "807": {
+  "guide": "从观察人的衣着和举止开始，判断侦查者何时把印象当成证据。",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "807-0.txt",
+  "repo": "GITenberg/Hunted-Down-The-Detective-Stories-of-Charles-Dickens_807",
+  "sha": "ad2917c259519a03d136022ea96fc615ef5f1062",
+  "unique": 1807,
+  "words": 8692
+ },
+ "1668": {
+  "guide": "比较两段往事中的恐惧，哪一种秘密更难向旁人说出口？",
+  "level": 1,
+  "enc": "utf-8",
+  "p": "1668.txt",
+  "repo": "GITenberg/The-Tapestried-Chamber-and-Death-of-the-Laird-s-Jock_1668",
+  "sha": "d52c2528194e8a3d3028f818aa9c83a3431b107f",
+  "unique": 2119,
+  "words": 7913
+ },
+ "3155": {
+  "guide": "探险者遇到掌握长生秘密的女王。永恒的生命如何改变她对爱情的理解？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "3155.txt",
+  "repo": "GITenberg/She_3155",
+  "sha": "f3eecc3fad26381d0cf46e59ec25bea1373ea58d",
+  "unique": 9122,
+  "words": 131048
+ },
+ "6159": {
+  "guide": "一位社交名媛从案发现场消失。追踪她留下的物件和别人替她编织的身份。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "6159.txt",
+  "repo": "GITenberg/Vicky-Van_6159",
+  "sha": "af1a66fc1194ea7c3c9ac4442f2abc04acfc7803",
+  "unique": 5874,
+  "words": 61917
+ },
+ "5660": {
+  "guide": "少女试图解开家族秘密。哪些身边人知道的事情比他们说出的更多？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "5660.txt",
+  "repo": "GITenberg/Mary-Louise_5660",
+  "sha": "78a6bf362dcebe42bd9041b154208e1deaa19036",
+  "unique": 5394,
+  "words": 46618
+ },
+ "5335": {
+  "guide": "一桩命案牵涉日常食品。留意调查者如何从餐桌细节重建来客的行动。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "5335.txt",
+  "repo": "GITenberg/Raspberry-Jam_5335",
+  "sha": "0ec5024144cb8bb6f71e8b27f731d16179a29625",
+  "unique": 6057,
+  "words": 61630
+ },
+ "5745": {
+  "guide": "两个冒险系列的人物相遇。夸特梅因原有的经验能解释女王的力量吗？",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "5745.txt",
+  "repo": "GITenberg/She-and-Allan_5745",
+  "sha": "0c48dbb55ab1ac05f38cebfbc35f1cae2f731d53",
+  "unique": 7942,
+  "words": 121102
+ },
+ "3808": {
+  "guide": "两派发明家争论飞行的未来。比较他们用来证明自己正确的实验。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3808.txt",
+  "repo": "GITenberg/Robur-the-Conqueror_3808",
+  "sha": "7595d6818c9854a4cdcb542cd3cf624d3ee0c66c",
+  "unique": 6334,
+  "words": 52175
+ },
+ "4531": {
+  "guide": "房屋布局成了破案关键。请根据证词画出人物可能经过的路线。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "4531.txt",
+  "repo": "GITenberg/The-Secret-Passage_4531",
+  "sha": "c607151b3de7297833808f7870dc7d1492bfe7b3",
+  "unique": 5769,
+  "words": 87202
+ },
+ "6424": {
+  "guide": "两名旅行者考察理想世界。挑一项制度追问个人可以怎样拒绝它。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "6424.txt",
+  "repo": "GITenberg/A-Modern-Utopia_6424",
+  "sha": "4b1b874607d0a56cf0409697ddd08b2f751946df",
+  "unique": 10278,
+  "words": 93239
+ },
+ "3526": {
+  "guide": "飞行者借风力横越非洲。记录升降、补给与天气之间的关系。",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3526.txt",
+  "repo": "GITenberg/Five-Weeks-in-a-Balloon--13-Or-Journeys-and-Discoveries-in-Africa-by-Three-Englishmen_3526",
+  "sha": "efee930615cc257e6bf7b5503be7c08d1883840c",
+  "unique": 8716,
+  "words": 92467
+ },
+ "10892": {
+  "guide": "情感与家族秘密逐渐交错。观察人物怎样借沉默保护自己的利益。",
+  "level": 3,
+  "enc": "utf-8",
+  "p": "10892.txt",
+  "repo": "GITenberg/Dawn_10892",
+  "sha": "d85d0bbe70774dfaf9dce2ad12ed0cd9fb51e5eb",
+  "unique": 11366,
+  "words": 189743
+ },
+ "3809": {
+  "guide": "神秘交通工具在不同环境里出现。哪些目击记录最早暗示它们来自同一发明？",
+  "level": 2,
+  "enc": "utf-8",
+  "p": "3809.txt",
+  "repo": "GITenberg/The-Master-of-the-World_3809",
+  "sha": "0352786be9baf5623b78bae754a11e7f7c3e9dc6",
+  "unique": 4703,
+  "words": 42978
+ }
+}

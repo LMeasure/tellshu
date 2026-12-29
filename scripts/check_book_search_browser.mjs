@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 找书 Tab · 真实浏览器视觉与交互验收（M4 收尾 Step 2）
+ * 书城按情节找书 · 真实浏览器视觉与交互验收（M4 收尾 Step 2）
  * ------------------------------------------------------------------
  * 工具链：puppeteer-core（npm --no-save 临时装入 node_modules，不入
  * package.json）+ 系统已装 Microsoft Edge（executablePath 直指，
@@ -27,11 +27,11 @@ import puppeteer from 'puppeteer-core'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+const EDGE = process.env.CLASSIC_CHROMIUM || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
 const BASE = process.env.BROWSER_ACCEPT_BASE ?? 'http://127.0.0.1:4174'
 const OUT = process.env.BROWSER_ACCEPT_OUT ?? join('server', '.crawl-cache', '_browser-accept')
 const DISCOVER_PATH = '/discover'
-const BOOKS_TAB = '找书'
+const BOOKS_TAB = '书城'
 
 mkdirSync(OUT, { recursive: true })
 
@@ -52,7 +52,7 @@ function shot(page, file) {
 }
 
 async function clickBooksTab(page) {
-  return page.evaluate((label) => {
+  const opened = await page.evaluate((label) => {
     const btn = [...document.querySelectorAll('button')].find(
       (b) => (b.textContent ?? '').trim() === label,
     )
@@ -60,11 +60,17 @@ async function clickBooksTab(page) {
     btn.click()
     return true
   }, BOOKS_TAB)
+  if (!opened) return false
+  await page.waitForSelector('.shelf-search input', { visible: true })
+  await page.click('.shelf-search input')
+  await page.waitForSelector('.plot-search', { visible: true })
+  await page.click('.plot-search')
+  return true
 }
 
 /** 等面板就绪（输入框带 maxLength=500） */
 async function waitPanel(page) {
-  await page.waitForSelector('input[maxlength="500"]', { timeout: 8000, visible: true })
+  await page.waitForSelector('input[aria-label="按情节找书"][maxlength="500"]', { timeout: 8000, visible: true })
 }
 
 async function countDiscoverRequests(page) {
@@ -145,7 +151,7 @@ async function typeAndSubmit(page, query, { enter = true } = {}) {
   await page.type('input[maxlength="500"]', query, { delay: 8 })
   if (enter) await page.keyboard.press('Enter')
   else await page.evaluate(() => {
-    const btn = [...document.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim().endsWith('搜索'))
+    const btn = document.querySelector('.shelf-heading button')
     btn?.click()
   })
 }
@@ -178,13 +184,13 @@ async function browser() {
         BOOKS_TAB,
       )
       const tabOk = await clickBooksTab(page)
-      check(`${vp.tag}.tab`, `${vp.label}：「找书」Tab 可切换，面板出现`, tabOk, tabOk ? '' : '未找到「找书」按钮')
+      check(`${vp.tag}.tab`, `${vp.label}：从书城进入找书，打开按情节找书`, tabOk, tabOk ? '' : '未找到书城入口')
       await waitPanel(page)
 
       const layout = await page.evaluate(() => {
         const doc = document.documentElement
         const input = document.querySelector('input[maxlength="500"]')
-        const btn = [...document.querySelectorAll('button')].find((x) => (x.textContent ?? '').trim().endsWith('搜索'))
+        const btn = document.querySelector('.shelf-heading button')
         const r = (el) => {
           const bb = el.getBoundingClientRect()
           return { x: bb.x, y: bb.y, w: bb.width, h: bb.height, right: bb.right, bottom: bb.bottom }
@@ -258,7 +264,7 @@ async function browser() {
       await page.waitForFunction(() => /正在检索/.test(document.body.innerText), { timeout: 3000 }).catch(() => {})
       const loading = await page.evaluate(() => {
         const text = document.body.innerText
-        const btn = [...document.querySelectorAll('button')].find((x) => (x.textContent ?? '').trim().endsWith('搜索'))
+        const btn = document.querySelector('.shelf-heading button')
         const spinner = document.querySelector('.animate-spin')
         return { text: /正在检索30 本公版英文原著/.test(text), btnDisabled: btn ? btn.disabled : null, spinner: Boolean(spinner) }
       })

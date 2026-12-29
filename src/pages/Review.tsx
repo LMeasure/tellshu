@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -103,6 +104,7 @@ export function Review() {
                   className="flex items-center justify-between rounded bg-secondary/50 px-3 py-1.5"
                 >
                   <span className="font-medium">{v.word}</span>
+                  <PracticeTools text={v.word} />
                   <span className="text-xs text-muted-foreground">{nextReviewLabel(v.next_review)}</span>
                 </li>
               ))}

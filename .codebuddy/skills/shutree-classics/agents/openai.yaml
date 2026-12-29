@@ -1,0 +1,4 @@
+interface:
+  display_name: "述树经典书城批次建设"
+  short_description: "分批核验书目、编写中文导读、接入原文并测试书架与阅读进度"
+  default_prompt: "使用 $shutree-classics 处理述树书城下一批，保留已有阅读进度并报告各版本的核验结果。"

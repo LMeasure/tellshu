@@ -119,9 +119,11 @@ function main() {
   const twoGroups = parseDefinitionZh('n. 银行；vt. 存钱')
   const twoEx = [
     { en: 'I went to the bank.', zh: '我去了银行。' },
-    { en: 'I banked the money.', zh: '我把钱存了。' },
+    { en: 'I banked the money.', zh: '我去存钱了。' },
   ]
-  const paired = bindExamples(twoGroups, twoEx)
+  const paired = bindExamples(twoGroups, [...twoEx].reverse())
+  eq(bindExamples(twoGroups, [twoEx[0], {en:'I saved it.',zh:'我把钱存了。'}]).mode,'pooled','相等数量不能证明义项匹配')
+  eq(bindExamples(twoGroups, [twoEx[0], {en:'I banked it.',zh:'我去银行存钱。'}]).mode,'pooled','一例命中多个义项时不配对')
   eq(paired.mode, 'paired', '2 释义 / 2 例句 → 精确绑定')
   eq(paired.groups[0].senses[0].example?.en, 'I went to the bank.', '第 1 义绑第 1 例')
   eq(paired.groups[1].senses[0].example?.en, 'I banked the money.', '第 2 义绑第 2 例')
@@ -303,21 +305,31 @@ function main() {
   assert(store.includes('wordDetail'), '详情页 UI 态进了 persist')
   assert(store.includes("wordDetail: s.wordDetail"), '状态被持久化（切页回来还在）')
 
-  console.log('[边界] 数据层：详情页加载走「先定位词本」')
+  console.log('[边界] 数据层：详情页先读微词分片，再才整本')
   const repo = src('data/repository.ts')
   assert(repo.includes('loadWordDetail'), '新增按词加载完整词条')
+  // repository.ts 是 CRLF。先换成 LF，否则 `\n}\n` 对不上函数结尾，切片会吞掉后面的函数。
+  const repoLf = repo.replace(/\r\n/g, '\n')
+  const bodyOf = (signature: string) => {
+    const start = repoLf.indexOf(signature)
+    return repoLf.slice(start, repoLf.indexOf('\n}\n', start))
+  }
   // 看函数体内部的调用顺序，而不是函数在文件里的位置
-  const fnStart = repo.indexOf('export async function loadWordDetail')
-  const fnBody = repo.slice(fnStart, repo.indexOf('\n}\n', fnStart))
+  const fnBody = bodyOf('export async function loadWordDetail')
+  const iShard = fnBody.indexOf('readWordShard')
   const iSearch = fnBody.indexOf('searchAllWords')
-  const iLookup = fnBody.indexOf('lookupWord(q)')
+  const iMap = fnBody.indexOf('getWordMap')
   assert(
-    iSearch > 0 && iLookup > iSearch,
-    '先走搜索索引定位词本，查不到才回退全量（避免一上来就 19MB）',
+    iShard > 0 && iSearch > iShard && iMap > iSearch,
+    '先读微词分片，分片不可用才定位一本词书，最后才全量（避免一上来就 19MB）',
+  )
+  const lookupBody = bodyOf('export async function lookupWord')
+  assert(
+    lookupBody.includes('loadWordDetail') && !lookupBody.includes('getWordMap'),
+    '阅读器查词走 loadWordDetail，不再为点一个词 Promise.all 五本',
   )
   // 词形还原查词：先便宜（按词本索引）再兜底（全量），不是一上来就建 19MB Map
-  const varStart = repo.indexOf('export async function lookupWordVariants')
-  const varBody = repo.slice(varStart, repo.indexOf('\n}\n', varStart))
+  const varBody = bodyOf('export async function lookupWordVariants')
   const iCheap = varBody.indexOf("loadWordDetail(c, { fullScan: false })")
   const iFull = varBody.indexOf('getWordMap()')
   assert(
@@ -401,7 +413,9 @@ function main() {
     '学习卡不再有生词本按钮（收藏相关死代码已清）',
   )
   assert(
-    fwCard.includes('aria-label="点读"') && fwCard.includes('aria-label="跟读"'),
+    fwCard.includes('<PracticeTools text={word.word}') &&
+      src('components/word/PracticeTools.tsx').includes('speakFocused(text') &&
+      src('components/word/PracticeTools.tsx').includes('toggle(text)'),
     '学习卡保留点读 / 跟读（删收藏不丢原功能）',
   )
   const fw = src('components/fx/FireworkBurst.tsx')
@@ -491,10 +505,10 @@ function main() {
   const tRank0 = performance.now()
   rankByScore(bigWords, 'word1', 30)
   const rankMs = performance.now() - tRank0
-  assert(rankMs < 150, `22,791 词全量打分排序 <150ms（实测 ${rankMs.toFixed(1)}ms，防抖 300ms 有余量）`)
+  assert(rankMs < 150, `22,791 词全量打分排序 <150ms（实测 ${rankMs.toFixed(1)}ms，防抖 120ms 仍盖得住这次排序）`)
 
   const dock = src('components/layout/SearchDock.tsx')
-  assert(dock.includes('DEBOUNCE_MS = 300') && dock.includes('useDebouncedValue'), '防抖 300ms 走 useDebouncedValue 尾延迟')
+  assert(dock.includes('DEBOUNCE_MS = 120') && dock.includes('useDebouncedValue'), '防抖 120ms 走 useDebouncedValue 尾延迟')
   assert(dock.includes('reqRef') && dock.includes('seq !== reqRef.current'), '竞态防护：旧查询响应直接丢弃')
   assert(dock.includes('lastQueryRef') && dock.includes('if (query === lastQueryRef.current) return'), '点历史后防抖再来不重复搜')
   // 2026-10-21 全屏 overlay 版（推翻 v2 底部停靠面板）

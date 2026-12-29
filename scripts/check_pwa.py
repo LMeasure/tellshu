@@ -42,7 +42,11 @@ ROUTE_CASES: list[tuple[str, str | None]] = [
     ('http://localhost:4173/data/linguabase/v1/catalog.json', 'index'),
     ('http://localhost:4173/data/linguabase/v1/themes/index.json', 'index'),
     ('http://localhost:4173/data/linguabase/v1/bank/index.json', 'index'),
+    ('http://localhost:4173/data/linguabase/v1/words/index.json', 'index'),
+    ('http://localhost:4173/data/linguabase/v1/search-slices/index.json', 'index'),
     ('http://localhost:4173/data/linguabase/v1/search-index.json', 'shard'),
+    ('http://localhost:4173/data/linguabase/v1/search-slices/bo.json', 'shard'),
+    ('http://localhost:4173/data/linguabase/v1/words/boo.json', 'shard'),
     ('http://localhost:4173/data/linguabase/v1/books/CET4.json', 'shard'),
     ('http://localhost:4173/data/linguabase/v1/themes/animals.json', 'shard'),
     ('http://localhost:4173/data/linguabase/v1/bank/L3_a.json', 'shard'),
@@ -50,6 +54,8 @@ ROUTE_CASES: list[tuple[str, str | None]] = [
     # 跨域（生产：数据放 R2 等对象存储）—— 路径里没有 data/ 前缀也必须命中
     ('https://data.shushu.app/linguabase/v1/index.json', 'index'),
     ('https://data.shushu.app/linguabase/v1/defs/bank_L1.json', 'shard'),
+    ('https://data.tallshu.com/linguabase/v1/search-slices/index.json', 'index'),
+    ('https://data.tallshu.com/linguabase/v1/search-slices/bo.json', 'shard'),
     # 不应被数据路由拦截
     ('http://localhost:4173/', None),
     ('http://localhost:4173/assets/index-abc.js', None),
@@ -64,7 +70,15 @@ VERSION_CASES: list[tuple[str, str | None]] = [
 ]
 
 # precache 里绝不能出现的关键词（410MB 数据一旦进预缓存，首屏就废了）
-FORBIDDEN_IN_PRECACHE = ('linguabase', 'books/', 'bank/', 'defs/', 'themes/', 'search-index')
+FORBIDDEN_IN_PRECACHE = (
+    'linguabase',
+    'books/',
+    'bank/',
+    'defs/',
+    'themes/',
+    'search-index',
+    'translation/',
+)
 
 
 class Report:

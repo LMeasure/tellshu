@@ -57,6 +57,8 @@ export interface JobStatusResponse {
   sourceBook: string
   pageKind: PageKind
   text: string | null
+  /** OCR 文本框（原图像素坐标），done 后可用于扫描页透明文本层 */
+  blocks: Array<{ text: string; bbox: [number, number, number, number] }> | null
   summary: ScanProcessSummary | null
   error: ScanError | null
 }
@@ -196,6 +198,21 @@ export interface TranslateResult {
   source: string
   target: string
   detectedSource: string | null
+  /** 后端附加的上游名称（baidu / libretranslate）。没有该字段时只标成在线翻译。 */
+  provider?: string
+}
+
+/** 后端非 2xx。保留 HTTP 状态和 error.code，方便区分「未接入」和上游失败。 */
+export class DictRequestError extends Error {
+  readonly status: number
+  readonly code: string
+
+  constructor(message: string, status: number, code = '') {
+    super(message)
+    this.name = 'DictRequestError'
+    this.status = status
+    this.code = code
+  }
 }
 
 const DEFAULT_TIMEOUT_MS = 30_000
@@ -210,9 +227,20 @@ async function requestJson<T>(
 ): Promise<T> {
   const timeoutMs = init.timeoutMs ?? DEFAULT_TIMEOUT_MS
   const controller = new AbortController()
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs)
+  const timer = globalThis.setTimeout(() => controller.abort(), timeoutMs)
   try {
     const response = await fetch(url, { ...init, signal: controller.signal })
+    const contentType = response.headers?.get?.('content-type') ?? ''
+    if (contentType.toLowerCase().includes('text/html')) {
+      // Cloudflare Pages 上没有词典 API 时，GET /api/* 被 SPA 回退接住，
+      // 200 + index.html。不必把整页 HTML 读进来再解析失败。
+      void response.body?.cancel?.()
+      throw new DictRequestError(
+        '服务返回异常（响应不是 JSON），请确认后端服务已启动',
+        response.status,
+        'not_json',
+      )
+    }
     const text = await response.text()
     let payload: unknown = null
     if (text !== '') {
@@ -227,22 +255,35 @@ async function requestJson<T>(
         payload !== null && typeof payload === 'object' && 'error' in payload
           ? (payload as { error?: { message?: string; code?: string } }).error
           : undefined
-      throw new Error(body?.message ?? `请求失败（HTTP ${response.status}）`)
+      throw new DictRequestError(
+        body?.message ?? `请求失败（HTTP ${response.status}）`,
+        response.status,
+        body?.code ?? '',
+      )
     }
     if (payload === null) {
       // 200 但 body 不是 JSON —— 典型场景：前端服务器没配 /api 代理时，
       // GET /api/* 被 SPA 回退接住返回 index.html。明确报错，
       // 绝不让 null 流进上层把 TypeError 暴露给用户。
-      throw new Error('服务返回异常（响应不是 JSON），请确认后端服务已启动')
+      throw new DictRequestError(
+        '服务返回异常（响应不是 JSON），请确认后端服务已启动',
+        response.status,
+        'not_json',
+      )
     }
     return payload as T
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw new Error('请求超时，请稍后重试')
     }
+    // fetch 断线时浏览器只给 "Failed to fetch"，直接显示给用户像莫名其妙的报错。
+    // 统一成后端 unreachable 信号，上层 ocrFailureMessage 会翻成人话。
+    if (error instanceof TypeError && /failed to fetch|networkerror|fetch failed/i.test(error.message)) {
+      throw new Error('backend_unreachable')
+    }
     throw error
   } finally {
-    window.clearTimeout(timer)
+    globalThis.clearTimeout(timer)
   }
 }
 
@@ -344,15 +385,39 @@ export async function fetchDictionarySync(since: number, limit = 300): Promise<D
 }
 
 /**
- * 全局搜索（2026-10-06 起搜索主路径）：
- * 服务端一次检索「内置 5 本词库（words 表）+ 词典扫描库（entries 表）」。
- * 搜索页在服务端不可达时才回退本地索引（PWA 离线兜底）。
+ * 本会话已经确认 /api/search 不是 JSON（Pages 把路径回落成 index.html）。
+ * 之后的搜索不再发这次必失败的请求；本地索引才是可靠路径。
+ * 超时和网络错误不钉死，下次搜索仍会试一次真实后端。
+ */
+let searchApiUnavailable = false
+
+export function resetSearchApiAvailability(): void {
+  searchApiUnavailable = false
+}
+
+export function isSearchApiUnavailable(): boolean {
+  return searchApiUnavailable
+}
+
+const SEARCH_TIMEOUT_MS = 2_500
+
+/**
+ * 全局搜索。搜索页与本地索引并行调用：这里失败不能挡住本地词条先画出来。
+ * 部署里没有词典 API 时，第一次 HTML 响应之后本会话直接拒绝，避免每个词都白等。
  */
 export async function searchGlobal(query: string, limit = 40): Promise<GlobalSearchResponse> {
+  if (searchApiUnavailable) {
+    throw new DictRequestError('搜索服务不可用（部署未提供 /api/search）', 0, 'not_json')
+  }
   const qs = new URLSearchParams({ q: query.trim(), limit: String(limit) })
-  return requestJson<GlobalSearchResponse>(endpoint(`/search?${qs.toString()}`), {
-    timeoutMs: 8_000,
-  })
+  try {
+    return await requestJson<GlobalSearchResponse>(endpoint(`/search?${qs.toString()}`), {
+      timeoutMs: SEARCH_TIMEOUT_MS,
+    })
+  } catch (error) {
+    if (error instanceof DictRequestError && error.code === 'not_json') searchApiUnavailable = true
+    throw error
+  }
 }
 
 /** 按单词取扫描库完整词条（详情页：本地没同步过时从服务端拿，不落本地缓存） */

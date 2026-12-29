@@ -1,9 +1,10 @@
+import { Volume2 } from 'lucide-react'
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { ChevronLeft, Volume2 } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 import { EmptyState } from '@/components/ui/empty-state'
 import { getVocabByLayer, getWrongPool, type VocabEntry, type LearnLayer } from '@/domain/learning'
-import { speakFocused } from '@/lib/speech'
 
 const TITLES: Record<string, string> = {
   new: '生词本',
@@ -69,13 +70,7 @@ export function CollectionDetail() {
                   <div className="text-sm text-muted-foreground">{e.definition_zh}</div>
                 )}
               </div>
-              <button
-                onClick={() => void speakFocused(e.word, false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-primary"
-                aria-label="点读"
-              >
-                <Volume2 className="h-4 w-4" />
-              </button>
+              <PracticeTools text={e.word} />
             </li>
           ))}
         </ul>

@@ -1,3 +1,4 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
@@ -31,6 +32,7 @@ import { useAppStore } from '@/store/useAppStore'
 import { addToVocab, removeFromVocab, isInVocab } from '@/domain/learning'
 import { EmptyState } from '@/components/ui/empty-state'
 import { ExampleRow } from '@/components/word/ExampleRow'
+import { OnlineWordTranslation } from '@/components/word/OnlineWordTranslation'
 import { WordPopover } from '@/components/word/WordPopover'
 import { DictSenseSection } from '@/components/dict/DictSenseSection'
 import { useFollowMic } from '@/hooks/useFollowMic'
@@ -63,7 +65,7 @@ import { cn } from '@/lib/utils'
  *   11. 例句的播放 / 录音在右侧、与句子同行（见 ExampleRow）；
  *   12. 例句完整展示不截断（见 ExampleRow）；
  *   13/14. 词性左（固定宽度列、斜体灰），释义右（正常字体）。
- * 数据红线：音标只有英音来源（见前提卡），切到美音如实显示「未收录」，不编造。
+ * 英美音标按来源分别展示，保留多读音。
  */
 
 /** 需求 5：EasyMad 渐变，原样照搬，不用主题色改写 */
@@ -182,6 +184,7 @@ export function WordDetail() {
   const accent = useAppStore((s) => s.settings.accent)
   const slow = useAppStore((s) => s.settings.speed === 'slow')
 
+  const [variant, setVariant] = useState<ContentWord | null>(null)
   const [word, setWord] = useState<ContentWord | undefined | null>(undefined)
   const [inVocab, setInVocab] = useState(false)
   /** 词典扫描库（用户扫描入库的第二套数据）里该词的词条；空数组 = 没扫到 */
@@ -190,6 +193,7 @@ export function WordDetail() {
   /* ---- 词条加载 ---- */
   useEffect(() => {
     let alive = true
+    setVariant(null)
     setWord(undefined)
     setDictEntries([])
     setPop(null) // 换词时关掉上一个词的弹窗（路由参数变了但组件没卸载）
@@ -199,7 +203,17 @@ export function WordDetail() {
     }
     enterWordDetail(target)
     loadWordDetail(target)
-      .then((w) => alive && setWord(w))
+      .then(async (w) => {
+        if (!alive) return
+        setWord(w)
+        if (!w && /^[a-z]+$/i.test(target)) {
+          const forms = lemmaCandidates(target).slice(1)
+          if (forms.length) {
+            const hit = await lookupWordVariants(forms).catch(() => null)
+            if (alive) setVariant(hit)
+          }
+        }
+      })
       .catch(() => alive && setWord(null))
     // 词典扫描库与内置词库相互独立：内置查不到时扫描库可能有（不编造、不冒充）。
     // 2026-10-06 起本地没同步过会回退服务端取词条（lookupDictEntries 内部处理）。
@@ -255,7 +269,8 @@ export function WordDetail() {
         g.senses.map((s) => s.example).filter((e): e is WordExample => e !== null),
       )
     }
-    return [...binding.pooled]
+    const priority = (e: WordExample) => !e.zh ? 2 : e.source?.startsWith('UN Corpus') ? 1 : 0
+    return [...binding.pooled].sort((a,b) => priority(a)-priority(b))
   }, [binding, showGroups])
 
   useEffect(() => {
@@ -284,7 +299,19 @@ export function WordDetail() {
     const timer = setTimeout(() => {
       repository
         .searchAllWords(q, 8)
-        .then((r) => alive && setSug(r))
+        .then((r) => {
+          if (!alive) return
+          if (r.length > 0) setSug(r)
+          return repository
+            .completeSearchIndex(q, 8, 'tiered')
+            .then((wider) => {
+              if (!alive) return
+              setSug(wider ?? r)
+            })
+            .catch(() => {
+              if (alive) setSug(r)
+            })
+        })
         .catch(() => alive && setSug([]))
     }, 150)
     return () => {
@@ -420,7 +447,7 @@ export function WordDetail() {
     ui.scores[wordScoreKey] === undefined
       ? null
       : { score: ui.scores[wordScoreKey], real: ui.scoreReal[wordScoreKey] === true }
-  const wordMic = useFollowMic((score, real) => setExampleScore(wordScoreKey, score, real))
+  const wordMic = useFollowMic((score, real) => setExampleScore(wordScoreKey, score, real), target)
 
   /* ---- 分区顺序（需求 8「可编辑位置」） ---- */
   const [order, setOrder] = useState<SectionKey[]>(DEFAULT_SECTION_ORDER)
@@ -453,10 +480,11 @@ export function WordDetail() {
     else navigate('/search')
   }
 
-  /* ---- 派生：音标（需求 2） ----
-   * 数据真相（2026-10-06 起）：内置词库只有单一 ipa 字段，来源是英音（见前提卡）；
-   * 美音音标没有数据来源 —— 只标「英音」，不做英/美切换按钮（没有的数据不提供入口）。
-   * 内置查不到但扫描库有该词时，顶部显示扫描词条的音标（原书未标口音，不猜）。 */
+  const derivedIpa = word?.ipa_source === '规则推导'
+  const american = word?.ipa_region === 'us'
+  const otherUS = word?.ipa_us?.filter(value => !american || value !== word.ipa)
+  const otherUK = word?.ipa_uk?.filter(value => american || value !== word.ipa)
+  const showOtherUK = word?.ipa_source === 'ipa-dict' || derivedIpa || (word?.ipa_uk?.length ?? 0) > 1
   const ipaText = word?.ipa
     ? `/${word.ipa}/`
     : word
@@ -535,6 +563,17 @@ export function WordDetail() {
             ))}
           </div>
 
+          {word.definition_zh_source && <small className="text-muted-foreground">释义来源 · {word.definition_zh_source}</small>}
+          {word.definition_zh && word.definition_en && (
+            <details className="mt-3 text-sm">
+              <summary className="cursor-pointer text-primary">英文释义</summary>
+              <p className="mt-1 leading-relaxed">{word.definition_en}</p>
+            </details>
+          )}
+          <p className="mt-2 text-xs text-muted-foreground">
+            {word.supplement ? '述树补充词条' : word.id.startsWith('oe-') ? '词源英语 OpenEtymology · CC BY-SA 4.0' : 'Linguabase · CC0'}
+            {(word.supplement || word.id.startsWith('oe-')) && word.definition_en ? ' · 英文释义来自 Linguabase' : ''}
+          </p>
           {groups.length === 0 ? (
             <p className="text-sm text-muted-foreground">这个词条还没有释义数据。</p>
           ) : null}
@@ -571,9 +610,10 @@ export function WordDetail() {
                 const sc = scoreOf(i)
                 return (
                   <ExampleRow
-                    key={i}
+                    key={target + i}
                     en={ex.en}
                     zh={ex.zh}
+                    source={ex.source}
                     index={i}
                     score={sc?.score ?? null}
                     realScore={sc?.real ?? false}
@@ -774,7 +814,7 @@ export function WordDetail() {
                   ) : (
                     <ul>
                       {sug.map((h) => (
-                        <li key={h.id}>
+                        <li key={h.id} className="flex items-center">
                           <button
                             type="button"
                             onClick={() => goWord(h.word)}
@@ -788,9 +828,10 @@ export function WordDetail() {
                               <span className="text-[11px] text-muted-foreground">{h.pos}</span>
                             ) : null}
                             <span className="ml-auto max-w-[45%] truncate text-[11px] text-muted-foreground">
-                              {h.zh}
+                              {h.zh ?? h.en}
                             </span>
                           </button>
+                          <PracticeTools text={h.word} />
                         </li>
                       ))}
                     </ul>
@@ -882,10 +923,16 @@ export function WordDetail() {
           {word?.ipa && (
             <span
               className="shrink-0 rounded-full bg-white/70 px-2 py-0.5 text-[11px] font-medium text-foreground/70"
-              title="内置词库音标来源为英音"
+              title={derivedIpa ? `根据 ${word.derived_from} 的英音和词尾发音规则推导` : word.ipa_source || '内置词库音标来源为英音'}
             >
-              英音
+              {derivedIpa ? '英音 · 规则推导' : american ? '美音' : '英音'}
             </span>
+          )}
+          {showOtherUK && !!otherUK?.length && (
+            <span className="text-sm break-words" title="ipa-dict">英音 {otherUK.map(v => `/${v}/`).join(' · ')}</span>
+          )}
+          {!!otherUS?.length && (
+            <span className="text-sm break-words" title="ipa-dict">美音 {otherUS.map(v => `/${v}/`).join(' · ')}</span>
           )}
         </div>
 
@@ -901,10 +948,12 @@ export function WordDetail() {
           <IconAction
             label={
               wordMic.phase === 'recording'
-                ? '停止录音并评分'
+                ? '停止录音并回听'
                 : wordMic.phase === 'recognizing'
                   ? '正在识别'
-                  : '跟读这个单词并评分'
+                  : wordMic.phase === 'replaying'
+                    ? '停止回放'
+                    : '跟读这个单词并评分'
             }
             onClick={() => void wordMic.toggle(word?.word ?? target)}
             className={cn(
@@ -912,13 +961,17 @@ export function WordDetail() {
                 ? 'bg-destructive text-white'
                 : wordMic.phase === 'recognizing'
                   ? 'bg-primary text-white'
-                  : '',
+                  : wordMic.phase === 'replaying'
+                    ? 'bg-primary text-white'
+                    : '',
             )}
           >
             {wordMic.phase === 'recognizing' ? (
               <Loader2 className="h-[18px] w-[18px] animate-spin" />
             ) : wordMic.phase === 'recording' ? (
               <Square className="h-4 w-4" />
+            ) : wordMic.phase === 'replaying' ? (
+              <Volume2 className="h-[18px] w-[18px]" />
             ) : (
               <Mic className="h-[18px] w-[18px]" />
             )}
@@ -991,7 +1044,7 @@ export function WordDetail() {
           {word === undefined ? (
             <div className="flex items-center gap-1.5 px-4 py-6 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" /> 正在读取词条…
-            </div>
+          </div>
           ) : word === null ? (
             /* 内置词库没有这个词：扫描库里扫到过就展示扫描数据，不再报「没有」 */
             ordered.filter((d) => d.key === 'dictscan').length > 0 ? (
@@ -1004,11 +1057,21 @@ export function WordDetail() {
                 ))
             ) : (
               <div className="px-4 py-6">
-                <EmptyState
+                {variant ? (
+                  <div className="mb-3 rounded-xl bg-secondary p-4">
+                    <p className="text-xs text-muted-foreground">未收录该拼写，可能的原形</p>
+                    <div className="flex items-center justify-between">
+                      <button type="button" className="text-lg font-semibold text-primary" onClick={() => goWord(variant.word)}>{variant.word}</button>
+                      <PracticeTools text={variant.word} />
+                    </div>
+                    <p className="text-sm">{variant.definition_zh ?? variant.definition_en}</p>
+                  </div>
+                ) : <EmptyState
                   icon={Search}
                   title="该词暂未收录"
                   description="内置词库与词典扫描库都没有这个词。可能是拼写不同，或还没收录；新扫描的词典页确认入库后即可查看。"
-                />
+                />}
+                <OnlineWordTranslation text={target} />
               </div>
             )
           ) : (

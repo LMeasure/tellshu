@@ -91,6 +91,8 @@ class Config:
     # ONNX 后端（B.11 实现）：模型路径 + 会话线程数
     onnx_model_path: str = str(PROJECT_ROOT / "bge-m3-onnx" / "model_int8.onnx")
     onnx_threads: int = 4
+    onnx_providers: tuple[str, ...] = ("CPUExecutionProvider",)
+    onnx_model_sha256: str = ""
 
     # §10.1 拍板第 4 条：对 ef=800 查询做 1% EXPLAIN ANALYZE 抽样，退化即告警
     explain_sample_rate: float = 0.01
@@ -145,6 +147,18 @@ def load() -> Config:
     onnx_threads = int(os.environ.get("ONNX_THREADS", "4"))
     if onnx_threads < 1:
         raise RuntimeError(f"ONNX_THREADS 必须 ≥ 1，收到 {onnx_threads}")
+
+    # FP32+CUDA 候选：默认仍是 CPU provider，生产行为不变；
+    # 只有显式设置 ONNX_PROVIDERS 才启用 CUDA，且必须保留 CPU 回退。
+    raw_providers = os.environ.get("ONNX_PROVIDERS", "CPUExecutionProvider")
+    providers = tuple(x.strip() for x in raw_providers.split(",") if x.strip())
+    allowed_providers = {"CUDAExecutionProvider", "CPUExecutionProvider"}
+    if not providers or any(p not in allowed_providers for p in providers):
+        raise RuntimeError(
+            f"ONNX_PROVIDERS 只能是 CUDAExecutionProvider / CPUExecutionProvider，收到 {raw_providers!r}"
+        )
+    if "CUDAExecutionProvider" in providers and "CPUExecutionProvider" not in providers:
+        raise RuntimeError("ONNX_PROVIDERS 含 CUDAExecutionProvider 时必须同时包含 CPUExecutionProvider 回退")
     if backend == "onnx" and not Path(onnx_model_path).exists():
         raise RuntimeError(
             f"EMBEDDING_BACKEND=onnx 但模型文件不存在：{onnx_model_path}\n"
@@ -180,6 +194,8 @@ def load() -> Config:
         embedding_service_url=service_url,
         onnx_model_path=onnx_model_path,
         onnx_threads=onnx_threads,
+        onnx_providers=providers,
+        onnx_model_sha256=os.environ.get("ONNX_MODEL_SHA256", "").strip(),
         explain_sample_rate=float(os.environ.get("EXPLAIN_SAMPLE_RATE", "0.01")),
         host=os.environ.get("API_HOST", "127.0.0.1"),
         port=int(os.environ.get("API_PORT", "8000")),

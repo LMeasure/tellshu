@@ -18,9 +18,14 @@ export interface OcrRouteDeps {
 }
 
 const upload = createImageUpload(SERVER_MAX_BATCH_FILES);
+// 默认取消 IP 限流（用户要求）：本机旁路后端只服务自己，10 次/小时会让大文件卡在第 20 页。
+// 如需恢复，在 server/.env 设 OCR_RATE_LIMIT_PER_HOUR=<正整数>。
+const configuredOcrRate = Number(process.env['OCR_RATE_LIMIT_PER_HOUR'] ?? 0);
 const publicOcrRateLimit = createIpRateLimiter({
   windowMs: 60 * 60 * 1_000,
-  maxRequests: 10,
+  maxRequests: Number.isFinite(configuredOcrRate) && configuredOcrRate > 0
+    ? configuredOcrRate
+    : Number.MAX_SAFE_INTEGER,
 });
 
 function readOptionalBook(body: unknown): string {
@@ -80,6 +85,8 @@ export function createOcrRouter(deps: OcrRouteDeps): Router {
         sourceBook: result.sourceBook,
         pageKind: result.pageKind,
         text: result.status === 'done' && result.pageKind === 'material' ? result.text : null,
+        blocks:
+          result.status === 'done' && result.pageKind === 'material' ? result.blocks : null,
         summary: result.summary,
         error: result.error,
       };

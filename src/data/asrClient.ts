@@ -30,12 +30,20 @@ export class ApiRequestError extends Error {
   readonly status: number
   /** 服务端/代理层错误码（如 service_unavailable / backend_unreachable）；无则 undefined */
   readonly code?: string
+  /** 服务端结构化附加信息（如 429 的 retry_after_sec）；无则 undefined */
+  readonly details?: Record<string, unknown>
 
-  constructor(status: number, message: string, code?: string) {
+  constructor(
+    status: number,
+    message: string,
+    code?: string,
+    details?: Record<string, unknown>,
+  ) {
     super(message)
     this.name = 'ApiRequestError'
     this.status = status
     this.code = code
+    this.details = details
   }
 }
 

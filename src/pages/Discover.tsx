@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Compass, Layers, NotebookPen } from 'lucide-react'
 import { Card, CardBody } from '@/components/ui/card'
 import { Tabs } from '@/components/ui/tabs'
@@ -7,9 +7,12 @@ import { Badge } from '@/components/ui/badge'
 import { EmptyState } from '@/components/ui/empty-state'
 import { OfflineNotice } from '@/components/OfflineNotice'
 import { useOnline } from '@/lib/offline'
-import { BookSearchPanel } from '@/components/discover/BookSearchPanel'
 import { repository } from '@/data/repository'
 import type { ContentCourse, LinguaBankLevel, LinguaTheme } from '@/data/types'
+
+const ClassicShelf = lazy(async () => ({
+  default: (await import('@/components/discover/ClassicShelf')).ClassicShelf,
+}))
 
 const FILTERS = [
   { key: 'all', label: '推荐' },
@@ -22,7 +25,13 @@ const FILTERS = [
 /** 发现页：课程卡片流 + 全量词库（主题 / 难度双层）+ 书籍语义检索（M4 之后）+ 笔记流（Phase 2） */
 export function Discover() {
   const navigate = useNavigate()
-  const [tab, setTab] = useState('courses')
+  const [params,setParams] = useSearchParams()
+  const requested=params.get('tab') || ''
+  // 兼容原找书链接，统一由书城打开情节检索。
+  const tab=requested==='books' ? 'classics' : ['bank','classics','notes'].includes(requested) ? requested : 'courses'
+  function setTab(next:string){
+    if(next!==tab)setParams(next==='courses'?{}:{tab:next},{replace:true})
+  }
   const [courses, setCourses] = useState<ContentCourse[] | null>(null)
   const [themes, setThemes] = useState<LinguaTheme[] | null>(null)
   // 断网时索引取不到会是空列表，需要说明「未缓存」而不是让用户以为数据丢了
@@ -43,12 +52,12 @@ export function Discover() {
         items={[
           { key: 'courses', label: '课程' },
           { key: 'bank', label: '词库' },
-          { key: 'books', label: '找书' },
+          { key: 'classics', label: '书城' },
           { key: 'notes', label: '笔记' },
         ]}
         active={tab}
         onChange={setTab}
-        className="mb-4"
+        className={tab==='classics'?'mb-4 classic-tabs':'mb-4'}
       />
 
       {tab === 'courses' ? (
@@ -161,8 +170,10 @@ export function Discover() {
             )}
           </div>
         </>
-      ) : tab === 'books' ? (
-        <BookSearchPanel />
+      ) : tab === 'classics' ? (
+        <Suspense fallback={<p role="status" className="py-8 text-center text-sm">正在打开书城…</p>}>
+          <ClassicShelf />
+        </Suspense>
       ) : (
         <EmptyState
           icon={NotebookPen}

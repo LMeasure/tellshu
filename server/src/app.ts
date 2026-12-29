@@ -18,6 +18,9 @@ import { createHealthRouter } from './routes/health';
 import { createOcrRouter } from './routes/ocr';
 import { createTranslateRouter } from './routes/translate';
 import { createAiRouter } from './routes/ai';
+import { createAuthRouter } from './routes/auth';
+import type { MailProvider } from './mail/provider';
+import { VerificationCodeStore } from './mail/codeStore';
 import path from 'path';
 
 /** 翻译服务超时（与 Paddle 超时解耦）。 */
@@ -29,6 +32,10 @@ export interface AppDeps {
   pipeline: OcrPipeline;
   asr: AsrService;
   convertStore: ConvertStore;
+  /** 邮件 provider（null = 未接入，发码接口如实 503）；测试可注入打桩实现。 */
+  mailProvider?: MailProvider | null;
+  /** 验证码存储（测试可注入）。缺省用默认 TTL 配置。 */
+  verificationCodes?: VerificationCodeStore;
   /** 仅测试注入的打桩 fetch（默认未定义，走真实云端 LLM）。 */
   aiFetchImpl?: typeof fetch;
 }
@@ -88,6 +95,19 @@ export function createApp(deps: AppDeps): express.Express {
   );
   app.use('/api', createDictionaryRouter({ repository: deps.repository }));
   app.use('/api', createAiRouter({ config: deps.config.ai, fetchImpl: deps.aiFetchImpl }));
+  // 老测试/部分配置可能缺 mail 字段：缺省用与 config.ts 一致的默认值，不炸装配
+  const mailCfg = deps.config.mail;
+  const codes =
+    deps.verificationCodes ??
+    new VerificationCodeStore({
+      ttlMs: mailCfg?.codeTtlMs ?? 300_000,
+      resendCooldownMs: mailCfg?.resendCooldownMs ?? 60_000,
+      maxVerifyAttempts: mailCfg?.maxVerifyAttempts ?? 5,
+    });
+  app.use(
+    '/api',
+    createAuthRouter({ provider: deps.mailProvider ?? null, codes }),
+  );
   app.use(
     '/api',
     createAdminRouter({ pipeline: deps.pipeline, adminApiKey: deps.config.adminApiKey }),

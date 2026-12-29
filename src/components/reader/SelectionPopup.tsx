@@ -1,18 +1,20 @@
+import { PracticeTools } from '@/components/word/PracticeTools'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Copy, Highlighter, MessageSquarePlus, Volume2, Mail } from 'lucide-react'
+import { Copy, Highlighter, Languages, MessageSquarePlus, Volume2, Mail } from 'lucide-react'
 import {
   ANNOTATION_COLOR_HEX,
   ANNOTATION_COLOR_OPTIONS,
   ANNOTATION_STYLE_OPTIONS,
 } from '@/lib/annotate'
 import type { AnnotationColor, AnnotationStyle } from '@/domain/types'
+import { GESTURE_SHIELD_ATTR } from '@/lib/gestureShield'
 import { cn } from '@/lib/utils'
 
 /**
  * 划词浮窗（2026-10-07 需求 5；2026-10-08 V2.0 修复定位）
  * ------------------------------------------------------------------
  * 长按滑动选中正文文字后浮出小弹窗：
- *   听书（朗读选区）· 复制 · 划线（样式 × 五色）· 写想法 · 反馈（mailto）
+ *   听书（朗读选区）· 复制 · 翻译（本地语料精确查找）· 划线（样式 × 五色）· 写想法 · 反馈（mailto）
  *
  * 定位修复（Bug：与系统选择菜单重叠 / 划线面板出框）：
  *   · 默认放在**选区下方**（系统自带的「复制/全选/搜一搜」菜单占据选区上方，
@@ -27,8 +29,11 @@ interface Props {
   rect: DOMRect
   defaultStyle: AnnotationStyle
   defaultColor: AnnotationColor
+  practiceText?: string
   onListen: () => void
   onCopy: () => void
+  /** 翻译选中文字（本地语料精确查找，查不到显示未收录） */
+  onTranslate: () => void
   onAnnotate: (style: AnnotationStyle, color: AnnotationColor) => void
   onThought: () => void
   onFeedback: () => void
@@ -45,8 +50,10 @@ export function SelectionPopup({
   rect,
   defaultStyle,
   defaultColor,
+  practiceText,
   onListen,
   onCopy,
+  onTranslate,
   onAnnotate,
   onThought,
   onFeedback,
@@ -82,18 +89,23 @@ export function SelectionPopup({
     <div
       ref={boxRef}
       style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
-      className="fixed z-50 max-w-[92vw] rounded-xl border border-border bg-card p-1.5 shadow-soft"
+      className="fixed z-50 max-w-[92vw] select-text rounded-xl border border-border bg-card p-1.5 shadow-soft"
+      {...{ [GESTURE_SHIELD_ATTR]: '' }}
       onPointerDown={(e) => {
         e.stopPropagation()
         onInteract?.()
       }}
+      onPointerMove={(e) => e.stopPropagation()}
+      onPointerUp={(e) => e.stopPropagation()}
+      onPointerCancel={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
       data-testid="selection-popup"
     >
-      {/* 主行：听书 / 复制 / 划线 / 写想法 / 反馈 */}
+      {/* 主行：听书 / 复制 / 翻译 / 划线 / 写想法 / 反馈 */}
       <div className="flex items-center gap-0.5">
         <PopBtn icon={Volume2} label="听书" onClick={onListen} />
         <PopBtn icon={Copy} label="复制" onClick={onCopy} />
+        <PopBtn icon={Languages} label="翻译" onClick={onTranslate} />
         <PopBtn
           icon={Highlighter}
           label="划线"
@@ -103,6 +115,13 @@ export function SelectionPopup({
         <PopBtn icon={MessageSquarePlus} label="写想法" onClick={onThought} />
         <PopBtn icon={Mail} label="反馈" onClick={onFeedback} />
       </div>
+
+      {practiceText && /[a-z]/i.test(practiceText) && practiceText.length <= 500 && (
+        <div className="mt-1 flex items-center justify-between border-t border-border px-2 pt-1">
+          <span className="text-xs text-muted-foreground">选文朗读与跟读</span>
+          <PracticeTools text={practiceText} />
+        </div>
+      )}
 
       {/* 划线行：三种样式 + 五种颜色，点按即应用（记住最近一次选择）；单行不换行 */}
       {styleOpen && (

@@ -1,0 +1,4002 @@
+{
+ "1001": {
+  "sha256": "50153021533a8cd7f7d32f65948e774cc495e948e28ba267f1a7169a4e72bd0e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1001/pg1001.cover.medium.jpg"
+ },
+ "10031": {
+  "sha256": "ba36f270d8f7da77640aa99a8eb10fd67c4b10ed2b1bdeecc5cb8697a1f29909",
+  "url": "https://gutenberg.pglaf.org/cache/epub/10031/pg10031.cover.medium.jpg"
+ },
+ "10067": {
+  "sha256": "a45dc643e06f7298498bbf4b1533927d5431dd712ae1fbdb58defa6ddb41f925",
+  "url": "https://gutenberg.pglaf.org/cache/epub/10067/pg10067.cover.medium.jpg"
+ },
+ "10094": {
+  "sha256": "37e72ece16b1981866c68fe9c75e2992abaee19715dd0bd3f7fbf1b252dac519",
+  "url": "https://gutenberg.pglaf.org/cache/epub/10094/pg10094.cover.medium.jpg"
+ },
+ "1013": {
+  "sha256": "eac8533f49f10f13190ff8859fd3bc3a68e7376a5bc9b7fc9fcfc5f58f8ff218",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1013/pg1013.cover.medium.jpg"
+ },
+ "1022": {
+  "sha256": "0b05197add70eecc2659c09fa635dbaa976c2541913a22f0d5e0e7747fc87b57",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1022/pg1022.cover.medium.jpg"
+ },
+ "1023": {
+  "sha256": "ab4ec17cb5ec54fa606814467e53a2dcdcd70f2487ce8b7369f9fc66a94e7d1b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1023/pg1023.cover.medium.jpg"
+ },
+ "1024": {
+  "sha256": "3c178abdfe88c2324ba003e95b7d4e91066b045326484ba6ee587b5cff80a962",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1024/pg1024.cover.medium.jpg"
+ },
+ "10268": {
+  "sha256": "c06e1bbf430d76b3bd3e9d03f5ba124db202995ccae5449c8ce8202499b977a0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/10268/pg10268.cover.medium.jpg"
+ },
+ "1028": {
+  "sha256": "5257d8b328cbe7afeeb5433479f4340b46ccf56106e9ccd7165d40f7c5b9fee2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1028/pg1028.cover.medium.jpg"
+ },
+ "1031": {
+  "sha256": "95bf8552b114e1f1a0e9c7cf572cee9d7de412611989d744431f6b9b6bec569f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1031/pg1031.cover.medium.jpg"
+ },
+ "10317": {
+  "sha256": "043f737cded11361d78c10c319f6953a7af0d6915e7787a66e1727400e2aa1c9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/10317/pg10317.cover.medium.jpg"
+ },
+ "1033": {
+  "sha256": "2643e4e51546dde45f2e1292609fb5220cbd2d98bad3acf1376cff85768a9a8b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1033/pg1033.cover.medium.jpg"
+ },
+ "1036": {
+  "sha256": "c18df2239f8d64a5300dcae54d5655251813d23c422da6b5d627eec8c4f1aa95",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1036/pg1036.cover.medium.jpg"
+ },
+ "1037": {
+  "sha256": "fbf6e78ab5158c4e1a86b10e75a663e1429b1c193dff706c27df82bd8eef35a5",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1037/pg1037.cover.medium.jpg"
+ },
+ "10378": {
+  "sha256": "5a864aa14029b1a1f0a89b9fae2ecdb0c609944f1ad66e5879cbd64b74fe5922",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/10378/pg10378.cover.medium.jpg"
+ },
+ "1043": {
+  "sha256": "f6964063810801e99850e5d831d7c72447766a64ffb1ab6b4d9f7e04f0d6c7fd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1043/pg1043.cover.medium.jpg"
+ },
+ "1044": {
+  "sha256": "3b6b4c038c1ffa49c24740a56b85c99c11894609fcc00c6aeffe18fe6b112aac",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1044/pg1044.cover.medium.jpg"
+ },
+ "10463": {
+  "sha256": "35526e6a9f3191af219fa68375b3bcb245d0238248f151f6c47248534013402c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/10463/pg10463.cover.medium.jpg"
+ },
+ "10466": {
+  "sha256": "c26ca093c5bc9abe967703e3e2b854773b7308c9902ef818f1e275a6c80529bd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/10466/pg10466.cover.medium.jpg"
+ },
+ "105": {
+  "sha256": "6dab16a224d521eb98ccad09c43aabd90f26895da4dd3497b01f4a3bf919b989",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/105/pg105.cover.medium.jpg"
+ },
+ "1050": {
+  "sha256": "95e2239dab6a0fdf68ad4197d5f63fa8324f89665242b2c7cb79aa54fa4c043c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1050/pg1050.cover.medium.jpg"
+ },
+ "10541": {
+  "sha256": "5260b7a67f7b6d33b96b8861ddb63e542fc786852fd45fd185cded2ba1fa10bd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/10541/pg10541.cover.medium.jpg"
+ },
+ "106": {
+  "sha256": "2b91e87b61fd7c3d69822585cd88bd5ad01f995b8fba4dc5103a238e36a4d955",
+  "url": "https://gutenberg.pglaf.org/cache/epub/106/pg106.cover.medium.jpg"
+ },
+ "1063": {
+  "sha256": "516e111e1bfbb345611186b4fd5e359d5ce4b1ab5eaa6b3adb17cb6b85db0a14",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1063/pg1063.cover.medium.jpg"
+ },
+ "1064": {
+  "sha256": "37e7d6651d6fc83c42ef31aae71c517f2636aad6a68d1e33ffec371b45283fac",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1064/pg1064.cover.medium.jpg"
+ },
+ "1065": {
+  "sha256": "1351989d4aa174e10c109b60d5891aa6d85a4a985c33ce979dccc1dec256c3d9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1065/pg1065.cover.medium.jpg"
+ },
+ "1066": {
+  "sha256": "aa29092bf62a0371eb0bc189a8ff3cef519943b2a0a71d3832ee7c81df2473b0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1066/pg1066.cover.medium.jpg"
+ },
+ "10712": {
+  "sha256": "e022b9eb23f3fbb584a84653b5bf5a3508ebbefe0ef1ee90576581375854fc78",
+  "url": "https://gutenberg.pglaf.org/cache/epub/10712/pg10712.cover.medium.jpg"
+ },
+ "1074": {
+  "sha256": "72ff772346bff99ea6913b3ab5e6b1bead8e6f7ab0fcd67dcd94d4fbd60e14ca",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1074/pg1074.cover.medium.jpg"
+ },
+ "108": {
+  "sha256": "23310d00f4689615710b0df2f5e96ef9d2200d92d2d09a5f1e84ba3ea6af1559",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/108/pg108.cover.medium.jpg"
+ },
+ "1080": {
+  "sha256": "57b9ac1310c1e0c97b00165d85f942b3d0702b57ec7e07a5c5020076cac96c66",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1080/pg1080.cover.medium.jpg"
+ },
+ "1081": {
+  "sha256": "c45c2596cfdd170e989719a8d8dd53af0ee0858dcb1f47bcad02ea2de835872f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1081/pg1081.cover.medium.jpg"
+ },
+ "1082": {
+  "sha256": "7f87718f23b85a4a929c582b37aa480f8505f567a2c808d0e1ac0d6f2ef684c8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1082/pg1082.cover.medium.jpg"
+ },
+ "1083": {
+  "sha256": "6ee9a97fcc383b5593eff335c3e26c175069eaed3cf2260f1f55a87fab56037c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1083/pg1083.cover.medium.jpg"
+ },
+ "1085": {
+  "sha256": "d31d092ea116cbd22b550820098bf858bba999634d818c22659c2476352c3c06",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1085/pg1085.cover.medium.jpg"
+ },
+ "10892": {
+  "sha256": "4bdf156ac61c0aec47b4b0322bf3a77d30c50989959c38bc2c445450748daf99",
+  "url": "https://gutenberg.pglaf.org/cache/epub/10892/pg10892.cover.medium.jpg"
+ },
+ "1090": {
+  "sha256": "27a341807469b8c32dc186ca3efaaa2bc6c3954c686d20acd5b72b895f4d183e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1090/pg1090.cover.medium.jpg"
+ },
+ "1092": {
+  "sha256": "0d7f495a1ba4acf06a2910c91b2abbf64088d3257405a9abb7e01cc4600a3010",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1092/pg1092.cover.medium.jpg"
+ },
+ "1097": {
+  "sha256": "9de4a5c7e0e9344dce87d53e434a68250f24086a9c3f0a5c5d25453e495f7816",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1097/pg1097.cover.medium.jpg"
+ },
+ "1098": {
+  "sha256": "155fad45022a60289de8c0995167dde82b207d3e002a254d5c2930feffd66df8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1098/pg1098.cover.medium.jpg"
+ },
+ "11": {
+  "sha256": "26c0f2914dad0940bd10ce37267bfbea9a2b301775a6d3efd9ed993762e5a944",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/11/pg11.cover.medium.jpg"
+ },
+ "110": {
+  "sha256": "9f92e445164229a037975d3a54284a0d19d783f20d7df3c0df94467c565add4c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/110/pg110.cover.medium.jpg"
+ },
+ "11027": {
+  "sha256": "4d6f47e5b76116d5ba089319825e6ee3fd47ca3f6c709065a332a59fc2f02e49",
+  "url": "https://gutenberg.pglaf.org/cache/epub/11027/pg11027.cover.medium.jpg"
+ },
+ "11052": {
+  "sha256": "bc9e57832e615947ea8593595651c73ff95a18c291fe75b54223f91bd374608d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/11052/pg11052.cover.medium.jpg"
+ },
+ "111": {
+  "sha256": "51637317604dc03d00d381daae9f7eeebaa82313688fe13b2ae0eb8077f72d06",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/111/pg111.cover.medium.jpg"
+ },
+ "11136": {
+  "sha256": "eb8e74249f1e1e2cfb2147a1fc5ca3cea30146d83c9bfb733c138e201fe46d24",
+  "url": "https://gutenberg.pglaf.org/cache/epub/11136/pg11136.cover.medium.jpg"
+ },
+ "11231": {
+  "sha256": "a166c32689c378ef1be09edd5a610be8ba35af05e4c52530a566d308219e6c98",
+  "url": "https://gutenberg.pglaf.org/cache/epub/11231/pg11231.cover.medium.jpg"
+ },
+ "113": {
+  "sha256": "3ab3a654734d2e04e7f445d93df57a23ef7911877de539f3181251650803ebea",
+  "url": "https://gutenberg.pglaf.org/cache/epub/113/pg113.cover.medium.jpg"
+ },
+ "11354": {
+  "sha256": "8a11faff886b6781133452ec12fb6636a9f207e240442fbf29392508eddd8b53",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/11354/pg11354.cover.medium.jpg"
+ },
+ "1142": {
+  "sha256": "74590310eb0c59939de694578fa437436fc3bc7667b5cbfe97833070dbc19ae6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1142/pg1142.cover.medium.jpg"
+ },
+ "1146": {
+  "sha256": "be93e38ed76970a4efa96b084639817d3162a2a56d2e52bc4586e944a2fa7a46",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1146/pg1146.cover.medium.jpg"
+ },
+ "1155": {
+  "sha256": "092f34625e43485a372958cee15390855608cf399a05a8b23aafbbe87e9cea89",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1155/pg1155.cover.medium.jpg"
+ },
+ "1156": {
+  "sha256": "c9e3185e3d9260e30e36545d878001a5209ddf7cb438589781f75cac7bcc0e0f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1156/pg1156.cover.medium.jpg"
+ },
+ "1158": {
+  "sha256": "5d7564545cfa40c74fcad386b9bea702d82ca6c47bc43485f69f1683613ae7b3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1158/pg1158.cover.medium.jpg"
+ },
+ "1159": {
+  "sha256": "d9f1cf9e74d0245c6825ea6f19d7f7efbc3d04a6b59ce40d138dc9dba1f38406",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1159/pg1159.cover.medium.jpg"
+ },
+ "11620": {
+  "sha256": "efe64fb2b944367497295f72c77ab7f5761a990fda07f6e6d76c198df9d82647",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/11620/pg11620.cover.medium.jpg"
+ },
+ "1164": {
+  "sha256": "d4bbc94f887d58f866fa0b8a4262a201e1fe4e65b2c5b93abc31914d1cfd6faa",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1164/pg1164.cover.medium.jpg"
+ },
+ "11640": {
+  "sha256": "a20c9e06338fa144d95025be9b46da588fc386b7a130f60bfe861ebb897ce903",
+  "url": "https://gutenberg.pglaf.org/cache/epub/11640/pg11640.cover.medium.jpg"
+ },
+ "1168": {
+  "sha256": "20a63d8eeb6f27442d18260ad683a2fa56b3c41838fc46de426f36e055982cc6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1168/pg1168.cover.medium.jpg"
+ },
+ "1172": {
+  "sha256": "ca74d10f79ccdaa1eca319ccbf3c5bafb6849400286b3c0f31e26f7c9b6ab432",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1172/pg1172.cover.medium.jpg"
+ },
+ "1177": {
+  "sha256": "366af73859f58e2c5545e38e1012e43b07e912bd70b5a6ff1da34223a3efe8ce",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1177/pg1177.cover.medium.jpg"
+ },
+ "1182": {
+  "sha256": "0efc2dbe03112ca6451031312e6b36b8bc95d1424a4f36688df7e75adbacfcbd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1182/pg1182.cover.medium.jpg"
+ },
+ "1184": {
+  "sha256": "57d7ccb82c55a3cc5686f46924e0c77d226fdf836d52f5b9a3fdb53ff69bf80c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1184/pg1184.cover.medium.jpg"
+ },
+ "11866": {
+  "sha256": "d91a12725688bd263da489627d1a13e687bb11d7f4bab83e508cec7bf74aa9ba",
+  "url": "https://gutenberg.pglaf.org/cache/epub/11866/pg11866.cover.medium.jpg"
+ },
+ "119": {
+  "sha256": "ab588ec9a5b95f7a42c5ba896c488f4662415bde4ab8af55d8f35d08ede55733",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/119/pg119.cover.medium.jpg"
+ },
+ "1190": {
+  "sha256": "f34b6424b5751624c92350c377049f806456181fc7f743b5ea76d3c51ad95abf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1190/pg1190.cover.medium.jpg"
+ },
+ "11901": {
+  "sha256": "5a912851162ba5d09b7bdf9af462a0d476743038edcd5c20105f04a061bea76e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/11901/pg11901.cover.medium.jpg"
+ },
+ "1197": {
+  "sha256": "6804e7958c1ffdfe17c0c703efbd4db7e3ac28950fa83554eb3c303cef034e75",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1197/pg1197.cover.medium.jpg"
+ },
+ "11984": {
+  "sha256": "e815ada75741c5b0f3b392f84e007558fa9e3e1871ceb6627edd2d20d9404c07",
+  "url": "https://gutenberg.pglaf.org/cache/epub/11984/pg11984.cover.medium.jpg"
+ },
+ "12": {
+  "sha256": "871c199ca02056c8a65dce374b7274805255e0b18568a5ab3dc68fdd8a26080d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/12/pg12.cover.medium.jpg"
+ },
+ "120": {
+  "sha256": "2ba54a423c23ee7334119b42ca97075c40ca2bc2a86ae9c2923b5e9556b21819",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/120/pg120.cover.medium.jpg"
+ },
+ "12004": {
+  "sha256": "59aeb8db88a49f31a8c90639a435aa3254ad5b1ca0aa1a5647f04beeb56f8e01",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/12004/pg12004.cover.medium.jpg"
+ },
+ "1202": {
+  "sha256": "380ae6c23129bc19fa041fbf6ac1391d7aca151215fb720b5951d6cd2310e8f8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1202/pg1202.cover.medium.jpg"
+ },
+ "1203": {
+  "sha256": "e7ba4352e9f140e1cc17b1f22e0f33d27450cd048087ea5fd808783dc18baf97",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1203/pg1203.cover.medium.jpg"
+ },
+ "12037": {
+  "sha256": "ab71453faf444916fa4e8f164c40db55693105ef948f1feec566fb88be4aad62",
+  "url": "https://gutenberg.pglaf.org/cache/epub/12037/pg12037.cover.medium.jpg"
+ },
+ "1204": {
+  "sha256": "3d71b729cd0bfb5d3880aae7e622eae790a946e97af7bd968c8e494136b7f3ea",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1204/pg1204.cover.medium.jpg"
+ },
+ "1205": {
+  "sha256": "8c7c521148f2c992eb626668c34b46853d47d382263b3f77e2e71f85b307b56c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1205/pg1205.cover.medium.jpg"
+ },
+ "121": {
+  "sha256": "3ac5ea0b80c519010ebc12152233405a68aef18d9c08a743334e7fa6e381ca48",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/121/pg121.cover.medium.jpg"
+ },
+ "1212": {
+  "sha256": "f8f5c7b2399b3df6dacdeb19543d74e4cd13a0c32cf6135275e6a4118a8b4f4a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1212/pg1212.cover.medium.jpg"
+ },
+ "12137": {
+  "sha256": "6acd4d10350cc7bddbff395c447b78bab840cc638baa9bf0a7b14331ab9c1a64",
+  "url": "https://gutenberg.pglaf.org/cache/epub/12137/pg12137.cover.medium.jpg"
+ },
+ "122": {
+  "sha256": "d9d3cb983fa5f4eb586b39f99e12a237603f199a2229f7f58898a416d060527d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/122/pg122.cover.medium.jpg"
+ },
+ "1222": {
+  "sha256": "2cadccdd1e7f9c7cc8980b2a46f1e58f879f8e486e69a75c95333fd5f6cf035c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1222/pg1222.cover.medium.jpg"
+ },
+ "1224": {
+  "sha256": "bcdb4408165ff8859e31c7ec331f4603f2cfa512350dd4c84f4b9bb1e58e9b6a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1224/pg1224.cover.medium.jpg"
+ },
+ "12241": {
+  "sha256": "81aa60290b6ef78a8261f725000a75d02bd780db13d33a8d469d78d7fef1fa35",
+  "url": "https://gutenberg.pglaf.org/cache/epub/12241/pg12241.cover.medium.jpg"
+ },
+ "1225": {
+  "sha256": "81cc4fee0a1b5be165d7659264eb46af2c7daafab6128a95f967c3673126dd5c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1225/pg1225.cover.medium.jpg"
+ },
+ "12259": {
+  "sha256": "d0abdc087ae25ba8c6e610bc7550f087206453db815ab105474ca6af6a429f44",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/12259/pg12259.cover.medium.jpg"
+ },
+ "1227": {
+  "sha256": "5fd52724df95708d01ba220f8eb442473e501d2c67fd91d43f438944323897ed",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1227/pg1227.cover.medium.jpg"
+ },
+ "1228": {
+  "sha256": "3373f68410d8b45a5b79f1962c8f591add19e3f3fd2bf137a2a9a5066fdbf3ed",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1228/pg1228.cover.medium.jpg"
+ },
+ "123": {
+  "sha256": "7a192db6a0c869e84baf8996b6ede5f954f2fa7895ce079b92c90b4db1af00ff",
+  "url": "https://gutenberg.pglaf.org/cache/epub/123/pg123.cover.medium.jpg"
+ },
+ "1231": {
+  "sha256": "352a160189b5a98fc42ad091e1d7e761ab47c55b09a0cf81101e8efe21af8733",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1231/pg1231.cover.medium.jpg"
+ },
+ "12313": {
+  "sha256": "f82a47f9c94e6016181651fb1e3c28af9bf884b3ddfd530fe50fe17b2a8c2d35",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/12313/pg12313.cover.medium.jpg"
+ },
+ "1232": {
+  "sha256": "db32081e9f444aaf2b500d364eaac6d42f03ed67a35032e9c919fed423abe21b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1232/pg1232.cover.medium.jpg"
+ },
+ "12336": {
+  "sha256": "2401c37486a63deaf3b2b548a3f192c6e0402ccf14e7f3059e593c1457499f71",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/12336/pg12336.cover.medium.jpg"
+ },
+ "1235": {
+  "sha256": "0d603e76bfc4a6157db00e5415de08009f28d7354408d25c3e0f48b974671df1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1235/pg1235.cover.medium.jpg"
+ },
+ "1236": {
+  "sha256": "044eb1b9fc76159b21c627d80de9042edcfafba9221468f054bec998e075a668",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1236/pg1236.cover.medium.jpg"
+ },
+ "1237": {
+  "sha256": "c75a159e2d026b9d0856fe8209284debed8c160001d8cd3b71afa663ae581733",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1237/pg1237.cover.medium.jpg"
+ },
+ "12384": {
+  "sha256": "6a2b35b280185111bbb7d05e8dc4ba4c23103754d462adb2ccbd16b85f04380a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/12384/pg12384.cover.medium.jpg"
+ },
+ "1245": {
+  "sha256": "48cfee0147cacff39acb60c62127d265c9bfc70e5471678b7fea545618cf0e0c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1245/pg1245.cover.medium.jpg"
+ },
+ "125": {
+  "sha256": "b978c143f8988d7bf1e27dfe858e487db2230d0475ae52a24e06ab948f36d75c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/125/pg125.cover.medium.jpg"
+ },
+ "1250": {
+  "sha256": "4c43933a77583d60bb0addd3f2f25ac4ec4fecf9e29289bbc34da7be66199def",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1250/pg1250.cover.medium.jpg"
+ },
+ "1257": {
+  "sha256": "e0dd8e88dd387b83d9e4c2667b177990e7f2dfb13a60b89ad3bbed0e4d4ca845",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1257/pg1257.cover.medium.jpg"
+ },
+ "1258": {
+  "sha256": "241e7a7d6bd562cd3160fbc223607fc5e4cf3fd70b5242feca7f25ba30372d06",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1258/pg1258.cover.medium.jpg"
+ },
+ "12587": {
+  "sha256": "6f05e58ecca36ae1d8f75f72fae01fe39a398b74fb1000b1ab9790e9e45e8bb3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/12587/pg12587.cover.medium.jpg"
+ },
+ "1259": {
+  "sha256": "69c71001bf189619b8289d60d57bcfcf49af9a087be435c7b43fefbb348d7831",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1259/pg1259.cover.medium.jpg"
+ },
+ "126": {
+  "sha256": "8882cd2ef609422a7238ab641c5520fe8398081eb0b04124eaa6c972eb0cefb2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/126/pg126.cover.medium.jpg"
+ },
+ "1260": {
+  "sha256": "c9ce900d6afdf5d94024ebce601cc96522e8b0bb14e930e2fe3b4b351b032014",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1260/pg1260.cover.medium.jpg"
+ },
+ "1261": {
+  "sha256": "8dcb413a5cc189e2224d2435eb2b067b1d31911cd8a355ffde837bfb21b08c46",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1261/pg1261.cover.medium.jpg"
+ },
+ "1263": {
+  "sha256": "75d52ccb2dacc705fc39dbd5b1e82e13cb2bc2f3306024a4728a7deec253b4d9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1263/pg1263.cover.medium.jpg"
+ },
+ "1265": {
+  "sha256": "b47a22585afd76f902d0646c62b6221c97a9410957764e30fe9414aeeac08fc8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1265/pg1265.cover.medium.jpg"
+ },
+ "1268": {
+  "sha256": "321e54c82e3e304284798a3dd42e6b94d245d92e832caa16a5379bf830f03d21",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1268/pg1268.cover.medium.jpg"
+ },
+ "1273": {
+  "sha256": "9c0d7727f48bd9cba81839a43c91a39ae04adf6092e61e719800c9ab20c1f131",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1273/pg1273.cover.medium.jpg"
+ },
+ "12841": {
+  "sha256": "0619edad20106f22fc8796d6e7187058b8671304b7b8460ac9860d981cdd6cc3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/12841/pg12841.cover.medium.jpg"
+ },
+ "12867": {
+  "sha256": "04a46da6f5d3cbc3af069ea4ab352714c9bb8d37677282cc6763297eb554149b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/12867/pg12867.cover.medium.jpg"
+ },
+ "1287": {
+  "sha256": "4e137aa7b3aeb8e6acf233508b3b81249b00157abff8f5e47ea16fd8c9c1f624",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1287/pg1287.cover.medium.jpg"
+ },
+ "1289": {
+  "sha256": "b87195832d4ac23f56f7d1ab06b0d7b5d798ef8098bf6881f5ba7a6f9ce49fdf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1289/pg1289.cover.medium.jpg"
+ },
+ "1290": {
+  "sha256": "e7cebe640d9aac166f9e5f54a87eb65abb08782cec46e60453afc905936727df",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1290/pg1290.cover.medium.jpg"
+ },
+ "1296": {
+  "sha256": "e537ea53603bd22d690b23f4269e8ef89e4fbb57c8a0fd133b2b669cb3972d46",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1296/pg1296.cover.medium.jpg"
+ },
+ "1307": {
+  "sha256": "0843069bfd43c151f4179855ee39809aa362f3e5cbdb9eaf8cc7e48260c4006e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1307/pg1307.cover.medium.jpg"
+ },
+ "1315": {
+  "sha256": "9c8ebe8b9f9b07b409c11f2d895847b2019a977bece7746c5484126a9813d88c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1315/pg1315.cover.medium.jpg"
+ },
+ "1319": {
+  "sha256": "b28afdeeee4bb244e105fd15fae3c7bdd8a8229beb7d083e0549fd23037e4ad6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1319/pg1319.cover.medium.jpg"
+ },
+ "132": {
+  "sha256": "f195137b5988a438af15e235cc748636be5e3a8625afda8b2fc87b513dd8192f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/132/pg132.cover.medium.jpg"
+ },
+ "1321": {
+  "sha256": "4df864df68d8ab60236477b20b51ce3a867c763a17785bcd08d0fba99c0781cb",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1321/pg1321.cover.medium.jpg"
+ },
+ "1322": {
+  "sha256": "fc3f45681974c7971206fb9781c450f708bf94dcdd561a0386f40e26fbf4a0f0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1322/pg1322.cover.medium.jpg"
+ },
+ "1324": {
+  "sha256": "249b45f5be988f96738f554ff00313b2986171eeec1e6fccf44f9cc401341e87",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1324/pg1324.cover.medium.jpg"
+ },
+ "1329": {
+  "sha256": "f14f59485b4cf829db730a8870da134558f9821e8ea38f6141ada439e70661dc",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1329/pg1329.cover.medium.jpg"
+ },
+ "1332": {
+  "sha256": "7240bc9682edcc30fb928ec54ebce4a6d4054506f4f927b106ba3afda417ecd3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1332/pg1332.cover.medium.jpg"
+ },
+ "1334": {
+  "sha256": "25790488ac5993076b231125609c28b7e15f952e78d13a33d818328d44cfe483",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1334/pg1334.cover.medium.jpg"
+ },
+ "1337": {
+  "sha256": "9372ae6c7387c27da848526f32779dc375423623a8acde95a1eda2cf1a21d4ae",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1337/pg1337.cover.medium.jpg"
+ },
+ "13372": {
+  "sha256": "6cd97d302c3408d8c921c1ceef5df0cc2c17b57af9702f25a4ff25f3f1f9a193",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13372/pg13372.cover.medium.jpg"
+ },
+ "1338": {
+  "sha256": "5dfce1079565d88901ba5b63d32a87ef00a6f6574045a84b3a5265f5357799a0",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1338/pg1338.cover.medium.jpg"
+ },
+ "13409": {
+  "sha256": "686d734b7e9102924f08ca30eee8b423cc398221a646ac947fd0013feddbbe07",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13409/pg13409.cover.medium.jpg"
+ },
+ "13412": {
+  "sha256": "e4eb94cc96f183758e14948cb00d6480038f50bdaa2271747c8d7c33ce005dde",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13412/pg13412.cover.medium.jpg"
+ },
+ "13413": {
+  "sha256": "863a098833218e265cbe36d25489ef209286c95bfdb5d771fe2968167a9c0279",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13413/pg13413.cover.medium.jpg"
+ },
+ "13414": {
+  "sha256": "ced46df513512aa2c4d22d6f6ba884707167abb913c82600b4cb5934765954c9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13414/pg13414.cover.medium.jpg"
+ },
+ "13416": {
+  "sha256": "b175490b1ce4840839a0329135cac6b7079568afc6a3e5829bea3976d3ffe15e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13416/pg13416.cover.medium.jpg"
+ },
+ "13418": {
+  "sha256": "bb3dea5193390cae3b31ee6fb770fd6505d89c795cbfdd8411c81e472bf99ff7",
+  "url": "https://gutenberg.pglaf.org/cache/epub/13418/pg13418.cover.medium.jpg"
+ },
+ "13419": {
+  "sha256": "f7e1f66a9eb9a02fad6e75c976b9d2931bead702aa1650d0a1731cbec56d49ae",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13419/pg13419.cover.medium.jpg"
+ },
+ "1342": {
+  "sha256": "09dac7bcaad56ad2229588acb9fc97ed32a4cf91da98677210f7de8800170091",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1342/pg1342.cover.medium.jpg"
+ },
+ "13483": {
+  "sha256": "6830010d04d28ec74e7a9f7ad4c3fa8127d0ac6c47324d2e3f74eba3db04d968",
+  "url": "https://gutenberg.pglaf.org/cache/epub/13483/pg13483.cover.medium.jpg"
+ },
+ "135": {
+  "sha256": "2bdd287b5f5bb314c0e0459fc02627022bc998ef51f439d3311bb3c965d4e1af",
+  "url": "https://gutenberg.pglaf.org/cache/epub/135/pg135.cover.medium.jpg"
+ },
+ "13505": {
+  "sha256": "604216e531a87dd7298133801b1e5c6e2ada2e2ce451ad08466c16b2dfc1042c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13505/pg13505.cover.medium.jpg"
+ },
+ "13514": {
+  "sha256": "1d87738bc725a3edcef84f14306232bd5bedb91af30243e4acacad0b1bf4bdf3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/13514/pg13514.cover.medium.jpg"
+ },
+ "13518": {
+  "sha256": "6a5f6568f50228b2c3b5b413637b5f13e31d54db9da40064fe6adeaee2a61591",
+  "url": "https://gutenberg.pglaf.org/cache/epub/13518/pg13518.cover.medium.jpg"
+ },
+ "1353": {
+  "sha256": "101b5260b33f00d3ea0272c0e3f1fb4116e605ea7c37b068f24fc766107f3975",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1353/pg1353.cover.medium.jpg"
+ },
+ "1354": {
+  "sha256": "ef51e02ef2f3302ef8e0c7b9a3782791f4dd1513f4592750a7d0bd1c86291442",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1354/pg1354.cover.medium.jpg"
+ },
+ "1355": {
+  "sha256": "9dfd0b21400adaef640e0c63935f0da5516174b37cba5152f8b96452483704b6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1355/pg1355.cover.medium.jpg"
+ },
+ "1358": {
+  "sha256": "cb81e2baa5c367dd8d23f0ee1b6468fb9f452f3be0648de19f971b815a822dc1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1358/pg1358.cover.medium.jpg"
+ },
+ "136": {
+  "sha256": "82aaa793314e702ebe18cee47b688fda6c07b07da3ce7f3c8f6f69b831d14da1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/136/pg136.cover.medium.jpg"
+ },
+ "13626": {
+  "sha256": "5f101a7caa2663b83f7ec28cfa21ee0ee7fd86795dc20ca9b9253d4f2e3b5157",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/13626/pg13626.cover.medium.jpg"
+ },
+ "1367": {
+  "sha256": "38df108d0104358ca494a2963e344355aa402f70e09cd9e6173231ac91c10a4e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1367/pg1367.cover.medium.jpg"
+ },
+ "1368": {
+  "sha256": "cd07985c6e5e7002c6a3bbeefa0563424b9f5bc0bbb51b56c8d6f272bfbe069a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1368/pg1368.cover.medium.jpg"
+ },
+ "137": {
+  "sha256": "b2610186d4719fdf78801f614e2b62e7017b6ebe5221b3970e467456375a7978",
+  "url": "https://gutenberg.pglaf.org/cache/epub/137/pg137.cover.medium.jpg"
+ },
+ "1371": {
+  "sha256": "5a36baf086bebca410b5f216146e54563d2103a1322b9ad5d6d5adbf2386dbe4",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1371/pg1371.cover.medium.jpg"
+ },
+ "13725": {
+  "sha256": "c63d72187929566391fe65303227f503a68613a3e4b1620d1406025a07071f60",
+  "url": "https://gutenberg.pglaf.org/cache/epub/13725/pg13725.cover.medium.jpg"
+ },
+ "1374": {
+  "sha256": "3875ccfc7424e6e282aa3e20532aa4eac6ace772c45d16334201a5e4f4687571",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1374/pg1374.cover.medium.jpg"
+ },
+ "1376": {
+  "sha256": "7067b4b51ba6ac31694bfc82b7ea0602f62dd01ec53a295af87e1ca1575855d5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1376/pg1376.cover.medium.jpg"
+ },
+ "1377": {
+  "sha256": "50b9cc023716b38b5a90e5f9d88b409556b49bea791002fae0473e81d4e008fc",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1377/pg1377.cover.medium.jpg"
+ },
+ "1378": {
+  "sha256": "017e6f72c3ed4598a25f10ff2adcd1d0914257b56f264d90d6314072f3db39cb",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1378/pg1378.cover.medium.jpg"
+ },
+ "1385": {
+  "sha256": "1a717512057ec0ed7c741b9b92583278c6f40d64acd253647bba0b38c4102f90",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1385/pg1385.cover.medium.jpg"
+ },
+ "1386": {
+  "sha256": "34f7f9e17487d069011abbca597669fef60eb326f911346be8f2ca2ce179afc5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1386/pg1386.cover.medium.jpg"
+ },
+ "139": {
+  "sha256": "97c0edc7502577975b5aa7bece41311c9e2102f81a8788e231f686f7cff051e9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/139/pg139.cover.medium.jpg"
+ },
+ "1393": {
+  "sha256": "6dfdfbf911a805b2d736530077349cbf92866523d9773a9192b2a2ac43088424",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1393/pg1393.cover.medium.jpg"
+ },
+ "1399": {
+  "sha256": "3dbab1a30c982c6e4251e58e3502088a9e47232d1f6dbc3a6340cedaada60d12",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1399/pg1399.cover.medium.jpg"
+ },
+ "1401": {
+  "sha256": "084841f9e264729833435aea4a5a9841f80d4ae2b39153a6dbb851e4f350baeb",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1401/pg1401.cover.medium.jpg"
+ },
+ "1407": {
+  "sha256": "74c87267890a8a82741f3deb0a153e0d638dc6f23196eecbe870fa9dd65006ea",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1407/pg1407.cover.medium.jpg"
+ },
+ "1408": {
+  "sha256": "846f580f2fd49ea6a3843247dfe371bf666458f7deb6794699f218c520c8c555",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1408/pg1408.cover.medium.jpg"
+ },
+ "14094": {
+  "sha256": "a451f129b8d6de7be114748f57bb011545941a184154a43d09e54e6270dbb027",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/14094/pg14094.cover.medium.jpg"
+ },
+ "141": {
+  "sha256": "56a7647af77f9f496e065c199ba538d985a6cbb792dcad09e274ce54b4042362",
+  "url": "https://gutenberg.pglaf.org/cache/epub/141/pg141.cover.medium.jpg"
+ },
+ "1412": {
+  "sha256": "cf68c61e8898d69b4250831f69e19dd52e499f53c63d7b02148a98e2ccd06656",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1412/pg1412.cover.medium.jpg"
+ },
+ "14228": {
+  "sha256": "b6d1162c807da83b76ed3e04b531d3dd424dc33af0bee1d1743929a77efcdfb6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/14228/pg14228.cover.medium.jpg"
+ },
+ "14233": {
+  "sha256": "5f1e569ebb4fd6a77b53e5e1a6414600f5079ee89309055434844aff35ec46be",
+  "url": "https://gutenberg.pglaf.org/cache/epub/14233/pg14233.cover.medium.jpg"
+ },
+ "1424": {
+  "sha256": "5f447d9061c9a193f372aa06fd41f55bdffaa87660fdc46019e90c971675971c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1424/pg1424.cover.medium.jpg"
+ },
+ "1433": {
+  "sha256": "6949072d6eb5007f79486b55e2b996c97692d0c1ee94b9b45cd359dce7d14d89",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1433/pg1433.cover.medium.jpg"
+ },
+ "14352": {
+  "sha256": "ddb3d193c99cdba5ebbf55315b6e7b4cb66f2a921dae3ce3cfe0817cf5c1aa11",
+  "url": "https://gutenberg.pglaf.org/cache/epub/14352/pg14352.cover.medium.jpg"
+ },
+ "1436": {
+  "sha256": "59f959c36736fba71f95b79d58e42829bd43cd5be2f8a9944d1af1822211a481",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1436/pg1436.cover.medium.jpg"
+ },
+ "1437": {
+  "sha256": "9e49cd4b5548ba2f1f6a0e5653b351b05faf2f47a5d8f4cf04181cc388f32dad",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1437/pg1437.cover.medium.jpg"
+ },
+ "1438": {
+  "sha256": "4e5ae142402b4b90dd7837e23fbbb81c0abfd6bb1f93b0167a1bdea13158689d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1438/pg1438.cover.medium.jpg"
+ },
+ "144": {
+  "sha256": "99910df09f7c9dcbda70cdd06808f72e52801089c835707ce103f35508526a85",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/144/pg144.cover.medium.jpg"
+ },
+ "14436": {
+  "sha256": "1d98cd3e0714b95d8ad5c8fb0913965b144dec5aabac9ebbfc9a2da96a019b5f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/14436/pg14436.cover.medium.jpg"
+ },
+ "14442": {
+  "sha256": "e139fe6b835409d6b67a9ae9897bde8ad07c311d3cbde1732a7bd419e1dc4156",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/14442/pg14442.cover.medium.jpg"
+ },
+ "14449": {
+  "sha256": "2faef02d58de2cd59d35485b076aff9b5884d671f16c1cce1b364efe50e3833d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/14449/pg14449.cover.medium.jpg"
+ },
+ "1448": {
+  "sha256": "5e0eb094f7123b9ffc5afb28f17bc89662074d69f6847f3c41967e1b718f3ed6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1448/pg1448.cover.medium.jpg"
+ },
+ "14480": {
+  "sha256": "ecb965c87d2c46e9e13610e8cd5e48d387f27be151e443b6b0156b51235c5466",
+  "url": "https://gutenberg.pglaf.org/cache/epub/14480/pg14480.cover.medium.jpg"
+ },
+ "145": {
+  "sha256": "3c56aed7989d9874a4995f0dfb100d089397d38b5d315f81c81e0209b35f57da",
+  "url": "https://gutenberg.pglaf.org/cache/epub/145/pg145.cover.medium.jpg"
+ },
+ "1450": {
+  "sha256": "0fb7e70ff8cfb4fe3608f64e062300bd2967b8b7d2cbd533d381c80252622e52",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1450/pg1450.cover.medium.jpg"
+ },
+ "1454": {
+  "sha256": "76395db3ea51d9e094bd5c3fde10e02a8c7d6a7819e1b636c6245fa9252e4929",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1454/pg1454.cover.medium.jpg"
+ },
+ "14546": {
+  "sha256": "6731e0ce1f033c198725bdb030ee1258fdc2b4f2ed3e8142ffc24944dbab72b3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/14546/pg14546.cover.medium.jpg"
+ },
+ "1457": {
+  "sha256": "d790ca993c2683a22fa90eb55cc82bde2856345a665d09ebba3f27fb256a3563",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1457/pg1457.cover.medium.jpg"
+ },
+ "1459": {
+  "sha256": "084891e17d240122ae3b30abf41321cb8030c94bbcdc7c16a5096a574c37d7e8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1459/pg1459.cover.medium.jpg"
+ },
+ "146": {
+  "sha256": "f0dd359b7c5e924843742d3ffa7d89cde762879fa0fb0182152624d4d97777a2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/146/pg146.cover.medium.jpg"
+ },
+ "1460": {
+  "sha256": "460e49d122b7035e9e60e434f541a714cb697c8ee1d75a9a778fc93f26ca0299",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1460/pg1460.cover.medium.jpg"
+ },
+ "1461": {
+  "sha256": "02901733b060ca6e74e9de5aa460ca1d88c37fad439527f4f2478fe79eb984b5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1461/pg1461.cover.medium.jpg"
+ },
+ "1462": {
+  "sha256": "9e024e0fcd2bcddd831348947fee97a6460fc5e299349f7e5cdc371e40d8eed8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1462/pg1462.cover.medium.jpg"
+ },
+ "14630": {
+  "sha256": "490b3a512481bfd6ca76813528ffa321c72851464c715c5556bf239a8974cab1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/14630/pg14630.cover.medium.jpg"
+ },
+ "14635": {
+  "sha256": "70a889c260d7509b1f0bbd724c104a34523358be4107890c67732056f914d38c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/14635/pg14635.cover.medium.jpg"
+ },
+ "1465": {
+  "sha256": "5416cbe4fe7462077adb98b2b356bea7866ffc4b77f305945ecbfe959a9a99ab",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1465/pg1465.cover.medium.jpg"
+ },
+ "1466": {
+  "sha256": "92dab5deb77fe87407ab6bf0ca7417320d4e5258ab4125f0951002bfb786d471",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1466/pg1466.cover.medium.jpg"
+ },
+ "147": {
+  "sha256": "81619496ccec59f02fc49c5304a6816df3d6c50e33353c10ee523883bbfb0ca3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/147/pg147.cover.medium.jpg"
+ },
+ "14706": {
+  "sha256": "6f6bcfba5623248ca83299d13fd4b1cad6b3fd3e36e9f6f42dc02b1c4e6ce0bd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/14706/pg14706.cover.medium.jpg"
+ },
+ "1472": {
+  "sha256": "ec5af0ba72d16cf5ff31b30e4730ad9c8353fd31963d585a9ba8859a3bd6e878",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1472/pg1472.cover.medium.jpg"
+ },
+ "1473": {
+  "sha256": "98e76b07bd07e8d6cec899efc59cf1bf4f476498b8d3b2a6fcdebf64b5558c9f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1473/pg1473.cover.medium.jpg"
+ },
+ "1476": {
+  "sha256": "4ca4c31e80081b395bc917443423376cc18f6f503fecad1ce73e20e695a19030",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1476/pg1476.cover.medium.jpg"
+ },
+ "148": {
+  "sha256": "4a3a197cb0554e3ee93fdb55ef003231d76174cb8a271cbee427e09bc2714393",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/148/pg148.cover.medium.jpg"
+ },
+ "1491": {
+  "sha256": "c4f6652f50121d05a5c76e85e5276a1c788a8e41be461a8ddda02326c884fdf5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1491/pg1491.cover.medium.jpg"
+ },
+ "14952": {
+  "sha256": "acc3fad972f738fa7eb946b38081fb86223d20146e85afd134f5a294d31b75c6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/14952/pg14952.cover.medium.jpg"
+ },
+ "14961": {
+  "sha256": "332ffbefb952ca0b41cf51031ec396a6fcfe09f9ec23c31895b7e50409144277",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/14961/pg14961.cover.medium.jpg"
+ },
+ "1497": {
+  "sha256": "384830b7cc6e980b4c83274e9b64c891ccb0d411529cc6f2cb8c77ceb1b42c8f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1497/pg1497.cover.medium.jpg"
+ },
+ "1504": {
+  "sha256": "bcd29a1c851ace11abde2e6c000dc12e62c0c94debc31aa43024732b7c9bcf9c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1504/pg1504.cover.medium.jpg"
+ },
+ "1508": {
+  "sha256": "7f83ba21d6b6efdb1ba667468ad2551630699cf47e1a0c71d130f22cd8a88d64",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1508/pg1508.cover.medium.jpg"
+ },
+ "1514": {
+  "sha256": "2f0f6590475e624437921c683cf04dcffd61dd17874c38e3f8529723cf9d6780",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1514/pg1514.cover.medium.jpg"
+ },
+ "1517": {
+  "sha256": "7d45b1449ef61ac248081f90bce8f9191eb6a8c61bcfd41b07493507270919c1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1517/pg1517.cover.medium.jpg"
+ },
+ "1519": {
+  "sha256": "58be371008e191bd504b2ce8510b0b1babbc646fad60d67612c13f8c22787e89",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1519/pg1519.cover.medium.jpg"
+ },
+ "1524": {
+  "sha256": "b10942cbe0d631f6e4458583e2493f1ed7923b83356818e0e536aef107056d6d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1524/pg1524.cover.medium.jpg"
+ },
+ "1529": {
+  "sha256": "063728e1640809ca4cc342d0a9acd20591afff902ef48a815c87c6d09f61abde",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1529/pg1529.cover.medium.jpg"
+ },
+ "153": {
+  "sha256": "760a0567efbc44b059a20fcff237ae55f30fdbd80849c714234ec35843ee7885",
+  "url": "https://gutenberg.pglaf.org/cache/epub/153/pg153.cover.medium.jpg"
+ },
+ "15356": {
+  "sha256": "33a378f8da9481e414878ca723867c92c13bdbf88868b7eb9c6d6de5a02a0ab0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/15356/pg15356.cover.medium.jpg"
+ },
+ "15368": {
+  "sha256": "4dabdf8b39295af95dd9adf246c686acee329172b636fa9736a01f2755f41946",
+  "url": "https://gutenberg.pglaf.org/cache/epub/15368/pg15368.cover.medium.jpg"
+ },
+ "1538": {
+  "sha256": "80eb7c5de2f5584c15717424ea660758351b8811b317a83731ba0a021ceec226",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1538/pg1538.cover.medium.jpg"
+ },
+ "1539": {
+  "sha256": "f1e81dcab1ae3b4d509817eab6b8633937207934b4682ffb3e2b82f0c194d3cd",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1539/pg1539.cover.medium.jpg"
+ },
+ "154": {
+  "sha256": "b11633363fe0bac5a2900899b6ad28a181eafb081f3050f3bde25a9757d86771",
+  "url": "https://gutenberg.pglaf.org/cache/epub/154/pg154.cover.medium.jpg"
+ },
+ "1540": {
+  "sha256": "0b708c3e4d6bc9f7af7418fe391b49479416954dbd42cff897f2baf9a3a9e358",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1540/pg1540.cover.medium.jpg"
+ },
+ "15402": {
+  "sha256": "c30211152790bbc9b7b2a2e6969065e2057a086f98f04158f17b0dc8e564ec1d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/15402/pg15402.cover.medium.jpg"
+ },
+ "1556": {
+  "sha256": "d3d2ff556233477883073047ebd24794a2c3885b58d92e498e358cc5d14eff91",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1556/pg1556.cover.medium.jpg"
+ },
+ "1557": {
+  "sha256": "62e5ab7c3f99ef86849f440019949efc26f3fd992bc3119e02fa2167413e4e4d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1557/pg1557.cover.medium.jpg"
+ },
+ "1564": {
+  "sha256": "2af1c33f6e37a3a150c7ff2d2bd591b799f0bf7564299a42d7af103dc119e6f4",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1564/pg1564.cover.medium.jpg"
+ },
+ "15644": {
+  "sha256": "95bb8d2a6d94c7aaf30c3167605b810cd3b381e984e0fe90bedd7c5391c74e1b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/15644/pg15644.cover.medium.jpg"
+ },
+ "1569": {
+  "sha256": "0449b6703de50c15317bfd6a8bc5a6b45a64629edd9ad66fb277a715292c9e6c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1569/pg1569.cover.medium.jpg"
+ },
+ "157": {
+  "sha256": "d456ff61c25c08c9d1a794d85279da8b245fd8bbe30ea55e8efb7788190b8540",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/157/pg157.cover.medium.jpg"
+ },
+ "15720": {
+  "sha256": "c2b7a5fb83064d48940517b490af3d7a3823726f010e771ea7567c6248f087a4",
+  "url": "https://gutenberg.pglaf.org/cache/epub/15720/pg15720.cover.medium.jpg"
+ },
+ "158": {
+  "sha256": "90c0824dd9fa2426768c2bee471cd7892755efa0d0f2b4199d7018971cd8c118",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/158/pg158.cover.medium.jpg"
+ },
+ "1583": {
+  "sha256": "882c322fa0707a6336d3344fbd42fa944388a15c45a306a1d280a5fafdb3b8e2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1583/pg1583.cover.medium.jpg"
+ },
+ "15850": {
+  "sha256": "dc239e4fdb2fdbc2579f67bdf1fed11cedee86ffd4cdd45384a6d70a8e86e593",
+  "url": "https://gutenberg.pglaf.org/cache/epub/15850/pg15850.cover.medium.jpg"
+ },
+ "15859": {
+  "sha256": "dd9867ed799992dd867d96d23c623517852b10c2a612cd04db7a72a66ec65e1c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/15859/pg15859.cover.medium.jpg"
+ },
+ "1587": {
+  "sha256": "471c0f20dc906d86c3f6fde6113235081487bc761e3dcef0358fac714d9be466",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1587/pg1587.cover.medium.jpg"
+ },
+ "1588": {
+  "sha256": "dcb7e040b14610f317244e47b0851e01cdf281dd1f43dff0d1466812ba245fff",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1588/pg1588.cover.medium.jpg"
+ },
+ "159": {
+  "sha256": "8b48063b24238f2f8b0de7d2db14e7ca2df26fa4dd0c69ce98894cdce3a94fdc",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/159/pg159.cover.medium.jpg"
+ },
+ "1594": {
+  "sha256": "491d3cec25975228b5b94cadb6ab42a0e9360921f0cdce2d7a7203d29a4d9bca",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1594/pg1594.cover.medium.jpg"
+ },
+ "1595": {
+  "sha256": "172e5042d3ee8088efcf61dff4f97aedb3a6b41260a3971b637c7a2b918fc6c6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1595/pg1595.cover.medium.jpg"
+ },
+ "15963": {
+  "sha256": "8717b4806571764282d820cc3e3edbafa19c2aa0e74fd6b1130b37b0db6ffd38",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/15963/pg15963.cover.medium.jpg"
+ },
+ "1597": {
+  "sha256": "20b29c82ebb5cb6359c95b44702195e9b985803eee1eaedb85fae112f940b6b3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1597/pg1597.cover.medium.jpg"
+ },
+ "15994": {
+  "sha256": "9e0f9d2b217669cfb42482d9e54e71fbd32427987f628d93f620f8a5298992a7",
+  "url": "https://gutenberg.pglaf.org/cache/epub/15994/pg15994.cover.medium.jpg"
+ },
+ "16": {
+  "sha256": "0d6b9db0d54e038d055c320d28e20767e6bf95371645b0fb3b01a02a7d782f57",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/16/pg16.cover.medium.jpg"
+ },
+ "1600": {
+  "sha256": "be30b6516a15429233368bd8c362cc7bb497c2af27b33ae0b59b77cd4a6fe243",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1600/pg1600.cover.medium.jpg"
+ },
+ "1606": {
+  "sha256": "cb3b22846080844047a750892d447e62d144ebe031c3128d34a59cf6274936d1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1606/pg1606.cover.medium.jpg"
+ },
+ "1608": {
+  "sha256": "922a2ff4a1625e637f6c851c26c8354d29eb712a71f3425783f2774e24da9ddb",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1608/pg1608.cover.medium.jpg"
+ },
+ "161": {
+  "sha256": "e3cf6e21d73133bfa86710e3606725131a9f1a2789c7c7c9c6b3616fa3da83fc",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/161/pg161.cover.medium.jpg"
+ },
+ "1613": {
+  "sha256": "63f88645ff54355b25e5339ad55346b0b6c57472868aed4d6ea710d0d6e2e4bd",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1613/pg1613.cover.medium.jpg"
+ },
+ "1614": {
+  "sha256": "b38b217191dcfb5d6d8d6687b5c5748f3c034ffed05c4e3794adc92040547d85",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1614/pg1614.cover.medium.jpg"
+ },
+ "1616": {
+  "sha256": "d9cc13eb70274099775a04203b6e7b5e6256adebca231829ff74ec9933212bbe",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1616/pg1616.cover.medium.jpg"
+ },
+ "1621": {
+  "sha256": "28acfeb03186303be42bf262a31a26064e5228973dfa1e2de592a7ec68617db5",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1621/pg1621.cover.medium.jpg"
+ },
+ "1624": {
+  "sha256": "6f4f2eda76a836a9913b9c5b38280effd1eca581ee207f003bb50ed27d1a4d6d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1624/pg1624.cover.medium.jpg"
+ },
+ "1625": {
+  "sha256": "59bf47d25787684cfb7ce707d62054c46d02b21ae7d2ca77bd9d213ae79a5662",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1625/pg1625.cover.medium.jpg"
+ },
+ "1626": {
+  "sha256": "7ea5150477cdc808f2823bbd02c98efa512f4dc6520604a13787d803f0a2bcd7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1626/pg1626.cover.medium.jpg"
+ },
+ "1628": {
+  "sha256": "e91c879b99133ab06beac59ffa7e28480a57b7f5a208520c63b5cd457a4fe15a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1628/pg1628.cover.medium.jpg"
+ },
+ "16287": {
+  "sha256": "04ae0873e0807116aa2e4a974dff14d495f675779e3efa7d7fb479f7f894966f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/16287/pg16287.cover.medium.jpg"
+ },
+ "1629": {
+  "sha256": "ee5ebbcd4d553e775a3632e02f1ea984f84db555936ea87d262707cdc5381cc5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1629/pg1629.cover.medium.jpg"
+ },
+ "163": {
+  "sha256": "4fb9ed170e13065bede4938880812709d5af7518f0520f9d449032046d67900d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/163/pg163.cover.medium.jpg"
+ },
+ "1630": {
+  "sha256": "f9c940ac454d693e01bcf5d50bc17e32d7871cc8e69091b43e16d8297108af82",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1630/pg1630.cover.medium.jpg"
+ },
+ "1631": {
+  "sha256": "ee2aedc29500345be3309ee880b51303e4453d86df619070bdc149603c117264",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1631/pg1631.cover.medium.jpg"
+ },
+ "1632": {
+  "sha256": "917f3f3fcabacc23bd43b7ef45857fa7473f612b0628fcc70a95c18b826d9505",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1632/pg1632.cover.medium.jpg"
+ },
+ "16376": {
+  "sha256": "06a41717a91a4a62316d52ae7fae816e8cdcd728ff8e6a7d938eb6c6f5d505d5",
+  "url": "https://gutenberg.pglaf.org/cache/epub/16376/pg16376.cover.medium.jpg"
+ },
+ "164": {
+  "sha256": "40072b68a1899b45ae95cdccd218eae8829b6e500a5fb474e6c93df76242e2c0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/164/pg164.cover.medium.jpg"
+ },
+ "1642": {
+  "sha256": "87c5c64417868278c91c3a1d1befd333ce16493bd1b735f683e942fca84b9086",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1642/pg1642.cover.medium.jpg"
+ },
+ "1643": {
+  "sha256": "4e2532add6a904e8055c6991e1116738f181bf4a1da428930ef7f9d9ac471502",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1643/pg1643.cover.medium.jpg"
+ },
+ "16452": {
+  "sha256": "1ada94ce14506efad7066975242993665030357382df34aa6872ad7dba6785f4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/16452/pg16452.cover.medium.jpg"
+ },
+ "1646": {
+  "sha256": "0cabfd2a52e02fb349bfddeada69f58cd74bf7a431e0f8f61a2a8af2afc52f35",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1646/pg1646.cover.medium.jpg"
+ },
+ "16508": {
+  "sha256": "a8d179cef412bddfa658f6d79ca6a41373769455d0d1e328e0243e0dd3ec3561",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/16508/pg16508.cover.medium.jpg"
+ },
+ "16521": {
+  "sha256": "8b8054f9e72311b2fa799b4f657d58b04fe9ad70bfe6aad267199d0f68ffb909",
+  "url": "https://gutenberg.pglaf.org/cache/epub/16521/pg16521.cover.medium.jpg"
+ },
+ "1656": {
+  "sha256": "25b96b93934bf07289dd92928d7848d4f04b4f16b31bb74d46db7b4377968ae7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1656/pg1656.cover.medium.jpg"
+ },
+ "1657": {
+  "sha256": "86db497eb17b75f2598ecdcdcf508fccd1ef22a37ebc741f7b26acd7d622065f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1657/pg1657.cover.medium.jpg"
+ },
+ "1658": {
+  "sha256": "0a664e14839bbab410b6518fcdb1967c14bc61b3863f35567826d91480e7f28d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1658/pg1658.cover.medium.jpg"
+ },
+ "166": {
+  "sha256": "63e3683da0b262b032202915bafdcf61876b7f5615d5b1c8717687f5a56a7fd1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/166/pg166.cover.medium.jpg"
+ },
+ "1661": {
+  "sha256": "d0e7b2fcd71818c49ca06ade9e143ac55371b05d4449e242f66d7875d5c2d052",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1661/pg1661.cover.medium.jpg"
+ },
+ "16643": {
+  "sha256": "ef059b579b24b894a4af6c8fd71d2627e63862311d6d50e57154d32713722c50",
+  "url": "https://gutenberg.pglaf.org/cache/epub/16643/pg16643.cover.medium.jpg"
+ },
+ "1668": {
+  "sha256": "3ab6093f493eb8daa8a08ccf1ea87ef69c0df6321088644a71a4773769eaf8fe",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1668/pg1668.cover.medium.jpg"
+ },
+ "1672": {
+  "sha256": "a183558eaebb1fad6543fe6b3e943602d8a876468169b75faa48d919ac360892",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1672/pg1672.cover.medium.jpg"
+ },
+ "1673": {
+  "sha256": "c4d62647e217d8868035084a6d8703dba026e43362362f67f2ca140c9739f246",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1673/pg1673.cover.medium.jpg"
+ },
+ "1674": {
+  "sha256": "85f2ccc807fc7bb9f15d140df38107ec41b43c558638f2272cc60320705814ca",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1674/pg1674.cover.medium.jpg"
+ },
+ "1678": {
+  "sha256": "8fa1c9dcd8a03c3363502af26caa68b354f9d82f66a9c2a0ca5eda2c890510a6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1678/pg1678.cover.medium.jpg"
+ },
+ "1681": {
+  "sha256": "011121f03194dee7e0ac0cd9989a10f18ecb05c7f8299c574ec970f4ff7b5f35",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1681/pg1681.cover.medium.jpg"
+ },
+ "1682": {
+  "sha256": "3fe2f6651d1870b5999914fa72e52350f548f9168b0c0dbd81e92703c9e5e0de",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1682/pg1682.cover.medium.jpg"
+ },
+ "1692": {
+  "sha256": "fa666733c528b5afe8ea46be8a8cf3fab9ebcfcddf74f7f4a63267b9fe2d47d2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1692/pg1692.cover.medium.jpg"
+ },
+ "1693": {
+  "sha256": "75359c563525eda086639c0ca0b793210c20a3a2250722719e081ae0b96b6b09",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1693/pg1693.cover.medium.jpg"
+ },
+ "16931": {
+  "sha256": "15d7800855a57f2f366cffbc1a245edad962eb0ce3ebf35824fd1b80b78d48f5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/16931/pg16931.cover.medium.jpg"
+ },
+ "1695": {
+  "sha256": "560cdd013f0def2e33bb41241edc319f7fe19a0f6f1ee161b39bfe54c05102a8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1695/pg1695.cover.medium.jpg"
+ },
+ "1696": {
+  "sha256": "ad5b0646fba7ca94a9fda792dc2ee09f6dabdc932737ddc3918da17308a90bc7",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1696/pg1696.cover.medium.jpg"
+ },
+ "1698": {
+  "sha256": "918ff293f48303cfa7f720937307c4c012c12302f1070e3ff67b9276b8ac9d32",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1698/pg1698.cover.medium.jpg"
+ },
+ "1709": {
+  "sha256": "d881e2fd510bdd89b4a96f582271fff5728228d4c3b4db4aeb00056f7618995c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1709/pg1709.cover.medium.jpg"
+ },
+ "171": {
+  "sha256": "a56ae35b3e94c93e111e7b102ad42dea1250d75ed9aece9fa2b6c36b24c08ecc",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/171/pg171.cover.medium.jpg"
+ },
+ "1710": {
+  "sha256": "fd22ded38ff515af158493848b904a1ab7a5d8d61c7fcfe18c531d36703fef8e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1710/pg1710.cover.medium.jpg"
+ },
+ "17100": {
+  "sha256": "b709c734006a64ac3dd28a7d1fb87e253cf8362d68c045d6868976b917f5e35b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/17100/pg17100.cover.medium.jpg"
+ },
+ "1712": {
+  "sha256": "801e8f0511e48c3217558790b209cb7fc20881f6805b39236825c3029caa8a7c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1712/pg1712.cover.medium.jpg"
+ },
+ "17131": {
+  "sha256": "70e7bfee36e00622cf0b23a311c4b3770512e1cc12fa3179acd2bd4f3bd21615",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/17131/pg17131.cover.medium.jpg"
+ },
+ "17145": {
+  "sha256": "c8ae5142673ee36c3ae0657af99a8ec217222bab13cc347ac26ffe18f5238067",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/17145/pg17145.cover.medium.jpg"
+ },
+ "17157": {
+  "sha256": "e8d4b156c55e5a65adad4709b141fd0375bdde633045bcd8bde67df3b03df234",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/17157/pg17157.cover.medium.jpg"
+ },
+ "1718": {
+  "sha256": "f7332aa4cc571940eb5b7a2afe685808c80919a5d5c7f381053a2e75a4008d1c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1718/pg1718.cover.medium.jpg"
+ },
+ "1719": {
+  "sha256": "3eecb7fc22112d7b7fe669c6df2d856df6c7764aed1fb93f24ecb5d80ebbebed",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1719/pg1719.cover.medium.jpg"
+ },
+ "1720": {
+  "sha256": "fca33ee42f1ee5548e88199c576de2b9cef8882fd25d6af4e8cbc568c6ddc9db",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1720/pg1720.cover.medium.jpg"
+ },
+ "1721": {
+  "sha256": "0fa15e39551af12575c624bae9377c8930d4746330de97521fae3e5431d8633b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1721/pg1721.cover.medium.jpg"
+ },
+ "1723": {
+  "sha256": "7e3722954c51939926d0482232ef6ffc15f71c6dfa5358da1c5359fda010017a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1723/pg1723.cover.medium.jpg"
+ },
+ "1725": {
+  "sha256": "2d1a3832c5fa4880e2a6563083e170798167a7a874339e108daf7190743ad523",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1725/pg1725.cover.medium.jpg"
+ },
+ "1727": {
+  "sha256": "1db2b1bc20cc7dd1eba40801ebde08465b617dcefaa5642e1d8fb0494d1db47e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1727/pg1727.cover.medium.jpg"
+ },
+ "1728": {
+  "sha256": "055323908157cd174e440b319494fee9a86a5224afe4d30d9ade05e432f9694f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1728/pg1728.cover.medium.jpg"
+ },
+ "1730": {
+  "sha256": "ab2aea9a243d0ee8b1220ceef2d4309357cc8354beedae31d9765af47b0877b6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1730/pg1730.cover.medium.jpg"
+ },
+ "1732": {
+  "sha256": "44f57e1e4763e4181c37be20d1ce54904799972b9f02fea94fca6f4e850f5906",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1732/pg1732.cover.medium.jpg"
+ },
+ "1733": {
+  "sha256": "48b1d9ef87676bb8df95f3db77932125dd0478001821f103bd2832245fe03944",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1733/pg1733.cover.medium.jpg"
+ },
+ "1735": {
+  "sha256": "182bdb21505e314db8d677b7285f1dc83a46ccd4f86155f0e04f33a4363e8092",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1735/pg1735.cover.medium.jpg"
+ },
+ "17352": {
+  "sha256": "fd1f04fd432e10b75172bf761af6879a362b105455cae3a19497de2033ae34f9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/17352/pg17352.cover.medium.jpg"
+ },
+ "17393": {
+  "sha256": "afae4306f6ace20f923881cf0f14872f9c4f089b70337bc961b00ff9f6e883cf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/17393/pg17393.cover.medium.jpg"
+ },
+ "174": {
+  "sha256": "b0751725538f1ebc7e5eec990d02976f35ae35e3833994d4002d926c00b7c1e7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/174/pg174.cover.medium.jpg"
+ },
+ "1743": {
+  "sha256": "b85a92e2d7a1eb9fe988232ee0ac0b91316426638fc56f96897ef3ce4253cf52",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1743/pg1743.cover.medium.jpg"
+ },
+ "1745": {
+  "sha256": "3c088fc2536f4e4f0187d9678c2f0d689d329e8e845b059a6555128eefa11148",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1745/pg1745.cover.medium.jpg"
+ },
+ "1750": {
+  "sha256": "e2fbd04f106410e6586d86dd979adef620c2808d780c0b062a6e98bdfcfd3d96",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1750/pg1750.cover.medium.jpg"
+ },
+ "1756": {
+  "sha256": "6af9d4570c4369cb54be1673772e4cafe5ff9720ef4047988f1072f84aa1207a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1756/pg1756.cover.medium.jpg"
+ },
+ "1762": {
+  "sha256": "9e7c0e9eb8432b9d489a5b0adbad1e567499a803cdf26fe434d7145560508abe",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1762/pg1762.cover.medium.jpg"
+ },
+ "177": {
+  "sha256": "280148415eb94b53eac986de2f65c57813d2ba77625d4f6eb79ba9be5e6b79f2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/177/pg177.cover.medium.jpg"
+ },
+ "17731": {
+  "sha256": "8c54cfcd62c7d136c7efabe094ac858bd162078c79e9819c47ab2989b169aa18",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/17731/pg17731.cover.medium.jpg"
+ },
+ "17780": {
+  "sha256": "329b520f2ab0520aa987880b4eeb33139a4f84cbdd7395ded8bf009b2890b19b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/17780/pg17780.cover.medium.jpg"
+ },
+ "17860": {
+  "sha256": "f9cb306a00f6b6641600839503bacaa9c68747353f96a3dd240603825e3c7acf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/17860/pg17860.cover.medium.jpg"
+ },
+ "179": {
+  "sha256": "caba5ea55d91ec70df94289ab67bc504ae858263f75aebe5833b12bff92cb44d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/179/pg179.cover.medium.jpg"
+ },
+ "1806": {
+  "sha256": "232f08d582358da115dcd12af8f471dffc59e413e60c2815d8dd06414a8e131d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1806/pg1806.cover.medium.jpg"
+ },
+ "1815": {
+  "sha256": "bedfd6a2210d975f0fbbbfed80023c9fc12ae5d62b118ac1cb498f98c21af117",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1815/pg1815.cover.medium.jpg"
+ },
+ "1816": {
+  "sha256": "a0d9993c2fbcea1693ad9303f4ca3ff5143935d7bcfb3b8424721daa62b16f8a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1816/pg1816.cover.medium.jpg"
+ },
+ "1818": {
+  "sha256": "c22fd94ff3078a60213bde9098bf5e616c9f55544f8f95808bc3e9fbaf77d2b1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1818/pg1818.cover.medium.jpg"
+ },
+ "1820": {
+  "sha256": "845715ed908eaf5dce66ac9899d2c96dd761b4a2193058afe3d3fff60f19ae0a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1820/pg1820.cover.medium.jpg"
+ },
+ "1822": {
+  "sha256": "9a27151873b5fb99a6dbcab3ea4837a48222e26e5f1d9f9d2ac38b9ba213b570",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1822/pg1822.cover.medium.jpg"
+ },
+ "1837": {
+  "sha256": "0ff9f1efeb4a94099f02ad7458a16101f1b822b020585fb485dcd86d49c4eb3d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1837/pg1837.cover.medium.jpg"
+ },
+ "1838": {
+  "sha256": "9c19182cb0c19ab6a8927217e26f981c504ecc31f9e92a4125b42c1f362cf465",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1838/pg1838.cover.medium.jpg"
+ },
+ "1850": {
+  "sha256": "61144e913960242a4b6b8264971f4a0d2f178c515a226d67d91bc0d4b9b87449",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1850/pg1850.cover.medium.jpg"
+ },
+ "1852": {
+  "sha256": "a088290109433e4a3fab8d814abde417b1436b35f8c3d743ceeaa5a26d3276af",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1852/pg1852.cover.medium.jpg"
+ },
+ "1858": {
+  "sha256": "b624c13151f4a7e28be42ade1d90f3dc90af01cd87bb1fdfdd0efd7b67f524ef",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1858/pg1858.cover.medium.jpg"
+ },
+ "1862": {
+  "sha256": "5b6bf49492beeaa0d7c355250925814a4afb7c7cf8fb1a37c0bcfb2ee49e86f6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1862/pg1862.cover.medium.jpg"
+ },
+ "1864": {
+  "sha256": "b125fd632a0b056c8c6787ef3a915f2bd70dea78b67721a4a98833b1a944c238",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1864/pg1864.cover.medium.jpg"
+ },
+ "1868": {
+  "sha256": "be28073bb567541fda7678cc3eef4cba0a3178c9ae71391587efd8b663d8cc75",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1868/pg1868.cover.medium.jpg"
+ },
+ "1882": {
+  "sha256": "a02e226c99f05725ddbcd1bcbd868255b0dca2c09cbc6de1af0c2006852df4a9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1882/pg1882.cover.medium.jpg"
+ },
+ "1883": {
+  "sha256": "89f1e25e37cc39e71a15ee924e993d427a80e29a1069cac4c9eb07b3f1a6a4f4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1883/pg1883.cover.medium.jpg"
+ },
+ "1895": {
+  "sha256": "1b8468bb95789dba126d5923255be98f47a621af2e680b2f8b166dc9146fd070",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1895/pg1895.cover.medium.jpg"
+ },
+ "1896": {
+  "sha256": "dbb5373627e34bd0b8cabd2189ea53bd1ac4904fc63b8db6488a455400563164",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1896/pg1896.cover.medium.jpg"
+ },
+ "1900": {
+  "sha256": "edbf5f92262aa14d69f95cbcbadf4c0131f0d933ea391606195d41a775f8a130",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1900/pg1900.cover.medium.jpg"
+ },
+ "1916": {
+  "sha256": "92197b47f923f63eb4ff9e9828e5be4e7cc085e95e66e61cc9b0027d3dab3856",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1916/pg1916.cover.medium.jpg"
+ },
+ "1918": {
+  "sha256": "56e4f25b4c4d6dd4a0969e1b6865037e1ffa9f166d6da76e79fc619428fc6f66",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1918/pg1918.cover.medium.jpg"
+ },
+ "1923": {
+  "sha256": "815de467f00d1394ed97cef76bc9345650e1595e5040670f6a7d06b16c879840",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1923/pg1923.cover.medium.jpg"
+ },
+ "1930": {
+  "sha256": "128f6e37d8a36bd3eab0200d813e7f900429126724075a3eaaf07ea975ee03cc",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1930/pg1930.cover.medium.jpg"
+ },
+ "1934": {
+  "sha256": "65e94a55b9efa1ee127cc7942cce27d3ec9899a304b172e7785c171f9acb9e6f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1934/pg1934.cover.medium.jpg"
+ },
+ "1936": {
+  "sha256": "c0628ecb8332e4db413f0429528e46bca69bb8e81cf69d9402b63d864139426f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1936/pg1936.cover.medium.jpg"
+ },
+ "1938": {
+  "sha256": "8ec4140e8d6131ee2a578a1bfe0fac51897c0f5653624b5f80e6367cf9978c50",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1938/pg1938.cover.medium.jpg"
+ },
+ "1944": {
+  "sha256": "89e17ff305f3c7d0623b6c10c782245bccd31cf32084c5711c72682d9dbd1841",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1944/pg1944.cover.medium.jpg"
+ },
+ "1945": {
+  "sha256": "805bec3efb29dee3a8794f5ce721d428b66620f2e3cb1dc2b5a4ec69c462024c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1945/pg1945.cover.medium.jpg"
+ },
+ "1946": {
+  "sha256": "579edf071c099715a94e7205cfbdcd8dcd5ca325169822a9d1664d551bbe428d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1946/pg1946.cover.medium.jpg"
+ },
+ "1950": {
+  "sha256": "a6f3537c9d2b1fd18da232c7f7e3c2158912b31197fb026fbfcfcc99dc769f6f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1950/pg1950.cover.medium.jpg"
+ },
+ "1952": {
+  "sha256": "87fbdce72fba31e998878872b11c7aa4cf59d5987416b780b385c52a07ef5256",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1952/pg1952.cover.medium.jpg"
+ },
+ "1956": {
+  "sha256": "23a89b9c68c793a85d7b8fc8229f08e314bacdcb4bb7e1bc09d76f4ae0ea25b0",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1956/pg1956.cover.medium.jpg"
+ },
+ "1958": {
+  "sha256": "5acab62e3d288a2e5fb04eded54eab7b493f16239f25b96468cf2dcd2ae63066",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1958/pg1958.cover.medium.jpg"
+ },
+ "1965": {
+  "sha256": "f6f485f7c6c211d144325707e5ca7ffa9f7528b200a49388d6c969a0f174d2d1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1965/pg1965.cover.medium.jpg"
+ },
+ "1966": {
+  "sha256": "b2d928d5d8e07ad8d436ac8110c75c86135ed98c01a9243dd6eb0ed018e7e521",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1966/pg1966.cover.medium.jpg"
+ },
+ "1974": {
+  "sha256": "79724ce51e73a355beb5f6f171a123debfa726078d70380f2fcfeacd0816aa63",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1974/pg1974.cover.medium.jpg"
+ },
+ "1977": {
+  "sha256": "dcbf56c24b0cfa0c1bb51b27886e75730dbe307ab6cc1a7701d80f31b189379e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1977/pg1977.cover.medium.jpg"
+ },
+ "1983": {
+  "sha256": "4e382422078ebe1a43c2a376ca49c80967ec428109eb4d69fb6616100560ab44",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1983/pg1983.cover.medium.jpg"
+ },
+ "1985": {
+  "sha256": "7ed123de2c1933bfa451fd7dc00f84ef43841c59176652d5f166e011abaa3adf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1985/pg1985.cover.medium.jpg"
+ },
+ "1987": {
+  "sha256": "3e6962ec688d050bdc6339350d214ee706d3ea2edc4a0809102352900ea41ed5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1987/pg1987.cover.medium.jpg"
+ },
+ "1998": {
+  "sha256": "8bddb7f3dd081fa3bd8647f1dbe80150060423b8efa7de423a979f927d6c0da3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/1998/pg1998.cover.medium.jpg"
+ },
+ "1999": {
+  "sha256": "a56c19a38119495617a39983eaaf8fa89dc780a6df71f0db0c525fbe8350c1a0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/1999/pg1999.cover.medium.jpg"
+ },
+ "20": {
+  "sha256": "d2de3c729144d203b9055bc5b93d4076cd6b3d9241fc43bd7ce2b368a8453d8c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/20/pg20.cover.medium.jpg"
+ },
+ "2002": {
+  "sha256": "73c8fbf64b81e855a412aef2cba49a40f21e4270d545d1626b2db8acf3cf9822",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2002/pg2002.cover.medium.jpg"
+ },
+ "2009": {
+  "sha256": "a918b3132fc8233d079f698bdd7da1811074bfb92b0bc85da1b40efce0a7739f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2009/pg2009.cover.medium.jpg"
+ },
+ "201": {
+  "sha256": "98a4b386558824f12125b35edd7c9276a587b7bca0c051c5a489fec51e2140f1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/201/pg201.cover.medium.jpg"
+ },
+ "2010": {
+  "sha256": "09547797e6e052dc9bb060f3b21bb11dc7f75211a76eb17a40ef088ce9c8442d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2010/pg2010.cover.medium.jpg"
+ },
+ "2014": {
+  "sha256": "e204fad85c96d4c03e9b198c3443e250284e12f263e2966ac2db7d033df4c20a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2014/pg2014.cover.medium.jpg"
+ },
+ "2019": {
+  "sha256": "6403447235236df7f4f0adb3c9b105bf45d932be3d4444468829ec235668f3f1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2019/pg2019.cover.medium.jpg"
+ },
+ "202": {
+  "sha256": "3723411208608f9653511b267faf350c00a3c4eec671fa29981c0d5f5148a015",
+  "url": "https://gutenberg.pglaf.org/cache/epub/202/pg202.cover.medium.jpg"
+ },
+ "2021": {
+  "sha256": "cc63a48d4663ebbf511d84f2bbffdfbf3214082e292180a11b01d64793bf3020",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2021/pg2021.cover.medium.jpg"
+ },
+ "2024": {
+  "sha256": "fa73bb112527a6e896a34e5c3b1d8900b24ffda55690456944ff728e3065845b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2024/pg2024.cover.medium.jpg"
+ },
+ "2028": {
+  "sha256": "8aca5fac309f02d4ee272ec9128427bc4d651c9d58966f7951951464c8448af2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2028/pg2028.cover.medium.jpg"
+ },
+ "2029": {
+  "sha256": "38954ff38451bc6fd3e035a2b550878f40f7f8fb43254faae798cf44188a1f44",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2029/pg2029.cover.medium.jpg"
+ },
+ "2033": {
+  "sha256": "f5eb780efc614017fffb666d276155ab0904c7a7213af6cda587a9d651e4e014",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2033/pg2033.cover.medium.jpg"
+ },
+ "2034": {
+  "sha256": "29c46befdeba03fbb870da898e5089a03f07c88902decdee615b8f4892bb969e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2034/pg2034.cover.medium.jpg"
+ },
+ "2036": {
+  "sha256": "996a7ecab0500a78b15798e6b4ffc192dde4b48e6fcaf7a32fd2a7a6bfeaa895",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2036/pg2036.cover.medium.jpg"
+ },
+ "204": {
+  "sha256": "af5162e20fb6a96fd13fe32350322e0f67231cceafd96e64f6c7f9796f9d007f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/204/pg204.cover.medium.jpg"
+ },
+ "2040": {
+  "sha256": "db80a2dc8ea68fe6abf93deacfe899a7d1785006bba294717a255100869dc2e3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2040/pg2040.cover.medium.jpg"
+ },
+ "2044": {
+  "sha256": "c18afe69d458fa41808c1d66823605198033ed4cf62e6214c299b4d5bdcbf061",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2044/pg2044.cover.medium.jpg"
+ },
+ "2045": {
+  "sha256": "62730d82210b4749ee460ca07f6970117301f88a2015952d4d888d3a5381410a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2045/pg2045.cover.medium.jpg"
+ },
+ "2048": {
+  "sha256": "685299c07b9534f19b52d93809798326826a6474bf058fdf22cd66f40390b23a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2048/pg2048.cover.medium.jpg"
+ },
+ "2049": {
+  "sha256": "d1e0964f6ded9a92852f182402de12731569a0d67ca690c0470e86f2ab0ef1e1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2049/pg2049.cover.medium.jpg"
+ },
+ "205": {
+  "sha256": "ce320c790c273ea3042256fdbb680dc89faf9aef659318fb6a7781a0497ab85e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/205/pg205.cover.medium.jpg"
+ },
+ "2067": {
+  "sha256": "7269acd0bddd42531840dde83e85c461b50eb84600fcbbdb87e33f2d96d83af0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2067/pg2067.cover.medium.jpg"
+ },
+ "2068": {
+  "sha256": "993bb1f061863cd76ec93f924535f6c717000c56f8776f972d46641167291b68",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2068/pg2068.cover.medium.jpg"
+ },
+ "2070": {
+  "sha256": "8207a5be524d78c2c1a9e41e26d8f8fead139ae0b24153e360882adde7bd9620",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2070/pg2070.cover.medium.jpg"
+ },
+ "2083": {
+  "sha256": "f2b2b53ac3cb9c502fa5b28b90bfdbf0e9f064a96dda1f5430717c5960e83c2e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2083/pg2083.cover.medium.jpg"
+ },
+ "209": {
+  "sha256": "f202a7ad8eb4aa8201ba1c89c4d9d6c71dbd2ae10ab00552c8149cbe35d6a87a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/209/pg209.cover.medium.jpg"
+ },
+ "2097": {
+  "sha256": "a2eaa80db45efd8ea80395fd45f2ad54eb7a02e4a86cd8d71287c46157b71c4d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2097/pg2097.cover.medium.jpg"
+ },
+ "21": {
+  "sha256": "94b39ddee9594c50e28854f7a0af593a661001d2fe9786e506d904c6c365918d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/21/pg21.cover.medium.jpg"
+ },
+ "2124": {
+  "sha256": "d2db4c2c4b4320726d0a58f28bbe5f92edb892e09ff914eee33a581c2db3e748",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2124/pg2124.cover.medium.jpg"
+ },
+ "2127": {
+  "sha256": "55edddaae4e478e41a1501e04199403a5f1544cbabd134ed18010c57539c8034",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2127/pg2127.cover.medium.jpg"
+ },
+ "2134": {
+  "sha256": "5f23febccd49a4b8964bf3912cc4d2275eafc581eef11c043a320051876c6d9e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2134/pg2134.cover.medium.jpg"
+ },
+ "2142": {
+  "sha256": "ebbf08cafdba6ada63ab0a2080e09215600179832795b9f1459c422cb12e31de",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2142/pg2142.cover.medium.jpg"
+ },
+ "215": {
+  "sha256": "14cfb6f0dd624272602408ab2bfad5f38a108884c5d9c9a3236912ae1a256fd1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/215/pg215.cover.medium.jpg"
+ },
+ "2153": {
+  "sha256": "632ece920cd637a5bc023bcac2146a18d77eeebbff9a8dbd4f90c7a25d234497",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2153/pg2153.cover.medium.jpg"
+ },
+ "2154": {
+  "sha256": "38449cf7bf57cd3bd99867f260c4849a22fd054bdea2d59234a6d4f27e7db9eb",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2154/pg2154.cover.medium.jpg"
+ },
+ "2165": {
+  "sha256": "b182a37e78c1bbc1d2cb6310fa08d17616747a3ea0c1c3714f5bdad0cebb0429",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2165/pg2165.cover.medium.jpg"
+ },
+ "217": {
+  "sha256": "c1d1957ea5e6b94c3d350e8e0854d3607fbc648eacec7db72d7702f14f3c4a79",
+  "url": "https://gutenberg.pglaf.org/cache/epub/217/pg217.cover.medium.jpg"
+ },
+ "2175": {
+  "sha256": "a3f55ba14b2bd312ecf397fd029819a5317f10892aa5787170541fff704afacf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2175/pg2175.cover.medium.jpg"
+ },
+ "2177": {
+  "sha256": "30dcb457dcb6413ea9cf40946d7ffc91b52e4b8172300efa11729921ebae32f5",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2177/pg2177.cover.medium.jpg"
+ },
+ "2184": {
+  "sha256": "1fcb2a07bbe44e48ffc29f3dfd8602709391cc9292696577dadba63b7a76c4a1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2184/pg2184.cover.medium.jpg"
+ },
+ "2185": {
+  "sha256": "1459e4e03e4b547f2157908f843e3681c1d66d8ccee6e6349447e45901826fdf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2185/pg2185.cover.medium.jpg"
+ },
+ "2186": {
+  "sha256": "895b9ac51fe2a2e7236c85e19d26dcb632a4ec79ef986d715e10184be43ff2bf",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2186/pg2186.cover.medium.jpg"
+ },
+ "2197": {
+  "sha256": "1dc5903881619159d54d6f9b06bb610a282b0826de83c0fa8efa80485f72b4f1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2197/pg2197.cover.medium.jpg"
+ },
+ "220": {
+  "sha256": "ef0adfc4aeb5b6b3b6735ce96b9537bb8eafc0a0aacaf2c4acf7f8e62f2cbfc5",
+  "url": "https://gutenberg.pglaf.org/cache/epub/220/pg220.cover.medium.jpg"
+ },
+ "222": {
+  "sha256": "9e4a47f3d23073d5e41da863fa4597b07b4dcc1a49992abaae9198316e4a424a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/222/pg222.cover.medium.jpg"
+ },
+ "2226": {
+  "sha256": "611668b24d7efbd56ca2d20eaecdb305ae1b085a7466152f066f9ed8378c0080",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2226/pg2226.cover.medium.jpg"
+ },
+ "223": {
+  "sha256": "d2cc74178d256df44338a62b024443b3c18d6cedc34471affe998d5cfda19642",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/223/pg223.cover.medium.jpg"
+ },
+ "2247": {
+  "sha256": "19ecb9188833f4d4b779ff5732ac50421bfae619aec3b7dc0a495fe1e0f1c112",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2247/pg2247.cover.medium.jpg"
+ },
+ "2267": {
+  "sha256": "56044a6c0b7abb2a4eee1e0628191fa352801fa6026b7ca252fbc1dec6858a8b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2267/pg2267.cover.medium.jpg"
+ },
+ "2276": {
+  "sha256": "b7111a4514ee81e1686e8c0b03a1f80cdb25d0efc1b395ec156bd2a5ffe5e328",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2276/pg2276.cover.medium.jpg"
+ },
+ "228": {
+  "sha256": "832eb9215664e99a676a8c112a56a2d612ef9418fe41ef99af6f781fa35f1dd8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/228/pg228.cover.medium.jpg"
+ },
+ "2286": {
+  "sha256": "0003ea00600ee2327a4ada35e0c727e274e6da932e45ecf36a40d5b5b0f73c55",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2286/pg2286.cover.medium.jpg"
+ },
+ "2287": {
+  "sha256": "721d036a52cbc85ba2e58ce604fd882cc5dab2cf7f3236d6d5ccb80ca0a8aafe",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2287/pg2287.cover.medium.jpg"
+ },
+ "2288": {
+  "sha256": "fec2f3a36854613bf5f30b109fbb40599258b40e51fa2b985f6b62e2ed607232",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2288/pg2288.cover.medium.jpg"
+ },
+ "2289": {
+  "sha256": "9224913ed143efbd8a977d3cc6068db52abd0635b77eeb2ec494e80b9d940aee",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2289/pg2289.cover.medium.jpg"
+ },
+ "2292": {
+  "sha256": "bc3fbbadb982090aafc7afdc2ba7ef92f4ed498182aa9790173818a53aaa597a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2292/pg2292.cover.medium.jpg"
+ },
+ "2296": {
+  "sha256": "ce89546d89dbd300084b5d327550f596753e79e08f984eb8275afbe22df3753f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2296/pg2296.cover.medium.jpg"
+ },
+ "2298": {
+  "sha256": "bc943ccbb5f8ac3f3d8e78a6d8876283f0561ffb7869d3a71636cb45a0fc04b9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2298/pg2298.cover.medium.jpg"
+ },
+ "23": {
+  "sha256": "969d765029c89ce0a260676ea7adac4ab6b44475d5890b2e488769d28afa603f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/23/pg23.cover.medium.jpg"
+ },
+ "2300": {
+  "sha256": "a55502168f70a4fea49ccc1ca9669e3b193939719364ef5b8d3e7d06225dbd4f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2300/pg2300.cover.medium.jpg"
+ },
+ "2302": {
+  "sha256": "88fdfa6b26517451de9f85fb62c620c327d7043ba14e403ae7ed578b01704960",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2302/pg2302.cover.medium.jpg"
+ },
+ "2309": {
+  "sha256": "7fc523e737348c04705743f0324d6594473faf71779f3c4d2f036ba2fecbe2ca",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2309/pg2309.cover.medium.jpg"
+ },
+ "2311": {
+  "sha256": "55a637ea67a7ec009cdb136a8c32cb56c8fc19cd6ab05fcc3f1963705c9cd1e2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2311/pg2311.cover.medium.jpg"
+ },
+ "2317": {
+  "sha256": "d6f124780494d26587789e95a247ae62314cc6d1063e52d0a2ce99284d9ae258",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2317/pg2317.cover.medium.jpg"
+ },
+ "232": {
+  "sha256": "06b9f7c93df28f9e14aacb5518cfdc9dec38babb9e7dffb8fb5b889639d6b1ac",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/232/pg232.cover.medium.jpg"
+ },
+ "2326": {
+  "sha256": "0160699e82ff1900aad457042d4d08b3c09ab325549839ebf5206d334063d452",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2326/pg2326.cover.medium.jpg"
+ },
+ "2343": {
+  "sha256": "7e15f5bf6f80f76a7c832f6dd030398ba172d880bbcb74a920109fbbfd6b77f5",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2343/pg2343.cover.medium.jpg"
+ },
+ "2345": {
+  "sha256": "691a341ad8af6d924cda7727a9a0c14271ded1cbb6af1e647650a5ebe93d0ad0",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2345/pg2345.cover.medium.jpg"
+ },
+ "2353": {
+  "sha256": "ae41084f18d95bd529d039c68b9b23214b0409e5b6c48247ef29e14939714b52",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2353/pg2353.cover.medium.jpg"
+ },
+ "2356": {
+  "sha256": "b285c115689c801c609b341986b73eabdb9fe269733289f6838666f6861b4186",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2356/pg2356.cover.medium.jpg"
+ },
+ "236": {
+  "sha256": "822f24615e63b9dbfae58711b64dd8b00660bd1b72c2665e489d06eb93f6bbc7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/236/pg236.cover.medium.jpg"
+ },
+ "2369": {
+  "sha256": "d49a2d001f471f133a4306ffaaea1b6cd1b6bcdbe81020814943ea11551eb6db",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2369/pg2369.cover.medium.jpg"
+ },
+ "2370": {
+  "sha256": "66488d7f1b2611116d7746e621463ba574058c3d3d2ee121ef8cd6565095a362",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2370/pg2370.cover.medium.jpg"
+ },
+ "2376": {
+  "sha256": "bf6025234d8956344dc2369004a5b23f480d321cf35f2000726e84b2af487e64",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2376/pg2376.cover.medium.jpg"
+ },
+ "2377": {
+  "sha256": "9661be1b89a79e645a8f297228be4d0e6d3e4e2a7311d6492803faf83697eef4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2377/pg2377.cover.medium.jpg"
+ },
+ "238": {
+  "sha256": "53a6764e078caf266bb0c195f3628739058b8f2d89e32f672c6f22fce8174659",
+  "url": "https://gutenberg.pglaf.org/cache/epub/238/pg238.cover.medium.jpg"
+ },
+ "2385": {
+  "sha256": "52dbbceb40b2c1cbb89689c1c0293876b61027dc5bc146c01c296d80d5f7b96b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2385/pg2385.cover.medium.jpg"
+ },
+ "2391": {
+  "sha256": "3d7b90d32daa53fa4fa2884fab674bdbeb54d506b3592610586af0a1c6e6801c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2391/pg2391.cover.medium.jpg"
+ },
+ "2393": {
+  "sha256": "16d70c287cc998225b2db2ce9e0cca503a27a6bf8c82605725923964d946d326",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2393/pg2393.cover.medium.jpg"
+ },
+ "2394": {
+  "sha256": "c0f6e4749c3a1a7af6f584a100528b1e5e6c350b10062258025c3235e8bd16f9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2394/pg2394.cover.medium.jpg"
+ },
+ "2397": {
+  "sha256": "8b25835a9af6f9c5d9a7b725e7db09afeb045165b75aabcb42685ff00850d725",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2397/pg2397.cover.medium.jpg"
+ },
+ "2399": {
+  "sha256": "10b73a78a1f0eafeab48e3434433b4354f607ebd1a1ed8dc37f807bec2de4825",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2399/pg2399.cover.medium.jpg"
+ },
+ "24": {
+  "sha256": "eb5d8b09c05458e512b5e71b0a24204e9ea6cb8be94c69db218b316fc3053485",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/24/pg24.cover.medium.jpg"
+ },
+ "2401": {
+  "sha256": "34c7e45a4dfdea87ff1e87bc9d1f82b7ec7fe1ad74b2aaee60294e649567e57e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2401/pg2401.cover.medium.jpg"
+ },
+ "2412": {
+  "sha256": "4588c619eb0ccf06ceefadc927c51b5ea4c911c415936d770167731b910540ca",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2412/pg2412.cover.medium.jpg"
+ },
+ "2413": {
+  "sha256": "96312839995d51f34b6b8227f4fc21fc53795a5f0ad0cbfac75b40140f6e12a4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2413/pg2413.cover.medium.jpg"
+ },
+ "242": {
+  "sha256": "b2a34f8df38d355868bb9d1bd7dc194f54926ac3f4df620c5c548d8cb142bbee",
+  "url": "https://gutenberg.pglaf.org/cache/epub/242/pg242.cover.medium.jpg"
+ },
+ "2429": {
+  "sha256": "cd517ad4f715ca8edf55d7f30320c47f76dfc490a05c6eb646dd13f5a8ddc254",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2429/pg2429.cover.medium.jpg"
+ },
+ "243": {
+  "sha256": "11e625a27a277477e17c98e822cbc55d022c6f8654491e5ce4641990eb044588",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/243/pg243.cover.medium.jpg"
+ },
+ "2436": {
+  "sha256": "e7c4e633ea6b082ff3e8375fe3c3baba36413cb505d8a0500810594de486dfc4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2436/pg2436.cover.medium.jpg"
+ },
+ "244": {
+  "sha256": "f19ccfeb61839329a867863df9836204dfd0be90baf0fb2fade9db751bb72445",
+  "url": "https://gutenberg.pglaf.org/cache/epub/244/pg244.cover.medium.jpg"
+ },
+ "2440": {
+  "sha256": "1d29ee2ced5cbb44772ab017dbe83b7685a7ba079c9a71a3732aff38af8d6008",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2440/pg2440.cover.medium.jpg"
+ },
+ "2445": {
+  "sha256": "56692a7f8ad3c13482bf9f7fae1e9c2fdd0af470016f1017489ded4d5ac8a53b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2445/pg2445.cover.medium.jpg"
+ },
+ "2446": {
+  "sha256": "4dfc9aac8da4d5e1531c3ada278be860c106834fb38fd37916fe90e5afaad292",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2446/pg2446.cover.medium.jpg"
+ },
+ "2447": {
+  "sha256": "f5d76d514443e31c519b0af8735e0950e7946d22cebdcfc0ff6eefe3ac450ad5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2447/pg2447.cover.medium.jpg"
+ },
+ "2450": {
+  "sha256": "07661cee8b62b4360541c763b15ec3b21faf62eee68c40bd1e3c35574882f092",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2450/pg2450.cover.medium.jpg"
+ },
+ "2453": {
+  "sha256": "3972f8ebddf631b39ae0c4095d646f7feb7198dae755c006bb88e45416450281",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2453/pg2453.cover.medium.jpg"
+ },
+ "2462": {
+  "sha256": "8e6340955322af788c54b8ff2d52b2024f0ce6f26cf18d4a29ae80930132263e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2462/pg2462.cover.medium.jpg"
+ },
+ "2465": {
+  "sha256": "9164433b8c21137ea19e6a73624df1a9224a4c913cb974adda5d3398c721a2dd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2465/pg2465.cover.medium.jpg"
+ },
+ "2466": {
+  "sha256": "cb6e06ae0eeacb5083b9757ea2915d06f18b968f7cf5255113765d0ef08a7936",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2466/pg2466.cover.medium.jpg"
+ },
+ "2467": {
+  "sha256": "d1970576f2eebe52cbb31a505a9e076ef5b88aae4a340c832273e40a3d74c10a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2467/pg2467.cover.medium.jpg"
+ },
+ "2472": {
+  "sha256": "fcbf718a109fb9230eea7bacff624300ddea11d4b0381e4617ea995bdf24ffb5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2472/pg2472.cover.medium.jpg"
+ },
+ "2480": {
+  "sha256": "7fa53ac1cbc68d9b4f655ee28595c5b297a56f78b886b1ca456be0061d6a5a4a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2480/pg2480.cover.medium.jpg"
+ },
+ "2490": {
+  "sha256": "4ea4435eae12ebf4ff14270ba46aa56d62f3c86aca0c41f3053345e961c1e084",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2490/pg2490.cover.medium.jpg"
+ },
+ "2500": {
+  "sha256": "93ddeef213f56f7d3d55b21005987e2b38e1549bdd90c94ac83969547a44d95f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2500/pg2500.cover.medium.jpg"
+ },
+ "2512": {
+  "sha256": "77081a75729342a447848696ac562c13fb7cfffc65bc247f20800706ee4964e8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2512/pg2512.cover.medium.jpg"
+ },
+ "2516": {
+  "sha256": "a42febc7d17184c1327cf75462f4ccb887d0a2a2e3594a48cbeac1ff06c2d999",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2516/pg2516.cover.medium.jpg"
+ },
+ "2521": {
+  "sha256": "5dbab4d90f3c8b21a4326a7b9755ed6d54a402168467ac21d5edeb703e3566b2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2521/pg2521.cover.medium.jpg"
+ },
+ "2522": {
+  "sha256": "543a6b2a1563d8bf67e5a77c2d03b9f97b0cabe295157b8105e336b817f8036c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2522/pg2522.cover.medium.jpg"
+ },
+ "2523": {
+  "sha256": "861acc358856f6852e6ad325d9109af1791292c7e9119ea3fb817031ab50b0aa",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2523/pg2523.cover.medium.jpg"
+ },
+ "2524": {
+  "sha256": "4b40fd2fbff3ccf5dee0b5b30196461882d40eac4eb369549350138bd9305319",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2524/pg2524.cover.medium.jpg"
+ },
+ "2527": {
+  "sha256": "4b34d756bfec76654965f328cf7d92cd4d7a1d2030b1f86542819737f49f1123",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2527/pg2527.cover.medium.jpg"
+ },
+ "2528": {
+  "sha256": "f8ac7b29dc9cd1396daaa86616b2479ada337c89ba9f7e08b56a7aae21ef5cc7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2528/pg2528.cover.medium.jpg"
+ },
+ "2529": {
+  "sha256": "33f195a0ceee600be3189fe55307c25b34c1151131deeb937503d9d1e749c187",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2529/pg2529.cover.medium.jpg"
+ },
+ "2532": {
+  "sha256": "68ae2c7f699f07fa37cad19aa1706947d1a64c5fd982f8a374511d304b1c5797",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2532/pg2532.cover.medium.jpg"
+ },
+ "2533": {
+  "sha256": "c9f634ab7ce128b17508659876fc04f527cf04eedea16d953c9008ef3169ae8b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2533/pg2533.cover.medium.jpg"
+ },
+ "2536": {
+  "sha256": "05a802ad2264704cfdb8b39593652941fa2da7da9f5e86f5c4b2e59c54a1548c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2536/pg2536.cover.medium.jpg"
+ },
+ "2542": {
+  "sha256": "9c9aab6daed5c49ee58924efc237f9dcce2799b4563574d5d4e9b5642b11b5bf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2542/pg2542.cover.medium.jpg"
+ },
+ "2548": {
+  "sha256": "1ee37b55cb03a32416025bc6eb92cfe5652592782b65de9c29606f5fb24dffae",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2548/pg2548.cover.medium.jpg"
+ },
+ "2549": {
+  "sha256": "f2f7261933faff874614c249eba080688284e2dd6b6c57cf43ee203f67427367",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2549/pg2549.cover.medium.jpg"
+ },
+ "2554": {
+  "sha256": "d9148ca66a0f077e9afb1c3b4bffdb0cb542468d62f9b4457d79432244f93f0d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2554/pg2554.cover.medium.jpg"
+ },
+ "2555": {
+  "sha256": "3acc926143f0eb7e802e743bff5000f72345e9237af106654d4b271a322431b6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2555/pg2555.cover.medium.jpg"
+ },
+ "2569": {
+  "sha256": "fb79bf5c93b49cab017c6fc9cd34b0f6ae21708b9a50f421e825b63b902fc65a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2569/pg2569.cover.medium.jpg"
+ },
+ "2571": {
+  "sha256": "7d405fca9644c35ac08c9f9554aea661c2c3969056aab06852e6f462fb6fe23b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2571/pg2571.cover.medium.jpg"
+ },
+ "2573": {
+  "sha256": "88595159218edabff471bd305e295bda7f1edb8dfdee09db85cf8f08babe8267",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2573/pg2573.cover.medium.jpg"
+ },
+ "2574": {
+  "sha256": "4b098a9da4466623bd261f051545d010794b3c35323da8ce1422a121c2ef3712",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2574/pg2574.cover.medium.jpg"
+ },
+ "2590": {
+  "sha256": "7bc6095f381406b7ca7bba204ea0446a4db32b0c54f0506de167d994686220dc",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2590/pg2590.cover.medium.jpg"
+ },
+ "2591": {
+  "sha256": "f69dfc6b8e93a2a61450110d332c4b71e5f4a8c39c545783e090ec093fc9ae29",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2591/pg2591.cover.medium.jpg"
+ },
+ "2595": {
+  "sha256": "5f1093fe795f274c17820811333ae8e7287b735e3831dce2da0e4f41172c37ea",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2595/pg2595.cover.medium.jpg"
+ },
+ "2600": {
+  "sha256": "aea4fa1e44dc6acfa4fefd1b19825443a8fc2533f952c3f59c9d503f5c61676f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2600/pg2600.cover.medium.jpg"
+ },
+ "2605": {
+  "sha256": "e3cf6bf7718acbde901c69e782e0c9bd819cf7964fc5c4c1b2a0071da877b408",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2605/pg2605.cover.medium.jpg"
+ },
+ "2606": {
+  "sha256": "7b08cbbcc7eebe798ce087b8f4579bfe3b0fd242daa92bef413238ffef9283d5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2606/pg2606.cover.medium.jpg"
+ },
+ "2608": {
+  "sha256": "4f97a0471294d81b52c220d9c3c77ba229a7ffaef44de052f2806431b87f7946",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2608/pg2608.cover.medium.jpg"
+ },
+ "2609": {
+  "sha256": "17a929320c292d530b85d5e13630b82b17157400ec3532552e7435bf3afc8f46",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2609/pg2609.cover.medium.jpg"
+ },
+ "2610": {
+  "sha256": "7fa4d418c42bb938d67d8e3645bb3df8681740e3b326411c04afdb3dad26b2c5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2610/pg2610.cover.medium.jpg"
+ },
+ "262": {
+  "sha256": "ab6a8386701b0fecbac4aa71776a771ce95b81801c6b3c51a47381e24ee71dfc",
+  "url": "https://gutenberg.pglaf.org/cache/epub/262/pg262.cover.medium.jpg"
+ },
+ "2627": {
+  "sha256": "30e05f5d7f3e9763399043e3b4e9df5e886604429d67581f0d95e44007593489",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2627/pg2627.cover.medium.jpg"
+ },
+ "2628": {
+  "sha256": "7aafdadf110597915287ed5d1fbcbba6d4f21be64e02b34b8942ba728f6dacab",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2628/pg2628.cover.medium.jpg"
+ },
+ "2629": {
+  "sha256": "2d385664561865bfa6e7ddda47b7217adb4df5b00e9efe3a4339f2cd72ddf9b8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2629/pg2629.cover.medium.jpg"
+ },
+ "2631": {
+  "sha256": "d42b639c5619dba940d5082cf8313763b38e857d3b270e86348e26945c2098ca",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2631/pg2631.cover.medium.jpg"
+ },
+ "2633": {
+  "sha256": "cd1e4c2000f912f5af5c44309c5fbad56aa8be6458c8f51c19dde75bd3ed6495",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2633/pg2633.cover.medium.jpg"
+ },
+ "2638": {
+  "sha256": "0af653d1cc29fd246735629d55890706ca4972568e7c409b9fc88557bac0b4dc",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2638/pg2638.cover.medium.jpg"
+ },
+ "2639": {
+  "sha256": "02d9319619af499d432556f382961bf1c3ba6484952df5e53e06cc2928d22abd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2639/pg2639.cover.medium.jpg"
+ },
+ "2642": {
+  "sha256": "7e67e8b68962c500823bd8cfae69b9b684c6740da355782dfc0f3af512df1256",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2642/pg2642.cover.medium.jpg"
+ },
+ "2662": {
+  "sha256": "e70dae20025ca2936659bbbac87d436572de972717e7b9c5f1ed2dee8dca4da1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2662/pg2662.cover.medium.jpg"
+ },
+ "267": {
+  "sha256": "89626dc69e6664679a4b65861829565ab57d5cc70ddaa587bbabd9ebbd025452",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/267/pg267.cover.medium.jpg"
+ },
+ "2680": {
+  "sha256": "f391049fd57eca974f27bdf50bc7016747458d411a65f5fb64e2b542c1234957",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2680/pg2680.cover.medium.jpg"
+ },
+ "2684": {
+  "sha256": "11d2d039915551a6668d2e3abb0122ca8c92ef154ba800f1ce17d0e90647ce50",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2684/pg2684.cover.medium.jpg"
+ },
+ "2687": {
+  "sha256": "012c801f00bad3fb6897b56fdaa793835ff097f0133f165911a366756e269e73",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2687/pg2687.cover.medium.jpg"
+ },
+ "2694": {
+  "sha256": "74a24b668696dd2f207c8bcfdd630875d300dbb1526414e11f43b5fc098d1f18",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2694/pg2694.cover.medium.jpg"
+ },
+ "2697": {
+  "sha256": "19287ce6850fe38c4623cdbd4e8b4af11c5b5dfd70e386c7f759f00ef27758c5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2697/pg2697.cover.medium.jpg"
+ },
+ "27": {
+  "sha256": "3ee6ddb3ff67467526f6331429ac4be82a6ab1a3bb66da02eaf0306c9f2ae4c8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/27/pg27.cover.medium.jpg"
+ },
+ "2701": {
+  "sha256": "39d44ea52dc4292242fe5d982535056bc7f27cc42b45cc7e9035c1710c7ae045",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2701/pg2701.cover.medium.jpg"
+ },
+ "2702": {
+  "sha256": "123c51a1a04523099fe0a8d17230c5aabcb8c9ce34d94963e61982db69f89f47",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2702/pg2702.cover.medium.jpg"
+ },
+ "2708": {
+  "sha256": "3765a63ce3cf4d8300757aa7300b590c88f21c318b8c150d442be5759d48ea78",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2708/pg2708.cover.medium.jpg"
+ },
+ "271": {
+  "sha256": "b32d20040c02071ff167195e880d623ba9ebf14ad0f9c4a68b2f8fe3a5ac9e83",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/271/pg271.cover.medium.jpg"
+ },
+ "2710": {
+  "sha256": "772a9705eca285754c704985a215c99cc009f3f97f99272efe4fd68badd4bb9c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2710/pg2710.cover.medium.jpg"
+ },
+ "2715": {
+  "sha256": "949d84eb1683dfc7724f5b277bdc4ba0bc0bf681a529f0ee4a51b041fda151a7",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2715/pg2715.cover.medium.jpg"
+ },
+ "2721": {
+  "sha256": "60ea85b631465857d7ee762b017b83af2b7a73dff3a37f1cd35e0908cf10b21e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2721/pg2721.cover.medium.jpg"
+ },
+ "2722": {
+  "sha256": "367e949b11466300a16db577dfd956a72827ec8c073a75f77d066fd872cedaa2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2722/pg2722.cover.medium.jpg"
+ },
+ "2726": {
+  "sha256": "f63c73b7355cbfbf2e195029a822dc67a95797bb9f45ef67374ee71795224d3c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2726/pg2726.cover.medium.jpg"
+ },
+ "2727": {
+  "sha256": "26ad5f466e0d1c6c246b757eb4fc3d3789191737d26c2dabd2b46fe018a0e9a6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2727/pg2727.cover.medium.jpg"
+ },
+ "2735": {
+  "sha256": "b624eac0cfe27de97e3d849c21dc30958a26551f32202fc1b0a883efffeefff8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2735/pg2735.cover.medium.jpg"
+ },
+ "2759": {
+  "sha256": "64f056d931735c3c24c13aa0811046800829c8a931def4abef5c4263dc6a652c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2759/pg2759.cover.medium.jpg"
+ },
+ "2763": {
+  "sha256": "996d63a5dc9b65087026294fef550815efd1b89c36fb219ad50b22303eac35db",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2763/pg2763.cover.medium.jpg"
+ },
+ "2764": {
+  "sha256": "373734ec981802f08919752477434f8ccdd1bd7220cadf0497875cee1b5335c8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2764/pg2764.cover.medium.jpg"
+ },
+ "2765": {
+  "sha256": "f3d1407a8d2ceb2c1229663d3664e36fdbb31f9332c4677a65820a315620dd66",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2765/pg2765.cover.medium.jpg"
+ },
+ "2766": {
+  "sha256": "6d984487d4d791dba392486e845c98211196a42b422c71d8ba2dcac2d4c79108",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2766/pg2766.cover.medium.jpg"
+ },
+ "2772": {
+  "sha256": "ffb069d9df764ce433d15f2da17449e6a73774926a47dbe5aece5d2e92a2fd7a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2772/pg2772.cover.medium.jpg"
+ },
+ "2773": {
+  "sha256": "c4a06e313c77f0a28d36ec8e191b9c8873a510dab94bc203a2e7e19588daa52a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2773/pg2773.cover.medium.jpg"
+ },
+ "2775": {
+  "sha256": "089d6696325d5a86fdfdbc29f79c86bfacb3ba13341a96d1619cab5c442abf3d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2775/pg2775.cover.medium.jpg"
+ },
+ "2776": {
+  "sha256": "da94589fd3b7ef01ca010ca4b8dda10c9a520d97c69300aa069ba54d70f40d92",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2776/pg2776.cover.medium.jpg"
+ },
+ "2781": {
+  "sha256": "79e176c3d682e89c0b74e2897fc3e41415f70cc6c7b0e4acc8c4d2b149d9c9b6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2781/pg2781.cover.medium.jpg"
+ },
+ "2786": {
+  "sha256": "6675b7b2aa4eca4d836b85ac452d63e432eebe266e7863e1e34d5677ddfc0440",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2786/pg2786.cover.medium.jpg"
+ },
+ "2787": {
+  "sha256": "ef7de2ad9bea6cdb3b1e31d42bb22fde72c927f4d7737457541adb963682a05a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2787/pg2787.cover.medium.jpg"
+ },
+ "2788": {
+  "sha256": "a294de49c12ca6f01f2218e36c3ae921344c8c9ead4be56c83eb2a9ae9022818",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2788/pg2788.cover.medium.jpg"
+ },
+ "2791": {
+  "sha256": "2e48792ee5ff8538505d7e65d5e180d70a4c110bf7a896007f49c14ea503990b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2791/pg2791.cover.medium.jpg"
+ },
+ "2792": {
+  "sha256": "684bbd4e81a0ab83134972cae576751aaec8a57345fe35146aab71220dac9335",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2792/pg2792.cover.medium.jpg"
+ },
+ "280": {
+  "sha256": "f1f21d6ed0abdca0ffde2505dc21884a91f40aca31e18a9d0c48406648bc77bd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/280/pg280.cover.medium.jpg"
+ },
+ "2802": {
+  "sha256": "b7d6f57ee7d612152d8c7c02b531502f970a7e83d150c19eb7d8a5bad3aa358a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2802/pg2802.cover.medium.jpg"
+ },
+ "2804": {
+  "sha256": "0b2eaae8dcaefccebcf9ceb6c58ff0f1fe5e7918b393d1550240205d2251a02e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2804/pg2804.cover.medium.jpg"
+ },
+ "2806": {
+  "sha256": "8344648999c4093422f3d2beaeb8faac913f3ae6e89b0ab1a9edec122e9b696b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2806/pg2806.cover.medium.jpg"
+ },
+ "2807": {
+  "sha256": "68b66705f366b5861c26de96f9cbb13e4863605f3d55b63117083f8a8c15e4b2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2807/pg2807.cover.medium.jpg"
+ },
+ "2814": {
+  "sha256": "bfa1345b3472a4c3313f39dc2c47ae8ffce16ef535cce118945c0fb701b71aac",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2814/pg2814.cover.medium.jpg"
+ },
+ "2817": {
+  "sha256": "e5c72dcc29f5111daa04c943c6d2d40e5b9588ccc538a50deee608f5945c57ab",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2817/pg2817.cover.medium.jpg"
+ },
+ "2822": {
+  "sha256": "342ab12e7d4bc0f80d6816151809c5f8a56c3436de85303d4e5b5f90f1408a49",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2822/pg2822.cover.medium.jpg"
+ },
+ "2825": {
+  "sha256": "58a9039efcc6ff22c6d1bab9a8092c58a091c1ffbaa905e4f5937d9839cd3168",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2825/pg2825.cover.medium.jpg"
+ },
+ "2826": {
+  "sha256": "2bd3485a35018fa420795262b039613567d7d20a633da300377f9c0cd8b1617f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2826/pg2826.cover.medium.jpg"
+ },
+ "2827": {
+  "sha256": "f1d908dc3f2682b7e5d595939d2602c089e992cfaa1eb446bece717a93c764fd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2827/pg2827.cover.medium.jpg"
+ },
+ "2828": {
+  "sha256": "bb7ef7892711a21d96c52e5397e28c7f271d018938b7f5e664517cbe6f8487bf",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2828/pg2828.cover.medium.jpg"
+ },
+ "283": {
+  "sha256": "5c31c3bde3f06999d9020874e8dcb372945ebde93a41e75dc341fab1f381cb18",
+  "url": "https://gutenberg.pglaf.org/cache/epub/283/pg283.cover.medium.jpg"
+ },
+ "2830": {
+  "sha256": "b4aa65dbf680d0b8b9332803d29b9e537642fd49f7e1173c32b58ad4b89e430e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2830/pg2830.cover.medium.jpg"
+ },
+ "2841": {
+  "sha256": "899256e174a0f7ac00003167ad65a758559cf5bc4cff6959c22ab78f6429ce78",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2841/pg2841.cover.medium.jpg"
+ },
+ "2843": {
+  "sha256": "0400511bb862dc4a860b20444146b52031f0d80af50737930026c706655724f0",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2843/pg2843.cover.medium.jpg"
+ },
+ "2844": {
+  "sha256": "045a4deb0b35105debc842bb7e1f4ebccb23df8040127abb60129ed9d1aac297",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2844/pg2844.cover.medium.jpg"
+ },
+ "2846": {
+  "sha256": "5b3be61b03a1e6d81b05dfd4d032fd19015dd2ed070c5cf01fa50ef1470b6814",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2846/pg2846.cover.medium.jpg"
+ },
+ "2852": {
+  "sha256": "ed8955c6d28af4d101d668de64b15457f899aa046a2284c982a6e8d7a1dae5fb",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2852/pg2852.cover.medium.jpg"
+ },
+ "2858": {
+  "sha256": "b92e9dfc1a1a5b840e0ba3327ef4a96b4bb1f29049998e321717900f5149c0a1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2858/pg2858.cover.medium.jpg"
+ },
+ "2864": {
+  "sha256": "c28e4e19945a982b1232e6e4dbd25ac1fe26db0f8bb8d3684a17ba026ddba03b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2864/pg2864.cover.medium.jpg"
+ },
+ "2866": {
+  "sha256": "cf97c07295e1e1cd3eec1559ed8f50b7f071a090acb70943538960f6d42b7380",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2866/pg2866.cover.medium.jpg"
+ },
+ "2868": {
+  "sha256": "607445cdafb34b8f56c1cd8af4944c15225d7258c34b3ae98a42c64f0b75819f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2868/pg2868.cover.medium.jpg"
+ },
+ "287": {
+  "sha256": "f48763f53ba6bda838dc54caae5ecedb337e82927fd452e40fb19ca966811bb4",
+  "url": "https://gutenberg.pglaf.org/cache/epub/287/pg287.cover.medium.jpg"
+ },
+ "2870": {
+  "sha256": "f7b2060179c030d31b3b21f5a46806b9756a6324c6e866be411105a9dd11d60a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2870/pg2870.cover.medium.jpg"
+ },
+ "2876": {
+  "sha256": "4d713b4cfcb9a182ff85f8015e0a83e9e284c822ff0c488645682df62b92eed3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2876/pg2876.cover.medium.jpg"
+ },
+ "2880": {
+  "sha256": "ef4a19c30f14ca1da8230084ffe0bb1cf7219e578163cd58a02421da0eba5ed2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2880/pg2880.cover.medium.jpg"
+ },
+ "2883": {
+  "sha256": "15f597f943764d5635e0a99ac30265c51df588fdd85fed718ae7143288c42b00",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2883/pg2883.cover.medium.jpg"
+ },
+ "289": {
+  "sha256": "ddb1e51ca4870f22369fda37cef32b336cf6d41bf66b53ed51f1178d6c1d2e11",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/289/pg289.cover.medium.jpg"
+ },
+ "2895": {
+  "sha256": "7ef4eaeaebdfd8c3f143655efaa1d4824f68d024f6cbcf8daafef438d4f0fa47",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2895/pg2895.cover.medium.jpg"
+ },
+ "2903": {
+  "sha256": "2b8d0caf776ff3d5ffc3db008d60c9204923fad38aac991a37766b5cc7db329d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2903/pg2903.cover.medium.jpg"
+ },
+ "291": {
+  "sha256": "d52910b05ed3430ebcd31deea52066dcdadcca846c5dbfe1f55ba598b4fe3ee6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/291/pg291.cover.medium.jpg"
+ },
+ "2911": {
+  "sha256": "bdbf429eece7a2469ded492111f530e5b1b4c179c6ae624c3b0feb42185264db",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2911/pg2911.cover.medium.jpg"
+ },
+ "2915": {
+  "sha256": "caf9e23ca7232bbc21d67e508e255cb156b416f921a646f10595cd3c77a2264d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2915/pg2915.cover.medium.jpg"
+ },
+ "2922": {
+  "sha256": "dad1c30a577159afc0cb32e01402658acb279fe8cee8ec42af49c5d0960b05c4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2922/pg2922.cover.medium.jpg"
+ },
+ "2927": {
+  "sha256": "77982d8434a58501300597721172c383a97ef8a6f548282f170a3c7037f698db",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2927/pg2927.cover.medium.jpg"
+ },
+ "2929": {
+  "sha256": "dc88ba0bdbf7fc547fb422afc3c5e9725fcb63ad70f6560dbfe676dc85d6fcb4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2929/pg2929.cover.medium.jpg"
+ },
+ "293": {
+  "sha256": "eb5b1a2718528e0a3c2e91148c641ee2d2f81aa5e1e5c82e5056beb67467c1b8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/293/pg293.cover.medium.jpg"
+ },
+ "2930": {
+  "sha256": "4f128252e1c42cbe01ae80fa0227d25efd8e245e9cf9fb7e7e72d582549d5601",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2930/pg2930.cover.medium.jpg"
+ },
+ "2931": {
+  "sha256": "320ffd320462c0e6e210c94188c9f1a72d063efc46de6894b1f56744d5365e6f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2931/pg2931.cover.medium.jpg"
+ },
+ "2935": {
+  "sha256": "9b93689a0dd2d366e25fb57d342e60878255f52fdaef72d7b6ea5c1955416d43",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2935/pg2935.cover.medium.jpg"
+ },
+ "2944": {
+  "sha256": "11cb50fff4fb1629c93ff4ba996f3857004b3e65baa2c98cd4055a3cd5a25d5f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/2944/pg2944.cover.medium.jpg"
+ },
+ "2950": {
+  "sha256": "68adceef4add8aaba464e9f21ddf679a8ce0dc9328d5da321e7b8cf3eea67a60",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2950/pg2950.cover.medium.jpg"
+ },
+ "296": {
+  "sha256": "111bc940c18015ec21002e196e4108ece9034187f6a771c73ef19002c371f7b1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/296/pg296.cover.medium.jpg"
+ },
+ "2988": {
+  "sha256": "6aab863e19cd443a7149fad53d478094fe60dfbf167a2813f8b463c0befc2ca0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2988/pg2988.cover.medium.jpg"
+ },
+ "2993": {
+  "sha256": "8ed2f1f698839a8507311bbf1a2857dae5903a664d3d619b9644915d6eb1fe19",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/2993/pg2993.cover.medium.jpg"
+ },
+ "3007": {
+  "sha256": "389e4713023ec5f626996c7d974debaaa1970965b2e7e36bb13967ce19a3e2ab",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3007/pg3007.cover.medium.jpg"
+ },
+ "301": {
+  "sha256": "fb9d7c39c4a388819c8ebbf7e48654149a342f48364e0b80abfc2b442ecd6730",
+  "url": "https://gutenberg.pglaf.org/cache/epub/301/pg301.cover.medium.jpg"
+ },
+ "3044": {
+  "sha256": "b4c7b10f0afc5290f5b60d214a53050f50c1f20a5ac4e0be24f4528a6d9485f8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3044/pg3044.cover.medium.jpg"
+ },
+ "3056": {
+  "sha256": "e047a3bbf9190a06147972a24a4d6cdcb3abe9c0ad86816a144d3e4a4abe26bb",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3056/pg3056.cover.medium.jpg"
+ },
+ "3090": {
+  "sha256": "2d7f15f62737dd9fb534d93418fb222fa16c18e4f16b32b938aab85f5e1f0b6b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3090/pg3090.cover.medium.jpg"
+ },
+ "310": {
+  "sha256": "8b7c9e959ec1c5ca65a0ef54af0493c6d3acfa69b8e57264f5de2a4e44bd69da",
+  "url": "https://gutenberg.pglaf.org/cache/epub/310/pg310.cover.medium.jpg"
+ },
+ "3145": {
+  "sha256": "b81f045a772d8f3d93b40225ddb9d11947df333be3a5452fa21547e1d630e69e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3145/pg3145.cover.medium.jpg"
+ },
+ "3146": {
+  "sha256": "0a4dadca46625d2243cb0f80c3cd0a30d9d21128b907261cd5e5017b4e814e9d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3146/pg3146.cover.medium.jpg"
+ },
+ "3155": {
+  "sha256": "cb16c41f408a9b686a14d0fe1ed062ca85e05b31adca876d25bce8f98cc7076d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3155/pg3155.cover.medium.jpg"
+ },
+ "316": {
+  "sha256": "e0a5d3c3d95b95a0c9a94b04ff3971fb44c62353161145875d8017c35408d392",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/316/pg316.cover.medium.jpg"
+ },
+ "3176": {
+  "sha256": "fadf8ebbe6a67091c5f46868e25b2c9b1d7789b7ecfdad016e7b417d0468ce0a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3176/pg3176.cover.medium.jpg"
+ },
+ "319": {
+  "sha256": "bad6791331eddb5b31aec1a35acad338e957425d982dcded730f9953b533a514",
+  "url": "https://gutenberg.pglaf.org/cache/epub/319/pg319.cover.medium.jpg"
+ },
+ "3190": {
+  "sha256": "3b3e6c608f38f2a502e8c5872a36248a0ec7d74e91c2d629d8b9789b8ec3a642",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3190/pg3190.cover.medium.jpg"
+ },
+ "32": {
+  "sha256": "43719273ede9cebbeacbfdc6a2100b0c53636b6c4bed143271c8f8c433b5c5c9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/32/pg32.cover.medium.jpg"
+ },
+ "3207": {
+  "sha256": "def7f223d39237bd69a1a08f4272f66ceccc03b0ca37306fd85d04122f171c8a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3207/pg3207.cover.medium.jpg"
+ },
+ "321": {
+  "sha256": "9a7ee736f82e8ebb226d4c87ac371cbac0a82a5bb888673776e295cff0647ca2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/321/pg321.cover.medium.jpg"
+ },
+ "3258": {
+  "sha256": "aaf4984d329c11bc492d74ed4de5eead5d6d68807eab7400fa579f105e90bce9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3258/pg3258.cover.medium.jpg"
+ },
+ "326": {
+  "sha256": "9d9cf94ce35e60588fb6ecf82cfdb573d3f202b1bbb8907188b77df8a6c3dfe5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/326/pg326.cover.medium.jpg"
+ },
+ "3296": {
+  "sha256": "972c22dede8da9eca3f8bac3b9f9b3bb41bcfd3b6983f579eafe99cec4b10e95",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3296/pg3296.cover.medium.jpg"
+ },
+ "33": {
+  "sha256": "18a1e8cd6db9eb15ce8794b5b4a43885588b89ce69ef755468d570958f48807a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/33/pg33.cover.medium.jpg"
+ },
+ "331": {
+  "sha256": "6693f0955317c35e481f4999eee0da35215ec631d4401b168492b48419681b9c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/331/pg331.cover.medium.jpg"
+ },
+ "332": {
+  "sha256": "019a9ac5138abc616cccbee2b159ca82040612e3580943f481892cdab0f34879",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/332/pg332.cover.medium.jpg"
+ },
+ "3321": {
+  "sha256": "31a701089a9f7b7077a59c90f20b6c92401c9fcf5b8a52e98904a5da314957b0",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3321/pg3321.cover.medium.jpg"
+ },
+ "333": {
+  "sha256": "08b1555dc1d02f46e8ef65cfafab0597085998f8c7c475210b35102065ee1d44",
+  "url": "https://gutenberg.pglaf.org/cache/epub/333/pg333.cover.medium.jpg"
+ },
+ "3332": {
+  "sha256": "e713a3a292516bbd0ba6a85727bc40deac978ced80376cf2a62697f3b879d264",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3332/pg3332.cover.medium.jpg"
+ },
+ "336": {
+  "sha256": "83e46e116e53262e119618d07dba8d167b2b4c0818457a0648939097880d1039",
+  "url": "https://gutenberg.pglaf.org/cache/epub/336/pg336.cover.medium.jpg"
+ },
+ "337": {
+  "sha256": "7d081c6009e7b548772e80ef2fb0764c6d94f610b2dc2ca5395377564183d3e4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/337/pg337.cover.medium.jpg"
+ },
+ "3418": {
+  "sha256": "77fb296995c32ca4a97f64e375da3ec613892f129c3dcfb6bb7e0edea39cf270",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3418/pg3418.cover.medium.jpg"
+ },
+ "343": {
+  "sha256": "e4e0a2d58c835b75a3296422a07a2d02e86f4736f494f286755c8877be499902",
+  "url": "https://gutenberg.pglaf.org/cache/epub/343/pg343.cover.medium.jpg"
+ },
+ "344": {
+  "sha256": "5fccfcbb37ad01e8efc052c62cc0ed60fc3931854c2b2d87bcb3ca7895419d8e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/344/pg344.cover.medium.jpg"
+ },
+ "345": {
+  "sha256": "16f3f822214a0114e7df321b7bf10c3cdf20cfb31fa699463f3235191a38c05d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/345/pg345.cover.medium.jpg"
+ },
+ "3469": {
+  "sha256": "2a92caa30c0ceee8df9c66fbb86daef1e74e064af60fa081926a07fb24727542",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3469/pg3469.cover.medium.jpg"
+ },
+ "3490": {
+  "sha256": "645b3dfe93bbf262d26dab71aee84ad09b0650c1b29e5b3f65602cebf80ea07e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3490/pg3490.cover.medium.jpg"
+ },
+ "3499": {
+  "sha256": "3708c412842343dcccec6e048785b1a6dd0788755bad9f2bec28c58909e135f2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3499/pg3499.cover.medium.jpg"
+ },
+ "35": {
+  "sha256": "7e1b100da229949335b2516179e1a32b0b004aee5e50a22b4a544961650ea6c5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/35/pg35.cover.medium.jpg"
+ },
+ "350": {
+  "sha256": "558e81f8f2eb3816c22fce15d0d5b94b53cbbd21ad3dfb58a6837c4ae86a95af",
+  "url": "https://gutenberg.pglaf.org/cache/epub/350/pg350.cover.medium.jpg"
+ },
+ "351": {
+  "sha256": "a1b6e57224a8dfc3fcbb9cd3d2a07d5af0f30053270699c2da1f3792d218a4c5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/351/pg351.cover.medium.jpg"
+ },
+ "3526": {
+  "sha256": "2dd78397d44072a34a953625b0b4e2e3c6c802fa4c6b30405b4fbf55f96e61a8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3526/pg3526.cover.medium.jpg"
+ },
+ "354": {
+  "sha256": "bdcbdd040ae1743e58c8e619b28368add028a40fca86046ac4ce66367bd0834c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/354/pg354.cover.medium.jpg"
+ },
+ "3544": {
+  "sha256": "3155ba5062813fe5ea36c9a8ff7ca99647a1104024597d2b9e69bbbe4a9284f6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3544/pg3544.cover.medium.jpg"
+ },
+ "355": {
+  "sha256": "7f80fc9330e33dee4bf40ba4ca9f4ceb93a32da2a6e616899f9ce648d4dc6aea",
+  "url": "https://gutenberg.pglaf.org/cache/epub/355/pg355.cover.medium.jpg"
+ },
+ "358": {
+  "sha256": "740ba1ac423001471a3b7521158d5335c6573512da82b8d6a0910872dab26221",
+  "url": "https://gutenberg.pglaf.org/cache/epub/358/pg358.cover.medium.jpg"
+ },
+ "36": {
+  "sha256": "d052f1203a006b6e68d5cc51fd326f668698b91676091d3b4946fc6e9ce5bbbf",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/36/pg36.cover.medium.jpg"
+ },
+ "360": {
+  "sha256": "030b6f9f06c01a36bf7fd2b065eb91e642569de685f0db8e7f32e0eb0eff76d8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/360/pg360.cover.medium.jpg"
+ },
+ "363": {
+  "sha256": "2769efe24406ce661f8c3d3eb14717f4f504b50050e4969cdf7f852fb204afda",
+  "url": "https://gutenberg.pglaf.org/cache/epub/363/pg363.cover.medium.jpg"
+ },
+ "3631": {
+  "sha256": "c0a319ea48f11399cb02a4f975a092a350e4d227369bf23f0a2435e443a2eb33",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3631/pg3631.cover.medium.jpg"
+ },
+ "364": {
+  "sha256": "d9d3a845ff6f9c5cd99cb172f1d5c1de0530e2804cd627d35229d6cc262ae824",
+  "url": "https://gutenberg.pglaf.org/cache/epub/364/pg364.cover.medium.jpg"
+ },
+ "365": {
+  "sha256": "5ae286c2a2a119bce97b45b08b823abe67968f8732096b4593ed3997d68408a3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/365/pg365.cover.medium.jpg"
+ },
+ "3664": {
+  "sha256": "e786f0cc851c83cd874436799d544ee8dd0c0974c87513fc01847190b7d504fa",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3664/pg3664.cover.medium.jpg"
+ },
+ "370": {
+  "sha256": "ee27f10d8d474476c0440e10405fe3acb462d8a4c4d1cf8270a30070a4b18fb3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/370/pg370.cover.medium.jpg"
+ },
+ "3733": {
+  "sha256": "4d3e9041301e80a3b36d38424eb558d301f8087802aa71c845a4db388ac1f1a0",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3733/pg3733.cover.medium.jpg"
+ },
+ "3735": {
+  "sha256": "aa9a2e32ea7d643aace110ebba6806d97e704f21352e7ece2afc2df7679e9860",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3735/pg3735.cover.medium.jpg"
+ },
+ "376": {
+  "sha256": "d5dc39c3a25b5cc89b3e634cc84adc043a8a07f5c7ca8f309a9ec19a8f3bcd90",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/376/pg376.cover.medium.jpg"
+ },
+ "377": {
+  "sha256": "5f5f75f13363030c5b4b2686d85e608132ce6f6da8a8c35194dc90b2be735b3d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/377/pg377.cover.medium.jpg"
+ },
+ "3780": {
+  "sha256": "59baea64c9cc8f312bf13b0ad10f596de591888dc61171e0ee2f3f6422200da7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3780/pg3780.cover.medium.jpg"
+ },
+ "3783": {
+  "sha256": "0f4e97f24a1bca7544b824a7d4220a18e397eeb68cf5f7a9f01087b290391d70",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3783/pg3783.cover.medium.jpg"
+ },
+ "379": {
+  "sha256": "63c6f039ddb5662b71a22d7cf863a4819180c6847b5662c90e2ca23a82fc6d2b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/379/pg379.cover.medium.jpg"
+ },
+ "3795": {
+  "sha256": "1e86ec21d43e8bc64dfd42181a097808fd680b048e348b22f564360c1ab74508",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3795/pg3795.cover.medium.jpg"
+ },
+ "3796": {
+  "sha256": "d36779929e81ed8b740310ba0d6983bfa4fdee7b291d38561afd542ab2076f84",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3796/pg3796.cover.medium.jpg"
+ },
+ "380": {
+  "sha256": "eea157c8863dedd73442c088ba9c7795f24486d38d20216a16a6291e9b2090c4",
+  "url": "https://gutenberg.pglaf.org/cache/epub/380/pg380.cover.medium.jpg"
+ },
+ "3804": {
+  "sha256": "21179271b598b63cd142296b7c3f3ad2855f92a39b1084e9a277e53905e1ee73",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3804/pg3804.cover.medium.jpg"
+ },
+ "3808": {
+  "sha256": "d2ab6d91086ea0cd3d6d9c2e729c7b01cf4bb6e9d4ca9e41bab404f316d0fe49",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3808/pg3808.cover.medium.jpg"
+ },
+ "3809": {
+  "sha256": "783cd3c637326fc5b27f67ad68783a0b3c75e2156b04d7b53d346d66dd9785ef",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3809/pg3809.cover.medium.jpg"
+ },
+ "3817": {
+  "sha256": "03c06d92540512e641b931cf21373131b32d1565e401d29cd432bc4885e08ae9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3817/pg3817.cover.medium.jpg"
+ },
+ "3825": {
+  "sha256": "db74fb6aed030fea249ed7a5ff328cfc1a83f32da7de52919a4209cbd0415e80",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/3825/pg3825.cover.medium.jpg"
+ },
+ "384": {
+  "sha256": "245681e41257356e73155973341a16fbf20ca503e78e13c934129daba641010e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/384/pg384.cover.medium.jpg"
+ },
+ "388": {
+  "sha256": "3a360f210e72b4c0dbee23b10d573cd242b8e505737089c255267b57ce9e3d66",
+  "url": "https://gutenberg.pglaf.org/cache/epub/388/pg388.cover.medium.jpg"
+ },
+ "3913": {
+  "sha256": "93c2142ef081e1574ce9cc51a2717c5551f63a110addf2b895da73e4206163ae",
+  "url": "https://gutenberg.pglaf.org/cache/epub/3913/pg3913.cover.medium.jpg"
+ },
+ "394": {
+  "sha256": "fea8247f7104cb9d485dd34f397c4ea04ad769bba2326b09eeaea164fd237d38",
+  "url": "https://gutenberg.pglaf.org/cache/epub/394/pg394.cover.medium.jpg"
+ },
+ "397": {
+  "sha256": "8a27a9f055d637dfcb648df663c0fbb4d693983c9ced0fc3143777f64ba5c079",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/397/pg397.cover.medium.jpg"
+ },
+ "399": {
+  "sha256": "9764afa0d20bffe7bc9ea44a39ff09fa79b00470e4d37c8d115c35b512efe6a7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/399/pg399.cover.medium.jpg"
+ },
+ "402": {
+  "sha256": "3e982e39e8eab3ddc4cdbb7ff63e69cde3237a0c0bf29618bbfe5104021d1dc5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/402/pg402.cover.medium.jpg"
+ },
+ "4021": {
+  "sha256": "cf161187cab0feb9ff669a16626f38772fe6605a8a5e3e02a1e2307fc7fc3fdc",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4021/pg4021.cover.medium.jpg"
+ },
+ "4023": {
+  "sha256": "f88c4ec358e5005f03eb6df49301dd87ef59afd06598aa3a26ca5790cdd33baf",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4023/pg4023.cover.medium.jpg"
+ },
+ "403": {
+  "sha256": "ebcb031ccb4afa86aa1dedbb2733725c6565979fefe88b1de036e40cb2ecf407",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/403/pg403.cover.medium.jpg"
+ },
+ "4045": {
+  "sha256": "44b2ba732dff47398827319f727e0571d1c0067e4db9552bef30671292526e7b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4045/pg4045.cover.medium.jpg"
+ },
+ "4070": {
+  "sha256": "a17de69b08a726f74c7d9d306d4fa6061aafa6346b0131eb483ad5b4da561157",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4070/pg4070.cover.medium.jpg"
+ },
+ "4093": {
+  "sha256": "947a73bcbf777883ce75818cc6a6030d650f6751221406280bfd6d93b4c666eb",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4093/pg4093.cover.medium.jpg"
+ },
+ "41": {
+  "sha256": "88d3b0307a0c5917b0f0c2622c1dfe70fa616e387aeff66186f7acb960989430",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/41/pg41.cover.medium.jpg"
+ },
+ "412": {
+  "sha256": "505cf243831de06a9d60d41baba33898d46e90e9a9cdc4bbf54a2993350f918a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/412/pg412.cover.medium.jpg"
+ },
+ "414": {
+  "sha256": "488be25e896680dbdd9ff6601eb136ac847c58ff99167d2ebdf6c9eb66aee417",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/414/pg414.cover.medium.jpg"
+ },
+ "415": {
+  "sha256": "6267489efdacf10c9e5b5e9c293ab1f02c0825f39115dc091d426c78d94e0f76",
+  "url": "https://gutenberg.pglaf.org/cache/epub/415/pg415.cover.medium.jpg"
+ },
+ "419": {
+  "sha256": "525292052d2e95d3f0a4a15605a1a8d4bc81b3198c3d0d23fa490fc0003265bc",
+  "url": "https://gutenberg.pglaf.org/cache/epub/419/pg419.cover.medium.jpg"
+ },
+ "421": {
+  "sha256": "8d196d23eab952a2ae87eb80b933a86ae9e5d5d65556f9566f19b5be79f5c7b2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/421/pg421.cover.medium.jpg"
+ },
+ "4217": {
+  "sha256": "774ea80912ac643378e0ad211305acfca3deb09ede7cc2d8fe7e5bce2160d877",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4217/pg4217.cover.medium.jpg"
+ },
+ "422": {
+  "sha256": "4b338b203fdca892dea57e43182d9c7a71a02a11ffdc7cb0e460281173a56478",
+  "url": "https://gutenberg.pglaf.org/cache/epub/422/pg422.cover.medium.jpg"
+ },
+ "4222": {
+  "sha256": "430bb123793a8f5047f5b68f63c00b91fe0ce8ba2fc7ddd8ad30400f81ed6dac",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4222/pg4222.cover.medium.jpg"
+ },
+ "4223": {
+  "sha256": "7519f3b152b94a33431e49b8f3d71ade926283d07602d99fcb4ea8b4b5eaa67f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4223/pg4223.cover.medium.jpg"
+ },
+ "4232": {
+  "sha256": "182dcf4c2b13d8bf709dc590e31d97014316b89c96695d1731890a463ca62655",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4232/pg4232.cover.medium.jpg"
+ },
+ "4253": {
+  "sha256": "5cf23d22ae2b9087b665ad2834d7c9db8743eda32aed4d3bf33d3decccde1290",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4253/pg4253.cover.medium.jpg"
+ },
+ "4264": {
+  "sha256": "d160ba6b92be3668f9e46f697b1e08be8fd82a26e48c62f23f3be66698310971",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4264/pg4264.cover.medium.jpg"
+ },
+ "427": {
+  "sha256": "e048fcfbaf1dfd613dcaff134a8be8abc834f0050ca1cd105f04ddb31c09f6a3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/427/pg427.cover.medium.jpg"
+ },
+ "4274": {
+  "sha256": "dcd293c7f7a8f00c61b03d67e28ac0a8604d3440a1db99459eaff42c6f0dd6a5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4274/pg4274.cover.medium.jpg"
+ },
+ "4275": {
+  "sha256": "a26039fe80d724679418801368839433bcfba17fc295aeb6a875e315320630ac",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4275/pg4275.cover.medium.jpg"
+ },
+ "428": {
+  "sha256": "f430d074261a545d3f3007f2affda459c84bb41deb84d69d98b9678d146062d3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/428/pg428.cover.medium.jpg"
+ },
+ "4280": {
+  "sha256": "ef211335023413aac28c2de667273e084fa09d7f9de451cc6785b4cac20d71ef",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4280/pg4280.cover.medium.jpg"
+ },
+ "43": {
+  "sha256": "b609ee454acfa4293ecdfbf2173b27580254efecb85f2c1a61ad783a5164d7a1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/43/pg43.cover.medium.jpg"
+ },
+ "4300": {
+  "sha256": "4f7a8df5d354a80205b5246c333383b912ab0d629f27ef01a7149c897256a868",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4300/pg4300.cover.medium.jpg"
+ },
+ "4320": {
+  "sha256": "9a830cf583e3d53c5b9d06e4c75138150bca0d42daad6dc3604dfdfe98f3b3f3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4320/pg4320.cover.medium.jpg"
+ },
+ "433": {
+  "sha256": "7b91367edbf45eced6414c8c2ba9e2227751c1a08fa6545b7301f6dcc9d2399c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/433/pg433.cover.medium.jpg"
+ },
+ "435": {
+  "sha256": "1eb31a4c2ec2d44ba87114ecbd5a4d9dcf61ebd34fc210a039834f98053cd90a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/435/pg435.cover.medium.jpg"
+ },
+ "436": {
+  "sha256": "ab0bcbff815f654e622b8342a1c71cc54cbe38952867e642a3e95a8a4eb86943",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/436/pg436.cover.medium.jpg"
+ },
+ "4363": {
+  "sha256": "3880e5a01bf56bb715c5345b1283eb79ccf190bbcf66eb6639fe009d4e14f1ad",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4363/pg4363.cover.medium.jpg"
+ },
+ "4397": {
+  "sha256": "d7579b458789b260233fcc37d11276708798fcc0a573a9f0c162e10ea20ef8a4",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4397/pg4397.cover.medium.jpg"
+ },
+ "44": {
+  "sha256": "9a4107ad93eb6f782734a54229f13bf2a1276fb3e25f2758068348fa03cb6808",
+  "url": "https://gutenberg.pglaf.org/cache/epub/44/pg44.cover.medium.jpg"
+ },
+ "440": {
+  "sha256": "63c06ebc2e446ae3486f8605a2392ff7a36e61e0bf652a7686fc110681fec703",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/440/pg440.cover.medium.jpg"
+ },
+ "442": {
+  "sha256": "5dc243f80718215eb0091d8e0e16c96bb0d28b0a0751a3e9860c05a9bb8a75d0",
+  "url": "https://gutenberg.pglaf.org/cache/epub/442/pg442.cover.medium.jpg"
+ },
+ "446": {
+  "sha256": "34f84409f39a0ac85ea01f6808cb0300a22455ddc92ba2b03dfc599ccb27add2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/446/pg446.cover.medium.jpg"
+ },
+ "448": {
+  "sha256": "f775eae2c41acbdad1563de2ddcd45bdcf3dc32ad7b9875e899ba94d7270077e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/448/pg448.cover.medium.jpg"
+ },
+ "45": {
+  "sha256": "57a03abf0708a6d95e1944bb9e9b4a008d90826ef20eda4908c0ed48f1ea752e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/45/pg45.cover.medium.jpg"
+ },
+ "451": {
+  "sha256": "da203863479a44fac7e09e8a9989da1597c8ed44636bd396fd10b61330843f53",
+  "url": "https://gutenberg.pglaf.org/cache/epub/451/pg451.cover.medium.jpg"
+ },
+ "4514": {
+  "sha256": "10885d938485c503067f3c53b3aeb0dda396de6e9caa27585ec3cee305f4f7df",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4514/pg4514.cover.medium.jpg"
+ },
+ "4517": {
+  "sha256": "c8fa51525a09fabbb460d255fec7b80ef01ce58c6423971096481b7ce7152748",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4517/pg4517.cover.medium.jpg"
+ },
+ "4519": {
+  "sha256": "9e9b86e01f0639c312e601b1e82a27fd7686dea8031887501773e478ad512cab",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4519/pg4519.cover.medium.jpg"
+ },
+ "4530": {
+  "sha256": "306e82790658a111f8337ab3d811ac3d805f1180f4565256d2255ae782a71f04",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4530/pg4530.cover.medium.jpg"
+ },
+ "4531": {
+  "sha256": "613136451fce5239a06180841b3f55f56ea442d50455f52f3b9ceed3eb8e7e37",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4531/pg4531.cover.medium.jpg"
+ },
+ "4533": {
+  "sha256": "b1a277372196a81d893a8f8e38114fa0bac3972589b99dd15d2ff39cb2e2c8b9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4533/pg4533.cover.medium.jpg"
+ },
+ "4537": {
+  "sha256": "c0b569d604082e800a75b9ac5f40042b43d289239765f822a2f50af1c1ea05e5",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4537/pg4537.cover.medium.jpg"
+ },
+ "456": {
+  "sha256": "39fce8bb63f9f1f0c7c639bee80f1e674fbddd4dfa8f6bdb93205e5ab078ea1c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/456/pg456.cover.medium.jpg"
+ },
+ "459": {
+  "sha256": "f282dc2f3783ffe70d85f6c8391daa83066b4e137df56a308a5d9122534ea130",
+  "url": "https://gutenberg.pglaf.org/cache/epub/459/pg459.cover.medium.jpg"
+ },
+ "46": {
+  "sha256": "f59699d5d84f277a8aac8841cfb585fb862e3c1dd09f559b4a2d69058ec9f891",
+  "url": "https://gutenberg.pglaf.org/cache/epub/46/pg46.cover.medium.jpg"
+ },
+ "465": {
+  "sha256": "bdf0e8016324344da3a13d4df7f3e36fc28a27b301a504e2d7853b821ba4554a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/465/pg465.cover.medium.jpg"
+ },
+ "4654": {
+  "sha256": "0dbba6ae476f910659c51d277e84f99f51c9e46cf337b7ce127bce6bcbba3d1d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4654/pg4654.cover.medium.jpg"
+ },
+ "467": {
+  "sha256": "909488f7952ec1a197451e52a1e673d56aa697b63ce1c909ba094da0157a22f0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/467/pg467.cover.medium.jpg"
+ },
+ "468": {
+  "sha256": "3a070956fe1ad697018db8e58edbde3d2af68b6fb971a77a2f68a3a802c56003",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/468/pg468.cover.medium.jpg"
+ },
+ "4696": {
+  "sha256": "d55d53111c351013c23d326b0d5a2757e8193ceac83136443dd52a426401426d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4696/pg4696.cover.medium.jpg"
+ },
+ "4697": {
+  "sha256": "44c0b2662a9757944e8410b5222a10aad82ee2b9b6d7bc118c7d0270d2d125db",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4697/pg4697.cover.medium.jpg"
+ },
+ "47": {
+  "sha256": "a8360ec99e21db70dda1b9f504c3f83834b5a1380ab164a5526caa1d3b126f67",
+  "url": "https://gutenberg.pglaf.org/cache/epub/47/pg47.cover.medium.jpg"
+ },
+ "471": {
+  "sha256": "5484c894e68f7332bf063ed9a0fed33f479ff01e1ad0614c29383219d2515894",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/471/pg471.cover.medium.jpg"
+ },
+ "4737": {
+  "sha256": "ff9e55274b939c425a76482e15c4a152e106e7b9ea1db8e16af817424ba09067",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4737/pg4737.cover.medium.jpg"
+ },
+ "4738": {
+  "sha256": "ff9e55274b939c425a76482e15c4a152e106e7b9ea1db8e16af817424ba09067",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4738/pg4738.cover.medium.jpg"
+ },
+ "476": {
+  "sha256": "270ff75227c823ebf70552c635a8534d52bd495658b4400c3e98cf882c44654d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/476/pg476.cover.medium.jpg"
+ },
+ "4761": {
+  "sha256": "18cdd978604793338068cc5e22323e78849f229b53a06622cacf050f0deb042d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/4761/pg4761.cover.medium.jpg"
+ },
+ "4764": {
+  "sha256": "143dfe5f579ee161ce6c34509c2d69dd9b8a423d1410db9107770b533b0483b6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4764/pg4764.cover.medium.jpg"
+ },
+ "4782": {
+  "sha256": "daa5c020141de90f4b8b2326f17f55f4fbc8dfb062bf63eb3a19032c0042486f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4782/pg4782.cover.medium.jpg"
+ },
+ "4788": {
+  "sha256": "fb2031d6054d072a5424cf012819c2fde4d48e79346ee5d90180b3a1b9b559e3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4788/pg4788.cover.medium.jpg"
+ },
+ "479": {
+  "sha256": "4fb39f09eddd979d144526aeac9fe00146aa5e168ad02f88cc5ee933ab23e376",
+  "url": "https://gutenberg.pglaf.org/cache/epub/479/pg479.cover.medium.jpg"
+ },
+ "4800": {
+  "sha256": "5f9c3da66f5e5e6253b60de75233cc435493946f8baf02a9d858bcb6f68b801f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4800/pg4800.cover.medium.jpg"
+ },
+ "482": {
+  "sha256": "ae555ecc0a44a0cd63f47b9906492888b42a906744070a2e9ba92f561b158c2e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/482/pg482.cover.medium.jpg"
+ },
+ "485": {
+  "sha256": "980eb04f13a0fe463e2919627d9ff90f5720db753c9bfa232c3b5dca2c88ef24",
+  "url": "https://gutenberg.pglaf.org/cache/epub/485/pg485.cover.medium.jpg"
+ },
+ "486": {
+  "sha256": "bfac702820a2811fe53d70dd159e405558e2d2365c212619bad5c379820e90f0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/486/pg486.cover.medium.jpg"
+ },
+ "487": {
+  "sha256": "8766fa33157462265b1bbb0c2b475946aaa7f98dbe1c17c9ecc6b9472d5ea7bc",
+  "url": "https://gutenberg.pglaf.org/cache/epub/487/pg487.cover.medium.jpg"
+ },
+ "488": {
+  "sha256": "e518110048355b818d1238c4722e3d6996cf799737409d3372a42840f89a41aa",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/488/pg488.cover.medium.jpg"
+ },
+ "489": {
+  "sha256": "e08cdb4de9bb751b1f610938c2698dd982e2a206137aeb641035666f5456ef13",
+  "url": "https://gutenberg.pglaf.org/cache/epub/489/pg489.cover.medium.jpg"
+ },
+ "490": {
+  "sha256": "78536ee559a5ab5f784021ed41156c29cced237ecb92bc049dabd953f8aea5ac",
+  "url": "https://gutenberg.pglaf.org/cache/epub/490/pg490.cover.medium.jpg"
+ },
+ "491": {
+  "sha256": "b4550d01a7644c096f1193b0a8b5fde10da725c55b3d8837837d91540da30f98",
+  "url": "https://gutenberg.pglaf.org/cache/epub/491/pg491.cover.medium.jpg"
+ },
+ "497": {
+  "sha256": "cd5787fac63852cf8cf714010fe452b7aefd78ad5d85a604f0a36c1dec4fbfdb",
+  "url": "https://gutenberg.pglaf.org/cache/epub/497/pg497.cover.medium.jpg"
+ },
+ "4985": {
+  "sha256": "22937ee860d948f92f7baaf616c44827ac7dcebc9eecbd40bea98b36cca32e12",
+  "url": "https://gutenberg.pglaf.org/cache/epub/4985/pg4985.cover.medium.jpg"
+ },
+ "502": {
+  "sha256": "74b65ba2440d3f8effde7ef7bc9ceb43d31c3bde51a407a0dbeed10ee150701d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/502/pg502.cover.medium.jpg"
+ },
+ "506": {
+  "sha256": "445caf83f14890b7f1e9bac08e3d72a9ede6008bbc9d7b199d02311a7cdc0feb",
+  "url": "https://gutenberg.pglaf.org/cache/epub/506/pg506.cover.medium.jpg"
+ },
+ "507": {
+  "sha256": "2e56e469a44b6f777755b1898983b78e676ba8115d1e86bc38491ec2f81e6326",
+  "url": "https://gutenberg.pglaf.org/cache/epub/507/pg507.cover.medium.jpg"
+ },
+ "5071": {
+  "sha256": "578d0f5886c52a979ee60f75f7e103edda90f1f9d2434a4e2bd3295da3336193",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5071/pg5071.cover.medium.jpg"
+ },
+ "508": {
+  "sha256": "27928e70b677c181c225f1da4c2fb397798c279003c72df86600a7c0e97336a7",
+  "url": "https://gutenberg.pglaf.org/cache/epub/508/pg508.cover.medium.jpg"
+ },
+ "51": {
+  "sha256": "e67096c56bb9d7a4720da85db49b154b78bf311cd2d9ccf17c930a831b0fe666",
+  "url": "https://gutenberg.pglaf.org/cache/epub/51/pg51.cover.medium.jpg"
+ },
+ "513": {
+  "sha256": "a99b7f848a229430bc181a8fb82220d14a72b4bb8d92b938fe610a5fb09d5a30",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/513/pg513.cover.medium.jpg"
+ },
+ "5131": {
+  "sha256": "2f97479b0a4f2685e0b108d407d9877ae1f94f664c80eecb85ad96fdb9a1feb3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5131/pg5131.cover.medium.jpg"
+ },
+ "514": {
+  "sha256": "df0debca4ac9c3ff227838622808134dc697ab3cc84db73f8312fbeccad4d639",
+  "url": "https://gutenberg.pglaf.org/cache/epub/514/pg514.cover.medium.jpg"
+ },
+ "517": {
+  "sha256": "10c62a12d1473f56353b84f2d089b2cfd8f5e06206c2bf2a39a7ab5ce92cf733",
+  "url": "https://gutenberg.pglaf.org/cache/epub/517/pg517.cover.medium.jpg"
+ },
+ "518": {
+  "sha256": "eef6bfef54e432ccca715ab64eae00a4c2ead0ea656ced74888d41f2676d9216",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/518/pg518.cover.medium.jpg"
+ },
+ "521": {
+  "sha256": "6250e91499b36bd116b6dfbb6b76886e5269d65d511d5d85462a3050e1cdf20c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/521/pg521.cover.medium.jpg"
+ },
+ "524": {
+  "sha256": "cff0cfd83cfe864be52c81a0ef43fa797b5c29ffa028df32e4dfb81ec7e0b786",
+  "url": "https://gutenberg.pglaf.org/cache/epub/524/pg524.cover.medium.jpg"
+ },
+ "525": {
+  "sha256": "cb9820f82cb3c126e1ca2892e600d3554ecc08439b9bcb53cb83ec72341ad0fa",
+  "url": "https://gutenberg.pglaf.org/cache/epub/525/pg525.cover.medium.jpg"
+ },
+ "5264": {
+  "sha256": "8477d953c92a351934caf328df201b138361546adfd1da8e1dcc77ef86169c6d",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5264/pg5264.cover.medium.jpg"
+ },
+ "5265": {
+  "sha256": "da8a6020fb58c76b9927cdbdbbeaeb6d948e4dc349b69f34682c67a53fdbb7bc",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5265/pg5265.cover.medium.jpg"
+ },
+ "5271": {
+  "sha256": "b35850397f79b1d57f0cf844ac2ae9806c61a799be229977e6db88f2f40f8856",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5271/pg5271.cover.medium.jpg"
+ },
+ "5302": {
+  "sha256": "bd1b377d2eeb0ba1886081f40bfdadb87056a3f71c71edc389a5771bcab89887",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5302/pg5302.cover.medium.jpg"
+ },
+ "5314": {
+  "sha256": "5d51fd733039e3fee907d1ad1589c86d6a5dc0b1fac0c5d2a24a734639639148",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5314/pg5314.cover.medium.jpg"
+ },
+ "533": {
+  "sha256": "5388aa32150cf09ede8b1e2bcf9c1d9556c4b7886152ca775f3b472d6838e8dd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/533/pg533.cover.medium.jpg"
+ },
+ "5335": {
+  "sha256": "346eda2dfb6504751b7a0749698e9b6473fee787883a5b87b0f6bf058538cc01",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5335/pg5335.cover.medium.jpg"
+ },
+ "5340": {
+  "sha256": "14213fc651e94c6fa1c83805a1ac2f450b5fbd11b34b4f7e22025d41bf8fc07b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5340/pg5340.cover.medium.jpg"
+ },
+ "5341": {
+  "sha256": "b4772380bb3ed300f490f2174a786a42b4387b38dfa4aad870faa4eacc1d98d7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5341/pg5341.cover.medium.jpg"
+ },
+ "5342": {
+  "sha256": "95ee8db17b60df96a6e4f521b1cd6261d81910a863b1069c8d33f523b9c860a9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5342/pg5342.cover.medium.jpg"
+ },
+ "5343": {
+  "sha256": "562652a2cdff89b428a5423849d95f948f9e774f32b91f4471b42410f1058f9a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5343/pg5343.cover.medium.jpg"
+ },
+ "5352": {
+  "sha256": "5040c2d7b7cf78c06a1ee94eae6001a82808eb805271e12529c0ef2ea36a2258",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5352/pg5352.cover.medium.jpg"
+ },
+ "537": {
+  "sha256": "e0a6d68734ca6934ada1d8e006c6f110d5ec67186857e673b3ef32c696055060",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/537/pg537.cover.medium.jpg"
+ },
+ "541": {
+  "sha256": "b5073c165b2a0064c57e9a2393262f0d5fd1eb901e742c1c147a87dc770bad1a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/541/pg541.cover.medium.jpg"
+ },
+ "5428": {
+  "sha256": "e679b5529aefbd820b2f3ff3f08cce51e96e16656fc0a6da9ed92bf56bc00695",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5428/pg5428.cover.medium.jpg"
+ },
+ "544": {
+  "sha256": "5683cc9ada294d8cbcebf213507c9cbd3bec21e6274b9e32b3b8ad5dca70563e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/544/pg544.cover.medium.jpg"
+ },
+ "546": {
+  "sha256": "1783ad5357d12fc671076d7866a6c6d6b7f439ba0298722c884fec961c93e9cc",
+  "url": "https://gutenberg.pglaf.org/cache/epub/546/pg546.cover.medium.jpg"
+ },
+ "55": {
+  "sha256": "0907c053f753ead0c9bc126a9d79c3597286ee0838e7d9360c23736b48e1e2f9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/55/pg55.cover.medium.jpg"
+ },
+ "550": {
+  "sha256": "1e5df6458fb948218b73e42fa74e3e2d864de5a3b1890e06bc310264bc88407a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/550/pg550.cover.medium.jpg"
+ },
+ "556": {
+  "sha256": "7cbb32c3aa7f656d56664791440f911a8cef1b24db5b87ebf2c665962513572e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/556/pg556.cover.medium.jpg"
+ },
+ "557": {
+  "sha256": "18fde1d2f3c1fef436e40c9cf05845120b2e92fe5808d426b9ca7b565316606c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/557/pg557.cover.medium.jpg"
+ },
+ "559": {
+  "sha256": "2f08ab40818407873d6cf631a7eeee34b5d704b0444d4a9fea462eef3f448f72",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/559/pg559.cover.medium.jpg"
+ },
+ "560": {
+  "sha256": "b86cdc3ff2289c82122121b1b38515a6beb4f59e894860a85f01387d208326ee",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/560/pg560.cover.medium.jpg"
+ },
+ "5604": {
+  "sha256": "4c3c18c5d372b6fa48912a3de8408c74d725a96bf0d85201a9065f507c5898f3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5604/pg5604.cover.medium.jpg"
+ },
+ "5618": {
+  "sha256": "a868baa496670eb6a5d3b2c281c8645d6de9dcb148b69b86231c562ab1460581",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5618/pg5618.cover.medium.jpg"
+ },
+ "5631": {
+  "sha256": "4e95ca0e2daec744610c635856901c042518a8863848679875e7e6134f2f0f4a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5631/pg5631.cover.medium.jpg"
+ },
+ "564": {
+  "sha256": "3a6c63cba6dc7fafcfceb9840ac87db5b498066adffe470791d5dfd3a29dcfa1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/564/pg564.cover.medium.jpg"
+ },
+ "5654": {
+  "sha256": "a092e44d8a825b367be5604d8c490ac0a2b998c82c43adb9a3280b7561882b77",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5654/pg5654.cover.medium.jpg"
+ },
+ "5660": {
+  "sha256": "cef76ddb489f936448b6db39ef8f1c42bf9f409789b9f4f8b8bea4c4cc76ba0c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5660/pg5660.cover.medium.jpg"
+ },
+ "5670": {
+  "sha256": "9bfcc288fa39b9d40c9fbea7cee2c6a9cf3fa51df1f3a1235e6675dcd4036dd1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5670/pg5670.cover.medium.jpg"
+ },
+ "5682": {
+  "sha256": "fad4d6782540d2cd0b4a5ed9aef4b1cafe7e1edda184c3b96341e9d12a4f6464",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5682/pg5682.cover.medium.jpg"
+ },
+ "5683": {
+  "sha256": "bfcd3a53b91d89baf74226645f3c264007c8fae85411b606d5cd6667b8877242",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5683/pg5683.cover.medium.jpg"
+ },
+ "5684": {
+  "sha256": "eac09aea190e92144dd075abfb2727c8395118ab19e951e052e87082a57464b3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5684/pg5684.cover.medium.jpg"
+ },
+ "5721": {
+  "sha256": "c84b6903f2db3bc193704eb8d69cea16d480b7792f07fa5b2aa597ce99d292b5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5721/pg5721.cover.medium.jpg"
+ },
+ "5731": {
+  "sha256": "5751a4d3d680c332af63d41b33a9ece32357864d0373e2f6ffaa773d3f342793",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5731/pg5731.cover.medium.jpg"
+ },
+ "574": {
+  "sha256": "cd21634973d3b8ac9c77c6cbf6573be2bd752fe7c9482e6488a54b15f18498bd",
+  "url": "https://gutenberg.pglaf.org/cache/epub/574/pg574.cover.medium.jpg"
+ },
+ "5745": {
+  "sha256": "4b17b78bcfb960f593d95eaa1e26bbe12b1df44fc3347e51291ce35bd76309e5",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5745/pg5745.cover.medium.jpg"
+ },
+ "5777": {
+  "sha256": "a54bdd12058fc1ad43dcfd731f0dc914a374eb8abf0b59524fa63adaff9d0462",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5777/pg5777.cover.medium.jpg"
+ },
+ "58": {
+  "sha256": "3978ef239382b0e9d49aaba1ce612b76d03b71c753b521e79b7ba648142e7bfd",
+  "url": "https://gutenberg.pglaf.org/cache/epub/58/pg58.cover.medium.jpg"
+ },
+ "583": {
+  "sha256": "9bc2598a1da43f9d5f40e8ea97c5fce8c614cff97b35dc79d1051af1efff2e7b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/583/pg583.cover.medium.jpg"
+ },
+ "5830": {
+  "sha256": "df4871ff7b0b526eedf02fc5a9b0c941f6dfc5b66d6e4e2c7ccf63a8a85f86bf",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5830/pg5830.cover.medium.jpg"
+ },
+ "585": {
+  "sha256": "7e05effbb680993a363d1500b1c8773a1de3a401edd4aa3939a80323bc9caa34",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/585/pg585.cover.medium.jpg"
+ },
+ "587": {
+  "sha256": "c06c6e35835ab79ae7eb910073f9a00787ce7708579eb3426a9e3e74e4646326",
+  "url": "https://gutenberg.pglaf.org/cache/epub/587/pg587.cover.medium.jpg"
+ },
+ "5872": {
+  "sha256": "ccfaf8feda6c787d327439506171c42ade8a1df0153876d6209251b464eeaa98",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5872/pg5872.cover.medium.jpg"
+ },
+ "589": {
+  "sha256": "c258801ed720c6d90eb31de006f215cf7d4c28f588de9343c2b06a4e41b8d782",
+  "url": "https://gutenberg.pglaf.org/cache/epub/589/pg589.cover.medium.jpg"
+ },
+ "5893": {
+  "sha256": "4f17da4f887fdc273fee2654960583d9ec45bf0ea80f81ceb85392821c74a2f4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5893/pg5893.cover.medium.jpg"
+ },
+ "5982": {
+  "sha256": "e93f9da72d43bca56bb3774263c64e98646189d84a2b788aa0d3d5934a4700a1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/5982/pg5982.cover.medium.jpg"
+ },
+ "599": {
+  "sha256": "abd8b39682d3c7e66a67a4c492c4cb61ee8d4f3c4ba975d8ddaa4d05ebd379a9",
+  "url": "https://gutenberg.pglaf.org/cache/epub/599/pg599.cover.medium.jpg"
+ },
+ "5997": {
+  "sha256": "23e70b1fa3d5dc52a5cb7cd6ac9d42547b71a447a999b041aa0bf730a6da6f8f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/5997/pg5997.cover.medium.jpg"
+ },
+ "60": {
+  "sha256": "787409a8261fc4a06ccfcd446ae0bb8e483f221223e51fe96437c68124782796",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/60/pg60.cover.medium.jpg"
+ },
+ "600": {
+  "sha256": "391d9c8e9c992b74ba40c5686b3591b391848e31870f6c377277fba1b2f1651e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/600/pg600.cover.medium.jpg"
+ },
+ "6027": {
+  "sha256": "6b083decd32034bc03dcb2ee694deef78441af34178695da1f9560ff42710e3a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6027/pg6027.cover.medium.jpg"
+ },
+ "6033": {
+  "sha256": "9787276760a8b51b6923097dd6244a99ec695b1e73429bd8c31a74da33c80ff9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6033/pg6033.cover.medium.jpg"
+ },
+ "605": {
+  "sha256": "3eed30d633d51ba0bc53b5e263ba2930a22daf6a92071b614792fbaf4b37ed7b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/605/pg605.cover.medium.jpg"
+ },
+ "6074": {
+  "sha256": "b7c767e4ef7ec20fd38a4f0ade1deaa6ab8cf5fdc0062ef16bf4f7773cfab6b5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6074/pg6074.cover.medium.jpg"
+ },
+ "610": {
+  "sha256": "75249b8277fdf16915f13336a28c72e130d675bef878ca789e5e268316cadbe9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/610/pg610.cover.medium.jpg"
+ },
+ "611": {
+  "sha256": "80f973004f276bc88557fce3b3ddfe1811fd2c82608b208c777b8560f4e8aff3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/611/pg611.cover.medium.jpg"
+ },
+ "6130": {
+  "sha256": "341610a9efadfeeeec7c2884fe75c4c3c90f1a63a6ea0d94cd2d5267b8ab02e3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6130/pg6130.cover.medium.jpg"
+ },
+ "6157": {
+  "sha256": "eff52da58f510123d6c80d03b1c381983ce04b5643919caf6df4ad61a9838531",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6157/pg6157.cover.medium.jpg"
+ },
+ "6159": {
+  "sha256": "ece3f74344b8d7348ffaa48548e8c8c2c4a09146a7fb82acd1ff95fbd3af3e5d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6159/pg6159.cover.medium.jpg"
+ },
+ "619": {
+  "sha256": "21ab6bedfbc25ec11177cb6b2d494e2fce3d3d80ead6aa253c61c59887f3d825",
+  "url": "https://gutenberg.pglaf.org/cache/epub/619/pg619.cover.medium.jpg"
+ },
+ "62": {
+  "sha256": "5c6a3fc9f6120b49cd553a5d38472f22340db3369fae6ad89cb9120c7355212d",
+  "url": "https://gutenberg.pglaf.org/cache/epub/62/pg62.cover.medium.jpg"
+ },
+ "620": {
+  "sha256": "426e3913541932156b9e34c9921f87acd4f5d19507e58f646ce6be92194c9d2b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/620/pg620.cover.medium.jpg"
+ },
+ "621": {
+  "sha256": "c77e06684a1a4dcc8fc013964808f62f87c45cbae48b1bc9448abed3618b7cfc",
+  "url": "https://gutenberg.pglaf.org/cache/epub/621/pg621.cover.medium.jpg"
+ },
+ "623": {
+  "sha256": "7eaecd0b3b73def3e635bb813a5332fc38c79eebf9f71326b6ade249cc6dc953",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/623/pg623.cover.medium.jpg"
+ },
+ "625": {
+  "sha256": "37ebacb106fe63c7bae930984267e98879f7ee0ef519cc749edd2d92f66ed2d7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/625/pg625.cover.medium.jpg"
+ },
+ "6406": {
+  "sha256": "e71fb5f58a2c63a118aef4f5433d8693f89ec6e5f0014dffb1ed05091f479c94",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6406/pg6406.cover.medium.jpg"
+ },
+ "6407": {
+  "sha256": "4f44ac87fbe7bf4504d94f5e222417d9a94cd700fa37fa67a7d6906fedda3f21",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6407/pg6407.cover.medium.jpg"
+ },
+ "6422": {
+  "sha256": "2e370faedcff42f4584b5a6d643a19689ea5c35b83f5b89bc2eb82311e1fda4c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6422/pg6422.cover.medium.jpg"
+ },
+ "6424": {
+  "sha256": "1ee1bc7b40cd5eb732164aa478d72baf0cca088945490d4e4b7b214689d10874",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6424/pg6424.cover.medium.jpg"
+ },
+ "644": {
+  "sha256": "84d4c10434b441ff2249bc0c70968665543cf6a7bcbb2607efe367dd94925f4f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/644/pg644.cover.medium.jpg"
+ },
+ "6447": {
+  "sha256": "9eb12ee7ef5d6552e11290d0d7a9fc70f0ec2f43b487712d16993eeee63b21ce",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6447/pg6447.cover.medium.jpg"
+ },
+ "647": {
+  "sha256": "c342bc9fbb8a77dd1126110d13aac6612ef7b3384a009ede5a16a4ae26406670",
+  "url": "https://gutenberg.pglaf.org/cache/epub/647/pg647.cover.medium.jpg"
+ },
+ "648": {
+  "sha256": "aac327bff52cdfc4b1e5454a7a2933a0b06e85677c77d8dc18f161a13b9dcd76",
+  "url": "https://gutenberg.pglaf.org/cache/epub/648/pg648.cover.medium.jpg"
+ },
+ "651": {
+  "sha256": "859a3a2082a28d6dcbda61dcc93cadb46387b43867ecfa7fb15ad645bc29e87e",
+  "url": "https://gutenberg.pglaf.org/cache/epub/651/pg651.cover.medium.jpg"
+ },
+ "654": {
+  "sha256": "cc7e963b7c8a31900b8e515cc5a5de56f4011ec28d770e462c7c94f15f95fe01",
+  "url": "https://gutenberg.pglaf.org/cache/epub/654/pg654.cover.medium.jpg"
+ },
+ "656": {
+  "sha256": "e84e9734cc9d329c6c1498768231731984b2e2b9e2356d370c0ce7ac9af1a427",
+  "url": "https://gutenberg.pglaf.org/cache/epub/656/pg656.cover.medium.jpg"
+ },
+ "6670": {
+  "sha256": "e053f79bcedf8f65d24678f6956662a5a4491e5a1fa60d7ac2e62852bda063db",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6670/pg6670.cover.medium.jpg"
+ },
+ "6688": {
+  "sha256": "3cedc168585a0ff4aea7cb64fb5149c38abd738db4701293321347431451a835",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6688/pg6688.cover.medium.jpg"
+ },
+ "671": {
+  "sha256": "82dba0f122d2313139ddae979eaa23c1f662dce1915b2e09a2763bc66eb799e8",
+  "url": "https://gutenberg.pglaf.org/cache/epub/671/pg671.cover.medium.jpg"
+ },
+ "6762": {
+  "sha256": "b5a96fdeff7c66b401c370443095c2e3341bce08a334f2bfd1955c6cb5893ad2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6762/pg6762.cover.medium.jpg"
+ },
+ "6763": {
+  "sha256": "2ceae94a35ac44a4d39d758b3630b3ac16b0f03b538492bed8a807d8b1533c71",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6763/pg6763.cover.medium.jpg"
+ },
+ "6851": {
+  "sha256": "479be56151aafcf861ca45cb0176ca14f6dad34d0db8356c9781c85ea0b236f9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6851/pg6851.cover.medium.jpg"
+ },
+ "6853": {
+  "sha256": "10b45c3c7b2be787737b66615ae63f5c1f5e6e5352346ede0c7785f2f1163cfb",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6853/pg6853.cover.medium.jpg"
+ },
+ "689": {
+  "sha256": "b27288b8667e1b8e68d4dbb7ae35493ac80bb6d02bd7c7c8b11ce63cb290307e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/689/pg689.cover.medium.jpg"
+ },
+ "6902": {
+  "sha256": "c16289b5ec8c36a90badddab7debafca56aaa0691595cf0204dcd8d360bd9e0b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6902/pg6902.cover.medium.jpg"
+ },
+ "6929": {
+  "sha256": "801f807b88c3ef41c3632a9126c8d1adebf126ed58cfc50425746058280e99e4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6929/pg6929.cover.medium.jpg"
+ },
+ "6936": {
+  "sha256": "fa9389478b921a5590194f0e6a452f62883f03980f4a7928851ff4cff24bd593",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6936/pg6936.cover.medium.jpg"
+ },
+ "6965": {
+  "sha256": "05880329611b253ea82904006f977f8ed9b8a315854795ff5c34ca87cea4dd83",
+  "url": "https://gutenberg.pglaf.org/cache/epub/6965/pg6965.cover.medium.jpg"
+ },
+ "6982": {
+  "sha256": "40cfdc6e79b30a89b47b3445bd4a5192978b756b5ff2eef2f47bcf90790666b7",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/6982/pg6982.cover.medium.jpg"
+ },
+ "7007": {
+  "sha256": "3829e2b8447b715dd449ddefe06349ce3038960a9588a37e9b8a8d9afea45d80",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7007/pg7007.cover.medium.jpg"
+ },
+ "703": {
+  "sha256": "16e5fa29cd86dcff793bc85cac7cae015ac6d75e8acc3bb686f1b0ba3626bb24",
+  "url": "https://gutenberg.pglaf.org/cache/epub/703/pg703.cover.medium.jpg"
+ },
+ "704": {
+  "sha256": "ca1ec7d93453fb01cd7b8022008092237ae53048401379d2ff921a28adb7f405",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/704/pg704.cover.medium.jpg"
+ },
+ "705": {
+  "sha256": "18f9e39e5c46efe66f22e2f0cb5105ff8d34fb2dc717c09d67c625ff3e8f9509",
+  "url": "https://gutenberg.pglaf.org/cache/epub/705/pg705.cover.medium.jpg"
+ },
+ "7057": {
+  "sha256": "612a47eda4ce41ea17bca680350c2c28c8372f9b9d0ff44020965e73083c7c7b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7057/pg7057.cover.medium.jpg"
+ },
+ "7079": {
+  "sha256": "83221b0f3bc480d01c02a77f56b66d7627bbe4f08a65ecea48e6bb716c7447ee",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7079/pg7079.cover.medium.jpg"
+ },
+ "7089": {
+  "sha256": "cbdf7046b76ac4de27f0e1e44fa8493d6058b8c1a365753ed09e2bc7f88cd7e4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7089/pg7089.cover.medium.jpg"
+ },
+ "711": {
+  "sha256": "9fcfedc0b1d071e54d4fdedbb172795e3bdf4f6f1c226b3f68cf6487e2334131",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/711/pg711.cover.medium.jpg"
+ },
+ "7114": {
+  "sha256": "a402bf5f29f21946344f1e172c3bb6568d958ea629deb7f3598b92a19b368c47",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7114/pg7114.cover.medium.jpg"
+ },
+ "7118": {
+  "sha256": "0e24a5eb1c384ebd14f24b80c6afc5bb7b529660c17ebef459f291b262fcf5ea",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7118/pg7118.cover.medium.jpg"
+ },
+ "712": {
+  "sha256": "1bb641536b2352287ba06742ca795d5c83905b3ef37cf6c86b1dd337d3250f44",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/712/pg712.cover.medium.jpg"
+ },
+ "7120": {
+  "sha256": "97df2f612c040ccb0592896bd6d8618f006cc6881ce2401f95a9589d754ae992",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7120/pg7120.cover.medium.jpg"
+ },
+ "7172": {
+  "sha256": "8b826062d8ba3bb324d1fab081a5cd72038d10b497eff3f3a2df2e25aae5ad9e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7172/pg7172.cover.medium.jpg"
+ },
+ "718": {
+  "sha256": "6549850fef084d329526d0fb26594ce738aec5e3fb31611f3374c4ec19cfcad4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/718/pg718.cover.medium.jpg"
+ },
+ "725": {
+  "sha256": "2415294a4d62c9752501ccaf1e7a27846549c897357d6a5fc427292747bc77ad",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/725/pg725.cover.medium.jpg"
+ },
+ "7275": {
+  "sha256": "d7b9d3afa18eb961489c0c976fd6e6fac69463ff17f2da6094a1b7a2e9362e3f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7275/pg7275.cover.medium.jpg"
+ },
+ "73": {
+  "sha256": "2ec1e4d7ca9168d2f339aef64b3df196f73b9b67fc85f06d590c63677baacd97",
+  "url": "https://gutenberg.pglaf.org/cache/epub/73/pg73.cover.medium.jpg"
+ },
+ "7304": {
+  "sha256": "041dc391cf5b1e1a366bf2c2bf952f4310eb25a530033f342883ddec5b54e31b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7304/pg7304.cover.medium.jpg"
+ },
+ "7344": {
+  "sha256": "6b19750ad8cea5119e129ee4b3ac8cbd901ba70636bee638607255aeba8cae39",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7344/pg7344.cover.medium.jpg"
+ },
+ "7355": {
+  "sha256": "8ed592e8f39e506c7a76f1fbd9e35af0f2d2747309078f907474e3e70e29d050",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7355/pg7355.cover.medium.jpg"
+ },
+ "7370": {
+  "sha256": "5b078671dc41ef44f37a1174d112acf26e7ec2231f3c492c46440eeeda9789aa",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7370/pg7370.cover.medium.jpg"
+ },
+ "74": {
+  "sha256": "4efccf2e91b412b4a7ff22a54f81143181b302f9f11838467c35d885957c547c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/74/pg74.cover.medium.jpg"
+ },
+ "7425": {
+  "sha256": "a0b0143262f7cb9cd47a278326a1965ddf4c4597e732f96bf82caaac068a5770",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7425/pg7425.cover.medium.jpg"
+ },
+ "7426": {
+  "sha256": "3dace1c9d92e29493ec78c1e6a1e625d4b00759c840d2ef55f9099fcfa4bccab",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7426/pg7426.cover.medium.jpg"
+ },
+ "7431": {
+  "sha256": "58f7fb947026e9dd26417b2dc5cd53d2e40de9bf03aa5bee5286a8573c243c4f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7431/pg7431.cover.medium.jpg"
+ },
+ "7433": {
+  "sha256": "47e38af4d16267024e1a79c4b399058aa063d78404cacb4039932cf010f194bc",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7433/pg7433.cover.medium.jpg"
+ },
+ "744": {
+  "sha256": "36353d59f83eae9d3a47f6aa34c239f8c1acb7d919597ac8aa36aa6b19198506",
+  "url": "https://gutenberg.pglaf.org/cache/epub/744/pg744.cover.medium.jpg"
+ },
+ "7450": {
+  "sha256": "f8ca37805b13f9adc0c28277f8da4db4b6720fdad793634dbd1b7380d01f9537",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7450/pg7450.cover.medium.jpg"
+ },
+ "7516": {
+  "sha256": "8f8220767b1fe6765e1f2ffa14823c5d57b2f4b647b888525d6642e2b2ee5034",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7516/pg7516.cover.medium.jpg"
+ },
+ "7517": {
+  "sha256": "9b92d494f1913dd742f3321479ea7ef73399103c5f4fac83c9903be1ffabe4ab",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7517/pg7517.cover.medium.jpg"
+ },
+ "753": {
+  "sha256": "7775d9d4630f2cd0a7d5765ae8147e57c7659f526d414bbc4b8f870ce7fe214a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/753/pg753.cover.medium.jpg"
+ },
+ "7549": {
+  "sha256": "eb1bd5d4328334353d668e64858f661d811c2955aa7082ecbe955455a79e28b3",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7549/pg7549.cover.medium.jpg"
+ },
+ "755": {
+  "sha256": "babcc89175a2011ec3d0f34316a01e661d91443c28cc26e9bbe9bfadf126cbfb",
+  "url": "https://gutenberg.pglaf.org/cache/epub/755/pg755.cover.medium.jpg"
+ },
+ "759": {
+  "sha256": "ca8d605e24932eef6a33fd82735e50438b8e38f09fcb544b56a76b31e67ab0cb",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/759/pg759.cover.medium.jpg"
+ },
+ "76": {
+  "sha256": "0f62ff0cb1c046c8fadd8ddb4262a79661f4e74bb7a17de779ad44232cc854d6",
+  "url": "https://gutenberg.pglaf.org/cache/epub/76/pg76.cover.medium.jpg"
+ },
+ "761": {
+  "sha256": "ecaeca1ce923d54e494baaec0ff82191ffb0c6fe1ece56b50202525372e707ea",
+  "url": "https://gutenberg.pglaf.org/cache/epub/761/pg761.cover.medium.jpg"
+ },
+ "768": {
+  "sha256": "b83ce68fc72eb32d83a946b586ab8411af22d54b5c10ecd25c197f7380d51b43",
+  "url": "https://gutenberg.pglaf.org/cache/epub/768/pg768.cover.medium.jpg"
+ },
+ "77": {
+  "sha256": "9641cf73bcf3c9d420f408a3f5ecdb628693b23b3b4d1e1ce88f1df5eb03798b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/77/pg77.cover.medium.jpg"
+ },
+ "773": {
+  "sha256": "735aa1919243eba084f5a7eefca6277827cb6fc98806fa32ded89b1503540301",
+  "url": "https://gutenberg.pglaf.org/cache/epub/773/pg773.cover.medium.jpg"
+ },
+ "775": {
+  "sha256": "f0f97173f01b65e1d55eefea6561e7596eec8778cff91afa34870a7f5c1b19bd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/775/pg775.cover.medium.jpg"
+ },
+ "7779": {
+  "sha256": "d6d22eba0db92ee1396239a455f7ba59a03cd2740eb9b8fad5ca6b790f2aeccf",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7779/pg7779.cover.medium.jpg"
+ },
+ "778": {
+  "sha256": "4bd8445abebc81315a0696aba6a9801186129c0252780a95dcbd088105c7754b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/778/pg778.cover.medium.jpg"
+ },
+ "7782": {
+  "sha256": "be5fecd00042e9f9e56720414a1d6e2dc6aa06d321f156ed63355e08b3ed40a2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7782/pg7782.cover.medium.jpg"
+ },
+ "7799": {
+  "sha256": "05f49b2f5ac15191a82b09d35492c61c1e1588a7f63449ff74a99d457593c24a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7799/pg7799.cover.medium.jpg"
+ },
+ "78": {
+  "sha256": "72c15182863f175e3207292e71df69dae18a6f7589e3656073e1986e4b887918",
+  "url": "https://gutenberg.pglaf.org/cache/epub/78/pg78.cover.medium.jpg"
+ },
+ "780": {
+  "sha256": "cb78f8733ad04c85859233d3339ccc5e4016415c4634ab92e2f2e8e5eca0ac9f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/780/pg780.cover.medium.jpg"
+ },
+ "7813": {
+  "sha256": "e3155b89f4447647d4fce5caccaa5bbd1cba881a2d3491a605f660996852cee8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7813/pg7813.cover.medium.jpg"
+ },
+ "782": {
+  "sha256": "673b8f552ea1044a3b83780166f0d1acf3a47ed94832d9be578b2817303c940b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/782/pg782.cover.medium.jpg"
+ },
+ "783": {
+  "sha256": "90568b756ee1c28a8d9d015084896360200604b90efa7a2b988837ed5236707f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/783/pg783.cover.medium.jpg"
+ },
+ "785": {
+  "sha256": "edf8dfddcddff07834632487ac82e20b89f473c4a738a7478bbbd4254eda9265",
+  "url": "https://gutenberg.pglaf.org/cache/epub/785/pg785.cover.medium.jpg"
+ },
+ "788": {
+  "sha256": "99b028994e4614b3810c3be9c0ae5812d5f0cfd465e0f4272368651ad3248f1f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/788/pg788.cover.medium.jpg"
+ },
+ "7889": {
+  "sha256": "0cfc1bf2aae94d77ca425e147cebc511f3b27c0a757fcffcb66a58fb0933dbac",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/7889/pg7889.cover.medium.jpg"
+ },
+ "790": {
+  "sha256": "503d1fc5f4c52ad12aa7ea2ad7dab01cf17790545315bb2ea8789ad594499010",
+  "url": "https://gutenberg.pglaf.org/cache/epub/790/pg790.cover.medium.jpg"
+ },
+ "791": {
+  "sha256": "da24bb3cfb2ec35159440c4d430e5e3209deded67195df9b730892d10395e933",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/791/pg791.cover.medium.jpg"
+ },
+ "7942": {
+  "sha256": "07666583c82a8e75bdc3dc0d09fba26d0b18def8e538d6a8d71f1fce85548ff2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7942/pg7942.cover.medium.jpg"
+ },
+ "7993": {
+  "sha256": "4c1f6beacfa1b1fb346715ae91296945279fe62fa56b9021da192011a159af1b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/7993/pg7993.cover.medium.jpg"
+ },
+ "805": {
+  "sha256": "1bf5eda37235ba579549b3a39ef29ef89a6526a4ffd97cab851ceaa23318dbc2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/805/pg805.cover.medium.jpg"
+ },
+ "807": {
+  "sha256": "c79febaf83e60a34f8f000710b63b40f4e81778168dfdf886468c08555cd9d03",
+  "url": "https://gutenberg.pglaf.org/cache/epub/807/pg807.cover.medium.jpg"
+ },
+ "809": {
+  "sha256": "0e4ffafea3f6c5dcd4ddcb34860cbcfaffbf64c4fc04e8223d7270d8a7cb2718",
+  "url": "https://gutenberg.pglaf.org/cache/epub/809/pg809.cover.medium.jpg"
+ },
+ "81": {
+  "sha256": "03111587620a346d788b4b3fbd9df01d61aece167b091573bc3e2eb159315e60",
+  "url": "https://gutenberg.pglaf.org/cache/epub/81/pg81.cover.medium.jpg"
+ },
+ "8117": {
+  "sha256": "db6da19087720ed25774fef4d7c7bcabc7bc0c993ed7a3a9da2bb9ec21380409",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8117/pg8117.cover.medium.jpg"
+ },
+ "8118": {
+  "sha256": "85113d0826edb0e563c8fcb29010592c16ce470aaede418f88589cd4301570f1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8118/pg8118.cover.medium.jpg"
+ },
+ "813": {
+  "sha256": "0ad716bdbefce33db59db3b0d12953975ef80dd292feafc4cffefe05173ba619",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/813/pg813.cover.medium.jpg"
+ },
+ "814": {
+  "sha256": "c5cdd1f716fee550c38d0c5e4b10303744125eff68f2eb09f9862ba4f033d46a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/814/pg814.cover.medium.jpg"
+ },
+ "8141": {
+  "sha256": "fae6129232f3c3fc4a3d988a80bcb088a12fa8f9be548e5395d05086dad3c411",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8141/pg8141.cover.medium.jpg"
+ },
+ "82": {
+  "sha256": "233a5037a5acd5dafe98e1958712056a267eb7f166e630be0b2aa3fedc6c2ab2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/82/pg82.cover.medium.jpg"
+ },
+ "820": {
+  "sha256": "305e09a5b1cf105e77cb801bff54a2a35e7af44dd676a79eef3cb4b23a55b427",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/820/pg820.cover.medium.jpg"
+ },
+ "8209": {
+  "sha256": "74af85973f15ec1c2867224466b5492d9bba0218f96bce57a681c912dfbc9026",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8209/pg8209.cover.medium.jpg"
+ },
+ "829": {
+  "sha256": "c11ad7f7d542850c55fd8206a503c2abd86b12cf848d81a982aeb8e00fe8681c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/829/pg829.cover.medium.jpg"
+ },
+ "83": {
+  "sha256": "ecd401dc544a1f5925f36dd631060e2688c800b9a2202fcb01fb62cba096132c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/83/pg83.cover.medium.jpg"
+ },
+ "832": {
+  "sha256": "352a3bd0d8ad7b2c68b2f220edcb0ffc0774dd4b7e74f0f46913f1ca35f5b738",
+  "url": "https://gutenberg.pglaf.org/cache/epub/832/pg832.cover.medium.jpg"
+ },
+ "834": {
+  "sha256": "fca460087b6d439f423da4539f6af357bf3e36702111e8a88da1cc5f5a0caec3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/834/pg834.cover.medium.jpg"
+ },
+ "838": {
+  "sha256": "97f7bfd0e9adfd29889565ae9fe2c3debcb7af89d3acfbc899561d80f7a91562",
+  "url": "https://gutenberg.pglaf.org/cache/epub/838/pg838.cover.medium.jpg"
+ },
+ "8388": {
+  "sha256": "ff642e5d0b611aa863dd0c84565b7672174796ea772b6582f4b47383504eb7d4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8388/pg8388.cover.medium.jpg"
+ },
+ "839": {
+  "sha256": "b10d007ce3513ef3cef012b3bf0186a17e269cb0e02f8d9049c5fa7ca5336b36",
+  "url": "https://gutenberg.pglaf.org/cache/epub/839/pg839.cover.medium.jpg"
+ },
+ "84": {
+  "sha256": "b19e1fc08fc4e6f92507b8d685dff4514286c2764979b2e79ac4dcb1e266a195",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/84/pg84.cover.medium.jpg"
+ },
+ "843": {
+  "sha256": "f89ea29c52a6b60df8007c6755b726ef89784be1effd7c2816a36e8d865acaf2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/843/pg843.cover.medium.jpg"
+ },
+ "8438": {
+  "sha256": "e7f6b99f1a3e6bce378b89c88333242c966a8411b555388ab61b314a3bf62ac0",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8438/pg8438.cover.medium.jpg"
+ },
+ "8456": {
+  "sha256": "f03e597b44972262ccd931dc1db4da52c6e9d22fc530ac33d203c0324de7fef2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8456/pg8456.cover.medium.jpg"
+ },
+ "848": {
+  "sha256": "c0013a8e88f2505da5a0ee542a24803ddf281bb6c818e26a9c5a2e90a9db251e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/848/pg848.cover.medium.jpg"
+ },
+ "8486": {
+  "sha256": "44f22d8b3de9b772cebad86aee4c31ecab785103bdad6424fe2794f4e3abc680",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8486/pg8486.cover.medium.jpg"
+ },
+ "85": {
+  "sha256": "6c3c7db45e49d562652d8b19f55a7727831ee59c5560cdf788e464e92b3114e2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/85/pg85.cover.medium.jpg"
+ },
+ "8525": {
+  "sha256": "203ca88b089853553ed87caa8af18e9feca75afece6eb55bf75c501d3cb275ac",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8525/pg8525.cover.medium.jpg"
+ },
+ "854": {
+  "sha256": "8649f29a9bf3a568606021a1f371e3f5ed3161f6ed8211439a0d829a760f0f84",
+  "url": "https://gutenberg.pglaf.org/cache/epub/854/pg854.cover.medium.jpg"
+ },
+ "855": {
+  "sha256": "14be04b953361bb10aa1d68f4b4cbdc7e9fd2a1bbd7b998d178ca4610804897a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/855/pg855.cover.medium.jpg"
+ },
+ "856": {
+  "sha256": "d494b28d081b4f98d41faa12b49843a5c7196a984ea47f215ef36c480ea7774b",
+  "url": "https://gutenberg.pglaf.org/cache/epub/856/pg856.cover.medium.jpg"
+ },
+ "857": {
+  "sha256": "6ef137d0cc52691b6e084f8374c170f5aabfddd7a93df14a63668aae16c2b176",
+  "url": "https://gutenberg.pglaf.org/cache/epub/857/pg857.cover.medium.jpg"
+ },
+ "8571": {
+  "sha256": "6d1e6c43dfc9044f5aa52caee7220e53c7228b0ed3c315c9cfcf2bc7bdd74e1c",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8571/pg8571.cover.medium.jpg"
+ },
+ "8574": {
+  "sha256": "fe7b52be208d96e3c3d89efd77d0332c6fd59cf5ea82ad2d2ed7f1d63a3f77ac",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8574/pg8574.cover.medium.jpg"
+ },
+ "858": {
+  "sha256": "4d7b70ecc7b652ef51bc35d708e7034adb317628bea159f297599531d657606a",
+  "url": "https://gutenberg.pglaf.org/cache/epub/858/pg858.cover.medium.jpg"
+ },
+ "8590": {
+  "sha256": "5c7cb44af69474b08687916f7fc624ece3ea785fff88f96c918d6261f9f324e1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8590/pg8590.cover.medium.jpg"
+ },
+ "8597": {
+  "sha256": "27053312ffe46a61a1a9965a9c60c993ed7df85db192aab396ad2a5f9121b4f9",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8597/pg8597.cover.medium.jpg"
+ },
+ "86": {
+  "sha256": "51c8e0a6d9247b9327d3cadab8f59148851a192a7482076e57801d1ed1e5c4ce",
+  "url": "https://gutenberg.pglaf.org/cache/epub/86/pg86.cover.medium.jpg"
+ },
+ "860": {
+  "sha256": "7a9e52930cf312398eff9c90131a04230d2d8419d375c858f18a84ca6fc49388",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/860/pg860.cover.medium.jpg"
+ },
+ "8601": {
+  "sha256": "d5f4c82e21fa578d81de0f8634634e2f94e4550cb3cf07c0a22b1a8149f9fb85",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8601/pg8601.cover.medium.jpg"
+ },
+ "863": {
+  "sha256": "fd9bcf3064345ad6facabc76b73d0923f692f590d41b8ba4321b865b245d8fd3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/863/pg863.cover.medium.jpg"
+ },
+ "868": {
+  "sha256": "bf57de03d3b65febce06a2e73ae5d47f1530b55104447319325b1c17448579f0",
+  "url": "https://gutenberg.pglaf.org/cache/epub/868/pg868.cover.medium.jpg"
+ },
+ "8696": {
+  "sha256": "be91e07f483597258286169c8f53b81b70cb62881a053ef1a31c6a8cfc594eb4",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8696/pg8696.cover.medium.jpg"
+ },
+ "873": {
+  "sha256": "b7c35f22cc5e536015c1ef7fb2b8ccc11d6ba0e879d3aa43ad24d4c161b15ad7",
+  "url": "https://gutenberg.pglaf.org/cache/epub/873/pg873.cover.medium.jpg"
+ },
+ "8736": {
+  "sha256": "f0c32bb41adb73e8b6395fe65469ef6b31c94d15b027d11f73ffa201fd649b10",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8736/pg8736.cover.medium.jpg"
+ },
+ "875": {
+  "sha256": "d9f3e28c07932f7659ee4e5242a8617507ca7612f0f3b0ac357978fd6553ff08",
+  "url": "https://gutenberg.pglaf.org/cache/epub/875/pg875.cover.medium.jpg"
+ },
+ "877": {
+  "sha256": "c8722d628698d02ab4f204f6920a628bf2473f9bbf40bad888e863262e49aabb",
+  "url": "https://gutenberg.pglaf.org/cache/epub/877/pg877.cover.medium.jpg"
+ },
+ "8789": {
+  "sha256": "c32ba917ac375139ee64f1d7f78b37bd8e02890be697c6405369ed937aef6bf5",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8789/pg8789.cover.medium.jpg"
+ },
+ "880": {
+  "sha256": "1e1788f83aa665b30d89eb29b3487e5f5b2b82be744752fdcd47ceec9f38337f",
+  "url": "https://gutenberg.pglaf.org/cache/epub/880/pg880.cover.medium.jpg"
+ },
+ "8801": {
+  "sha256": "e98ee6dfaffc8fe06329dfc4450d83fb478e2cf157d6c393310e2a89d3a8b9be",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8801/pg8801.cover.medium.jpg"
+ },
+ "881": {
+  "sha256": "f6fe29c755875cd2dc92be61714cb4810a1af3125322ad7bbd92d34786413906",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/881/pg881.cover.medium.jpg"
+ },
+ "885": {
+  "sha256": "c9361e1d488ac36151d59c07e5d167d43753ca2d9138d9f632242f0c16352c13",
+  "url": "https://gutenberg.pglaf.org/cache/epub/885/pg885.cover.medium.jpg"
+ },
+ "886": {
+  "sha256": "54d9ac55f769162f71e34048d96aa73019822e133a3e6ac6643d0cc00d9e6ea8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/886/pg886.cover.medium.jpg"
+ },
+ "887": {
+  "sha256": "536b77c11fba5557a755a787e22cea5fc5b55986b63974d22a270b872a672b25",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/887/pg887.cover.medium.jpg"
+ },
+ "8871": {
+  "sha256": "1809421035d07c3a75e7a67bbcd5569dc96c4db03737550b2222e1c8170d3419",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8871/pg8871.cover.medium.jpg"
+ },
+ "8887": {
+  "sha256": "789ef0a670a49fb64c6167c682234336c42aa0b89d84138dad42cb9717d77655",
+  "url": "https://gutenberg.pglaf.org/cache/epub/8887/pg8887.cover.medium.jpg"
+ },
+ "8893": {
+  "sha256": "8660564f0b2255c7bb5091231494451a3afb883fe3c4e00ddd01569fd71a05b6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8893/pg8893.cover.medium.jpg"
+ },
+ "8935": {
+  "sha256": "02a20c6d0c0b839dbdd59a3a7bb1b30b1e3ce4efc9e7f2e5a268cd8f6fa2ecbd",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/8935/pg8935.cover.medium.jpg"
+ },
+ "90": {
+  "sha256": "adc7e369550fbb2394df2c7f1bc2710698a9939a34241009f256d8738858bdad",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/90/pg90.cover.medium.jpg"
+ },
+ "902": {
+  "sha256": "97c02bdb47f473c97df169f4aac9d249aec9fea0895ee880f2990273719fe32f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/902/pg902.cover.medium.jpg"
+ },
+ "904": {
+  "sha256": "eda28fe2e3d84adb6894ca65a11829df3d83a82e20bb526f508416570fead5af",
+  "url": "https://gutenberg.pglaf.org/cache/epub/904/pg904.cover.medium.jpg"
+ },
+ "909": {
+  "sha256": "35475d9b4cc3b347ecc96639eaffa998256e35292084339b75b7994ee1c0bd5f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/909/pg909.cover.medium.jpg"
+ },
+ "91": {
+  "sha256": "aed3b58b223e229376b75b02c25ec9941446898dfc71e3578313db644c3e4f69",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/91/pg91.cover.medium.jpg"
+ },
+ "910": {
+  "sha256": "3f3cd18ac4225b94c0921c5ff14c4fd22a7966d528682a57787a1cb481f77c35",
+  "url": "https://gutenberg.pglaf.org/cache/epub/910/pg910.cover.medium.jpg"
+ },
+ "913": {
+  "sha256": "8f9a563b53ed500954ff42bbdbfc409b70bb17a05240ac21a22f958f80476654",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/913/pg913.cover.medium.jpg"
+ },
+ "9161": {
+  "sha256": "7c83f56ac2fea55a0a52261552b4837a07ef9420f050170b843990cf33c46202",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9161/pg9161.cover.medium.jpg"
+ },
+ "9162": {
+  "sha256": "136627cd1972c9431129a48104dacf7dd735f6247d96c9b243e3b0417df98939",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9162/pg9162.cover.medium.jpg"
+ },
+ "917": {
+  "sha256": "cb1e853310c79b1832d3f7cdea6c542c2bbbd135e4d74bf55e46f202d5ffc9ea",
+  "url": "https://gutenberg.pglaf.org/cache/epub/917/pg917.cover.medium.jpg"
+ },
+ "9176": {
+  "sha256": "b371e0221b291127d1d61e4e736bac3b6ca293ce9c4cc2529e4a35d66efb9910",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9176/pg9176.cover.medium.jpg"
+ },
+ "923": {
+  "sha256": "d068ecce6e89448b068c57903170a6f5fd511869127923d951979c0470b64b48",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/923/pg923.cover.medium.jpg"
+ },
+ "9236": {
+  "sha256": "83102863c2cd1642f912c6cf76ddeed2c5ac7a916a7852e76dccfe2da1ade3b1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9236/pg9236.cover.medium.jpg"
+ },
+ "9238": {
+  "sha256": "f618383fe674295c4f9caa64022b79cd5dc022d71a2bfd57a96a44cbcd9a7b82",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9238/pg9238.cover.medium.jpg"
+ },
+ "9239": {
+  "sha256": "d5e2beb63d3a195c4732b34ac9e0474d6d8b0c29b643dc38eb84f347619cdd42",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9239/pg9239.cover.medium.jpg"
+ },
+ "924": {
+  "sha256": "0a1d7e68e675d45bbd5503b212ac3c5b44e4e30f456f16a501a51582e42cfbff",
+  "url": "https://gutenberg.pglaf.org/cache/epub/924/pg924.cover.medium.jpg"
+ },
+ "9240": {
+  "sha256": "7c5895d26ea925737d81d4c8bc24777aca9ab7666063942b935ec31030d7f4a8",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9240/pg9240.cover.medium.jpg"
+ },
+ "9241": {
+  "sha256": "0a5c554433c5c9ae76cb1cf63d1c4fc41cfccd32f934e2fe2f05829adf9d0360",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9241/pg9241.cover.medium.jpg"
+ },
+ "9243": {
+  "sha256": "e1eb22a3f7462c69bfbac7c366e5fb41c520737c9a87841192d6a570130d6a4f",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9243/pg9243.cover.medium.jpg"
+ },
+ "9244": {
+  "sha256": "7d2b9d5e51d2939d8638f7632fb8abb5563cd685a88d34b3419fa8e47293d9a7",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9244/pg9244.cover.medium.jpg"
+ },
+ "93": {
+  "sha256": "2df788e10f8ded4c862d8c12548784716d16fe4fa9cdec84d701db78c321ef85",
+  "url": "https://gutenberg.pglaf.org/cache/epub/93/pg93.cover.medium.jpg"
+ },
+ "932": {
+  "sha256": "f2ea56442a5d9b8cd5f123aaf5f143c7078daab59d2e725f8848a9f26c6244c3",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/932/pg932.cover.medium.jpg"
+ },
+ "938": {
+  "sha256": "8daed5d3dfba72f075454d2f32da106aaffd7b3a35336e1d97d39cc98d591f20",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/938/pg938.cover.medium.jpg"
+ },
+ "939": {
+  "sha256": "dac4158678b6a560500515c041f134baa5a22994e90233cd015fac7ad76eb59a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/939/pg939.cover.medium.jpg"
+ },
+ "94": {
+  "sha256": "2fb95b7a9bb7ea6384f7465351a59fe1834a20e643003cca26870c5834f72b77",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/94/pg94.cover.medium.jpg"
+ },
+ "941": {
+  "sha256": "cf4794e96fe3889545729c47f53eec0f00850d7299ce4f8fef97d0d5686dd810",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/941/pg941.cover.medium.jpg"
+ },
+ "943": {
+  "sha256": "8190259d665224c85b20877acab245ab6222b723f4ee3a56d7b6e41772678b3c",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/943/pg943.cover.medium.jpg"
+ },
+ "944": {
+  "sha256": "9eadcd011ed14a81ed55e23b24e98db1e5123ef6aa67074ae2526689fa40ce09",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/944/pg944.cover.medium.jpg"
+ },
+ "9465": {
+  "sha256": "ff0a422caf5ec21666d69b75339960d5f9f5fd6719bf5768d894f16d7ed7d710",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9465/pg9465.cover.medium.jpg"
+ },
+ "947": {
+  "sha256": "4993732803e26ed7a8aca18bee804f48985d2738c1ba6426cef6edd739701b4e",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/947/pg947.cover.medium.jpg"
+ },
+ "9487": {
+  "sha256": "6095c09f22957e5cb6a771e283e9891c0b16df77afff7ad24cb672daaea9a6e1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9487/pg9487.cover.medium.jpg"
+ },
+ "95": {
+  "sha256": "1f6db6e21af89da00d0e30622b5ca34edca08cccacbb177d2b566e3f9a19ddec",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/95/pg95.cover.medium.jpg"
+ },
+ "956": {
+  "sha256": "94cde7bc6613d8230fa0d5239ae78588bd387b8810dabb01742f8ef592045e18",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/956/pg956.cover.medium.jpg"
+ },
+ "957": {
+  "sha256": "b05eb96aa731e86fa58081ab7126af7732b44c09e6db51fe2af42d8ce2af2d38",
+  "url": "https://gutenberg.pglaf.org/cache/epub/957/pg957.cover.medium.jpg"
+ },
+ "958": {
+  "sha256": "d766b92bb69fa5dbc9a6955d80fc48baa3dec47d46ecde4459ccdd1adcca3cc6",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/958/pg958.cover.medium.jpg"
+ },
+ "961": {
+  "sha256": "baa6252d76cccb51abc3ca1a5a380b8e0896f2eab49365ef740ad89a2abda2a2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/961/pg961.cover.medium.jpg"
+ },
+ "9615": {
+  "sha256": "59876be1558dec67d509097b8a6397a763f3d5f75d07dcc745ef446bc73938d2",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9615/pg9615.cover.medium.jpg"
+ },
+ "9617": {
+  "sha256": "edefdea8a99bef18431a82f355a9f62be9c17bb9190f9657b171a311aaee0c42",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9617/pg9617.cover.medium.jpg"
+ },
+ "9618": {
+  "sha256": "eacdba03cf9a26bcd015ddbba39dd3683c3d0337773f060f2d0fadc1513c147a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9618/pg9618.cover.medium.jpg"
+ },
+ "965": {
+  "sha256": "13d78d6c053263c13c5786c4cfe5ea9682137a0c4fafa52f7359b1ec51b59c7a",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/965/pg965.cover.medium.jpg"
+ },
+ "966": {
+  "sha256": "02bc43f8a007d1e736471b3a815e73224f396a4db69f45b0493770b771ff7be2",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/966/pg966.cover.medium.jpg"
+ },
+ "9662": {
+  "sha256": "320018d32f76be6dac4fecf58507d4f8392c3bd0160722de756357dc9b3af355",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9662/pg9662.cover.medium.jpg"
+ },
+ "968": {
+  "sha256": "213d6b2019dd4082f40977c7c5d65fe8916bd274fc4b3d22f89f5b2822b353d4",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/968/pg968.cover.medium.jpg"
+ },
+ "9792": {
+  "sha256": "def38881b5fb6d204d67e06bf5fdeb211067ede9134bf4b099a6405abb3ede6b",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/9792/pg9792.cover.medium.jpg"
+ },
+ "980": {
+  "sha256": "a633cffec9c8fda7c5a77af5379a962918fbbf55bc45e2232f15645f7abeddb1",
+  "url": "https://gutenberg.pglaf.org/cache/epub/980/pg980.cover.medium.jpg"
+ },
+ "9846": {
+  "sha256": "26d06c214853d354a33d2bc72fdd3ce1238c271ed3f273c7be62e46da05f56ee",
+  "url": "https://gutenberg.pglaf.org/cache/epub/9846/pg9846.cover.medium.jpg"
+ },
+ "996": {
+  "sha256": "fd48a53cf53a22f9c6f86dcb9ca6242abed79a7bd133b9e991462b51ce062ee1",
+  "url": "https://mirror.cs.odu.edu/gutenberg-epub/996/pg996.cover.medium.jpg"
+ }
+}

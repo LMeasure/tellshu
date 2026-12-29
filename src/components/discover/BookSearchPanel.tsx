@@ -15,24 +15,13 @@ import {
 } from '@/domain/discover/search'
 import { isBookShelved, shelveDiscoveredBook } from '@/domain/learning'
 
-/**
- * 找书面板（Discover 页第 4 Tab，M4 之后接入）
- * ------------------------------------------------------------------
- * 产品行为口径：
- *   - 入口：语义 query 输入框（中英皆可，上限 500 字符 = 服务端口径），
- *     空 query 按钮禁用、回车不触发——本地拦截，不发请求。
- *   - 加载：Loader2 + 「正在检索 30 本公版书…」；进行中新请求顶掉旧请求
- *     （AbortController），按钮禁用防重复提交。
- *   - 空结果：EmptyState 建议换说法（当前 46,563 个章节块在库，
- *     结构上不易为空，但契约允许 results=[]，如实处理不伪造）。
- *   - 错误：ErrorState + 重试按钮；按失败分类给文案——
- *     unavailable（服务未启动）/ timeout（超时）/ bad_request（参数），
- *     5xx 由域层自动重试（最多 3 次尝试），到这里已是重试后仍失败。
- *   - 离线：OfflineNotice 提示需联网；按 lib/offline 口径，onLine
- *     只决定文案、不拦截请求（请求照发，失败自然走错误态）。
- *   - 无书籍详情页：卡片仍不可跳转（不造路由）。唯一动作是「入架」，
- *     把发现书快照写入本地书架；正文不在本地，成功 toast 写明待接入。
- */
+/** 书名、作者和分类在本地查询。仅用户明确按情节搜索时调用检索接口。 */
+type SearchProps = {
+  catalog?: { value:string; open:()=>void; change:(text:string)=>void }
+  initialPlot?: string
+  actions?: React.ReactNode
+  onCancel?: ()=>void
+}
 
 type Phase =
   | { kind: 'idle' }
@@ -48,7 +37,7 @@ function errorMessage(error: BookSearchError): { message: string; retryable: boo
   switch (error.kind) {
     case 'unavailable':
       return {
-        message: '检索服务未启动。本地联调需先启动检索 API（api/ 目录 uvicorn 8000）。',
+        message: '检索服务未启动，暂时无法按情节找书。',
         retryable: true,
       }
     case 'timeout':
@@ -64,10 +53,9 @@ function errorMessage(error: BookSearchError): { message: string; retryable: boo
   }
 }
 
-export function BookSearchPanel() {
-  const [text, setText] = useState('')
-  /** 已提交并触发的 query（空 = 还没搜过；与输入框文本解耦，便于重试） */
-  const [submitted, setSubmitted] = useState('')
+export function BookSearchPanel({catalog, initialPlot='', actions, onCancel}: SearchProps = {}) {
+  const [text, setText] = useState(initialPlot)
+  const [submitted, setSubmitted] = useState(initialPlot.trim())
   /** 重试次数：点「重试」时自增，变化即重新触发检索（setSubmitted 同值不触发） */
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' })
@@ -168,43 +156,44 @@ export function BookSearchPanel() {
   }
 
   const loading = phase.kind === 'loading'
-
+  const bar = <div className="shelf-heading" role="search" aria-label="找书">
+    <label className="shelf-search">
+      <SearchIcon size={18} aria-hidden/>
+      <input type="search" maxLength={500} enterKeyHint="search"
+        aria-label={catalog?'搜索书目':'按情节找书'}
+        placeholder={catalog?'找书 · 书名、作者或书号':'描述情节，如为爱复仇的贵族青年'}
+        value={catalog ? catalog.value : text}
+        onFocus={catalog?.open}
+        onChange={e=>catalog ? catalog.change(e.target.value) : setText(e.target.value)}
+        onKeyDown={e=>{
+          if(e.nativeEvent.isComposing || e.keyCode===229)return
+          if(e.key==='Enter'){
+            e.preventDefault()
+            if(!catalog)submit()
+            e.currentTarget.blur()
+          }
+          if(e.key==='Escape'&&!e.currentTarget.value){
+            e.currentTarget.blur()
+            onCancel?.()
+          }
+        }}/>
+    </label>
+    {!catalog && <button type="button" onClick={submit} disabled={!text.trim()||loading}>
+      {loading && <Loader2 className="h-4 w-4 animate-spin"/>}搜索
+    </button>}
+    {actions}
+  </div>
+  if(catalog)return bar
   return (
     <div className="space-y-3">
-      {offline && (
-        <OfflineNotice>找书需要联网检索（{BOOKS_HINT}在服务端）。恢复联网后再试。</OfflineNotice>
-      )}
-
-      <div className="flex gap-2">
-        <input
-          className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
-          placeholder="用一句话描述想找的情节，如：为爱复仇的贵族青年"
-          value={text}
-          maxLength={500}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') submit()
-          }}
-        />
-        <Button onClick={submit} disabled={text.trim() === '' || loading} className="shrink-0">
-          {loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <SearchIcon className="h-4 w-4" />
-          )}
-          搜索
-        </Button>
-      </div>
-
-      <p className="text-xs text-muted-foreground">
-        中文或英文描述均可，在{BOOKS_HINT}里做语义检索（来自 Project Gutenberg 公版库）。
-      </p>
+      {bar}
+      {offline && <OfflineNotice>按情节找书需要联网，书目和筛选仍可使用。</OfflineNotice>}
 
       {phase.kind === 'idle' ? (
         <EmptyState
           icon={BookOpen}
           title="描述情节，找一本想读的书"
-          description="例如「沙漠岛屿上的沉船求生」「两大家族的世仇爱情」。检索按语义匹配，不必精确说出书名。"
+          description="输入中文或英文情节，在 30 本公版英文原著中查找。"
         />
       ) : phase.kind === 'loading' ? (
         <div className="flex items-center gap-2 p-4 text-sm text-muted-foreground">
