@@ -8,6 +8,8 @@ export default {
     if (!match || !allowed.has(Number(match[1]))) return new Response(null,{status:404})
     if (request.method !== 'GET') return new Response(null,{status:405})
     const id = match[1]
+    // Older clients still use the original text endpoint.
+    if (id === '23950') return env.ASSETS.fetch(new URL('/classics/23950.txt',url).href)
     const path = id+'/pg'+id+'.txt'
     const dir = (id.slice(0,-1).split('').join('/') || '0')+'/'+id+'/'+id
     const sources = [

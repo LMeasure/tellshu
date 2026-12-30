@@ -170,9 +170,14 @@ export function Bookshelf() {
   const firstPinned = selectedDocs()[0]?.pinned_at !== undefined
   const allPinned = selectedDocs().length > 0 && selectedDocs().every((d) => d.pinned_at !== undefined)
 
-  if (shelf === null) {
-    return <div className="p-3 text-sm text-muted-foreground">加载中…</div>
-  }
+  if (!shelf) return null
+  if (!shelf.length) return (
+    <div className="home-book-actions">
+      <button onClick={() => navigate('/discover')}><BookOpen size={18}/>去书城</button>
+      <button onClick={() => navigate('/import?tab=book')}><Import size={18}/>导入书籍</button>
+      {toast && <div role="status" className="book-toast">{toast}</div>}
+    </div>
+  )
 
   const pages = Math.ceil(shelf.length / shelfPageSize)
   const page = Math.max(0, Math.min(requestedPage, pages - 1))
@@ -206,12 +211,10 @@ export function Bookshelf() {
               <BookOpen className="h-5 w-5 text-primary" /> 书架
             </div>
             {pager}
-            {shelf.length > 0 && (
-              <button className="flex items-center gap-1 text-xs text-muted-foreground"
+            <button className="flex items-center gap-1 text-xs text-muted-foreground"
                 onClick={() => navigate('/import?tab=book')}>
-                <Import className="h-4 w-4" /> 导入
-              </button>
-            )}
+              <Import className="h-4 w-4" /> 导入
+            </button>
           </>
         )}
       </div>
@@ -236,15 +239,7 @@ export function Bookshelf() {
         </div>
       )}
 
-      <TreeShelf>
-        {shelf.length === 0 && (
-          <div className="empty-branch">
-            <button type="button" onClick={() => navigate('/discover')}>去书城</button>
-            <button type="button" onClick={() => navigate('/import?tab=book')}>
-              <Import size={16} /> 导入第一本书
-            </button>
-          </div>
-        )}
+      <TreeShelf count={visible.length}>
         {visible.map((b) => {
           const isSelected = selected.has(b.id)
           const discovered = isDiscoveredBook(b) && !b.content.trim()

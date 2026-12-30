@@ -25,8 +25,8 @@ async function run(){
         await assertTreeShelf(page,{fit:true})
       }
       await page.goto(url)
-      await home.locator('.empty-branch button').first().waitFor()
-      await check(0)
+      await page.locator('.home-book-actions').waitFor()
+      assert.equal(await page.locator('.tree-shelf').count(),0)
       // Use a real locally-opened book as an owner-scoped template in this disposable context.
       await page.goto(url+'discover?tab=classics')
       await page.locator('#cover-201').click()
@@ -72,6 +72,30 @@ async function run(){
       assert.equal(await book.getAttribute('aria-pressed'),'true')
       await home.getByText('退出管理').click()
       await check(1)
+      for(const count of [7,4,3,2,1,0]){
+        await page.evaluate(async n=>{
+          const db=await new Promise(resolve=>{
+            const r=indexedDB.open('shushu-learn')
+            r.onsuccess=()=>resolve(r.result)
+          })
+          await new Promise((resolve,reject)=>{
+            const tx=db.transaction('readings','readwrite'),store=tx.objectStore('readings')
+            tx.oncomplete=resolve
+            tx.onabort=reject
+            const req=store.getAll()
+            req.onsuccess=()=>req.result.forEach((doc,i)=>store.put({...doc,on_shelf:i<n}))
+          })
+          db.close()
+        },count)
+        await page.reload()
+        if(count){
+          await home.waitFor()
+          await check(count)
+        }else{
+          await page.locator('.home-book-actions').waitFor()
+          assert.equal(await page.locator('.tree-shelf').count(),0)
+        }
+      }
       await page.close()
       console.log('PASS',width,'empty, 12 + 1, complete branches, page turns and cross-page selection')
     }
