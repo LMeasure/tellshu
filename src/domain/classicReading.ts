@@ -124,7 +124,8 @@ export function prepareLibraryText(id:number,raw:string) {
   const end=/^\*{3}\s*END OF (?:THIS|THE) PROJECT GUTENBERG.*$/im.exec(text)
   const header=text.slice(0,start?.index ?? 0)
   if(!start || !end || end.index<=start.index ||
-    !new RegExp('(?:#|ebooks/)0*'+id+'\\b','i').test(header) ||
+    !(new RegExp('(?:#|ebooks/)0*'+id+'\\b','i').test(header) ||
+      new RegExp('EBOOK +'+id+' +[*]{3}$','i').test(start[0])) ||
     /copyrighted project gutenberg|permission of the copyright holder/i.test(header))
     throw Error('无法核对版本')
   const body=text.slice(start.index+start[0].length,end.index).trim()
