@@ -43,7 +43,7 @@ export function AppShell({
   useKeyboardInset()
   const isDesktop = useIsDesktop()
   const {pathname, search} = useLocation()
-  const inBookstore = pathname === '/discover' && ['classics','books'].includes(new URLSearchParams(search).get('tab') ?? '')
+  const inBookstore = pathname === '/discover' && !['courses','bank','notes'].includes(new URLSearchParams(search).get('tab') ?? '')
   const hasShelf = inBookstore || pathname === '/'
 
   // 桌面档：侧栏 + 顶栏 + 内容区；整体锁高，仅主内容区独立滚动（避免双滚动条）
@@ -71,7 +71,6 @@ export function AppShell({
     <div className="app-frame flex min-h-screen flex-col" data-bookshelf={inBookstore || undefined} data-shelf-scroll={hasShelf || undefined}>
       <main className="safe-top flex-1 overflow-y-auto">
         {children}
-        {hasShelf && <SyncIndicator inline />}
       </main>
       {/* 底部停靠组：safe-bottom 收敛在容器（无搜索区的页面 Tab 栏也不露安全区）；
           顺序经用户定稿：搜索框在上、Tab 栏在下 */}

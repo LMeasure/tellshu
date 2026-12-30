@@ -1,3 +1,4 @@
+import { SyncIndicator } from '@/components/sync/SyncIndicator'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Compass, Layers, NotebookPen } from 'lucide-react'
@@ -28,9 +29,9 @@ export function Discover() {
   const [params,setParams] = useSearchParams()
   const requested=params.get('tab') || ''
   // 兼容原找书链接，统一由书城打开情节检索。
-  const tab=requested==='books' ? 'classics' : ['bank','classics','notes'].includes(requested) ? requested : 'courses'
+  const tab=['courses','bank','notes'].includes(requested) ? requested : 'classics'
   function setTab(next:string){
-    if(next!==tab)setParams(next==='courses'?{}:{tab:next},{replace:true})
+    if(next!==tab)setParams(next==='classics'?{}:{tab:next},{replace:true})
   }
   const [courses, setCourses] = useState<ContentCourse[] | null>(null)
   const [themes, setThemes] = useState<LinguaTheme[] | null>(null)
@@ -47,12 +48,13 @@ export function Discover() {
   }, [tab])
 
   return (
-    <div className="px-4 py-4">
+    <div className={tab==='classics'?'store-page':'px-4 py-4'}>
+      <div className={tab==='classics'?'store-nav':undefined}>
       <Tabs
         items={[
+          { key: 'classics', label: '书城' },
           { key: 'courses', label: '课程' },
           { key: 'bank', label: '词库' },
-          { key: 'classics', label: '书城' },
           { key: 'notes', label: '笔记' },
         ]}
         active={tab}
@@ -60,6 +62,8 @@ export function Discover() {
         className={tab==='classics'?'mb-4 classic-tabs':'mb-4'}
       />
 
+      {tab==='classics' && <div className="shelf-sync"><SyncIndicator inline/></div>}
+      </div>
       {tab === 'courses' ? (
         <>
           <div className="mb-3 flex gap-2 overflow-x-auto no-scrollbar">

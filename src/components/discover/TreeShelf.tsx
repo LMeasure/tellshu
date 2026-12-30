@@ -14,7 +14,14 @@ export function ShelfPager({ page, pages, onChange }: PagerProps) {
       <button type="button" disabled={page === 0} onClick={() => onChange(page - 1)}>
         <ChevronLeft size={18} aria-hidden /><span className="sr-only">上一页</span>
       </button>
-      <span aria-live="polite">{page + 1} / {pages}</span>
+      <span aria-live="polite">{pages>15 ? <input key={page} aria-label="跳到指定页" inputMode="numeric"
+        defaultValue={page+1} onFocus={e=>e.currentTarget.select()}
+        onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}}
+        onBlur={e=>{
+          const n=Number(e.currentTarget.value)
+          if(Number.isInteger(n)&&n>0&&n<=pages)onChange(n-1)
+          else e.currentTarget.value=String(page+1)
+        }}/> : page+1} / {pages}</span>
       <button type="button" disabled={page + 1 >= pages} onClick={() => onChange(page + 1)}>
         <span className="sr-only">下一页</span><ChevronRight size={18} aria-hidden />
       </button>

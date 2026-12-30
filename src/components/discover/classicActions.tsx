@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ImageOff } from 'lucide-react'
 import { guideFor, startClassic, type Classic } from '@/domain/classicReading'
-import books from '@/data/classics.json'
+import ids from '../../../library-ids.json'
 
 export const originalPage = (id:number) => 'https://www.gutenberg.org/ebooks/' + id
 export const detailPath = (id:number) => '/discover/classics/' + id
 const savedKey = 'shushu.classics.wishlist.1'
-const catalog = new Set(books.map(b=>b.id))
+const catalog = new Set(ids)
 let sessionSaved: number[] | undefined
 
 function readSaved(): number[] {
@@ -54,10 +53,6 @@ export function useOpenClassic() {
   useEffect(()=>()=>{active.current=null},[])
   async function read(book:Classic) {
     if(active.current===book.id)return
-    if(!guideFor(book.id)?.words){
-      window.location.assign(originalPage(book.id))
-      return
-    }
     active.current=book.id
     setPending(book.id)
     setFailed(null)
@@ -78,18 +73,17 @@ export function useOpenClassic() {
 
 export function LoadError({book,onRead,onDismiss}:{book:Classic;onRead:()=>void;onDismiss:()=>void}){
   return <div role="alert" className="book-error">
-    《{book.zh}》未能载入
+    《{book.zh || book.title}》未能载入
     <button type="button" onClick={onRead}>重试</button>
-    <a href={originalPage(book.id)} target="_blank" rel="noopener noreferrer">查看原书页 ↗</a>
     <button type="button" onClick={onDismiss}>关闭</button>
   </div>
 }
 
 export function EditionCover({book}:{book:Classic}){
   const [failed,setFailed]=useState(false)
-  return failed
-    ? <span className="cover-unavailable"><ImageOff size={18}/>封面未载入</span>
-    : <img alt={book.zh+' · '+book.title+' 封面'} draggable={false}
+  if(!guideFor(book.id) || failed)return <span className="print-cover" style={{backgroundColor:['#246054','#754239','#354968','#755626','#493e59'][book.id%5]}}>
+    <span>{book.zh||book.title}</span><small>{book.author}</small></span>
+  return <img alt={book.zh+' · '+book.title+' 封面'} draggable={false}
         src={(import.meta.env?.BASE_URL ?? '/')+'classics/covers/'+book.id+'.jpg'}
         onError={()=>setFailed(true)}/>
 }

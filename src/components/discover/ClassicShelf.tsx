@@ -1,22 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Bookmark, ChevronRight, LoaderCircle, ChevronDown } from 'lucide-react'
-import { authorFor, guideFor, levels, sourceKind } from '@/domain/classicReading'
-import books from '@/data/classics.json'
+import { authorFor, guideFor, levels } from '@/domain/classicReading'
+import { books } from './catalog'
 import { detailPath, EditionCover, LoadError, useOpenClassic, useWishlist } from './classicActions'
 import { BookSearchPanel } from './BookSearchPanel'
 import { TreeShelf, ShelfPager, shelfPageSize as pageSize } from './TreeShelf'
 import { useCoverGestures } from './useCoverGestures'
 
 const topics = [...new Set(books.map(book => book.category))]
-const sources = {local:'内置原文',remote:'首次联网',link:'仅原书页'}
+const sources = {local:'内置原文',remote:'首次联网'}
+const kind=(guide:ReturnType<typeof guideFor>)=>guide?.local?'local':'remote'
 const fold = (s:string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9一-龥]/g,'')
 const index = books.map(b=>({
   book:b, guide:guideFor(b.id),
   key:fold([authorFor(b.author)?.[0] || '',b.title,b.zh,b.author,b.category,b.id].join(' '))
 }))
-// 首屏四层，选用已有内置原文的版本。全书目只在找书时展开。
-const featured = [45,201,113,55,120,146,21,135,11,215,84,1065].flatMap(id=>index.filter(entry=>entry.book.id===id))
+const featured = [23839,201,23962,45,24264,113,23950,55,23863,120,146,21]
+const ordered = [...featured.flatMap(id=>index.filter(x=>x.book.id===id)), ...index.filter(x=>!featured.includes(x.book.id))]
 // Restore the same history entry when leaving the reader or book details.
 let position: {key:string;top:number;windowY:number;focus:string} | undefined
 
@@ -35,11 +36,12 @@ export function ClassicShelf() {
   const topic=params.get('topic')||''
   const q=params.get('q')||''
   const only=params.get('saved')==='1'
+  const language=params.get('lang')||''
   const query=fold(q)
-  const finding=params.has('find') || !!(q || level || source || topic || (!only && params.has('page')))
-  const matches=(!finding && !only ? featured : index).filter(({book:b,guide,key:terms})=>
-    (!topic || b.category===topic) && (!only || saved.includes(b.id))
-    && (!level || guide?.level===level) && (!source || sourceKind(guide)===source)
+  const finding=params.has('find') || !!(q || level || source || topic)
+  const matches=ordered.filter(({book:b,guide,key:terms})=>
+    (!language || b.language===language) && (!topic || b.category===topic) && (!only || saved.includes(b.id))
+    && (!level || guide?.level===level) && (!source || kind(guide)===source)
     && terms.includes(query))
   const pages=Math.ceil(matches.length/pageSize)
   const page=Math.max(0,Math.min((Number.parseInt(params.get('page')||'1',10)||1)-1,pages-1))
@@ -88,6 +90,7 @@ export function ClassicShelf() {
   </section>
   return <section ref={shelf} className="classic-library bookstore" aria-label="经典书城"
     onPointerDownCapture={e=>{if(!(e.target as Element).closest('.tree-open'))gestures.cancel()}}>
+    <div className="library-tools">
     <BookSearchPanel key="catalog" catalog={{
       value:q,
       open:()=>{if(!finding)update({find:'all'})},
@@ -98,8 +101,11 @@ export function ClassicShelf() {
       </button>
       {finding && <button onClick={closeFinder}>取消</button>}
     </>}/>
-    {(finding || pages>1) && <div className="shelf-options" role="group" aria-label="筛选书目">
-      {finding && <div className="book-filters">
+    <div className="library-languages" role="group" aria-label="正文语言">
+      {['','zh','en'].map((lang,i)=><button key={lang} aria-pressed={language===lang} onClick={()=>update({lang})}>{['全部','中文','英文'][i]}</button>)}
+    </div>
+    <div className="shelf-options" role="group" aria-label="筛选书目">
+      <div className={finding?"book-filters":"book-filters desktop-filters"}>
         <label>
           <select aria-label="书籍主题" value={topic} onChange={e=>update({topic:e.target.value})}>
             <option value="">全书目</option>
@@ -120,13 +126,14 @@ export function ClassicShelf() {
           </select>
           <ChevronDown size={15} aria-hidden/>
         </label>
-      </div>}
+      </div>
       <div className="book-results">
         <span aria-live="polite">{matches.length} 本</span>
         <ShelfPager page={page} pages={pages} onChange={turn}/>
         {finding && <button className="plot-search" onClick={()=>setPlot(q.trim())}>按情节找<ChevronRight size={15}/></button>}
       </div>
-    </div>}
+    </div>
+    </div>
     {temporary && <p role="status">本次想读记录仅在当前会话保留。</p>}
     {notice && <div role="status" className="book-toast">{notice}</div>}
     <TreeShelf>
@@ -140,9 +147,9 @@ export function ClassicShelf() {
         const start=()=>{gestures.cancel();remember();void read(b)}
         const save=()=>setNotice((toggle(b.id)?'已加入想读':'已移出想读')+' · '+title)
         const details=()=>{remember();navigate(detailPath(b.id),{state:{fromShelf:true}})}
-        return <article key={b.id} className="tree-book" data-book={b.id} data-source={sourceKind(guide)}>
+        return <article key={b.id} className="tree-book" data-book={b.id} data-source={kind(guide)}>
           <button type="button" id={'cover-'+b.id} className="tree-open"
-            aria-label={(guide?.words?'阅读':'到原书页阅读')+'《'+title+'》'+(picked?'，已加入想读':'')}
+            aria-label={'阅读'+'《'+title+'》'+(picked?'，已加入想读':'')}
             aria-busy={pending===b.id} title={title+' · 双击切换想读，长按查看详情'}
             aria-keyshortcuts="Shift+Enter"
             onKeyDown={e=>{

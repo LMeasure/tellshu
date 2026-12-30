@@ -25,7 +25,7 @@ async function run(){
         await assertTreeShelf(page,{fit:true})
       }
       await page.goto(url)
-      await home.locator('.empty-branch button').waitFor()
+      await home.locator('.empty-branch button').first().waitFor()
       await check(0)
       // Use a real locally-opened book as an owner-scoped template in this disposable context.
       await page.goto(url+'discover?tab=classics')
@@ -43,6 +43,8 @@ async function run(){
           get.onsuccess=()=>{
             if(get.result.length!==1){tx.abort();return}
             const [doc]=get.result
+            doc.on_shelf=true
+            store.put(doc)
             for(let i=0;i<12;i++)store.add({...doc,id:doc.id+'-test-'+i,title:'测试读物 '+(i+1),
               content:'A short story.',source_site:undefined,source_id:undefined})
           }

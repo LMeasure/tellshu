@@ -5,7 +5,7 @@ import { getReading, saveReading } from '@/domain/learning'
 import { scopeKey, getCurrentOwner } from '@/domain/owner'
 import { parseTxtBook } from '@/lib/epub'
 
-export type Classic = {id:number; title:string; zh:string; author:string}
+export type Classic = {id:number; title:string; zh:string; author:string;language?:string}
 export type Guide = {
   level:number; guide:string; local?:boolean; repo?:string; p?:string; words?:number; unique?:number
   enc?:string; sha?:string; digest?:string; reason?:string; lines?:boolean
@@ -114,6 +114,46 @@ function decodeMarbot(bytes:Uint8Array){
   for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192))
   return raw.replace(/[\x80-\xff]/g,c=>accent[c.charCodeAt(0)] ?? '�')
 }
+export async function classicId(id:number) {
+  return scopeKey(await getCurrentOwner(),'classic-gutenberg-'+id)
+}
+
+export function prepareLibraryText(id:number,raw:string) {
+  const text=raw.replace(/\r/g,'')
+  const start=/^\*{3}\s*START OF (?:THIS|THE) PROJECT GUTENBERG.*$/im.exec(text)
+  const end=/^\*{3}\s*END OF (?:THIS|THE) PROJECT GUTENBERG.*$/im.exec(text)
+  const header=text.slice(0,start?.index ?? 0)
+  if(!start || !end || end.index<=start.index ||
+    !new RegExp('(?:#|ebooks/)0*'+id+'\\b','i').test(header) ||
+    /copyrighted project gutenberg|permission of the copyright holder/i.test(header))
+    throw Error('无法核对版本')
+  const body=text.slice(start.index+start[0].length,end.index).trim()
+  if(!body || /[\uFFFD\x00]/.test(body))throw Error('正文无效')
+  if(/[\u4e00-\u9fff]{3}/.test(body))return parseTxtBook(body)
+  return parseTxtBook(body.replace(/([^\n])\n(?=[^\s])/g,(_,c:string)=>/[\u3000-\u9fff]/.test(c)?c:c+' '))
+}
+
+async function loadText(book:Classic) {
+  const g=guideFor(book.id)
+  const get=async(url:string,timeout:number)=>{
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort(),timeout)
+    try {
+      const response=await fetch(url,{signal:controller.signal,credentials:'omit'})
+      if(!response.ok)throw Error('无法读取原文')
+      return await response.arrayBuffer()
+    } finally {clearTimeout(timer)}
+  }
+  if(g?.repo && g.p && g.words) {
+    const url=g.local ? (import.meta.env?.BASE_URL ?? '/')+'classics/'+book.id+'.txt' :
+      'https://raw.githubusercontent.com/'+g.repo+'/master/'+g.p
+    try {
+      return prepareClassic(book.id,await decodeClassic(book.id,await get(url,10000)))
+    } catch (err) { if(g.local) throw err }
+  }
+  const raw=await get('/library/text/'+book.id,40000)
+  return prepareLibraryText(book.id,new TextDecoder('utf-8',{fatal:true}).decode(raw))
+}
 export async function startClassic(book:Classic) {
   const owner=await getCurrentOwner()
   const id=scopeKey(owner,'classic-gutenberg-'+book.id)
@@ -122,24 +162,12 @@ export async function startClassic(book:Classic) {
   const run=async()=>{
     const old=await getReading(id)
     if(old?.content) return old.id
-    const g=guideFor(book.id)
-    if(!g?.repo||!g.p) throw Error('暂未接入')
-    const url=g.local ? (import.meta.env?.BASE_URL ?? '/')+'classics/'+book.id+'.txt' :
-      'https://raw.githubusercontent.com/'+g.repo+'/master/'+g.p
-    const abort=new AbortController()
-    const timer=setTimeout(()=>abort.abort(),25000)
-    let body:string
-    try{
-      const res=await fetch(url,{signal:abort.signal,credentials:'omit'})
-      if(!res.ok)throw Error('无法读取原文')
-      body=await decodeClassic(book.id,await res.arrayBuffer())
-    }finally{clearTimeout(timer)}
-    const parsed=prepareClassic(book.id,body)
+    const parsed=await loadText(book)
     if(await getCurrentOwner()!==owner)throw Error('账号已切换')
     const existing=await getReading(id)
     if(existing?.content)return existing.id
-    const saved=await saveReading({id,title:book.zh+' · '+book.title,type:'book',...parsed,
-      author:book.author,on_shelf:true,source_site:'gutenberg',source_id:String(book.id)})
+    const saved=await saveReading({id,title:book.zh && book.zh!==book.title ? book.zh+' · '+book.title : book.title,type:'book',...parsed,
+      author:book.author,on_shelf:false,source_site:'gutenberg',source_id:String(book.id)})
     return saved.id
   }
   const task=run()

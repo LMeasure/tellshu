@@ -40,7 +40,7 @@ const book=books.find(b=>b.id===55)!
 const [one,two]=await Promise.all([startClassic(book),startClassic(book)])
 assert.equal(one,two)
 const doc=await getReading(one)
-assert(doc && doc.on_shelf && doc.content.includes('Dorothy'))
+assert(doc && !doc.on_shelf && doc.content.includes('Dorothy'))
 await saveReading({...doc,last_page:7})
 assert.equal(await startClassic(book),one)
 assert.equal((await getReading(one))?.last_page,7)
@@ -61,7 +61,12 @@ assert(longDoc?.content.includes('M. MYRIEL'))
 await saveReading({...longDoc,last_page:203})
 globalThis.fetch=async()=>{throw Error('offline')}
 assert.equal((await getReading(await startClassic(long)))?.last_page,203)
-await assert.rejects(startClassic(books.find(b=>b.id===16)!),/暂未接入/)
+await assert.rejects(startClassic(books.find(b=>b.id===16)!),/offline/)
+globalThis.fetch=async url=>{
+  assert.equal(String(url),'/library/text/16')
+  return new Response('eBook #16\n*** START OF THE PROJECT GUTENBERG EBOOK ***\nPeter Pan\n*** END OF THE PROJECT GUTENBERG EBOOK ***')
+}
+assert.equal((await getReading(await startClassic(books.find(b=>b.id===16)!)))?.content,'Peter Pan')
 for(const id of [9244,14706,2927]){
   const path='data/book-audit/fixture'+id+'.json'
   if(!existsSync(path))continue
