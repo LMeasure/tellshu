@@ -147,16 +147,42 @@ async function loadText(book:Classic) {
   const g=guideFor(book.id)
   const get=async(url:string,timeout:number)=>{
     const controller=new AbortController()
-    const timer=setTimeout(()=>controller.abort(),timeout)
+    const stop=()=>controller.abort()
+    let timer=setTimeout(stop,timeout)
     try {
       const response=await fetch(url,{signal:controller.signal,credentials:'omit'})
       if(!response.ok)throw Error('无法读取原文')
-      return await response.arrayBuffer()
+      if(book.id!==23950 || !response.body)return await response.arrayBuffer()
+      // Allow slow downloads while bytes are still arriving.
+      const reader=response.body.getReader()
+      const chunks:Uint8Array<ArrayBuffer>[]=[]
+      for (;;) {
+        const next=await reader.read()
+        if(next.done)break
+        chunks.push(next.value.slice())
+        clearTimeout(timer)
+        timer=setTimeout(stop,timeout)
+      }
+      return await new Blob(chunks).arrayBuffer()
     } finally {clearTimeout(timer)}
   }
   if(book.id===23950) {
-    const bytes=await get('/classics/23950.txt',120000)
-    return prepareLibraryText(book.id,new TextDecoder('utf-8',{fatal:true}).decode(bytes))
+    const decode=(bytes:ArrayBuffer)=>new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+    try {
+      return prepareLibraryText(book.id,decode(await get('/classics/23950.txt',18000)))
+    } catch {
+      // Some browser caches return an old SPA shell with HTTP 200 for this text URL.
+      const parts:string[]=[]
+      for(let i=0;i<12;i+=4) {
+        const batch=await Promise.all([0,1,2,3].map(async j=>{
+          const part:unknown=JSON.parse(decode(await get('/classics/sg/part-'+(i+j)+'.json',12000)))
+          if(typeof part!=='string')throw Error('分段正文无效')
+          return part
+        }))
+        parts.push(...batch)
+      }
+      return prepareLibraryText(book.id,parts.join(''))
+    }
   }
   if(g?.repo && g.p && g.words) {
     const url=g.local ? (import.meta.env?.BASE_URL ?? '/')+'classics/'+book.id+'.txt' :

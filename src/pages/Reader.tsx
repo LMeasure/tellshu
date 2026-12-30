@@ -373,13 +373,22 @@ export function Reader() {
   useEffect(() => {
     if (!id) return
     // PDF 原件走独立只读阅读器；旧链接/其它入口误入时在这里分流，不让 PDF 掉进文本分页管线
+    let active=true
+    const unavailable=()=>{
+      if(!active)return
+      if(/classic-gutenberg-23950$/.test(id))window.location.replace('/classics/sg/1.html')
+      else setDoc(null)
+    }
     getReading(id).then((found) => {
+      if(!active)return
+      if(!found)return unavailable()
       if (found?.type === 'pdf') {
         navigate(`/pdf/${id}`, { replace: true })
         return
       }
       setDoc(found)
-    })
+    }).catch(unavailable)
+    return ()=>{active=false}
   }, [id, navigate])
 
   const loadAnnotations = useCallback(() => {

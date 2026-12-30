@@ -1,3 +1,4 @@
+import { chapterPages } from './scripts/chapterPages'
 import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -273,6 +274,7 @@ const apiProxy = {
 
 export default defineConfig({
   plugins: [
+    chapterPages(),
     {
       name: 'local-speech-notices',
       apply: 'build',
@@ -319,7 +321,7 @@ export default defineConfig({
         // 只预缓存应用外壳（js/css/html/图标），data/ 已不在 public 下
         // mjs：pdf.js 的本地 worker（?url 导入产物为 .mjs），必须进 precache 才能离线打开 PDF
         globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,webp,woff2}'],
-        globIgnores: ['**/data/**','**/classics/original/**','**/classics/covers/**'], // 书籍资源按需获取
+        globIgnores: ['**/classics/sg/**','**/data/**','**/classics/original/**','**/classics/covers/**'], // 书籍资源按需获取
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: 'index.html',
         // 书城里的 HTML 是独立原书页，不能用应用入口接管导航。
