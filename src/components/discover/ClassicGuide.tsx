@@ -1,8 +1,11 @@
+import { useState, useEffect } from 'react'
+import { classicId, startClassic, type Classic } from '@/domain/classicReading'
+import { getReading, setOnShelf } from '@/domain/learning'
 import { useLayoutEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Bookmark, ExternalLink, LoaderCircle } from 'lucide-react'
 import { authorFor, guideFor, levels } from '@/domain/classicReading'
-import books from '@/data/classics.json'
+import { books } from './catalog'
 import samples from '@/data/classicSamples.json'
 import type { ReadingDoc } from '@/domain/types'
 import { OriginalEdition } from './OriginalEdition'
@@ -74,7 +77,7 @@ export default function ClassicDetails({reading, onClose, onShelfChanged}: {read
     const button = root.current?.querySelector<HTMLButtonElement>('.back-to-shelf')
     if (button) return bindDetailBack(button)
   }, [id, reading?.id])
-  if(!reading && (!book || !guide))return <main className="classic-library p-6">
+  if(!reading && !book)return <main className="classic-library p-6">
     <p>未找到这本书。</p><Link to="/discover?tab=classics">返回书城</Link>
   </main>
   const author=book?.author || reading?.author || ''
@@ -109,6 +112,10 @@ export default function ClassicDetails({reading, onClose, onShelfChanged}: {read
           {book && <p className="book-meta">{[book.category,guide?.level && levels[guide.level]].filter(Boolean).join('  ·  ')}</p>}
         </div>
       </header>
+      {book && !reading && <div className="mb-4 flex gap-3">
+        <button className="rounded-xl bg-secondary px-5 py-3" disabled={pending!==null} onClick={open}>{pending?'载入中…':'在述树阅读'}</button>
+        <ShelfAction book={book}/>
+      </div>}
       {failed && <LoadError book={failed} onRead={open} onDismiss={dismiss}/>}
       {guide?.guide && <section><h2>导读</h2><p>{guide.guide}</p></section>}
       {sample && <section className="book-excerpt"><h2>原著选句</h2>
@@ -127,4 +134,26 @@ export default function ClassicDetails({reading, onClose, onShelfChanged}: {read
       </footer>}
     </div>
   </main>
+}
+
+function ShelfAction({book}:{book:Classic}) {
+  const [doc,setDoc]=useState<ReadingDoc>()
+  const [state,setState]=useState('loading')
+  useEffect(()=>{
+    let live=true
+    setState('loading')
+    classicId(book.id).then(getReading).then(d=>{if(live){setDoc(d ?? undefined);setState('idle')}})
+      .catch(()=>{if(live)setState('error')})
+    return ()=>{live=false}
+  },[book.id])
+  if(doc)return <MaterialShelfButton doc={doc} onChanged={()=>void getReading(doc.id).then(d=>setDoc(d ?? undefined))}/>
+  return <button disabled={state==='loading'} onClick={async()=>{
+    setState('loading')
+    try {
+      const id=await startClassic(book)
+      await setOnShelf(id,true)
+      setDoc(await getReading(id) ?? undefined)
+      setState('idle')
+    } catch {setState('error')}
+  }}>{state==='loading'?'载入中…':state==='error'?'加入失败，重试':'加入书架'}</button>
 }

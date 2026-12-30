@@ -1,3 +1,4 @@
+import { SyncIndicator } from '@/components/sync/SyncIndicator'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Flame, Play, Sparkles, BookMarked, RefreshCw } from 'lucide-react'
@@ -41,8 +42,8 @@ export function Home() {
   const c = counts ?? { new: 0, apply: 0, mastered: 0, wrong: 0, due: 0, total: 0 }
 
   return (
-    <div className="space-y-5 px-4 py-5">
-      {/* 今日学习卡 */}
+    <div className="shelf-home">
+      <aside className="study-summary">
       <Card>
         <CardBody>
           <div className="mb-3 flex items-center justify-between">
@@ -50,6 +51,7 @@ export function Home() {
               <Flame className="h-5 w-5 text-accent" /> 今日学习
             </div>
             <Badge>待复习 {c.due}</Badge>
+            <div className="shelf-sync"><SyncIndicator inline/></div>
           </div>
           <Progress value={c.total ? Math.round((c.mastered / c.total) * 100) : 0} className="mb-4" />
           <div className="flex gap-2">
@@ -64,13 +66,14 @@ export function Home() {
       </Card>
 
       {/* 分层统计 */}
-      <div className="grid grid-cols-3 gap-2">
+      <div className="study-counts grid grid-cols-3 gap-2">
         <Mini icon={BookMarked} label="生词本" value={c.new} onClick={() => navigate('/collection/new')} />
         <Mini icon={RefreshCw} label="错题" value={c.wrong} onClick={() => navigate('/collection/wrong')} />
         <Mini icon={Sparkles} label="已掌握" value={c.mastered} onClick={() => navigate('/collection/mastered')} />
       </div>
 
       {/* 书架（导入入口 + 长按多选管理，见 Bookshelf） */}
+      </aside>
       <Bookshelf />
 
       {/* 学习完成庆祝：烟花放完自动卸载（prefers-reduced-motion 时 CSS 直接隐藏） */}

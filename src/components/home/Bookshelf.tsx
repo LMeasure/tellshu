@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { TreeShelf, ShelfPager, shelfPageSize } from '@/components/discover/TreeShelf'
+import { EditionCover } from '@/components/discover/classicActions'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { Sheet } from '@/components/ui/sheet'
@@ -52,7 +53,7 @@ export function Bookshelf() {
   const held = useRef(false)
 
   const load = useCallback(() => {
-    getShelfBooks().then(setShelf).catch(() => setShelf([]))
+    getShelfBooks().then(rows => setShelf(rows.filter(b => b.on_shelf === true && (b.type === 'pdf' || b.is_series || b.content.trim())))).catch(() => setShelf([]))
   }, [])
 
   useEffect(() => {
@@ -238,6 +239,7 @@ export function Bookshelf() {
       <TreeShelf>
         {shelf.length === 0 && (
           <div className="empty-branch">
+            <button type="button" onClick={() => navigate('/discover')}>去书城</button>
             <button type="button" onClick={() => navigate('/import?tab=book')}>
               <Import size={16} /> 导入第一本书
             </button>
@@ -283,8 +285,7 @@ export function Bookshelf() {
             >
               <div className="tree-cover">
                 {original
-                  ? <img src={(import.meta.env?.BASE_URL ?? '/')+'classics/covers/'+b.source_id+'.jpg'}
-                      alt={title+' 封面'} draggable={false} onError={e=>{e.currentTarget.hidden=true}}/>
+                  ? <EditionCover book={{id:Number(b.source_id),zh:title,title,author:b.author||''}}/>
                   : null}
                 <span className="personal-cover">
                   {b.type === 'pdf' ? <FileText size={22}/> : <BookOpen size={22}/>}

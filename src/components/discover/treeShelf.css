@@ -232,3 +232,90 @@ html:has(> body > #root > :is([data-shelf-scroll],.classic-details))::-webkit-sc
 .home-books .tree-cover img:not([hidden]) + .personal-cover {display:none}
 .home-books .tree-cover img[hidden] {display:none}
 .home-books .tree-open[aria-pressed=true] .tree-cover {outline:2px solid currentColor;outline-offset:2px}
+
+/* 书架和书城共用四层树枝。优先使用导航与标题之外的实际空间。 */
+.shelf-home,.store-page {padding:12px 16px;display:grid;gap:12px;align-content:start}
+.study-summary {display:grid;gap:14px;align-content:start;min-width:0}
+.shelf-home .home-books,.store-page .bookstore,.store-page .classic-tabs {width:100%;min-width:0;margin:0}
+.library-tools {min-width:0}
+.library-languages {display:flex;gap:4px;margin-bottom:6px}
+.library-languages button {border-radius:10px;flex:1;font-size:14px;min-height:36px}
+.shelf-pages input {width:3.1em;text-align:center;background:var(--wash);border-radius:7px;color:var(--ink);padding:5px 0}
+.print-cover {display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:9% 8%;gap:8%;box-shadow:2px 3px 5px #32170036,inset 3px 0 #0002,inset 5px 0 #fff2;color:#fff5d9;border-radius:2px 4px 4px 2px;font:600  min(16cqi,12cqh)/1.22 Georgia,"Songti SC",serif;text-align:center;overflow:hidden}
+.print-cover span,.print-cover small {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.print-cover small {font-size:.68em;padding-top:7%;border-top:1px solid #fff6;-webkit-line-clamp:1}
+.profile-cover .print-cover {aspect-ratio:2/3;height:auto;font-size:clamp(13px,2vw,22px)}
+.home-books .tree-cover .print-cover + .personal-cover {display:none}
+[data-shelf-scroll] main > .flex.justify-center.pb-4 {padding-bottom:2px}
+@media (max-width:1023px) {
+  .app-frame[data-shelf-scroll] {max-width:760px;min-height:100dvh}
+  .app-frame[data-shelf-scroll] .shelf-home {padding:8px 12px 4px;gap:8px}
+  .app-frame[data-bookshelf] .store-page {gap:6px;padding-bottom:2px}
+  .desktop-filters {display:none}
+  .library-tools .shelf-heading {margin-bottom:4px}
+  .library-tools .library-languages {margin-bottom:2px}
+  .study-summary {gap:6px}
+  .study-summary > :first-child > div {padding:8px 10px}
+  .study-summary .mb-3 {margin-bottom:5px}
+  .study-summary .mb-4 {display:none}
+  .study-summary .text-lg {font-size:15px;line-height:20px}
+  .study-counts button {display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 2px;flex-direction:row-reverse}
+  .study-counts svg {display:none}
+  .study-counts .text-xl {font-size:16px;line-height:24px;margin:0}
+  .app-frame .bookstore {--shelf-surround:306px}
+  .app-frame .bookstore:has(.book-filters:not(.desktop-filters)) {--shelf-surround:354px}
+  .app-frame .home-books {--shelf-surround:350px}
+  .app-frame .tree-books {--row:clamp(64px,min(46cqi,var(--available) / 4),195px)}
+  .book-results .plot-search {font-size:12px}
+  .book-results .plot-search svg {display:none}
+  .book-results .shelf-pages button {width:35px}
+}
+@media (min-width:1024px) {
+  .shelf-home,.store-page {grid-template-columns:minmax(238px,30%) minmax(0,1fr);gap:16px 26px;padding:24px;align-items:start}
+  .store-page {grid-template-rows:auto auto 1fr}
+  .store-page .store-nav {grid-area:1/1;min-width:0}
+  .store-page .classic-tabs button {padding-inline:4px;flex:1}
+  .store-page .bookstore:has(.library-tools) {display:contents}
+  .store-page .library-tools {grid-area:2/1;align-self:start}
+  .store-page .bookstore>.tree-shelf {grid-area:1/2/4/3;--shelf-surround:170px}
+  .store-page .bookstore:not(:has(.library-tools)) {grid-column:1/-1}
+  .store-page .book-filters {grid-template-columns:1fr;gap:10px;margin:24px 0 12px}
+  .library-tools .book-results {flex-wrap:wrap;gap:8px}
+  .library-tools .book-results .plot-search {width:100%}
+  .study-counts {grid-template-columns:1fr}
+  .study-counts button {display:flex;gap:10px;align-items:center;padding:16px}
+  .study-counts .text-xl {order:3;margin:0 0 0 auto}
+  .study-counts .text-xs {font-size:14px}
+  .study-summary .flex.gap-2:has(button) {flex-wrap:wrap}
+  .shelf-home .home-books {--shelf-surround:215px}
+  [data-shelf-scroll] .tree-books {--row:clamp(105px,min(36cqi,var(--available) / 4),216px)}
+}
+
+.shelf-sync {display:none}
+@media (max-width:1023px) {
+  .shelf-sync {display:block}
+  .shelf-sync > div {padding:0}
+  .shelf-sync button {min-height:30px;min-width:32px;justify-content:center}
+  .shelf-sync button span {display:none}
+  .store-nav {display:flex;align-items:center;gap:6px}
+  .store-nav .classic-tabs {flex:1;min-width:0}
+  [data-shelf-scroll] [data-variant=dock] > div {padding-block:4px}
+  [data-shelf-scroll] [data-variant=dock] > div > div {padding-block:0}
+  .app-frame .home-books {--shelf-surround:307px}
+  .app-frame .bookstore {--shelf-surround:260px}
+  .app-frame .bookstore:has(.book-filters:not(.desktop-filters)) {--shelf-surround:304px}
+}
+@media (max-height:620px) and (max-width:1023px) {
+  .app-frame .home-books {--shelf-surround:315px}
+  .study-summary > :first-child > div {padding-block:4px}
+  .study-summary,.app-frame[data-shelf-scroll] .shelf-home {gap:4px}
+  .store-page .shelf-heading {margin:0}
+}
+@container book-slot (max-height:96px) {
+  .tree-name span {-webkit-line-clamp:1}
+  .print-cover small {display:none}
+}
+
+@container book-slot (max-height:71px) {
+  .tree-cover {height:100%;width:34px}
+}
