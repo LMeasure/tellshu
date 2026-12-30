@@ -1,3 +1,4 @@
+import { useCompactRail } from '@/hooks/useIsDesktop'
 import { useState, type ComponentType } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
@@ -124,13 +125,16 @@ function NavSection({
 }
 
 export function SideNav() {
-  const [collapsed, setCollapsed] = useState(false)
+  const compact = useCompactRail()
+  const [wideCollapsed, setWideCollapsed] = useState(false)
+  const [compactOpen, setCompactOpen] = useState(false)
+  const collapsed = compact ? !compactOpen : wideCollapsed
 
   const toggleLabel = collapsed ? '展开侧边栏' : '折叠侧边栏'
 
   return (
     <aside
-      aria-label="主导航"
+      aria-label="主导航" data-rail={collapsed?"closed":"open"}
       className={cn(
         'flex h-full flex-col border-r border-border bg-card',
         collapsed ? 'w-16' : 'w-60',
@@ -143,10 +147,10 @@ export function SideNav() {
           collapsed ? 'justify-center' : 'justify-between',
         )}
       >
-        {!collapsed && <span className="text-base font-semibold">述树</span>}
+        {!collapsed && <NavLink to="/" aria-label="述树首页" className="desk-brand"><span className="little-apple"/>述树</NavLink>}
         <button
           type="button"
-          onClick={() => setCollapsed((c) => !c)}
+          onClick={() => compact ? setCompactOpen(!compactOpen) : setWideCollapsed(!wideCollapsed)}
           aria-expanded={!collapsed}
           aria-label={toggleLabel}
           title={toggleLabel}

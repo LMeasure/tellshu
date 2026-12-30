@@ -1,3 +1,4 @@
+import './desktop.css'
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { BottomTabBar } from './BottomTabBar'
@@ -50,16 +51,14 @@ export function AppShell({
   if (isDesktop) {
     return (
       <>
-        <div className="flex h-screen overflow-hidden" data-shelf-scroll={hasShelf || undefined}>
+        <div className="desk-shell flex h-screen overflow-hidden" data-shelf-scroll={hasShelf || undefined}>
           <SideNav />
           <div className="flex min-w-0 flex-1 flex-col">
             <DesktopTopBar showSearch={showGlobalSearch && !inBookstore} />
             <main className="min-h-0 flex-1 overflow-y-auto">
-              <div className="mx-auto w-full max-w-[1200px]">{children}</div>
-              {hasShelf && <SyncIndicator inline />}
+              <div className="desk-content mx-auto w-full max-w-[1200px]">{children}</div>
             </main>
           </div>
-          {!hasShelf && <SyncIndicator />}
           <SyncNotice />
         </div>
       </>
