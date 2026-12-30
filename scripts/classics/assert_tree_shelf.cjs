@@ -11,8 +11,9 @@ module.exports = async function assertTreeShelf(page, { fit = false } = {}) {
     const bottom = document.querySelector('.app-frame > .safe-bottom')?.getBoundingClientRect().top ?? innerHeight
     if (fit && (bounds.y < 0 || bounds.bottom > bottom + 1)) errors.push(['cut off',bounds.y,bounds.bottom,bottom])
     if (getComputedStyle(wood).pointerEvents !== 'none') errors.push('wood intercepts taps')
-    if (branches.length !== 4 || books.length > 12) errors.push(['rows',branches.length,books.length])
-    const rowHeight = bounds.height / 4
+    const rows=shelf.closest('.home-books') ? Math.ceil(books.length/3) : 4
+    if (branches.length !== rows || books.length > 12) errors.push(['rows',branches.length,books.length])
+    const rowHeight = bounds.height / rows
     for(let j = 1; j < branches.length; j++){
       const gap = branches[j].getScreenCTM().f - branches[j-1].getScreenCTM().f
       if(Math.abs(gap-rowHeight)>1) errors.push(['row gap',j,gap,rowHeight])

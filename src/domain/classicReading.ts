@@ -130,6 +130,15 @@ export function prepareLibraryText(id:number,raw:string) {
     throw Error('无法核对版本')
   const body=text.slice(start.index+start[0].length,end.index).trim()
   if(!body || /[\uFFFD\x00]/.test(body))throw Error('正文无效')
+  if(id===23950) {
+    const book=parseTxtBook(body)
+    const chapters: {title:string;para:number}[]=[]
+    book.content.split(/\n+/).forEach((title,para)=>{
+      if(/^第[一二三四五六七八九十百○〇零]+回[：:]/.test(title)) chapters.push({title,para})
+    })
+    if(chapters.length!==120)throw Error('三国演义章节不完整')
+    return {...book,chapters}
+  }
   if(/[\u4e00-\u9fff]{3}/.test(body))return parseTxtBook(body)
   return parseTxtBook(body.replace(/([^\n])\n(?=[^\s])/g,(_,c:string)=>/[\u3000-\u9fff]/.test(c)?c:c+' '))
 }
@@ -144,6 +153,10 @@ async function loadText(book:Classic) {
       if(!response.ok)throw Error('无法读取原文')
       return await response.arrayBuffer()
     } finally {clearTimeout(timer)}
+  }
+  if(book.id===23950) {
+    const bytes=await get('/classics/23950.txt',120000)
+    return prepareLibraryText(book.id,new TextDecoder('utf-8',{fatal:true}).decode(bytes))
   }
   if(g?.repo && g.p && g.words) {
     const url=g.local ? (import.meta.env?.BASE_URL ?? '/')+'classics/'+book.id+'.txt' :

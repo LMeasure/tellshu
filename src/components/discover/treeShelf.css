@@ -319,3 +319,19 @@ html:has(> body > #root > :is([data-shelf-scroll],.classic-details))::-webkit-sc
 @container book-slot (max-height:71px) {
   .tree-cover {height:100%;width:34px}
 }
+
+.home-book-actions {display:flex;gap:12px;align-items:center;justify-content:center}
+.home-book-actions button {display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:14px;background:hsl(var(--card));color:hsl(var(--primary));font-weight:550;flex:1}
+.home-book-actions button:first-child {background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.home-book-actions button:active {transform:scale(.98)}
+.shelf-home:has(.home-book-actions) {grid-template-columns:1fr;max-width:680px;margin:auto}
+.home-books [data-rows="1"] {--levels:1}
+.home-books [data-rows="2"] {--levels:2}
+.home-books [data-rows="3"] {--levels:3}
+.home-books .tree-shelf:not([data-rows="4"]) .tree-books {
+  --row:clamp(72px,min(46cqi,var(--available) / var(--levels)),220px)
+}
+@media(min-width:1024px) {
+  .shelf-home:has(.home-book-actions) .study-counts {grid-template-columns:repeat(3,1fr)}
+  .shelf-home:has(.home-book-actions) {padding-top:clamp(24px,10vh,96px)}
+}

@@ -2,8 +2,8 @@ import { memo, useId, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const row = 180
-const rows = 4
-export const shelfPageSize = rows * 3
+const maxRows = 4
+export const shelfPageSize = maxRows * 3
 
 type PagerProps = { page: number; pages: number; onChange: (page: number) => void }
 
@@ -30,10 +30,12 @@ export function ShelfPager({ page, pages, onChange }: PagerProps) {
 }
 
 /** 树干和整层横枝共用画布，书只占据上面的网格。空位不生成按钮。 */
-export function TreeShelf({ children }: { children: ReactNode }) {
+export function TreeShelf({ children, count }: { children: ReactNode; count?: number }) {
+  const rows = count === undefined ? maxRows : Math.min(maxRows, Math.ceil(count / 3))
+  if (!rows) return null
   return (
-    <div className="tree-shelf">
-      <ShelfWood />
+    <div className="tree-shelf" data-rows={rows}>
+      <ShelfWood rows={rows} />
       <div className="tree-books" style={{ gridTemplateRows: `repeat(${rows}, var(--row))` }}>
         {children}
       </div>
@@ -42,7 +44,7 @@ export function TreeShelf({ children }: { children: ReactNode }) {
 }
 
 /** 各层从同一根树干长出，枝端留出叶片的宽度。 */
-const ShelfWood = memo(function ShelfWood() {
+const ShelfWood = memo(function ShelfWood({ rows }: { rows: number }) {
   const id = useId().replace(/:/g, '')
   const height = rows * row
   const leaf = (x: number, y: number, angle: number, size: number, color = '#62824d') => (

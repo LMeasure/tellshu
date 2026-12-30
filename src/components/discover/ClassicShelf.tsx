@@ -10,11 +10,11 @@ import { useCoverGestures } from './useCoverGestures'
 
 const topics = [...new Set(books.map(book => book.category))]
 const sources = {local:'内置原文',remote:'首次联网'}
-const kind=(guide:ReturnType<typeof guideFor>)=>guide?.local?'local':'remote'
+const kind=(id:number,guide:ReturnType<typeof guideFor>)=>id===23950||guide?.local?'local':'remote'
 const fold = (s:string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9一-龥]/g,'')
 const index = books.map(b=>({
   book:b, guide:guideFor(b.id),
-  key:fold([authorFor(b.author)?.[0] || '',b.title,b.zh,b.author,b.category,b.id].join(' '))
+  key:fold([authorFor(b.author)?.[0] || '',b.title,b.zh,b.id===23950?'三国志演义 三國演義':'',b.author,b.category,b.id].join(' '))
 }))
 const featured = [23839,201,23962,45,24264,113,23950,55,23863,120,146,21]
 const ordered = [...featured.flatMap(id=>index.filter(x=>x.book.id===id)), ...index.filter(x=>!featured.includes(x.book.id))]
@@ -41,7 +41,7 @@ export function ClassicShelf() {
   const finding=params.has('find') || !!(q || level || source || topic)
   const matches=ordered.filter(({book:b,guide,key:terms})=>
     (!language || b.language===language) && (!topic || b.category===topic) && (!only || saved.includes(b.id))
-    && (!level || guide?.level===level) && (!source || kind(guide)===source)
+    && (!level || guide?.level===level) && (!source || kind(b.id,guide)===source)
     && terms.includes(query))
   const pages=Math.ceil(matches.length/pageSize)
   const page=Math.max(0,Math.min((Number.parseInt(params.get('page')||'1',10)||1)-1,pages-1))
@@ -147,7 +147,7 @@ export function ClassicShelf() {
         const start=()=>{gestures.cancel();remember();void read(b)}
         const save=()=>setNotice((toggle(b.id)?'已加入想读':'已移出想读')+' · '+title)
         const details=()=>{remember();navigate(detailPath(b.id),{state:{fromShelf:true}})}
-        return <article key={b.id} className="tree-book" data-book={b.id} data-source={kind(guide)}>
+        return <article key={b.id} className="tree-book" data-book={b.id} data-source={kind(b.id,guide)}>
           <button type="button" id={'cover-'+b.id} className="tree-open"
             aria-label={'阅读'+'《'+title+'》'+(picked?'，已加入想读':'')}
             aria-busy={pending===b.id} title={title+' · 双击切换想读，长按查看详情'}
