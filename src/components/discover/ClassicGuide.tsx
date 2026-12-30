@@ -112,9 +112,10 @@ export default function ClassicDetails({reading, onClose, onShelfChanged}: {read
           {book && <p className="book-meta">{[book.category,guide?.level && levels[guide.level]].filter(Boolean).join('  ·  ')}</p>}
         </div>
       </header>
-      {book && !reading && <div className="mb-4 flex gap-3">
+      {book && !reading && <div className="mb-4 flex flex-wrap items-center gap-3">
         <button className="rounded-xl bg-secondary px-5 py-3" disabled={pending!==null} onClick={open}>{pending?'载入中…':'在述树阅读'}</button>
         <ShelfAction book={book}/>
+        {book.id===23950 && <a className="px-2 py-3 underline underline-offset-4" href="/classics/sg/1.html">按回阅读</a>}
       </div>}
       {failed && <LoadError book={failed} onRead={open} onDismiss={dismiss}/>}
       {guide?.guide && <section><h2>导读</h2><p>{guide.guide}</p></section>}
@@ -142,18 +143,19 @@ function ShelfAction({book}:{book:Classic}) {
   useEffect(()=>{
     let live=true
     setState('loading')
+    setDoc(undefined)
     classicId(book.id).then(getReading).then(d=>{if(live){setDoc(d ?? undefined);setState('idle')}})
       .catch(()=>{if(live)setState('error')})
     return ()=>{live=false}
   },[book.id])
-  if(doc)return <MaterialShelfButton doc={doc} onChanged={()=>void getReading(doc.id).then(d=>setDoc(d ?? undefined))}/>
+
   return <button disabled={state==='loading'} onClick={async()=>{
     setState('loading')
     try {
-      const id=await startClassic(book)
-      await setOnShelf(id,true)
+      const id=doc?.id ?? await startClassic(book)
+      await setOnShelf(id,!doc?.on_shelf)
       setDoc(await getReading(id) ?? undefined)
       setState('idle')
     } catch {setState('error')}
-  }}>{state==='loading'?'载入中…':state==='error'?'加入失败，重试':'加入书架'}</button>
+  }}>{state==='loading'?'载入中…':state==='error'?'无法保存，点击重试':doc?.on_shelf?'移出书架':'加入书架'}</button>
 }

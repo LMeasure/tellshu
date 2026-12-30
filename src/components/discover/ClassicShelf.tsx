@@ -166,6 +166,9 @@ export function ClassicShelf() {
         </article>
       })}
     </TreeShelf>
+    {pending===23950 && <div role="status" className="book-toast">
+      正在载入全书 · <a className="pointer-events-auto underline" href="/classics/sg/1.html">先读第一回</a>
+    </div>}
     {failed && <LoadError book={failed} onDismiss={dismiss} onRead={()=>{remember();void read(failed)}}/>}
   </section>
 }

@@ -60,7 +60,12 @@ export function useOpenClassic() {
       const id=await startClassic(book)
       if(active.current===book.id) navigate('/reader/'+id)
     }catch{
-      if(active.current===book.id)setFailed(book)
+      if(active.current!==book.id)return
+      if(book.id===23950) {
+        window.location.assign('/classics/sg/1.html')
+        return
+      }
+      setFailed(book)
     }finally{
       if(active.current===book.id){
         active.current=null
