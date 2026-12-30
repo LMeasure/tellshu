@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Bookshelf } from '@/components/home/Bookshelf'
 import { FireworkBurst } from '@/components/fx/FireworkBurst'
-import { repository, type CatalogBook } from '@/data/repository'
+import { useIsDesktop } from '@/hooks/useIsDesktop'
+import { Orchard } from '@/components/home/Orchard'
 import { getLayerCounts, type LayerCounts } from '@/domain/learning'
 
 /**
@@ -20,6 +21,7 @@ import { getLayerCounts, type LayerCounts } from '@/domain/learning'
  */
 export function Home() {
   const navigate = useNavigate()
+  const desktop = useIsDesktop()
   const location = useLocation()
   const [counts, setCounts] = useState<LayerCounts | null>(null)
   /** 烟花庆祝（由学习页「完成」跳转触发） */
@@ -42,8 +44,8 @@ export function Home() {
   const c = counts ?? { new: 0, apply: 0, mastered: 0, wrong: 0, due: 0, total: 0 }
 
   return (
-    <div className="shelf-home">
-      <aside className="study-summary">
+    <div className={desktop ? "desk-home" : "shelf-home"}>
+      {desktop ? <Orchard counts={counts}/> : <aside className="study-summary">
       <Card>
         <CardBody>
           <div className="mb-3 flex items-center justify-between">
@@ -73,8 +75,8 @@ export function Home() {
       </div>
 
       {/* 书架（导入入口 + 长按多选管理，见 Bookshelf） */}
-      </aside>
-      <Bookshelf />
+      </aside>}
+      <Bookshelf desktop={desktop}/>
 
       {/* 学习完成庆祝：烟花放完自动卸载（prefers-reduced-motion 时 CSS 直接隐藏） */}
       {celebrate && <FireworkBurst onDone={() => setCelebrate(false)} />}

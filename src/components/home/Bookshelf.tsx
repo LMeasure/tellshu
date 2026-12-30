@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   BookOpen,
+  ArrowUpRight,
   Check,
   FileText,
   Import,
@@ -38,7 +39,7 @@ import { readingHref } from '@/domain/pdfAnnotations'
  *    排序在 domain/learning.getShelfBooks 内做）。
  *  - 长按前点书 = 直接进阅读器，行为不变。
  */
-export function Bookshelf() {
+export function Bookshelf({desktop=false}:{desktop?:boolean}) {
   const navigate = useNavigate()
   const [shelf, setShelf] = useState<ReadingDoc[] | null>(null)
   const [requestedPage, setPage] = useState(0)
@@ -173,8 +174,20 @@ export function Bookshelf() {
   if (!shelf) return null
   if (!shelf.length) return (
     <div className="home-book-actions">
+      {desktop ? <>
+        <h2><BookOpen size={21}/>阅读</h2>
+        <button onClick={() => navigate('/discover')}>
+          <span className="desk-books-art" aria-hidden><i/><i/><i/></span>
+          <span>去书城<small>浏览中文与英文读物</small></span><ArrowUpRight size={19}/>
+        </button>
+        <button onClick={() => navigate('/import?tab=book')}>
+          <span className="desk-paper-art" aria-hidden><i/><i/><Import size={22}/></span>
+          <span>导入书籍<small>从电脑选择本地文件</small></span><ArrowUpRight size={19}/>
+        </button>
+      </> : <>
       <button onClick={() => navigate('/discover')}><BookOpen size={18}/>去书城</button>
       <button onClick={() => navigate('/import?tab=book')}><Import size={18}/>导入书籍</button>
+      </>}
       {toast && <div role="status" className="book-toast">{toast}</div>}
     </div>
   )
@@ -208,9 +221,10 @@ export function Bookshelf() {
         ) : (
           <>
             <div className="flex items-center gap-2 text-base font-semibold">
-              <BookOpen className="h-5 w-5 text-primary" /> 书架
+              <BookOpen className="h-5 w-5 text-primary" /> 书架{desktop && <small className="text-muted-foreground">{shelf.length} 本</small>}
             </div>
             {pager}
+            {desktop && <button className="ml-auto px-2 text-sm" onClick={()=>navigate('/discover')}>去书城</button>}
             <button className="flex items-center gap-1 text-xs text-muted-foreground"
                 onClick={() => navigate('/import?tab=book')}>
               <Import className="h-4 w-4" /> 导入
