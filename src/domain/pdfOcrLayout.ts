@@ -1176,41 +1176,12 @@ function calloutInk(data: Uint8ClampedArray, width: number, height: number): Uin
   return ink
 }
 
-function calloutRuns(
-  ink: Uint8Array,
-  width: number,
-  x0: number,
-  x1: number,
-  y0: number,
-  y1: number,
-  wordGap: number,
-): { x: number; w: number }[] {
-  const cols = new Uint8Array(width)
-  for (let y = y0; y <= y1; y += 1) {
-    const row = y * width
-    for (let x = x0; x <= x1; x += 1) if (ink[row + x]) cols[x] = 1
-  }
-  const runs: { x: number; w: number }[] = []
-  let x = x0
-  while (x <= x1) {
-    while (x <= x1 && !cols[x]) x += 1
-    if (x > x1) break
-    const start = x
-    let empty = 0
-    while (x <= x1) {
-      if (!cols[x]) {
-        empty += 1
-        if (empty > wordGap) break
-      } else empty = 0
-      x += 1
-    }
-    const right = x - empty
-    if (right - start >= 2) runs.push({ x: start, w: right - start })
-  }
-  return runs
+function columnHasInk(ink: Uint8Array, width: number, x: number, y0: number, y1: number): boolean {
+  for (let y = y0; y <= y1; y += 1) if (ink[y * width + x]) return true
+  return false
 }
 
-/** 黄框正文行：词数和墨迹词数一致时，盒子改盖住对应的墨迹。词数不变，避免整行错位。 */
+/** 黄框正文行：盒子只许扩到墨迹，不许把左缘往右收。行盒上下沿收到这一行的字母上。 */
 function fitCalloutLines(
   lines: VisualLine[],
   data: Uint8ClampedArray,
@@ -1223,22 +1194,49 @@ function fitCalloutLines(
   return lines.map((line) => {
     const box = lineBox(line)
     if (box.y <= top + 2 || line.words.length < 3) return line
+    const bodyLines = lines.filter((item) => lineBox(item).y > top + 2 && item.words.filter((word) => word.w >= 6).length >= 4)
+    const bodyTop = Math.min(...bodyLines.map((item) => lineBox(item).y))
+    if (!Number.isFinite(bodyTop) || Math.abs(box.y - bodyTop) > 2) return line
     const ordered = [...line.words].sort((a, b) => a.x - b.x)
-    const x0 = Math.max(0, Math.floor(ordered[0]!.x - box.h))
-    const x1 = Math.min(width - 1, Math.ceil(ordered[ordered.length - 1]!.x + ordered[ordered.length - 1]!.w + box.h))
-    const y0 = Math.max(0, Math.floor(box.y))
-    const y1 = Math.min(height - 1, Math.ceil(box.y + box.h) - 1)
-    const wordGap = Math.max(2, Math.round(box.h * 0.28))
-    const runs = calloutRuns(ink, width, x0, x1, y0, y1, wordGap).filter((run) => run.w >= Math.max(3, box.h * 0.45))
-    if (runs.length !== ordered.length) return line
-    return {
-      words: ordered.map((word, index) => ({
-        x: runs[index]!.x,
-        y: word.y,
-        w: runs[index]!.w,
-        h: word.h,
-      })),
+    const y0 = Math.max(0, Math.floor(box.y + box.h * 0.15))
+    const y1 = Math.min(height - 1, Math.ceil(box.y + box.h * 0.9))
+    const lineH = Math.max(1, box.h)
+    const words = ordered.map((word) => ({ ...word }))
+    const first = words.find((word) => word.w >= Math.max(6, lineH * 0.7)) ?? words[0]!
+    let left = first.x
+    const reach = Math.max(6, Math.round(lineH * 1.2))
+    const limit = Math.max(0, Math.round(left) - reach)
+    let gap = 0
+    let seen = false
+    for (let x = Math.round(left) - 1; x >= limit; x -= 1) {
+      if (columnHasInk(ink, width, x, y0, y1)) {
+        left = x
+        gap = 0
+        seen = true
+      } else {
+        gap += 1
+        if (gap > (seen ? 1 : Math.max(4, Math.round(lineH * 0.9)))) break
+      }
     }
+    // 左边单独的一个暗点不是字母。T 的左竖至少有两列墨。
+    let inkCols = 0
+    for (let x = Math.round(left); x < Math.round(first.x); x += 1) if (columnHasInk(ink, width, x, y0, y1)) inkCols += 1
+    if (left < first.x && inkCols >= 2) {
+      first.w += first.x - left
+      first.x = left
+    }
+    const nextAfterFirst = words[words.indexOf(first) + 1]
+    let right = Math.round(first.x + first.w) - 1
+    const rightStop = nextAfterFirst ? Math.round(nextAfterFirst.x) - 1 : right
+    let empty = 0
+    for (let x = right + 1; x <= rightStop; x += 1) {
+      if (columnHasInk(ink, width, x, y0, y1)) {
+        right = x
+        empty = 0
+      } else if (++empty > 1) break
+    }
+    if (right + 1 > first.x + first.w) first.w = right + 1 - first.x
+    return { words }
   })
 }
 
