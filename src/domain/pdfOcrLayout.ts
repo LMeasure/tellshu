@@ -258,7 +258,25 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
     }
   }
   clearStraightRules(ink, width, height)
-  eraseComps(ink, width, dottedChains(components(ink, width, height)))
+  const dotted = components(ink, width, height)
+  const chain = dottedChains(dotted)
+  // 挨着正常字母的小笔画是字，不是目录虚线。100% 的 are 被当成点擦掉后，这一行的词会整体错位。
+  eraseComps(
+    ink,
+    width,
+    chain.filter(
+      (dot) =>
+        !dotted.some(
+          (other) =>
+            other !== dot &&
+            other.h >= 8 &&
+            !(other.w <= 6 && other.h <= 6) &&
+            Math.abs(other.cy - dot.cy) <= 4 &&
+            other.x <= dot.x + dot.w + 16 &&
+            other.x + other.w >= dot.x - 16,
+        ),
+    ),
+  )
   // 向右、向下扩 1 像素，把同一个词里的字母连起来；词间空隙仍然断开。
   const grown = new Uint8Array(ink)
   for (let i = 0; i < ink.length; i += 1) {
@@ -514,8 +532,9 @@ function wordSlotsOf(line: VisualLine): { x: number; y: number; w: number; h: nu
     }
     merged.push({ x: word.x, y: box.y, w: word.w, h: box.h })
   }
-  const wide = merged.filter((slot) => slot.w >= Math.max(8, medH * 0.72))
-  return wide.length ? wide : merged.filter((slot) => slot.w >= Math.max(4, medH * 0.35))
+  // 短词也要留着。8 像素门槛会在 130% 丢掉 in、a，后面的词就整行错位。
+  const wide = merged.filter((slot) => slot.w >= Math.max(4, medH * 0.42))
+  return wide.length ? wide : merged.filter((slot) => slot.w >= Math.max(3, medH * 0.28))
 }
 
 /** 把一行的 OCR 词按盒子铺开。数量对不上时，按盒子宽度切开原字符串，切片仍落在原文上。 */
@@ -650,7 +669,6 @@ function packTokens(
       const slots = columns[li]!
       const remainLines = columns.length - li - 1
       const remainTokens = group.length - cursor
-      const remainSlots = columns.slice(li).reduce((sum, line) => sum + line.length, 0)
       let take: number
       if (li === columns.length - 1) take = remainTokens
       else take = Math.min(slots.length, Math.max(0, remainTokens - remainLines))
@@ -835,18 +853,17 @@ function lineBelongsBelowBlock(
   width: number,
   height: number,
 ): boolean {
-  const words = line.words
+  const left = block.x * width
+  const right = blockRight(block, width)
+  // 只看落在本框左右范围内的词。整行还带着左栏时，黄框底下那一行会被当成别人的。
+  const words = line.words.filter((word) => {
+    const cx = word.x + word.w / 2
+    return cx >= left - width * 0.01 && cx <= right + width * 0.01
+  })
   if (words.length === 0) return false
   const cy = words.reduce((sum, word) => sum + word.y + word.h / 2, 0) / words.length
   const bottom = blockBottom(block, height)
   if (cy < bottom - 2) return false
-  const left = block.x * width
-  const right = blockRight(block, width)
-  const inside = words.filter((word) => {
-    const cx = word.x + word.w / 2
-    return cx >= left - width * 0.01 && cx <= right + width * 0.01
-  })
-  if (inside.length < Math.max(1, words.length * 0.45)) return false
   const nextTop = blocks
     .filter((other) => other !== block && other.y * height > bottom - 2)
     .filter((other) => {
@@ -871,15 +888,20 @@ function visualLinesForBlock(
     const owned = line.words.filter((word) => bestBlockForWord(word, blocks, width, height) === block)
     if (owned.length) {
       const cy = owned.reduce((sum, word) => sum + word.y + word.h / 2, 0) / owned.length
-      // 框顶上沿的假行不占这一块的词，否则 Word List 会把正文第一行的词吃掉。
-      if (cy >= block.y * height - 1) ownedLines.push({ words: owned })
+      const top = Math.min(...owned.map((word) => word.y))
+      const lineH = Math.max(...owned.map((word) => word.y + word.h)) - top
+      const blockTop = block.y * height
+      // 框顶上沿、大半截还在框外的假行不占词。130% 这条假行会把 Word List 的词吃掉，正文整行错位。
+      if (cy >= blockTop - 1 && !(top < blockTop && cy < blockTop + Math.max(3, lineH * 0.35))) ownedLines.push({ words: owned })
       continue
     }
-    if (line.words.some((word) => bestBlockForWord(word, blocks, width, height))) continue
     if (!lineBelongsBelowBlock(line, block, blocks, width, height)) continue
     const left = block.x * width - width * 0.01
     const right = blockRight(block, width) + width * 0.01
+    // 同一视觉行左边可能是另一栏的词。只收本框左右范围内、且没有被别的块认领的词。
     const words = line.words.filter((word) => {
+      const owner = bestBlockForWord(word, blocks, width, height)
+      if (owner && owner !== block) return false
       const cx = word.x + word.w / 2
       return cx >= left && cx <= right
     })

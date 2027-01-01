@@ -928,7 +928,8 @@ function absorbAdjacentWords(
         // 指针右侧的整词不并。目录页 100% 行尾 taste 那种窄盒子仍要补上。
         let narrowTail = false
         if (limitHi !== undefined && span.x > limitHi + 1) {
-          narrowTail = span.width <= medH * 1.6 && span.x <= limitHi + Math.max(36, medH * 6)
+          // 指针右侧的词不并进来。只有紧贴指针、不到一个字母宽的行尾碎片才补。
+          narrowTail = span.width <= medH * 0.7 && span.x <= limitHi + Math.max(4, medH * 0.45)
           if (!narrowTail) continue
         }
         if (!underBand && !leading && !trailing && !narrowTail) continue
@@ -1300,19 +1301,11 @@ export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: str
   const unique = dedupeOverlappingSpans(spans)
   const visual = visualSpanTokens(unique)
   const fromPage = readingTokens(unique, pageText)
-  // 目录页的盒子里经常是 ak、em 这种碎片。页文本能还原成印出来的词时，用还原结果。
-  const listed = recoverContentsWords(visual) ?? (visual.length === 0 ? recoverContentsWords(fromPage) : null)
-  if (listed && startsWithSelected(listed, visual.length ? visual : fromPage)) return listed
-  // 说明页按选中盒子上的词列出。页文本只在盒子全是字母碎片、或高亮盒子已经铺过这些词时补上。
-  const joinedVisual = visual.join('')
-  const joinedPage = fromPage.join('')
   const fragments = visual.length > 0 && visual.every((token) => token.length <= 2)
-  const base =
-    pageText && fromPage.length > 0 && (fragments || joinedVisual === joinedPage)
-      ? fromPage
-      : visual.length
-        ? visual
-        : fromPage
+  // 目录页只还原选中盒子上的词。还原结果必须从高亮盖住的第一个词开始。
+  const listed = recoverContentsWords(visual)
+  if (listed && startsWithSelected(listed, visual)) return listed.filter((token) => token.length > 1 || token === 'a')
+  const base = fragments && fromPage.length > 0 ? fromPage : visual.length ? visual : fromPage
   const tokens = highlightReachesLineEnd(unique) ? tokensWithLineTail(unique, pageText, base) : base
   return tokens.flatMap((token) => splitGluedToken(token)).filter((token) => token.length > 1 || token.toLowerCase() === 'a')
 }
@@ -1343,7 +1336,8 @@ function tokensWithLineTail(spans: readonly PdfTextSpan[], pageText: string | un
   const rest = pageText.slice(end, newline < 0 ? pageText.length : newline)
   const extra: string[] = []
   pushTokenText(rest, extra)
-  if (extra.length === 0 || extra.length > 12) return tokens
+  // 黄框说明是一整段、中间没有换行。行尾只补同一行剩下的几个词，不把后面几行卷进译文。
+  if (extra.length === 0 || extra.length > 6) return tokens
   return tokens.concat(extra)
 }
 
@@ -1353,8 +1347,8 @@ function startsWithSelected(listed: readonly string[], tokens: readonly string[]
   const raw = head.toLowerCase().replace(/[^a-z]/g, '')
   const first = listed[0]!.toLowerCase()
   if (!raw) return true
-  if (first.startsWith(raw) || raw.startsWith(first) || raw.includes(first)) return true
-  return editDistance(raw.slice(0, Math.max(first.length, 3)), first) <= 2
+  if (first === raw || first.startsWith(raw) || raw.startsWith(first)) return true
+  return editDistance(raw, first) <= (raw.length >= 5 ? 2 : 1)
 }
 
 export interface Rgb {
