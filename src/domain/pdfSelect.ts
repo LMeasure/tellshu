@@ -758,6 +758,8 @@ export function pickSpansForDrag(
 function clipFirstLineToAnchor(selected: PdfTextSpan[], anchorX: number, anchorY: number): PdfTextSpan[] {
   return selected.map((span) => {
     if (anchorY < span.y - 4 || anchorY > span.y + span.height + 4) return span
+    // 单个词的盒子不再从中间裁开。100% 的 The 被裁掉一半后，高亮只剩左半边。
+    if (!/[\s,]/.test(span.text) && tokensOfSpan(span.text).length <= 1) return span
     if (anchorX <= span.x + 1 || anchorX >= span.x + span.width - 1) return span
     const rel = (anchorX - span.x) / span.width
     let idx = span.text.length - 1
@@ -789,6 +791,10 @@ function clipFirstLineToAnchor(selected: PdfTextSpan[], anchorX: number, anchorY
 
 function isSpanWordChar(ch: string): boolean {
   return /[A-Za-z0-9'’-]/u.test(ch)
+}
+
+function tokensOfSpan(text: string): string[] {
+  return text.split(/[^A-Za-z0-9'’-]+/u).filter(Boolean)
 }
 
 /**
@@ -1060,7 +1066,7 @@ const KEEP_WORDS = new Set(
   ),
 )
 
-function splitGluedToken(token: string): string[] {
+export function splitGluedToken(token: string): string[] {
   const raw = token.toLowerCase()
   if (KEEP_WORDS.has(raw)) return [token]
   if (raw === 'targetwords') return ['target', 'words']
@@ -1307,7 +1313,7 @@ export function wordsInVisualOrder(spans: readonly PdfTextSpan[], pageText?: str
   if (listed && startsWithSelected(listed, visual)) return listed.filter((token) => token.length > 1 || token === 'a')
   const base = fragments && fromPage.length > 0 ? fromPage : visual.length ? visual : fromPage
   const tokens = highlightReachesLineEnd(unique) ? tokensWithLineTail(unique, pageText, base) : base
-  return tokens.flatMap((token) => splitGluedToken(token)).filter((token) => token.length > 1 || token.toLowerCase() === 'a')
+  return tokens.flatMap((token) => splitGluedToken(token)).filter((token) => token.length > 1 || token.toLowerCase() === 'a' || token.toLowerCase() === 'the')
 }
 
 /** 选中盒子已经铺到这一行的右缘时，盒子里没写全的行尾词才补进词表。 */
@@ -1333,10 +1339,15 @@ function tokensWithLineTail(spans: readonly PdfTextSpan[], pageText: string | un
   if (line.length === 0) return tokens
   const end = Math.max(...line.map((span) => span.end))
   const newline = pageText.indexOf('\n', end)
-  const rest = pageText.slice(end, newline < 0 ? pageText.length : newline)
+  const lineStart = pageText.lastIndexOf('\n', Math.max(0, end - 1)) + 1
+  const lineEnd = newline < 0 ? pageText.length : newline
+  const lineWords: string[] = []
+  pushTokenText(pageText.slice(lineStart, lineEnd), lineWords)
+  // 黄框说明是一整段。这一段不止一行，不能把后面几行补进译文。
+  if (lineWords.length > 12) return tokens
+  const rest = pageText.slice(end, lineEnd)
   const extra: string[] = []
   pushTokenText(rest, extra)
-  // 黄框说明是一整段、中间没有换行。行尾只补同一行剩下的几个词，不把后面几行卷进译文。
   if (extra.length === 0 || extra.length > 6) return tokens
   return tokens.concat(extra)
 }

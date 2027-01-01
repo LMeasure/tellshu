@@ -4,6 +4,7 @@
  * 这里用页面像素把高块拆成「视觉行 → 词盒子」，字符偏移仍落在原来的 OCR 字符串上。
  */
 import { advancesFor, type PdfTextSpan } from './pdf'
+import { splitGluedToken } from './pdfSelect'
 import type { PdfOcrSpan } from './types'
 
 /** 比单行标题更高，或文本里有换行，才拆。TABLE OF CONTENTS 这种单行标题保持原样。 */
@@ -309,7 +310,7 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
     } else grouped.push({ cy: c.cy, comps: [c] })
   }
   grouped.sort((a, b) => a.cy - b.cy)
-  const groups = grouped.map((line) => line.comps)
+  const groups = grouped.flatMap((line) => splitTallGroup(line.comps, medH))
   // 220% 上正文词缝大约 7 像素，字母缝 1 到 2 像素。门槛跟着行高走，避免 100% 把词粘住。
   const wordGap = Math.max(2, Math.round(medH * 0.28))
   const lines: VisualLine[] = []
@@ -321,19 +322,131 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
     if (use < Math.max(6, medH * 0.55)) continue
     const cy = median(group.map((c) => c.cy))
     const y0 = Math.round(cy - use / 2)
-    const words = splitWideWords(
-      joinShortRuns(
-        extendDarkLeft(wordsFromProjection(ink, width, y0, y0 + use, wordGap), gray, bg, width, medH),
+    const words = fillMissingWords(
+      splitWideWords(
+        joinShortRuns(
+          extendDarkLeft(wordsFromProjection(ink, width, y0, y0 + use, wordGap), gray, bg, width, medH),
+          medH,
+        ),
+        ink,
+        width,
+        Math.max(2, wordGap - 1),
         medH,
       ),
       ink,
+      gray,
+      bg,
       width,
+      y0,
+      y0 + use,
       wordGap,
       medH,
     )
     if (words.length) lines.push({ words })
   }
-  return lines
+  // 目录页的深色表头不是词行。表头上的碎笔画会先吃掉 Unit 1 的词，burn 那一行就整行错位。
+  return lines.filter((line) => !lineBandIsDark(gray, width, height, line))
+}
+
+/** 同一行投影带里漏掉的词补回来。100% 的 Word 只剩一个窄笔画时，左边的墨还在。 */
+function fillMissingWords(
+  words: VisualWord[],
+  ink: Uint8Array,
+  gray: Uint8Array,
+  bg: Uint8Array,
+  width: number,
+  y0: number,
+  y1: number,
+  wordGap: number,
+  medH: number,
+): VisualWord[] {
+  const found = wordsFromProjection(ink, width, y0, y1, wordGap).filter((word) => word.w >= 4)
+  const out = words.map((word) => ({ ...word }))
+  for (const word of found) {
+    const overlap = out.some((have) => word.x < have.x + have.w - 1 && word.x + word.w > have.x + 1)
+    if (!overlap) out.push(word)
+  }
+  out.sort((a, b) => a.x - b.x)
+  const first = out[0]
+  if (!first) return out
+  // 只往这一行最左边再找一个词。100% 黄底上的 Word 对比不够，硬阈值会漏掉。
+  const recovered = faintWordLeft(gray, bg, width, y0, y1, first.x, wordGap, medH)
+  if (recovered) out.unshift(recovered)
+  return out
+}
+
+function faintWordLeft(
+  gray: Uint8Array,
+  bg: Uint8Array,
+  width: number,
+  y0: number,
+  y1: number,
+  left: number,
+  wordGap: number,
+  medH: number,
+): VisualWord | null {
+  const height = (gray.length / width) | 0
+  const yStart = Math.max(0, y0)
+  const yEnd = Math.min(height, y1)
+  const limit = Math.max(0, left - Math.round(Math.max(18, medH * 4)))
+  let end = -1
+  let start = -1
+  let gap = 0
+  for (let x = left - 1; x >= limit; x -= 1) {
+    let dark = 0
+    for (let y = yStart; y < yEnd; y += 1) {
+      const i = y * width + x
+      if (gray[i]! + 28 < bg[i]! && gray[i]! < 185) dark += 1
+    }
+    if (dark >= 2) {
+      if (end < 0) end = x
+      start = x
+      gap = 0
+    } else if (end >= 0) {
+      gap += 1
+      if (gap > wordGap) break
+    }
+  }
+  if (start < 0 || end - start + 1 < 4) return null
+  if (left - (end + 1) < wordGap) return null
+  return { x: start, y: y0, w: end - start + 1, h: Math.max(1, y1 - y0) }
+}
+
+/** 一组笔画的上下跨度已经超过一行时，从最大的纵向空隙拆开。 */
+function splitTallGroup(comps: Comp[], medH: number): Comp[][] {
+  if (comps.length < 4) return [comps]
+  const ordered = [...comps].sort((a, b) => a.cy - b.cy)
+  const span = ordered[ordered.length - 1]!.cy - ordered[0]!.cy
+  if (span <= medH * 0.85) return [comps]
+  let cut = -1
+  let gap = medH * 0.28
+  for (let i = 1; i < ordered.length; i += 1) {
+    const d = ordered[i]!.cy - ordered[i - 1]!.cy
+    if (d > gap) {
+      gap = d
+      cut = i
+    }
+  }
+  if (cut < 1 || cut > ordered.length - 2) return [comps]
+  return [ordered.slice(0, cut), ordered.slice(cut)]
+}
+
+function lineBandIsDark(gray: Uint8Array, width: number, height: number, line: VisualLine): boolean {
+  const box = lineBox(line)
+  const y0 = Math.max(0, Math.round(box.y))
+  const y1 = Math.min(height - 1, Math.round(box.y + box.h))
+  const x0 = Math.max(0, Math.round(Math.min(...line.words.map((word) => word.x))))
+  const x1 = Math.min(width - 1, Math.round(Math.max(...line.words.map((word) => word.x + word.w))))
+  if (x1 <= x0 || y1 < y0) return false
+  let dark = 0
+  let total = 0
+  for (let y = y0; y <= y1; y += 2) {
+    for (let x = x0; x <= x1; x += 3) {
+      total += 1
+      if (gray[y * width + x]! < 150) dark += 1
+    }
+  }
+  return total > 0 && dark / total > 0.62
 }
 
 /** 在一行的纵带里按空隙切词。连通域会被下划线粘住，投影仍能看见词间空白。 */
@@ -525,7 +638,9 @@ function wordSlotsOf(line: VisualLine): { x: number; y: number; w: number; h: nu
   for (const word of words) {
     const prev = merged[merged.length - 1]
     const hole = prev ? word.x - (prev.x + prev.w) : Infinity
-    if (prev && hole >= 0 && hole <= Math.max(2, medH * 0.28) && (prev.w < medH * 1.15 || word.w < medH * 1.15)) {
+    // 同一个词里断开的笔画先并回去。100% 的 second 中间会空一截，拆成两个盒子后，后面的词整行错位。
+    // 词与词之间的空隙更大，这里只并字母缝，不把相邻的词并成一个。
+    if (prev && hole >= 0 && hole <= Math.max(3, medH * 0.38) && (prev.w < medH * 1.15 || word.w < medH * 1.15)) {
       const right = Math.max(prev.x + prev.w, word.x + word.w)
       prev.w = right - prev.x
       continue
@@ -619,7 +734,8 @@ function packTokens(
   for (const line of lines) {
     const slots = wordSlotsOf(line)
     if (slots.length === 0) continue
-    if (slots.length === 1 && slots[0]!.w < Math.max(16, slots[0]!.h * 1.6)) continue
+    // 100% 上 List 可能只剩一个盒子。太窄的噪点才丢掉，单个真词要留下。
+    if (slots.length === 1 && slots[0]!.w < Math.max(6, slots[0]!.h * 0.7)) continue
     const medH = slots[0]!.h || 12
     const colGap = Math.max(24, medH * 3)
     const runs: typeof slots[] = []
@@ -920,6 +1036,29 @@ function visualLinesForBlock(
   return lines
 }
 
+/** 目录里粘在一起的 OCR 串按印出来的词拆开，每个词一个盒子。 */
+function splitContentsPiece(piece: Piece): Piece[] {
+  const raw = piece.text.replace(/[^A-Za-z]/g, '')
+  if (raw.length < 6) return [piece]
+  const words = splitGluedToken(raw)
+  if (words.length < 2) return [piece]
+  if (piece.w < words.length * Math.max(8, piece.h * 0.55)) return [piece]
+  const weights = words.map((word) => Math.max(1, word.length))
+  const total = weights.reduce((sum, weight) => sum + weight, 0) || 1
+  const out: Piece[] = []
+  let x = piece.x
+  let cursor = 0
+  words.forEach((word, index) => {
+    const w = index === words.length - 1 ? piece.x + piece.w - x : (piece.w * weights[index]!) / total
+    const start = piece.start + Math.round((cursor / total) * Math.max(0, piece.end - piece.start))
+    cursor += weights[index]!
+    const end = index === words.length - 1 ? piece.end : piece.start + Math.round((cursor / total) * Math.max(0, piece.end - piece.start))
+    out.push({ text: word, start, end: Math.max(start + 1, end), x, y: piece.y, w: Math.max(1, w), h: piece.h })
+    x += w
+  })
+  return out
+}
+
 /** 一个盒子里若有多个印出来的词，按字宽拆开，避免 provide context 粘成一条。 */
 function splitPhrasePiece(piece: Piece): Piece[] {
   const tokens = tokensOf(piece.text, piece.start)
@@ -977,8 +1116,10 @@ export function layoutOcrSpans(
       if (pieces && pieces.length > 1) {
         for (const piece of pieces) {
           for (const part of splitPhrasePiece(piece)) {
-            const span = toSpan(part, cursor, pixelWidth, pixelHeight, pageWidth, pageHeight)
-            if (span) out.push(span)
+            for (const bit of splitContentsPiece(part)) {
+              const span = toSpan(bit, cursor, pixelWidth, pixelHeight, pageWidth, pageHeight)
+              if (span) out.push(span)
+            }
           }
         }
         placed = true
@@ -1000,5 +1141,26 @@ export function layoutOcrSpans(
     }
     cursor += block.text.length + 1
   }
-  return out
+  return separateLineHeights(out)
+}
+
+/** 词盒不要高过下一行。行间的落点否则会被上一行吃掉，往下拖还停在第一行。 */
+function separateLineHeights(spans: PdfTextSpan[]): PdfTextSpan[] {
+  const lines: PdfTextSpan[][] = []
+  const ordered = [...spans].sort((a, b) => a.y - b.y || a.x - b.x)
+  for (const span of ordered) {
+    const line = lines.find((group) => Math.abs(group[0]!.y - span.y) <= Math.max(2, span.height * 0.35))
+    if (line) line.push(span)
+    else lines.push([span])
+  }
+  lines.sort((a, b) => a[0]!.y - b[0]!.y)
+  for (let i = 0; i < lines.length - 1; i += 1) {
+    const line = lines[i]!
+    const nextTop = Math.min(...lines[i + 1]!.map((span) => span.y))
+    for (const span of line) {
+      const maxH = nextTop - span.y - 0.6
+      if (maxH >= 4 && span.height > maxH) span.height = maxH
+    }
+  }
+  return spans
 }
