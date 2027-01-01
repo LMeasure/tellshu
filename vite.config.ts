@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin, type ProxyOptions } from 'vite'
+import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
@@ -66,8 +66,8 @@ function localDataPlugin(): Plugin {
     }
     fs.stat(file, (err, stat) => {
       if (err || !stat.isFile()) {
-        res.statusCode = 404
-        res.end('not found')
+        // 本地没有这份分片时交给下面的同源代理，浏览器不再直连 data.tallshu.com。
+        next()
         return
       }
       res.statusCode = 200
@@ -222,7 +222,45 @@ function withProxyErrorHandler(entry: ProxyOptions): ProxyOptions {
   }
 }
 
+const envDir = fileURLToPath(new URL('.', import.meta.url))
+const envFromFiles = {
+  ...loadEnv('development', envDir, ''),
+  ...loadEnv('production', envDir, ''),
+}
+/** 本地没有词库文件时，dev / preview 把同源 /data/linguabase/v1/ 转到这里。生产构建不经过这条代理。 */
+const REMOTE_DATA_BASE = (
+  process.env.VITE_DATA_BASE_URL ||
+  envFromFiles.VITE_DATA_BASE_URL ||
+  'https://data.tallshu.com/linguabase/v1/'
+).trim()
+
+function linguabaseProxy(): Record<string, ProxyOptions> {
+  let remote: URL
+  try {
+    remote = new URL(REMOTE_DATA_BASE)
+  } catch {
+    return {}
+  }
+  if (remote.protocol !== 'http:' && remote.protocol !== 'https:') return {}
+  const remotePath = remote.pathname.replace(/\/$/, '')
+  const mount = DATA_URL_PREFIX.replace(/\/$/, '')
+  return {
+    [mount]: withProxyErrorHandler({
+      target: remote.origin,
+      changeOrigin: true,
+      secure: true,
+      rewrite: (requestPath) => {
+        const rest = requestPath.startsWith(DATA_URL_PREFIX)
+          ? requestPath.slice(DATA_URL_PREFIX.length)
+          : requestPath.replace(/^\//, '')
+        return `${remotePath}/${rest}`
+      },
+    }),
+  }
+}
+
 const apiProxy = {
+  ...linguabaseProxy(),
   '/api/discover': withProxyErrorHandler({
     target: DISCOVER_API_PROXY_TARGET,
     changeOrigin: false, // 同机转发，保持 Host 即可
