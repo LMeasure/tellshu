@@ -231,6 +231,240 @@ function median(nums: number[]): number {
   return s[s.length >> 1]!
 }
 
+function lineInkBounds(
+  ink: Uint8Array,
+  width: number,
+  height: number,
+  words: readonly VisualWord[],
+  pad: number,
+): { y0: number; y1: number } | null {
+  if (words.length === 0) return null
+  const ordered = [...words].sort((a, b) => a.x - b.x)
+  const runs: VisualWord[][] = []
+  let run: VisualWord[] = []
+  const colGap = Math.max(24, pad * 4)
+  for (const word of ordered) {
+    const prev = run[run.length - 1]
+    if (prev && word.x - (prev.x + prev.w) > colGap) {
+      runs.push(run)
+      run = []
+    }
+    run.push(word)
+  }
+  if (run.length) runs.push(run)
+  const main = runs.sort((a, b) => b.reduce((sum, word) => sum + word.w, 0) - a.reduce((sum, word) => sum + word.w, 0))[0] ?? ordered
+  const x0 = Math.max(0, Math.floor(Math.min(...main.map((word) => word.x))))
+  const x1 = Math.min(width - 1, Math.ceil(Math.max(...main.map((word) => word.x + word.w))))
+  const rowInk = (y: number) => {
+    if (y < 0 || y >= height) return 0
+    let dark = 0
+    for (let x = x0; x <= x1; x += 1) if (ink[y * width + x]) dark += 1
+    return dark
+  }
+  let y0 = Math.max(0, Math.floor(Math.min(...main.map((word) => word.y))))
+  let y1 = Math.min(height - 1, Math.ceil(Math.max(...main.map((word) => word.y + word.h))) - 1)
+  let peak = 0
+  for (let y = y0; y <= y1; y += 1) peak = Math.max(peak, rowInk(y))
+  const need = Math.max(3, Math.round(peak * 0.22))
+  const maxH = Math.max(6, Math.round((y1 - y0 + 1) + pad))
+  for (let step = 0; step < pad && y0 > 0 && rowInk(y0 - 1) >= need; step += 1) y0 -= 1
+  for (let step = 0; step < pad && y1 < height - 1 && rowInk(y1 + 1) >= need && y1 - y0 + 1 < maxH; step += 1) y1 += 1
+  if (y1 < y0) return null
+  return { y0, y1: y1 + 1 }
+}
+
+function fitWordInkX(
+  word: VisualWord,
+  ink: Uint8Array,
+  gray: Uint8Array,
+  bg: Uint8Array,
+  width: number,
+  y0: number,
+  y1: number,
+  leftLimit: number,
+  rightLimit: number,
+): VisualWord {
+  const height = (ink.length / width) | 0
+  const top = Math.max(0, y0)
+  const bottom = Math.min(height, y1)
+  const colInk = (x: number) => {
+    if (x < 0 || x >= width) return 0
+    let dark = 0
+    for (let y = top; y < bottom; y += 1) {
+      const i = y * width + x
+      if (ink[i] || (gray[i]! + 22 < bg[i]! && gray[i]! < 190)) dark += 1
+    }
+    return dark
+  }
+  let left = word.x
+  let right = word.x + word.w
+  let empty = 0
+  for (let x = left - 1; x >= leftLimit; x -= 1) {
+    if (colInk(x) >= 2) {
+      left = x
+      empty = 0
+    } else {
+      empty += 1
+      if (empty > 2) break
+    }
+  }
+  empty = 0
+  for (let x = right; x < rightLimit; x += 1) {
+    if (colInk(x) >= 2) {
+      right = x + 1
+      empty = 0
+    } else {
+      empty += 1
+      if (empty > 2) break
+    }
+  }
+  return { x: left, y: y0, w: Math.max(1, right - left), h: Math.max(1, y1 - y0) }
+}
+
+function recoverGapWords(
+  words: VisualWord[],
+  ink: Uint8Array,
+  gray: Uint8Array,
+  bg: Uint8Array,
+  width: number,
+  y0: number,
+  y1: number,
+  wordGap: number,
+  medH: number,
+): VisualWord[] {
+  const ordered = [...words].sort((a, b) => a.x - b.x)
+  const found = wordsFromProjection(ink, width, y0, y1, wordGap)
+  const out = ordered.map((word) => ({ ...word }))
+  for (const piece of found) {
+    if (piece.w < Math.max(4, medH * 0.42)) continue
+    const overlap = out.some((have) => piece.x < have.x + have.w - 1 && piece.x + piece.w > have.x + 1)
+    if (!overlap) out.push({ ...piece, y: y0, h: Math.max(1, y1 - y0) })
+  }
+  // 黄底上的 ten、The 对比不够时，墨迹阈值会漏掉。缝里还有更深的笔画就补回这个词。
+  const height = (gray.length / width) | 0
+  const top = Math.max(0, y0)
+  const bottom = Math.min(height, y1)
+  const darkCol = (x: number) => {
+    let dark = 0
+    for (let y = top; y < bottom; y += 1) {
+      const i = y * width + x
+      if (gray[i]! + 22 < bg[i]! && gray[i]! < 190) dark += 1
+    }
+    return dark
+  }
+  const sorted = [...out].sort((a, b) => a.x - b.x)
+  for (let i = 0; i < sorted.length - 1; i += 1) {
+    const left = sorted[i]!
+    const right = sorted[i + 1]!
+    const gap0 = left.x + left.w + 1
+    const gap1 = right.x - 1
+    if (gap1 - gap0 < Math.max(5, medH * 0.7)) continue
+    let run = -1
+    let empty = 0
+    const pieces: VisualWord[] = []
+    for (let x = gap0; x <= gap1; x += 1) {
+      if (darkCol(x) >= 2) {
+        if (run < 0) run = x
+        empty = 0
+      } else if (run >= 0) {
+        empty += 1
+        if (empty > wordGap) {
+          const end = x - empty
+          if (end - run + 1 >= Math.max(4, medH * 0.45)) pieces.push({ x: run, y: y0, w: end - run + 1, h: Math.max(1, y1 - y0) })
+          run = -1
+          empty = 0
+        }
+      }
+    }
+    if (run >= 0) {
+      const end = gap1
+      if (end - run + 1 >= Math.max(4, medH * 0.45)) pieces.push({ x: run, y: y0, w: end - run + 1, h: Math.max(1, y1 - y0) })
+    }
+    out.push(...pieces)
+  }
+  return out.sort((a, b) => a.x - b.x)
+}
+
+function rebuildLineWords(
+  line: VisualLine,
+  ink: Uint8Array,
+  gray: Uint8Array,
+  bg: Uint8Array,
+  width: number,
+  height: number,
+  wordGap: number,
+  medH: number,
+): VisualLine {
+  const bounds = lineInkBounds(ink, width, height, line.words, Math.max(3, Math.round(medH * 0.45)))
+  if (!bounds) return line
+  const y0 = bounds.y0
+  const y1 = Math.max(bounds.y0 + 1, bounds.y1)
+  const projected = fillMissingWords(
+    splitWideWords(
+      joinShortRuns(
+        extendDarkLeft(wordsFromProjection(ink, width, y0, y1, wordGap), gray, bg, width, medH),
+        medH,
+      ),
+      ink,
+      width,
+      Math.max(2, wordGap - 1),
+      medH,
+    ),
+    ink,
+    gray,
+    bg,
+    width,
+    y0,
+    y1,
+    wordGap,
+    medH,
+  )
+  const recovered = recoverGapWords(projected.length ? projected : line.words, ink, gray, bg, width, y0, y1, wordGap, medH)
+  const left = Math.min(...line.words.map((word) => word.x)) - Math.max(8, medH)
+  const right = Math.max(...line.words.map((word) => word.x + word.w)) + Math.max(8, medH)
+  const clipped = recovered.filter((word) => word.x + word.w >= left && word.x <= right)
+  const fitted = clipped.map((word, index) => {
+    const prevRight = index > 0 ? clipped[index - 1]!.x + clipped[index - 1]!.w : Math.max(0, left)
+    const nextLeft = index + 1 < clipped.length ? clipped[index + 1]!.x : Math.min(width, right)
+    return fitWordInkX(word, ink, gray, bg, width, y0, y1, prevRight, nextLeft)
+  })
+  const split: VisualWord[] = []
+    const gap = 1
+  for (const word of fitted) {
+    if (word.w < 16) {
+      split.push(word)
+      continue
+    }
+    const parts: VisualWord[] = []
+    let run = -1
+    let empty = 0
+    const top = Math.max(0, y0)
+    const bottom = Math.min(height, y1)
+    for (let x = word.x; x <= word.x + word.w; x += 1) {
+      let dark = 0
+      for (let y = top; y < bottom; y += 1) {
+        const i = y * width + x
+        if (gray[i]! + 22 < bg[i]! && gray[i]! < 190) dark += 1
+      }
+      if (dark >= 2 && x < word.x + word.w) {
+        if (run < 0) run = x
+        empty = 0
+      } else if (run >= 0) {
+        empty += 1
+        if (empty > gap || x === word.x + word.w) {
+          const end = x - empty
+          if (end - run + 1 >= Math.max(4, medH * 0.45)) parts.push({ x: run, y: y0, w: end - run + 1, h: Math.max(1, y1 - y0) })
+          run = -1
+          empty = 0
+        }
+      }
+    }
+    if (parts.length > 1) split.push(...parts)
+    else split.push(word)
+  }
+  return { words: split.length ? split : line.words }
+}
+
 /** 墨迹 → 自上而下的视觉行，每行里的词从左到右。 */
 export function findVisualLines(data: Uint8ClampedArray, width: number, height: number): VisualLine[] {
   if (width < 8 || height < 8) return []
@@ -345,6 +579,40 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
     if (words.length) lines.push({ words })
   }
   return lines
+}
+
+/** 黄框说明页：把漏掉的词补回这一行，盒子盖住这一行的墨迹。目录页仍用原来的视觉行。 */
+function refineBodyLines(
+  lines: VisualLine[],
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+): VisualLine[] {
+  if (lines.length === 0 || width < 8 || height < 8) return lines
+  const gray = new Uint8Array(width * height)
+  for (let p = 0, i = 0; p < data.length; p += 4, i += 1) gray[i] = grayAt(data, p)
+  const radius = Math.max(3, Math.round(height * 0.012))
+  const bg = background(gray, width, height, radius)
+  const ink = new Uint8Array(width * height)
+  let inkCount = 0
+  for (let i = 0; i < gray.length; i += 1) {
+    const d = gray[i]! - bg[i]!
+    if (d > 48 || d < -48) {
+      ink[i] = 1
+      inkCount += 1
+    }
+  }
+  if (inkCount > width * height * 0.25) {
+    ink.fill(0)
+    for (let i = 0; i < gray.length; i += 1) {
+      const d = gray[i]! - bg[i]!
+      if (d > 70 || d < -70) ink[i] = 1
+    }
+  }
+  const heights = lines.map((line) => lineBox(line).h).filter((h) => h > 0)
+  const medH = median(heights) || 8
+  const wordGap = Math.max(2, Math.round(medH * 0.28))
+  return lines.map((line) => rebuildLineWords(line, ink, gray, bg, width, height, wordGap, medH))
 }
 
 /** 同一行投影带里漏掉的词补回来。100% 的 Word 只剩一个窄笔画时，左边的墨还在。 */
@@ -575,7 +843,7 @@ interface OcrLine {
 
 /** 目录表头和 Unit 词行分开对齐。表头行被丢掉后，TARGET WORDS 会铺到 burn 那一行。 */
 function alignBlockText(text: string, lines: VisualLine[], pixelHeight: number): Piece[] | null {
-  if (!/unit\s*\d/i.test(text)) return alignOcrToVisual(text, lines)
+  if (!/unit\s*\d/i.test(text)) return alignOcrToVisual(text, lines, /second ten target|word list/i.test(text))
   const cut = pixelHeight * (278 / 1413)
   const header = lines.filter((line) => lineBox(line).y < cut)
   const dense = lines.filter((line) => lineBox(line).y >= cut)
@@ -657,10 +925,10 @@ function tokensOf(text: string, base: number): { text: string; start: number; en
   return out
 }
 
-function piecesOnLines(text: string, start: number, lines: VisualLine[]): Piece[] {
+function piecesOnLines(text: string, start: number, lines: VisualLine[], keepSplit = false): Piece[] {
   const tokens = expandContentsTokens(tokensOf(text, start), text)
   if (tokens.length > 1) {
-    const packed = packTokens(tokens, lines, text, start)
+    const packed = packTokens(tokens, lines, text, start, keepSplit)
     if (packed.length > 0) return packed
   }
   return slicesOnLines(text, start, lines)
@@ -693,7 +961,7 @@ function expandContentsTokens(
   return out
 }
 
-function wordSlotsOf(line: VisualLine): { x: number; y: number; w: number; h: number }[] {
+function wordSlotsOf(line: VisualLine, keepSplit = false): { x: number; y: number; w: number; h: number }[] {
   const box = lineBox(line)
   const words = [...line.words].sort((a, b) => a.x - b.x)
   const medH = box.h || 12
@@ -703,7 +971,11 @@ function wordSlotsOf(line: VisualLine): { x: number; y: number; w: number; h: nu
     const hole = prev ? word.x - (prev.x + prev.w) : Infinity
     // 同一个词里断开的笔画先并回去。100% 的 second 中间会空一截，拆成两个盒子后，后面的词整行错位。
     // 词与词之间的空隙更大，这里只并字母缝，不把相邻的词并成一个。
-    if (prev && hole >= 0 && hole <= Math.max(3, medH * 0.38) && (prev.w < medH * 1.15 || word.w < medH * 1.15)) {
+    const holeLimit = keepSplit ? Math.max(1, Math.round(medH * 0.12)) : Math.max(3, medH * 0.38)
+    const narrow = keepSplit
+      ? Math.min(prev?.w ?? 0, word.w) <= Math.max(4, medH * 0.7)
+      : Boolean(prev && (prev.w < medH * 1.15 || word.w < medH * 1.15))
+    if (prev && hole >= 0 && hole <= holeLimit && narrow) {
       const right = Math.max(prev.x + prev.w, word.x + word.w)
       prev.w = right - prev.x
       continue
@@ -789,13 +1061,15 @@ function packTokens(
   lines: VisualLine[],
   source: string,
   base: number,
+  keepSplit = false,
 ): Piece[] {
   const left: { x: number; y: number; w: number; h: number }[][] = []
   const mid: { x: number; y: number; w: number; h: number }[][] = []
   const right: { x: number; y: number; w: number; h: number }[][] = []
   const widthOf = (run: { w: number }[]) => run.reduce((sum, slot) => sum + slot.w, 0)
+  const topLine = Math.min(...lines.map((line) => lineBox(line).y))
   for (const line of lines) {
-    const slots = wordSlotsOf(line)
+    const slots = wordSlotsOf(line, keepSplit && lineBox(line).y > topLine + 4)
     if (slots.length === 0) continue
     // 100% 上 List 可能只剩一个盒子。太窄的噪点才丢掉，单个真词要留下。
     if (slots.length === 1 && slots[0]!.w < Math.max(6, slots[0]!.h * 0.7)) continue
@@ -910,10 +1184,10 @@ function cutsFor(length: number, weights: number[]): number[] {
  * OCR 行对齐到视觉行。一行 OCR 可以盖住连续的多条视觉行（目录里 Unit 和两行单词常被认成一行）。
  * 对不上时返回 null，调用方退回整块。
  */
-export function alignOcrToVisual(text: string, lines: readonly VisualLine[]): Piece[] | null {
+export function alignOcrToVisual(text: string, lines: readonly VisualLine[], keepSplit = false): Piece[] | null {
   const ocr = ocrLinesOf(text)
   if (ocr.length === 0 || lines.length === 0) return null
-  if (ocr.length === 1) return piecesOnLines(ocr[0]!.text, ocr[0]!.start, [...lines])
+  if (ocr.length === 1) return piecesOnLines(ocr[0]!.text, ocr[0]!.start, [...lines], keepSplit)
   if (ocr.length > lines.length) {
     return piecesOnLines(text, 0, [...lines])
   }
@@ -1187,7 +1461,8 @@ export function layoutOcrSpans(
     let placed = false
     if (ocrBlockNeedsSplit(block) && visuals.length > 0) {
       const owned = visualLinesForBlock(visuals, block, blocks, pixelWidth, pixelHeight)
-      const lines = owned.length ? owned : visuals.filter((line) => overlapsBlock(line, block, pixelWidth, pixelHeight))
+      const raw = owned.length ? owned : visuals.filter((line) => overlapsBlock(line, block, pixelWidth, pixelHeight))
+      const lines = /second ten target|word list/i.test(block.text) && pixelWidth < 900 ? refineBodyLines(raw, data, pixelWidth, pixelHeight) : raw
       const pieces = lines.length ? alignBlockText(block.text, lines, pixelHeight) : null
       if (pieces && pieces.length > 1) {
         for (const piece of pieces) {
