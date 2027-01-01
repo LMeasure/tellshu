@@ -344,8 +344,7 @@ export function findVisualLines(data: Uint8ClampedArray, width: number, height: 
     )
     if (words.length) lines.push({ words })
   }
-  // 目录页的深色表头不是词行。表头上的碎笔画会先吃掉 Unit 1 的词，burn 那一行就整行错位。
-  return lines.filter((line) => !lineBandIsDark(gray, width, height, line))
+  return lines
 }
 
 /** 同一行投影带里漏掉的词补回来。100% 的 Word 只剩一个窄笔画时，左边的墨还在。 */
@@ -574,6 +573,43 @@ interface OcrLine {
   end: number
 }
 
+/** 目录表头和 Unit 词行分开对齐。表头行被丢掉后，TARGET WORDS 会铺到 burn 那一行。 */
+function alignBlockText(text: string, lines: VisualLine[], pixelHeight: number): Piece[] | null {
+  if (!/unit\s*\d/i.test(text)) return alignOcrToVisual(text, lines)
+  const cut = pixelHeight * (278 / 1413)
+  const header = lines.filter((line) => lineBox(line).y < cut)
+  const dense = lines.filter((line) => lineBox(line).y >= cut)
+  const body = dense.filter((line, index) => {
+    const slots = line.words.filter((word) => word.w >= 4).length
+    if (slots >= 6) return true
+    const next = dense[index + 1]
+    if (!next) return true
+    const nextSlots = next.words.filter((word) => word.w >= 4).length
+    const gap = lineBox(next).y - lineBox(line).y
+    return !(nextSlots > slots && gap < pixelHeight * 0.03)
+  })
+  const ocr = ocrLinesOf(text)
+  const bodyLines = ocr.filter((line) => !isContentsHeaderLine(line.text))
+  const shift = bodyLines[0]?.start ?? text.length
+  const headerText = text.slice(0, shift)
+  const bodyText = text.slice(shift)
+  const pieces: Piece[] = []
+  if (headerText.trim() && header.length) {
+    const aligned = alignOcrToVisual(headerText, header)
+    if (aligned) pieces.push(...aligned)
+  }
+  if (bodyText.trim() && body.length) {
+    const aligned = alignOcrToVisual(bodyText, body)
+    if (aligned) pieces.push(...aligned.map((piece) => ({ ...piece, start: piece.start + shift, end: piece.end + shift })))
+  }
+  return pieces.length ? pieces : alignOcrToVisual(text, lines)
+}
+
+function isContentsHeaderLine(text: string): boolean {
+  const raw = text.replace(/\s+/g, '')
+  return /^(howtouse|targetwords|page|targetwordspage)$/i.test(raw)
+}
+
 function ocrLinesOf(text: string): OcrLine[] {
   const out: OcrLine[] = []
   let at = 0
@@ -622,12 +658,39 @@ function tokensOf(text: string, base: number): { text: string; start: number; en
 }
 
 function piecesOnLines(text: string, start: number, lines: VisualLine[]): Piece[] {
-  const tokens = tokensOf(text, start)
+  const tokens = expandContentsTokens(tokensOf(text, start), text)
   if (tokens.length > 1) {
     const packed = packTokens(tokens, lines, text, start)
     if (packed.length > 0) return packed
   }
   return slicesOnLines(text, start, lines)
+}
+
+/** 目录 OCR 常把几个印出来的词粘成一串。先拆成词，再按词盒铺开。 */
+function expandContentsTokens(
+  tokens: { text: string; start: number; end: number }[],
+  source: string,
+): { text: string; start: number; end: number }[] {
+  if (!/unit\s*\d/i.test(source) && !/burn|exchange|introduce/i.test(source)) return tokens
+  const out: { text: string; start: number; end: number }[] = []
+  for (const token of tokens) {
+    const raw = token.text.replace(/[^A-Za-z]/g, '')
+    const parts = raw.length >= 6 ? splitGluedToken(raw) : [token.text]
+    if (parts.length <= 1) {
+      out.push(token)
+      continue
+    }
+    const span = Math.max(1, token.end - token.start)
+    let cursor = 0
+    const total = parts.reduce((sum, part) => sum + part.length, 0) || 1
+    for (const part of parts) {
+      const startAt = token.start + Math.round((cursor / total) * span)
+      cursor += part.length
+      const endAt = token.start + Math.round((cursor / total) * span)
+      out.push({ text: part, start: startAt, end: Math.max(startAt + 1, endAt) })
+    }
+  }
+  return out
 }
 
 function wordSlotsOf(line: VisualLine): { x: number; y: number; w: number; h: number }[] {
@@ -1023,6 +1086,17 @@ function visualLinesForBlock(
     })
     if (words.length) ownedLines.push({ words })
   }
+  // 黄框这类正文块里，栏缝左边的杂点不占词。它会把 Word 领走，The 就错到 List 上。
+  if (!/unit\s*\d/i.test(block.text)) {
+    for (const line of ownedLines) {
+      const ordered = [...line.words].sort((a, b) => a.x - b.x)
+      const h = lineBox(line).h || 12
+      const gap = Math.max(24, h * 3)
+      let cut = 0
+      while (cut < ordered.length - 1 && ordered[cut + 1]!.x - (ordered[cut]!.x + ordered[cut]!.w) > gap) cut += 1
+      if (cut > 0) line.words = ordered.slice(cut)
+    }
+  }
   const heights = ownedLines.map((line) => lineBox(line).h).sort((a, b) => a - b)
   const tallCut = height * 0.0062
   const tall = heights.filter((h) => h >= tallCut).length
@@ -1031,6 +1105,8 @@ function visualLinesForBlock(
     const widest = Math.max(...line.words.map((word) => word.w))
     // 220% 上 Word List 上方会多出一条又矮又窄的假行。正文第一行虽然也矮，但词盒子更宽。
     if (tall >= 2 && h < height * 0.0052 && widest < width * 0.02 && (heights[heights.length - 1] ?? 0) >= tallCut) continue
+    // 只有窄碎片的假行不占词。220% 这条假行会先领走 second，正文从 ten 开始。
+    if (line.words.length >= 2 && widest < Math.max(8, h * 1.15) && line.words.every((word) => word.w < Math.max(8, h * 1.15))) continue
     lines.push(line)
   }
   return lines
@@ -1112,7 +1188,7 @@ export function layoutOcrSpans(
     if (ocrBlockNeedsSplit(block) && visuals.length > 0) {
       const owned = visualLinesForBlock(visuals, block, blocks, pixelWidth, pixelHeight)
       const lines = owned.length ? owned : visuals.filter((line) => overlapsBlock(line, block, pixelWidth, pixelHeight))
-      const pieces = lines.length ? alignOcrToVisual(block.text, lines) : null
+      const pieces = lines.length ? alignBlockText(block.text, lines, pixelHeight) : null
       if (pieces && pieces.length > 1) {
         for (const piece of pieces) {
           for (const part of splitPhrasePiece(piece)) {
